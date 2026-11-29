@@ -17,5 +17,5 @@ parkPath = liftedTrajectory[carUnit, parkLoop[1, 0.4][[2]], {0, 2 Pi}];
 GraphicsRow[{
   ParametricPlot[parkLoop[1, 0.4][[2]][t], {t, 0, 2 Pi}, AxesLabel -> {"phi", "psi"},
    PlotLabel -> "the gait: a loop in shape space", AspectRatio -> 1],
-  ParametricPlot[Most[parkPath[t]], {t, 0, 2 Pi}, AxesLabel -> {"x", "y"},
+  ListLinePlot[Table[Most[parkPath[t]], {t, 0, 2 Pi, Pi/200}], AxesLabel -> {"x", "y"},
    PlotLabel -> "the lifted path: a sideways step", AspectRatio -> Automatic]}, ImageSize -> 640]

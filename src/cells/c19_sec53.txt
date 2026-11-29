@@ -28,6 +28,6 @@ tripodLift = liftedTrajectory[tripodUnit, tripodPath, {0, 20 Pi}, groupSE2["from
 Column[{
   Plot[Evaluate[tripodPath[t][[3 ;; 4]]], {t, 0, 6 Pi}, PlotLegends -> {"h1", "h2"}, AxesLabel -> {"t", "height"}, ImageSize -> 520],
   Plot[Evaluate[tripodPath[t][[1 ;; 2]]], {t, 0, 6 Pi}, PlotLegends -> {"phi1", "phi2"}, AxesLabel -> {"t", "leg angle"}, ImageSize -> 520],
-  ParametricPlot[tripodLift[t][[1 ;; 2]], {t, 0, 20 Pi}, AspectRatio -> 1/4, AxesLabel -> {"x", "y"},
+  ListLinePlot[Table[tripodLift[t][[1 ;; 2]], {t, 0, 20 Pi, Pi/50}], AspectRatio -> 1/4, AxesLabel -> {"x", "y"},
    PlotLabel -> "the lifted path (rocking about the line of travel)", ImageSize -> 520]}]
 {"net (x, y, theta) after ten strides" -> tripodLift[20 Pi]}

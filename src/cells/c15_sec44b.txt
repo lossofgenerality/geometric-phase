@@ -11,5 +11,5 @@ Grid[Prepend[KeyValueMap[{#1, Chop[N[lifted10[#1][2 Pi]], 10^-8]} &, gaits10], {
 GraphicsRow[{
   ParametricPlot[Evaluate[Through[Values[gaits10][t]]], {t, 0, 2 Pi}, AxesLabel -> {"theta", "psi"},
    PlotLegends -> Keys[gaits10], PlotLabel -> "base space paths", AspectRatio -> 1],
-  ListLinePlot[Table[Most[lifted10[k][t]], {k, Keys[gaits10]}, {t, 0, 2 Pi, Pi/200}], AxesLabel -> {"x", "y"},
+  ListLinePlot[Table[lifted10[k][t], {k, Keys[gaits10]}, {t, 0, 2 Pi, Pi/200}], AxesLabel -> {"x", "y"},
    PlotLegends -> Keys[gaits10], PlotLabel -> "lifted paths", AspectRatio -> 1]}, ImageSize -> 760]

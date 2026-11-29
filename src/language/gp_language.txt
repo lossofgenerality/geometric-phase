@@ -186,3 +186,29 @@ gpForm /: MakeBoxes[gpForm[_, a_], fmt_] := RowBox[Riffle[KeyValueMap[Function[{
         RowBox[Riffle[RowBox[{"\[DifferentialD]", MakeBoxes[#, fmt]}] & /@ i, "\[Wedge]"]]}]], KeySortBy[a, orderKey /@ # &]], "+"]];
 Ad /: MakeBoxes[Ad[g_], fmt_] := SubscriptBox["Ad", MakeBoxes[g, fmt]];
 qPoint /: MakeBoxes[qPoint[x_, g_], fmt_] := RowBox[{"(", MakeBoxes[x, fmt], ",", MakeBoxes[g, fmt], ")"}];
+
+(* --- vector calculus and manifolds (added for the Geometric Phase Lab) --- *)
+(* the Euclidean Hodge star on the chart, flat and sharp, the volume form *)
+volumeForm[] := gpForm[Length[$gpCoordinates], <|$gpCoordinates -> 1|>];
+hodge[f_] /; ! MatchQ[f, _gpForm] := f volumeForm[];
+hodge[gpForm[k_, a_]] := Module[{vs = $gpCoordinates, acc = 0},
+   KeyValueMap[Function[{i, c}, With[{j = Complement[vs, i]},
+      acc = acc + c Signature[Join[i, j] /. Thread[vs -> Range[Length[vs]]]] If[j === {}, 1, gpForm[Length[j], <|SortBy[j, orderKey] -> 1|>]]]], a];
+   acc];
+flat[v_List] := Total[MapThread[#1 gpForm[1, <|{#2} -> 1|>] &, {v, $gpCoordinates}]];
+sharp[w : gpForm[1, _]] := Table[w[UnitVector[Length[$gpCoordinates], i]], {i, Length[$gpCoordinates]}];
+sharp[0] := ConstantArray[0, Length[$gpCoordinates]];
+grad[f_] := sharp[\[DifferentialD]f];
+curl[v_List] := sharp[hodge[\[DifferentialD]flat[v]]];
+div[v_List] := Simplify[hodge[\[DifferentialD]hodge[flat[v]]]];
+(* the pullback of a form along a map, given as old coordinates -> expressions in the new chart *)
+pullback[w_, map_List, newChart_List] := Block[{$gpCoordinates = newChart},
+   If[! MatchQ[w, _gpForm], w /. map,
+    Total[KeyValueMap[Function[{i, c}, (c /. map) If[Length[i] == 1, \[DifferentialD](i[[1]] /. map),
+         Wedge @@ (\[DifferentialD](# /. map) & /@ i)]], w[[2]]]]]];
+(* the flow of a vector field, and the vector field of a chart's coordinate directions *)
+flow[vectorField[vs_, a_], p_List, t_?NumericQ] := Module[{y, s},
+   If[t == 0, p, With[{sol = NDSolveValue[{y'[s] == (a /. Thread[vs -> y[s]]), y[0] == p}, y, {s, 0, t}, AccuracyGoal -> 12, PrecisionGoal -> 12]}, sol[t]]]];
+vectorField /: c_ * vectorField[vs_, a_] := vectorField[vs, c a];
+vectorField /: MakeBoxes[vectorField[vs_, a_], fmt_] := RowBox[Riffle[DeleteCases[MapThread[If[#1 === 0, Nothing,
+       RowBox[{MakeBoxes[#1, fmt], SubscriptBox["\[PartialD]", MakeBoxes[#2, fmt]]}]] &, {a, vs}], Nothing], "+"]];

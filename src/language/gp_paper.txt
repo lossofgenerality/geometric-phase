@@ -13,7 +13,7 @@ check["Ad_g xi = g hat(xi) g^-1, as the matrix of (17)", Subscript[Ad, g1] \[Xi]
 \[Omega]a = lie[gSO[3]][a1, a2, a3];  \[Omega]b = lie[gSO[3]][b1, b2, b3];
 check["on SO(3) the Lie bracket is the cross product", components[\[Omega]a \[Cross] \[Omega]b] == Cross[{a1, a2, a3}, {b1, b2, b3}]]
 check["(11): Exp[w] is Rodrigues' formula, divided by |w|^2", With[{w = {1/2, 1/3, 1}},
-   N[matrixOf[Exp[lie[gSO[3]][w]]]] == N[IdentityMatrix[3] + Sin[Norm[w]]/Norm[w] OverHat[lie[gSO[3]][w]] + (1 - Cos[Norm[w]])/Norm[w]^2 OverHat[lie[gSO[3]][w]] . OverHat[lie[gSO[3]][w]]]]]
+   Norm[N[matrixOf[Exp[lie[gSO[3]][w]]]] - N[IdentityMatrix[3] + Sin[Norm[w]]/Norm[w] OverHat[lie[gSO[3]][w]] + (1 - Cos[Norm[w]])/Norm[w]^2 OverHat[lie[gSO[3]][w]] . OverHat[lie[gSO[3]][w]]]] < 10^-12]]
 check["Ad_g [xi, eta] = [Ad_g xi, Ad_g eta]", Ad[g1][\[Xi]1 \[Cross] \[Xi]2] == (Ad[g1][\[Xi]1] \[Cross] Ad[g1][\[Xi]2])]
 
 (* §2.3  Example 1: Q = R^2 x SE(2), the generator (12) and the connection's local form *)

@@ -96,6 +96,7 @@ $gpCoordinates = {};
 chart[vars_List] := ($gpCoordinates = vars);
 orderKey[v_] := With[{p = FirstPosition[$gpCoordinates, v, {Infinity}][[1]]}, {p, v}];
 canon[vars_List] := Module[{o = Ordering[orderKey /@ vars]}, {vars[[o]], Signature[o]}];
+tidy[x_] /; ! MatchQ[x, _gpForm] := x;
 tidy[gpForm[k_, a_Association]] := Module[{b = Select[Simplify /@ a, ! zeroQ[#] &]}, If[b === <||>, 0, gpForm[k, b]]];
 DifferentialD[x_Symbol] /; MemberQ[$gpCoordinates, x] || $gpCoordinates === {} := gpForm[1, <|{x} -> 1|>];
 gpForm /: gpForm[k_, a_] + gpForm[k_, b_] := tidy[gpForm[k, Merge[{a, b}, Total]]];

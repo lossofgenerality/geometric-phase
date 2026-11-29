@@ -1,0 +1,70 @@
+(* ===== The paper in its own language: its formulas, typed as printed, and checked ===== *)
+
+(* §2.2  Rigid motions *)
+g1 = gSE[2][x1, y1, t1];  g2 = gSE[2][x2, y2, t2];
+check["(8): g1 \[SmallCircle] g2 = (x1 + x2 Cos t1 - y2 Sin t1, y1 + x2 Sin t1 + y2 Cos t1, t1 + t2)",
+  coords[g1 \[SmallCircle] g2] == {x1 + x2 Cos[t1] - y2 Sin[t1], y1 + x2 Sin[t1] + y2 Cos[t1], t1 + t2}]
+check["g \[SmallCircle] g^-1 = e", (g1 \[SmallCircle] g1^-1) == identityElem[gSE[2]]]
+check["(9): g^-1 g' = (x' Cos th + y' Sin th, y' Cos th - x' Sin th, th')",
+  bodyVelocity[gSE[2][x[t], y[t], th[t]], t] == lie[gSE[2]][x'[t] Cos[th[t]] + y'[t] Sin[th[t]], y'[t] Cos[th[t]] - x'[t] Sin[th[t]], th'[t]]]
+\[Xi]1 = lie[gSE[2]][v1x, v1y, w1];  \[Xi]2 = lie[gSE[2]][v2x, v2y, w2];
+check["(10), with the sign of (6): [xi1, xi2] = (w2 v1y - w1 v2y, w1 v2x - w2 v1x, 0)", \[Xi]1 \[Cross] \[Xi]2 == lie[gSE[2]][w2 v1y - w1 v2y, w1 v2x - w2 v1x, 0]]
+check["Ad_g xi = g hat(xi) g^-1, as the matrix of (17)", Subscript[Ad, g1] \[Xi]1 == lie[gSE[2]][se2AdMatrix = {{Cos[t1], -Sin[t1], y1}, {Sin[t1], Cos[t1], -x1}, {0, 0, 1}}; (se2AdMatrix . {v1x, v1y, w1})]]
+\[Omega]a = lie[gSO[3]][a1, a2, a3];  \[Omega]b = lie[gSO[3]][b1, b2, b3];
+check["on SO(3) the Lie bracket is the cross product", components[\[Omega]a \[Cross] \[Omega]b] == Cross[{a1, a2, a3}, {b1, b2, b3}]]
+check["(11): Exp[w] is Rodrigues' formula, divided by |w|^2", With[{w = {1/2, 1/3, 1}},
+   N[matrixOf[Exp[lie[gSO[3]][w]]]] == N[IdentityMatrix[3] + Sin[Norm[w]]/Norm[w] OverHat[lie[gSO[3]][w]] + (1 - Cos[Norm[w]])/Norm[w]^2 OverHat[lie[gSO[3]][w]] . OverHat[lie[gSO[3]][w]]]]]
+check["Ad_g [xi, eta] = [Ad_g xi, Ad_g eta]", Ad[g1][\[Xi]1 \[Cross] \[Xi]2] == (Ad[g1][\[Xi]1] \[Cross] Ad[g1][\[Xi]2])]
+
+(* §2.3  Example 1: Q = R^2 x SE(2), the generator (12) and the connection's local form *)
+check["(16), corrected: xi_Q = (0, 0, u - w y, v + w x, w)",
+  generator[lie[gSE[2]][u, v, om]][qPoint[{f1, f2}, gSE[2][x, y, th]]] == {0, 0, u - om y, v + om x, om}]
+check["the action: h \[CircleDot] (x, g) = (x, h \[SmallCircle] g)", (gSE[2][a, b, c] \[CircleDot] qPoint[{f1, f2}, g1]) === qPoint[{f1, f2}, gSE[2][a, b, c] \[SmallCircle] g1]]
+chart[{p1, p2}];
+\[ScriptCapitalA]1 = lie[gSE[2]][-a, 0, 0] \[DifferentialD]p1 + lie[gSE[2]][0, 0, -b] \[DifferentialD]p2
+check["(22): A(x).x' = (-a p1', 0, -b p2')", \[ScriptCapitalA]1[{p1d, p2d}] == lie[gSE[2]][-a p1d, 0, -b p2d]]
+\[ScriptCapitalD][\[ScriptCapitalA]1]
+check["Example 8, with the sign of (6): DA = (0, a b, 0) dp1\[Wedge]dp2", \[ScriptCapitalD][\[ScriptCapitalA]1] == lie[gSE[2]][0, a b, 0] (\[DifferentialD]p1 \[Wedge] \[DifferentialD]p2)]
+check["a small loop: the phase is Exp[-e^2 DA]", With[{e = 0.01},
+   Norm[components[vee[gSE[2]][MatrixLog[matrixOf[geometricPhase[\[ScriptCapitalA]1 /. {a -> 1, b -> 1}, polygon[{{0, 0}, {e, 0}, {e, e}, {0, e}}]]]]]]/e^2 - {0, -1, 0}] < 0.02]]
+controllability[\[ScriptCapitalA]1 /. {a -> 1, b -> 1}, 4, {0.3, 0.2}]
+
+(* §2.3  Definition 4 on the sphere: A = -Cos[theta] d phi; dA is the area element *)
+chart[{th, ph}];
+\[ScriptCapitalA]S = lie[gR[1]][-Cos[th]] \[DifferentialD]ph;
+check["dA = Sin[theta] d theta \[Wedge] d phi", (\[DifferentialD]\[ScriptCapitalA]S) == lie[gR[1]][Sin[th]] (\[DifferentialD]th \[Wedge] \[DifferentialD]ph)]
+check["the phase of a circle of latitude is 2 Pi Cos[theta0], the solid angle modulo 2 Pi",
+  coords[geometricPhase[\[ScriptCapitalA]S, curve[Function[s, {Pi/3, s}], {0, 2 Pi}]]] == {Pi}]
+
+(* §3.3, §4.2  The inchworm: (26), the caterpillar gait (33), dA (34) and the area rule (35) *)
+chart[{lr, lh, sh}];
+\[ScriptCapitalA]I = lie[gR[1]][(1 - lr - sh)/(1 - sh)] (\[DifferentialD]lh - \[DifferentialD]sh);
+check["(34): dA = 1/(1 - sh) (-dlr\[Wedge]dlh + dlr\[Wedge]dsh + lr/(1 - sh) dlh\[Wedge]dsh)",
+  (\[DifferentialD]\[ScriptCapitalA]I) == lie[gR[1]][1/(1 - sh)] (-(\[DifferentialD]lr \[Wedge] \[DifferentialD]lh) + \[DifferentialD]lr \[Wedge] \[DifferentialD]sh + lr/(1 - sh) \[DifferentialD]lh \[Wedge] \[DifferentialD]sh)]
+caterpillar = polygon[{{0, 1/3, 1/3}, {0, 1/6, 1/3}, {2/3, 1/6, 1/3}, {2/3, 1/3, 1/3}}];
+check["(33): the line integral of A round the caterpillar gait is -1/6", lineIntegral[\[ScriptCapitalA]I, caterpillar] == lie[gR[1]][-1/6]]
+check["x(1) = Exp[-Integral A] = 1/6", geometricPhase[\[ScriptCapitalA]I, caterpillar] == gR[1][1/6]]
+check["(35): the area rule, -Integral dA over the rectangle, is 1/6",
+  -areaIntegral[\[DifferentialD]\[ScriptCapitalA]I, {lr, 0, 2/3}, {lh, 1/6, 1/3}, {sh -> 1/3}] == lie[gR[1]][1/6]]
+check["d d A = 0", (\[DifferentialD](\[DifferentialD]\[ScriptCapitalA]I)) === 0]
+
+(* §5.1  The kinematic car: A(r), DA, and strong controllability from h4 *)
+chart[{phi, psi}];
+\[ScriptCapitalA]C = lie[gSE[2]][0, 0, 0] \[DifferentialD]phi + lie[gSE[2]][-rho, 0, -(rho/l) Tan[phi]] \[DifferentialD]psi;
+check["DA = (0, 0, -(rho/l) Sec^2 phi) d phi \[Wedge] d psi", \[ScriptCapitalD][\[ScriptCapitalA]C] == lie[gSE[2]][0, 0, -(rho/l) Sec[phi]^2] (\[DifferentialD]phi \[Wedge] \[DifferentialD]psi)]
+check["D Gamma = Ad_g DA", Ad[gSE[2][x, y, th]][\[ScriptCapitalD][\[ScriptCapitalA]C][{1, 0}, {0, 1}]] == lie[gSE[2]][-(rho/l) y Sec[phi]^2, (rho/l) x Sec[phi]^2, -(rho/l) Sec[phi]^2]]
+check["strongly controllable from h4: ranks of h2 + ... + hk are 1, 2, 3",
+  controllability[\[ScriptCapitalA]C /. {rho -> 1, l -> 1}, 4, {0.3, 0}]["rank h2+...+hk"] == {1, 2, 3}]
+parkingPhase = geometricPhase[\[ScriptCapitalA]C /. {rho -> 1, l -> 1}, curve[Function[t, {0.4 Sin[2 t], 1 - Cos[t]}], {0, 2 Pi}]]
+check["parallel parking: a pure sideways step", Norm[coords[parkingPhase] - {0, 0.649365, 0}] < 10^-5]
+
+(* §3.2  Noether: the momentum map <J, xi> and the mechanical connection *)
+check["<J, xi> with J = dL/dq' paired against the generator", \[LeftAngleBracket]{mu1, mu2, mu3}, lie[gSE[2]][u, v, om]\[RightAngleBracket] == mu1 u + mu2 v + mu3 om]
+
+(* Appendix A  Vector fields on Q and their bracket: [X1^h, X2^h] is vertical, with fibre part -DA *)
+qv = {phi, psi, x, y, th};
+liftOf[i_] := With[{xi = -components[\[ScriptCapitalA]C[UnitVector[2, i]]]},
+   vectorField[qv, Join[UnitVector[2, i], {Cos[th] xi[[1]] - Sin[th] xi[[2]], Sin[th] xi[[1]] + Cos[th] xi[[2]], xi[[3]]}]]];
+bracket12 = liftOf[1] \[Cross] liftOf[2];
+check["(50): the fibre part of [X1^h, X2^h] at g = e is -DA(X1, X2)",
+  Simplify[bracket12[[2, 3 ;; 5]] /. {x -> 0, y -> 0, th -> 0}] == -components[\[ScriptCapitalD][\[ScriptCapitalA]C][{1, 0}, {0, 1}]]]

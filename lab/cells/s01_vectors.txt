@@ -1,0 +1,9 @@
+(* ===== 1  Vectors and frames: rotations are exponentials of so(3) ===== *)
+\[Omega] = lie[gSO[3]][w1, w2, w3];
+check["the hat of w is the cross product: hat(w).a = w x a", OverHat[\[Omega]] . {a1, a2, a3} == Cross[{w1, w2, w3}, {a1, a2, a3}] // Simplify]
+check["the Lie bracket on so(3) is the cross product", components[\[Omega] \[Cross] lie[gSO[3]][u1, u2, u3]] == Cross[{w1, w2, w3}, {u1, u2, u3}]]
+R = matrixOf[Exp[lie[gSO[3]][0, 0, t]]]
+check["Exp of a turn about z is the rotation matrix", R == RotationMatrix[t, {0, 0, 1}]]
+Rn = N[matrixOf[Exp[lie[gSO[3]][0.3, -0.5, 0.8]]]];
+check["a rotation is orthonormal with determinant 1: R^T R = I", Norm[Transpose[Rn] . Rn - IdentityMatrix[3]] < 10^-12 && Abs[Det[Rn] - 1] < 10^-12]
+check["a turned frame keeps its handedness: (R e1) x (R e2) = R e3", Norm[Cross[Rn . {1, 0, 0}, Rn . {0, 1, 0}] - Rn . {0, 0, 1}] < 10^-12]

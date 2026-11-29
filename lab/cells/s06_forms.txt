@@ -1,0 +1,10 @@
+(* ===== 6  Differential forms: the wedge product, d, and Stokes' theorem ===== *)
+chart[{x, y, z}];
+a1 = x \[DifferentialD]y;  a2 = \[DifferentialD]z + y \[DifferentialD]x;
+check["the wedge product is antisymmetric on one-forms", (a1 \[Wedge] a2) == -(a2 \[Wedge] a1)]
+check["dx ^ dx = 0", (\[DifferentialD]x \[Wedge] \[DifferentialD]x) === 0]
+check["d is a graded derivation: d(a ^ b) = da ^ b - a ^ db", (\[DifferentialD](a1 \[Wedge] a2)) == (\[DifferentialD]a1 \[Wedge] a2) + (-1) (a1 \[Wedge] \[DifferentialD]a2)]
+check["d commutes with pullback", With[{map = {x -> u v, y -> u + v, z -> u^2}},
+   pullback[\[DifferentialD]a1, map, {u, v}] == Block[{$gpCoordinates = {u, v}}, \[DifferentialD]pullback[a1, map, {u, v}]]]]
+check["the wedge of a one-form and a two-form on R^3 is the dot product times the volume",
+  ((\[DifferentialD]x + 2 \[DifferentialD]y) \[Wedge] hodge[flat[{3, 1, 0}]]) == (5 volumeForm[])]

@@ -1,0 +1,2 @@
+(* ===== The Lab's helper: a check prints its statement and True or False ===== *)
+check[label_String, test_] := Row[{Style[label, Bold], ":  ", TrueQ[test]}];

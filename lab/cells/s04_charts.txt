@@ -1,0 +1,18 @@
+(* ===== 4  Manifolds: charts, transition maps and tangent vectors on the sphere ===== *)
+(* stereographic charts from the north and the south poles *)
+fromNorth[{u_, v_}] := {2 u, 2 v, u^2 + v^2 - 1}/(1 + u^2 + v^2);
+toSouth[{x_, y_, z_}] := {x, y}/(1 + z);
+transition = Simplify[toSouth[fromNorth[{u, v}]]]
+check["the transition map is (u, v)/(u^2 + v^2), smooth where both charts meet", transition == {u, v}/(u^2 + v^2)]
+check["the chart lands on the sphere", Simplify[fromNorth[{u, v}] . fromNorth[{u, v}]] == 1]
+(* a tangent vector changes by the Jacobian of the transition map *)
+J = D[transition, {{u, v}}];
+curveNorth[t_] := {1 + t, t^2 + 1/2};
+check["the tangent of a curve, carried by the Jacobian, is the tangent in the other chart",
+  Simplify[(J /. {u -> 1, v -> 1/2}) . (D[curveNorth[t], t] /. t -> 0) == (D[transition /. Thread[{u, v} -> curveNorth[t]], t] /. t -> 0)]]
+(* forms change by pullback: the area form of the sphere in the north chart *)
+chart[{x, y, z}];
+areaForm = x \[DifferentialD]y \[Wedge] \[DifferentialD]z + y \[DifferentialD]z \[Wedge] \[DifferentialD]x + z \[DifferentialD]x \[Wedge] \[DifferentialD]y;
+pulled = pullback[areaForm, Thread[{x, y, z} -> fromNorth[{u, v}]], {u, v}]
+check["the pulled-back area form is 4/(1 + u^2 + v^2)^2 du ^ dv, and its total is 4 Pi",
+  (chart[{u, v}]; Simplify[pulled[{1, 0}, {0, 1}] == 4/(1 + u^2 + v^2)^2] && Integrate[4/(1 + u^2 + v^2)^2, {u, -Infinity, Infinity}, {v, -Infinity, Infinity}] == 4 Pi)]

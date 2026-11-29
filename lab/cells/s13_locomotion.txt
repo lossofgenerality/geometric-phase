@@ -1,0 +1,15 @@
+(* ===== 13  Locomotion: Kelly and Murray's robots in the language ===== *)
+chart[{p1, p2}];
+two = lie[gSE[2]][-1, 0, 0] \[DifferentialD]p1 + lie[gSE[2]][0, 0, -1] \[DifferentialD]p2;
+check["two wheels: a circular gait steps sideways, (0, -0.7611, 0)",
+  Norm[coords[geometricPhase[two, curve[Function[s, 0.5 {Cos[2 Pi s] - 1, Sin[2 Pi s]}], {0, 1}]]] - {0, -0.761109, 0}] < 10^-5]
+chart[{phi, psi}];
+car = lie[gSE[2]][0, 0, 0] \[DifferentialD]phi + lie[gSE[2]][-1, 0, -Tan[phi]] \[DifferentialD]psi;
+check["the car: parallel parking, (0, 0.6494, 0)",
+  Norm[coords[geometricPhase[car, curve[Function[t, {0.4 Sin[2 t], 1 - Cos[t]}], {0, 2 Pi}]]] - {0, 0.649365, 0}] < 10^-5]
+chart[{lr, lh, sh}];
+worm = lie[gR[1]][(1 - lr - sh)/(1 - sh)] (\[DifferentialD]lh - \[DifferentialD]sh);
+check["the inchworm: the caterpillar gait moves 1/6", geometricPhase[worm, polygon[{{0, 1/3, 1/3}, {0, 1/6, 1/3}, {2/3, 1/6, 1/3}, {2/3, 1/3, 1/3}}]] == gR[1][1/6]]
+chart[{lr, lh, wh, sh}];
+snake = lie[gR[2]][(1 - lr - sh)/(1 - sh), 0] (\[DifferentialD]lh - \[DifferentialD]sh) + lie[gR[2]][0, (1 - lr - sh)/(1 - sh)] \[DifferentialD]wh;
+check["the sidewinder: (1/3, -1/6) a cycle", geometricPhase[snake, polygon[{{0, 1/3, 0, 1/3}, {0, 0, 1/6, 1/3}, {2/3, 0, 1/6, 1/3}, {2/3, 1/3, 0, 1/3}}]] == gR[2][1/3, -1/6]]

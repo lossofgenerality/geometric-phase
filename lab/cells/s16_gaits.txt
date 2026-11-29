@@ -1,0 +1,12 @@
+(* ===== 16  Choosing a gait: enclose the curvature ===== *)
+chart[{q1, q2}];
+massSpace = {{1, 0, 1 + Cos[q1]/2}, {0, 1, 1 + Cos[q2]/2}, {1 + Cos[q1]/2, 1 + Cos[q2]/2, 7/2 + Cos[q1] + Cos[q2]}};
+cat = lie[gR[1]][massSpace[[3, 1]]/massSpace[[3, 3]]] \[DifferentialD]q1 + lie[gR[1]][massSpace[[3, 2]]/massSpace[[3, 3]]] \[DifferentialD]q2;
+curv[{c1_, c2_}] := components[(\[DifferentialD]cat)[{1, 0}, {0, 1}]][[1]] /. {q1 -> c1, q2 -> c2};
+DensityPlot[curv[{c1, c2}], {c1, -Pi, Pi}, {c2, -Pi, Pi}, ColorFunction -> "TemperatureMap", PlotLegends -> Automatic,
+ FrameLabel -> {"\[Psi]1", "\[Psi]2"}, PlotLabel -> "dA: where a gait earns its turn", ImageSize -> 320]
+best = NMaximize[{Abs[curv[{c1, c2}]], -Pi <= c1 <= Pi, -Pi <= c2 <= Pi}, {c1, c2}]
+circleAt[{c1_, c2_}, r_] := curve[Function[s, {c1 + r Cos[s], c2 + r Sin[s]}], {0, 2 Pi}];
+turnAt[c_] := coords[geometricPhase[cat, circleAt[c, 0.3]]][[1]];
+{"circle at the best centre" -> turnAt[{c1, c2} /. best[[2]]], "circle at the origin" -> turnAt[{0, 0}], "circle at (0.8, -0.8)" -> turnAt[{0.8, -0.8}]}
+check["a gait centred where |dA| is largest turns the body most", Abs[turnAt[{c1, c2} /. best[[2]]]] > Abs[turnAt[{0.8, -0.8}]] > Abs[turnAt[{0, 0}]]]

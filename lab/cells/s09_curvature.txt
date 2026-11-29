@@ -1,0 +1,11 @@
+(* ===== 9  Curvature and holonomy: the small-loop law, and Ambrose-Singer ===== *)
+chart[{p1, p2}];
+\[ScriptCapitalA]1 = lie[gSE[2]][-a, 0, 0] \[DifferentialD]p1 + lie[gSE[2]][0, 0, -b] \[DifferentialD]p2;
+\[ScriptCapitalD][\[ScriptCapitalA]1]
+phasePerArea[e_] := components[vee[gSE[2]][MatrixLog[matrixOf[geometricPhase[\[ScriptCapitalA]1 /. {a -> 1, b -> 1}, polygon[{{0, 0}, {e, 0}, {e, e}, {0, e}}]]]]]]/e^2;
+Grid[Prepend[Table[{e, phasePerArea[e]}, {e, {0.2, 0.1, 0.05, 0.02}}], {"side e", "phase / e^2"}], Frame -> All]
+check["the curvature is the phase per unit area: phase/e^2 -> -DA(d1, d2)", Norm[phasePerArea[0.01] + components[\[ScriptCapitalD][\[ScriptCapitalA]1][{1, 0}, {0, 1}] /. {a -> 1, b -> 1}]] < 0.02]
+(* Ambrose-Singer: the holonomy algebra is spanned by the curvature and its derivatives *)
+hs = hSpaces[\[ScriptCapitalA]1, 4]
+check["the holonomy algebra is the translations: this robot's loops move it but never turn it",
+  MatrixRank[components /@ (Join @@ Rest[hs]) /. {a -> 1, b -> 1}] == 2 && AllTrue[Join @@ Rest[hs], PossibleZeroQ[components[#][[3]]] &]]

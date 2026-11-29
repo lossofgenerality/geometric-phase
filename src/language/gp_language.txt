@@ -192,8 +192,8 @@ qPoint /: MakeBoxes[qPoint[x_, g_], fmt_] := RowBox[{"(", MakeBoxes[x, fmt], ","
 volumeForm[] := gpForm[Length[$gpCoordinates], <|$gpCoordinates -> 1|>];
 hodge[f_] /; ! MatchQ[f, _gpForm] := f volumeForm[];
 hodge[gpForm[k_, a_]] := Module[{vs = $gpCoordinates, acc = 0},
-   KeyValueMap[Function[{i, c}, With[{j = Complement[vs, i]},
-      acc = acc + c Signature[Join[i, j] /. Thread[vs -> Range[Length[vs]]]] If[j === {}, 1, gpForm[Length[j], <|SortBy[j, orderKey] -> 1|>]]]], a];
+   KeyValueMap[Function[{i, c}, With[{j = SortBy[Complement[vs, i], orderKey]},
+      acc = acc + c Signature[Join[i, j] /. Thread[vs -> Range[Length[vs]]]] If[j === {}, 1, gpForm[Length[j], <|j -> 1|>]]]], a];
    acc];
 flat[v_List] := Total[MapThread[#1 gpForm[1, <|{#2} -> 1|>] &, {v, $gpCoordinates}]];
 sharp[w : gpForm[1, _]] := Table[w[UnitVector[Length[$gpCoordinates], i]], {i, Length[$gpCoordinates]}];

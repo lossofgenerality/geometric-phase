@@ -1,0 +1,12 @@
+(* ===== 12  Berry's phase: a spin turned slowly round a cone ===== *)
+(* the spin-1/2 state along n(th, ph) is (Cos[th/2], E^(I ph) Sin[th/2]); its Berry connection is i<n|dn> = -Sin[th/2]^2 d ph *)
+spinUp[t_, p_] := {Cos[t/2], E^(I p) Sin[t/2]};
+chart[{th, ph}];
+\[ScriptCapitalA]B = lie[gR[1]][Simplify[I Conjugate[spinUp[th, ph]] . D[spinUp[th, ph], ph], {th, ph} \[Element] Reals]] \[DifferentialD]ph
+berryPhase[t0_] := lineIntegral[\[ScriptCapitalA]B, curve[Function[s, {t0, s}], {0, 2 Pi}]];
+check["the Berry phase is minus half the solid angle: -Pi (1 - Cos t0)", Simplify[components[berryPhase[t0]][[1]] == -Pi (1 - Cos[t0])]]
+check["dA is half the area element: the phase is curvature times area again", (\[DifferentialD]\[ScriptCapitalA]B) == lie[gR[1]][-Sin[th]/2] (\[DifferentialD]th \[Wedge] \[DifferentialD]ph)]
+(* an independent check: Pancharatnam's discrete phase of 400 states round the loop *)
+discreteBerry[t0_] := With[{states = Table[spinUp[t0, 2 Pi k/400], {k, 0, 400}]},
+   -Arg[Times @@ Table[Conjugate[states[[k]]] . states[[k + 1]], {k, 400}]]];
+check["Pancharatnam's product agrees, modulo 2 Pi", Abs[Mod[discreteBerry[1.1] - N[components[berryPhase[11/10]][[1]]], 2 Pi, -Pi]] < 10^-3]

@@ -1,0 +1,13 @@
+(* ===== 2  Vector calculus as forms: grad, curl, div are d; Green and Stokes ===== *)
+chart[{x, y, z}];
+f = x^2 y + Sin[z];  F = {y z, x^2, x y z};
+{grad[f], curl[F], div[F]}
+check["grad, curl and div agree with Wolfram's", grad[f] == Grad[f, {x, y, z}] && Simplify[curl[F] == Curl[F, {x, y, z}]] && Simplify[div[F] == Div[F, {x, y, z}]]]
+check["d d = 0 gives curl grad = 0", Simplify[curl[grad[f]]] == {0, 0, 0}]
+check["d d = 0 gives div curl = 0", div[curl[F]] === 0]
+(* Green's theorem in the plane: the integral of w round a rectangle is the integral of dw over it *)
+chart[{x, y}];
+w = (x^2 - y^3) \[DifferentialD]x + (x y) \[DifferentialD]y;
+\[DifferentialD]w
+check["Green: Integral of w round [0,1]x[0,2] equals Integral of dw over it",
+  lineIntegral[w, polygon[{{0, 0}, {1, 0}, {1, 2}, {0, 2}}]] == areaIntegral[\[DifferentialD]w, {x, 0, 1}, {y, 0, 2}]]

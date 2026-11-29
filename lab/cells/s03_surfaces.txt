@@ -1,0 +1,15 @@
+(* ===== 3  Curves and surfaces: curvature as the derivative of a connection ===== *)
+(* a helix: curvature r/(r^2 + c^2) *)
+helix = {r Cos[s], r Sin[s], c s};
+kappa = Simplify[Norm[Cross[D[helix, s], D[helix, {s, 2}]]]/Norm[D[helix, s]]^3, {r > 0, c > 0, s \[Element] Reals}];
+check["the curvature of a helix is r/(r^2 + c^2)", Simplify[kappa == r/(r^2 + c^2), {r > 0, c > 0}]]
+(* for ds^2 = E du^2 + G dv^2 the frame connection is A = (A_v/B) du - (B_u/A) dv with A = Sqrt[E], B = Sqrt[G];
+   its derivative is the Gauss curvature times the area: dA = K dArea *)
+frameConnection[{u_, v_}, {Ae_, Bg_}] := (chart[{u, v}]; lie[gR[1]][D[Ae, v]/Bg] \[DifferentialD]u + lie[gR[1]][-D[Bg, u]/Ae] \[DifferentialD]v);
+\[ScriptCapitalA]sphere = frameConnection[{th, ph}, {1, Sin[th]}]
+check["the unit sphere: dA = Sin th d th ^ d ph, so K = 1", (\[DifferentialD]\[ScriptCapitalA]sphere) == lie[gR[1]][Sin[th]] (\[DifferentialD]th \[Wedge] \[DifferentialD]ph)]
+\[ScriptCapitalA]torus = frameConnection[{u, v}, {R0 + r0 Cos[v], r0}];
+Ktorus = Simplify[components[(\[DifferentialD]\[ScriptCapitalA]torus)[{1, 0}, {0, 1}]][[1]]/(r0 (R0 + r0 Cos[v]))]
+check["the torus: K = Cos v / (r (R + r Cos v))", Simplify[Ktorus == Cos[v]/(r0 (R0 + r0 Cos[v]))]]
+check["Gauss-Bonnet on the torus: the total curvature is 0", areaIntegral[\[DifferentialD]\[ScriptCapitalA]torus, {u, 0, 2 Pi}, {v, 0, 2 Pi}] == lie[gR[1]][0]]
+check["Gauss-Bonnet on the sphere: the total curvature is 4 Pi", (chart[{th, ph}]; areaIntegral[\[DifferentialD]\[ScriptCapitalA]sphere, {th, 0, Pi}, {ph, 0, 2 Pi}] == lie[gR[1]][4 Pi])]

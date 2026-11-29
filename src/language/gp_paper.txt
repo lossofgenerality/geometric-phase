@@ -1,5 +1,7 @@
 (* ===== The paper in its own language: its formulas, typed as printed, and checked ===== *)
 
+check[label_String, test_] := Row[{Style[label, Bold], ":  ", TrueQ[test]}];
+
 (* §2.2  Rigid motions *)
 g1 = gSE[2][x1, y1, t1];  g2 = gSE[2][x2, y2, t2];
 check["(8): g1 \[SmallCircle] g2 = (x1 + x2 Cos t1 - y2 Sin t1, y1 + x2 Sin t1 + y2 Cos t1, t1 + t2)",

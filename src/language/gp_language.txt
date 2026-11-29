@@ -109,21 +109,21 @@ gpForm /: Wedge[gpForm[k1_, a_], gpForm[k2_, b_]] := Module[{acc = <||>},
    tidy[gpForm[k1 + k2, acc]]];
 coordsOfForm[gpForm[_, a_]] := Union[$gpCoordinates, Flatten[Keys[a]]];
 (* the exterior derivative: d(f) for a function, d(w) for a form *)
-gpForm /: DifferentialD[w : gpForm[k_, a_]] := Module[{vs = coordsOfForm[w]},
-   Total[KeyValueMap[Function[{i, c}, Total[Table[If[MemberQ[i, v], 0, D[c, v] gpForm[k + 1, <|First@canon[Prepend[i, v]] -> Last@canon[Prepend[i, v]]|>]], {v, vs}]]], a]]];
+gpForm /: DifferentialD[w : gpForm[k_, a_]] := Module[{vs = coordsOfForm[w], vv},
+   Total[KeyValueMap[Function[{ii, cc}, Total[Table[If[MemberQ[ii, vv], 0, D[cc, vv] gpForm[k + 1, <|First@canon[Prepend[ii, vv]] -> Last@canon[Prepend[ii, vv]]|>]], {vv, vs}]]], a]]];
 DifferentialD[f_] /; ! MatchQ[f, _Symbol | _gpForm] && $gpCoordinates =!= {} :=
-  Total[Table[D[f, v] gpForm[1, <|{v} -> 1|>], {v, $gpCoordinates}]];
+  Module[{vv}, Total[Table[D[f, vv] gpForm[1, <|{vv} -> 1|>], {vv, $gpCoordinates}]]];
 gpForm /: (f_gpForm == g_gpForm) := (tidy[f + (-1) g] === 0);
 gpForm /: Simplify[gpForm[k_, a_], o___] := tidy[gpForm[k, Simplify[#, o] & /@ a]];
 (* a k-form evaluated on k vectors in the coordinate basis of $gpCoordinates *)
 gpForm[k_, a_][vecs__List] /; Length[{vecs}] == k := Module[{vs = $gpCoordinates, m = Transpose[{vecs}]},
-   Simplify[Total[KeyValueMap[Function[{i, c}, c Det[m[[Flatten[Position[vs, #] & /@ i]]]]], a]]]];
+   Simplify[Total[KeyValueMap[Function[{ii, cc}, cc Det[m[[Flatten[Position[vs, #] & /@ ii]]]]], a]]]];
 
 (* --- connections and their curvature --- *)
 connectionMatrix[A : gpForm[1, a_]] := With[{G = groupOf[A]},
-   Transpose[Table[components[Lookup[a, Key[{v}], lieAlg[G, ConstantArray[0, groupData[G]["dim"]]]]], {v, $gpCoordinates}]]];
+   Module[{vv}, Transpose[Table[components[Lookup[a, Key[{vv}], lieAlg[G, ConstantArray[0, groupData[G]["dim"]]]]], {vv, $gpCoordinates}]]]];
 groupOf[gpForm[_, a_]] := First[Cases[Values[a], lieAlg[G_, _] :> G, {0, Infinity}, 1]];
-\[ScriptCapitalD][A : gpForm[1, a_]] := Module[{G = groupOf[A], vs = $gpCoordinates, Ai},
+\[ScriptCapitalD][A : gpForm[1, a_]] := Module[{G = groupOf[A], vs = $gpCoordinates, Ai, i, j},
    Ai[v_] := Lookup[a, Key[{v}], lieAlg[G, ConstantArray[0, groupData[G]["dim"]]]];
    tidy[gpForm[2, Association@Flatten@Table[{vs[[i]], vs[[j]]} ->
         Simplify[D[Ai[vs[[j]]], vs[[i]]] + (-1) D[Ai[vs[[i]]], vs[[j]]] + (-1) (Ai[vs[[i]]] \[Cross] Ai[vs[[j]]])],
@@ -137,13 +137,15 @@ atPoint[gpForm[k_, a_], x_List] := gpForm[k, (# /. Thread[$gpCoordinates -> x]) 
 lineIntegral[A : gpForm[1, _], loop_] := Module[{s, total = 0, exact = FreeQ[loop, _Real]},
    Do[With[{f = leg[[1]], r = leg[[2]]},
      total = total + Module[{integrand = atPoint[A, f[s]][D[f[s], s]]},
-        Which[exact, Integrate[integrand, {s, r[[1]], r[[2]]}],
+        Which[exact, integrand /. {lieAlg[G_, c_] :> lieAlg[G, Integrate[#, {s, r[[1]], r[[2]]}] & /@ c], e_ /; FreeQ[e, lieAlg] :> Integrate[e, {s, r[[1]], r[[2]]}]},
          MatchQ[integrand, _lieAlg], integrand /. lieAlg[G_, c_] :> lieAlg[G, NIntegrate[#, {s, r[[1]], r[[2]]}] & /@ c],
          True, NIntegrate[integrand, {s, r[[1]], r[[2]]}]]]], {leg, legsOf[loop]}];
    Simplify[total]];
-areaIntegral[w : gpForm[2, _], {u_, u0_, u1_}, {v_, v0_, v1_}, fixed_List : {}] :=
-  Simplify[Integrate[w[UnitVector[Length[$gpCoordinates], First@FirstPosition[$gpCoordinates, u]],
-       UnitVector[Length[$gpCoordinates], First@FirstPosition[$gpCoordinates, v]]] /. fixed, {u, u0, u1}, {v, v0, v1}]];
+areaIntegral[w : gpForm[2, _], {u_, u0_, u1_}, {v_, v0_, v1_}, fixed_List : {}] := Module[{val, int},
+   val = w[UnitVector[Length[$gpCoordinates], First@FirstPosition[$gpCoordinates, u]],
+       UnitVector[Length[$gpCoordinates], First@FirstPosition[$gpCoordinates, v]]] /. fixed;
+   int = Function[e, Integrate[e, {u, u0, u1}, {v, v0, v1}]];
+   Simplify[If[MatchQ[val, _lieAlg], lieAlg[val[[1]], int /@ val[[2]]], int[val]]]];
 legGroup[A_gpForm, G_, f_, {t0_, t1_}, g0_] := Module[{g, t, xi},
    xi = -components[atPoint[A, f[t]][D[f[t], t]]];
    NDSolveValue[{g'[t] == g[t] . groupData[G]["hat"][xi], g[t0] == g0}, g, {t, t0, t1}, AccuracyGoal -> 11, PrecisionGoal -> 11, MaxSteps -> 10^6]];
@@ -161,13 +163,13 @@ vectorField /: Cross[vectorField[vs_, a_], vectorField[vs_, b_]] := vectorField[
 vectorField[vs_, a_][f_] := Simplify[D[f, {vs}] . a];
 
 (* --- h1, h2, ... (eq. 41) and Proposition 5 --- *)
-hSpaces[A : gpForm[1, _], kmax_] := Module[{G = groupOf[A], vs = $gpCoordinates, Ai, DA = \[ScriptCapitalD][A], h = <||>, nz, n},
+hSpaces[A : gpForm[1, _], kmax_] := Module[{G = groupOf[A], vs = $gpCoordinates, Ai, DA = \[ScriptCapitalD][A], h = <||>, nz, n, i, j, k, xx, yy},
    n = Length[vs]; Ai[v_] := Lookup[A[[2]], Key[{v}], lieAlg[G, ConstantArray[0, groupData[G]["dim"]]]];
-   nz = Function[l, DeleteDuplicates@DeleteCases[Simplify /@ l, x_ /; zeroQ[x]]];
+   nz = Function[l, DeleteDuplicates@DeleteCases[Simplify /@ l, z_ /; zeroQ[z]]];
    h[1] = nz[Ai /@ vs];
    h[2] = nz[If[DA === 0, {}, Flatten@Table[DA[UnitVector[n, i], UnitVector[n, j]], {i, n}, {j, i + 1, n}]]];
-   Do[h[k] = nz[Join[Flatten@Table[D[x, vs[[i]]] + (-1) (Ai[vs[[i]]] \[Cross] x), {i, n}, {x, h[k - 1]}],
-       Flatten@Table[y \[Cross] x, {y, Join @@ Table[h[j], {j, 2, k - 1}]}, {x, h[k - 1]}]]], {k, 3, kmax}];
+   Do[h[k] = nz[Join[Flatten@Table[D[xx, vs[[i]]] + (-1) (Ai[vs[[i]]] \[Cross] xx), {i, n}, {xx, h[k - 1]}],
+       Flatten@Table[yy \[Cross] xx, {yy, Join @@ Table[h[j], {j, 2, k - 1}]}, {xx, h[k - 1]}]]], {k, 3, kmax}];
    Table[h[k], {k, kmax}]];
 controllability[A : gpForm[1, _], kmax_, x0_List] := Module[{hs = hSpaces[A, kmax], d = groupData[groupOf[A]]["dim"], rk},
    rk = Function[l, If[l === {}, 0, MatrixRank[N[components /@ l /. Thread[$gpCoordinates -> x0]], Tolerance -> 10^-9]]];
@@ -207,8 +209,11 @@ pullback[w_, map_List, newChart_List] := Block[{$gpCoordinates = newChart},
     Total[KeyValueMap[Function[{i, c}, (c /. map) If[Length[i] == 1, \[DifferentialD](i[[1]] /. map),
          Wedge @@ (\[DifferentialD](# /. map) & /@ i)]], w[[2]]]]]];
 (* the flow of a vector field, and the vector field of a chart's coordinate directions *)
-flow[vectorField[vs_, a_], p_List, t_?NumericQ] := Module[{y, s},
-   If[t == 0, p, With[{sol = NDSolveValue[{y'[s] == (a /. Thread[vs -> y[s]]), y[0] == p}, y, {s, 0, t}, AccuracyGoal -> 12, PrecisionGoal -> 12]}, sol[t]]]];
+flow[vectorField[vs_, a_], p_List, t_?NumericQ] := Module[{yy, ss, n = Length[vs], sol},
+   If[t == 0, p,
+    sol = NDSolveValue[Join[Table[yy[i]'[ss] == (a[[i]] /. Thread[vs -> Table[yy[j][ss], {j, n}]]), {i, n}], Table[yy[i][0] == p[[i]], {i, n}]],
+      Table[yy[i], {i, n}], {ss, 0, t}, AccuracyGoal -> 12, PrecisionGoal -> 12];
+    Through[sol[t]]]];
 vectorField /: c_ * vectorField[vs_, a_] := vectorField[vs, c a];
 vectorField /: MakeBoxes[vectorField[vs_, a_], fmt_] := RowBox[Riffle[DeleteCases[MapThread[If[#1 === 0, Nothing,
        RowBox[{MakeBoxes[#1, fmt], SubscriptBox["\[PartialD]", MakeBoxes[#2, fmt]]}]] &, {a, vs}], Nothing], "+"]];

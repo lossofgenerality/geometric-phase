@@ -60,13 +60,13 @@ matrixOf[grpElem[_, m_]] := m;
 components[lieAlg[_, c_]] := c;
 
 (* --- the Lie algebra as a vector space --- *)
+SetAttributes[{lieAlg, grpElem, gpForm}, NHoldFirst];   (* N acts on the entries, never on the group's name or the degree *)
 lieAlg /: lieAlg[G_, a_] + lieAlg[G_, b_] := lieAlg[G, a + b];
 lieAlg /: c_ * lieAlg[G_, a_] /; FreeQ[c, lieAlg | gpForm | grpElem | Ad] := lieAlg[G, c a];
 lieAlg /: D[lieAlg[G_, a_], x__] := lieAlg[G, D[a, x]];
 lieAlg /: Simplify[lieAlg[G_, a_], o___] := lieAlg[G, Simplify[a, o]];
 lieAlg /: FullSimplify[lieAlg[G_, a_], o___] := lieAlg[G, FullSimplify[a, o]];
 lieAlg /: (lieAlg[G_, a_] == lieAlg[G_, b_]) := Simplify[a == b];
-lieAlg /: N[lieAlg[G_, a_], o___] := lieAlg[G, N[a, o]];
 zeroQ[lieAlg[_, a_]] := AllTrue[a, PossibleZeroQ];
 zeroQ[x_] := PossibleZeroQ[x];
 
@@ -85,7 +85,6 @@ lieAlg /: AngleBracket[mu_List, lieAlg[_, c_]] := mu . c;
 grpElem /: SmallCircle[grpElem[G_, a_], grpElem[G_, b_]] := grpElem[G, Simplify[a . b]];
 grpElem /: Power[grpElem[G_, a_], -1] := grpElem[G, Simplify[Inverse[a]]];
 grpElem /: (grpElem[G_, a_] == grpElem[G_, b_]) := Simplify[a == b];
-grpElem /: N[grpElem[G_, a_], o___] := grpElem[G, N[a, o]];
 qPoint /: CircleDot[h_grpElem, qPoint[x_, g_grpElem]] := qPoint[x, h \[SmallCircle] g];
 generator[x : lieAlg[G_, _]][qPoint[base_List, g_grpElem]] /; KeyExistsQ[groupData[G], "toCoords"] :=
   Module[{s}, Join[0 base, Simplify[D[coords[Exp[s x] \[SmallCircle] g], s] /. s -> 0]]];

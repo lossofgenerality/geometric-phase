@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric phases in motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful laboratory bench, measured and exact; each robot shown working, its numbers beside it.
+   IDEA: a planning-office drawing table: a ruled stone ground plane on which each mechanism walks its loop.
+   PICTURE: the live 3D stage, with the gait drawn as a loop in shape space and its geometric phase in figures.
+   COLOUR and TYPE: stone ground, black ink, brick-red trails and loops, white panels; Schibsted Grotesk.
+   LAYOUT: stage left and wide, panel right; stacked below 900px as tabs, stage, panel. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#ffffff,#221f1c);--line:light-dark(#cfcac2,#3a3531);--brick:#c8371e;--muted:light-dark(#5d5750,#a79f96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px max(4vw,16px) 8px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:700}
+.lede{margin:0;max-width:68ch;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px) 10px;scroll-snap-type:x proximity}
+.tabs button{flex:none;scroll-snap-align:start}
+button,select,input{font:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;padding:0 max(4vw,16px) 24px}
+.stage{position:relative;min-height:520px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.hud{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+aside h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+aside p{margin:0 0 12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ctl label{font-size:14px;color:var(--muted)}
+input[type=range]{width:140px;accent-color:var(--brick)}
+select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:16px}
+.fig{position:relative;height:190px;border:1px solid var(--line);border-radius:8px;margin:8px 0 12px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+.ok{color:#15803d;font-weight:700}.bad{color:#ff0000;font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+footer{padding:12px max(4vw,16px) 28px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{min-height:380px}}
+@media(prefers-reduced-motion:reduce){.hud::after{content:" · motion paused: press Play"}}
+</style>
+</head>
+<body>
+<header>
+<h1>Geometric phases in motion</h1>
+<p class="lede">Each mechanism repeats a loop of shapes and ends somewhere new. That net change, the geometric phase, comes from the connection of its constraints alone, and is integrated here live, cycle by cycle, from Kelly and Murray's models (CDS 94-014, 1994).</p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Examples"></nav>
+<main>
+<div class="stage" id="stage"><div class="hud" id="hud"></div></div>
+<aside>
+<h2 id="exName"></h2>
+<p id="exAbout"></p>
+<div class="ctl">
+<button id="play" aria-pressed="false">Pause</button>
+<button id="reset">Reset</button>
+<label for="speed">Speed</label><input id="speed" type="range" min="0.1" max="3" step="0.1" value="1">
+</div>
+<div class="ctl" id="extra"></div>
+<div class="fig"><svg id="loop" role="img" aria-label="The gait, as a loop in the shape space"></svg></div>
+<table>
+<thead><tr><th>Phase of one cycle</th><th>live</th><th>notebook</th></tr></thead>
+<tbody id="phaseRows"></tbody>
+</table>
+<p class="note" id="verdict"></p>
+</aside>
+</main>
+<footer>
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. Notebook and sources: <a href="https://github.com/lossofgenerality/geometric-phase">github.com/lossofgenerality/geometric-phase</a>. Updated 2026-11-29 07:10 UTC. © Computational Classnotes · CC BY-NC-SA 4.0
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const TAU = Math.PI * 2, ease = u => u * u * (3 - 2 * u);
+const BRICK = 0xc8371e, INK = 0x1d1b19, STEEL = 0x8a847c, WHITE = 0xf4f2ee;
+
+/* ---------- gaits and the geometric-phase engine ---------- */
+function polygon(verts) {                 /* a closed polygon in shape space, each leg eased: the pace does not change the phase */
+  const n = verts.length;
+  return s => { s = ((s % 1) + 1) % 1; const k = Math.min(n - 1, Math.floor(s * n)), u = ease(s * n - k), a = verts[k], b = verts[(k + 1) % n];
+    return a.map((v, i) => v + u * (b[i] - v)); };
+}
+const deriv = (f, s) => { const h = 1e-5, a = f(s + h), b = f(s - h); return a.map((v, i) => (v - b[i]) / (2 * h)); };
+function rhs(ex, s, g) {                  /* g' = g . xi, with body velocity xi = -A(x) x' (eq. 29), in SE(2) coordinates */
+  const xi = ex.xi(ex.shape(s), deriv(ex.shape, s)), c = Math.cos(g[2]), sn = Math.sin(g[2]);
+  return [c * xi[0] - sn * xi[1], sn * xi[0] + c * xi[1], xi[2]];
+}
+function rk4(ex, s, g, h) {
+  const k1 = rhs(ex, s, g), k2 = rhs(ex, s + h / 2, g.map((v, i) => v + h / 2 * k1[i])),
+        k3 = rhs(ex, s + h / 2, g.map((v, i) => v + h / 2 * k2[i])), k4 = rhs(ex, s + h, g.map((v, i) => v + h * k3[i]));
+  return g.map((v, i) => v + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+}
+const relative = (a, b) => { const c = Math.cos(a[2]), s = Math.sin(a[2]), dx = b[0] - a[0], dy = b[1] - a[1];
+  return [c * dx + s * dy, -s * dx + c * dy, b[2] - a[2]]; };       /* g_start^-1 g_end */
+function onePhase(ex, n = 6000) { let g = [0, 0, 0]; for (let i = 0; i < n; i++) g = rk4(ex, i / n, g, 1 / n); return g; }
+
+/* ---------- three.js stage ---------- */
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 200);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8f877c, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(4, 9, 5); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0xdcd7cf, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const grid = new THREE.GridHelper(60, 120, 0xb9b2a8, 0xcbc5bc); grid.position.y = 0.001; scene.add(grid);
+const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0.1 });
+const box = (w, h, d, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.castShadow = true; return m; };
+const sphere = (r, c) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), mat(c)); m.castShadow = true; return m; };
+function wheel(r, w, c) {                    /* a wheel rolling about its local z axis */
+  const g = new THREE.Group(), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 28), mat(c));
+  m.rotation.x = Math.PI / 2; m.castShadow = true; g.add(m);
+  const spoke = box(r * 1.7, r * 0.18, w * 1.05, WHITE); g.add(spoke); return g;
+}
+function rod(c, r = 0.03) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 10), mat(c)); m.castShadow = true; return m; }
+function placeRod(m, a, b) { const d = new THREE.Vector3().subVectors(b, a), L = d.length();
+  m.position.copy(a).addScaledVector(d, 0.5); m.scale.set(1, Math.max(L, 1e-6), 1);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); }
+const P = (x, y, z = 0) => new THREE.Vector3(x, z, -y);     /* plane (x, y) and height z, to three.js */
+
+/* a tube body for the inchworm and the sidewinder: rear contact, raised hump, front contact */
+function tubeBody(color) {
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat(color)); mesh.castShadow = true;
+  return { mesh, set(pts) { mesh.geometry.dispose(); mesh.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 90, 0.035, 10); } };
+}
+function humpPoints(x0, y0, lr, lh, wh, sh, S) {
+  const pts = [], span = Math.hypot(lh, wh), H = Math.sqrt(Math.max((sh / 2) ** 2 - (span / 2) ** 2, 0)) * 1.3;
+  pts.push(P(S * x0, S * y0, 0.035), P(S * (x0 + lr), S * y0, 0.035));
+  for (let k = 1; k < 12; k++) { const u = k / 12; pts.push(P(S * (x0 + lr + u * lh), S * (y0 + u * wh), 0.035 + S * H * Math.sin(Math.PI * u))); }
+  const front = Math.max(1 - lr - sh, 0.001);
+  pts.push(P(S * (x0 + lr + lh), S * (y0 + wh), 0.035), P(S * (x0 + lr + lh + front), S * (y0 + wh), 0.035));
+  return pts;
+}
+
+/* ---------- the examples ---------- */
+const EX = [
+ { id: 'sphere', name: 'Parallel transport on a sphere', axes: ['φ', 'colatitude'], special: true,
+   about: 'The classical geometric phase. A tangent arrow (red) is carried round a circle of latitude without turning; it returns rotated by the solid angle of the cap, 2π(1 − cos θ₀), against the grey reference frame. Curvature × area: the Gauss–Bonnet theorem.',
+   param: { label: 'Colatitude θ₀', min: 0.2, max: 2.8, step: 0.05, value: Math.PI / 3 } },
+ { id: 'twowheel', name: 'Two-wheeled robot', axes: ['φ₁ = (ψ₁+ψ₂)/2', 'φ₂ = (ψ₁−ψ₂)/2'],
+   about: 'Drive and turn in a circular gait of radius 0.5 rad in (φ₁, φ₂), with a = b = 1 (Example 3). The loop encloses curvature DA = (0, ab, 0): the robot steps sideways, a direction its wheels can never roll.',
+   shape: s => [0.5 * (Math.cos(TAU * s) - 1), 0.5 * Math.sin(TAU * s)],
+   xi: (x, d) => [d[0], 0, d[1]], expected: [0, -0.76111, 0] },
+ { id: 'car', name: 'Kinematic car: parallel parking', axes: ['steering φ', 'rear wheel ψ'],
+   about: 'Forward and back once, ψ = 1 − cos 2πs, while steering back and forth twice, φ = b sin 4πs (§1, §5.1, ρ = l = 1). The figure eight in shape space lifts to a pure sideways step.',
+   param: { label: 'Steering amplitude b', min: 0.1, max: 0.7, step: 0.05, value: 0.4 },
+   shapeOf: b => s => [b * Math.sin(2 * TAU * s), 1 - Math.cos(TAU * s)],
+   xi: (x, d) => [d[1], 0, Math.tan(x[0]) * d[1]], expectedOf: b => Math.abs(b - 0.4) < 1e-9 ? [0, 0.64936, 0] : null },
+ { id: 'fixed', name: 'Robot with fixed orientation', axes: ['steering θ', 'rolling ψ'],
+   about: 'All three wheels steer together (θ) and roll together (ψ); the body never turns (Examples 2, 7, 10, ρ = 1). Lissajous gaits of Figure 10, and the rectangle of equation (36).',
+   gaits: { '1-1': s => [Math.sin(TAU * s), 1 - Math.cos(TAU * s)], '1-1, alternate phase': s => [1 - Math.cos(TAU * s), Math.sin(TAU * s)],
+            '1-2': s => [Math.sin(TAU * s), Math.sin(2 * TAU * s) / 2], 'rectangle a = π/2, b = 2': polygon([[0, 0], [Math.PI / 2, 0], [Math.PI / 2, 2], [0, 2]]) },
+   expectedBy: { '1-1': [0, 2.76492, 0], '1-1, alternate phase': [2.32660, -1.49389, 0], '1-2': [0.72196, 0, 0], 'rectangle a = π/2, b = 2': [-2, 2, 0] },
+   xi: (x, d) => [Math.cos(x[0]) * d[1], Math.sin(x[0]) * d[1], 0] },
+ { id: 'space', name: 'Planar space robot', axes: ['left arm ψ₁', 'right arm ψ₂'],
+   about: 'Free-floating with zero angular momentum (Example 4; m = l = J = 1, ρ = 1/2). The arms trace the square [0, 1.2] × [−1.2, 0]; the mechanical connection turns the body although it never pushes on anything.',
+   shape: polygon([[0, -1.2], [1.2, -1.2], [1.2, 0], [0, 0]]),
+   xi: (x, d) => { const D = 1 + 2 + 0.5 + (Math.cos(x[0]) + Math.cos(x[1])), A1 = (1 + 0.5 * Math.cos(x[0])) / D, A2 = (1 + 0.5 * Math.cos(x[1])) / D;
+     return [0, 0, -(A1 * d[0] + A2 * d[1])]; }, expected: [0, 0, -0.08672] },
+ { id: 'inchworm', name: 'Inchworm: the caterpillar gait', axes: ['rear contact l_r', 'hump span l_h'],
+   about: 'Zero net drag (25) gives the connection (26). Buckle the rear, pass the hump forward, unbuckle, re-extend (Figure 6, s_h = 1/3): three stages move nothing, one moves the tail by 1/6 of the body length.',
+   shape: polygon([[0, 1 / 3, 1 / 3], [0, 1 / 6, 1 / 3], [2 / 3, 1 / 6, 1 / 3], [2 / 3, 1 / 3, 1 / 3]]),
+   xi: (x, d) => { const f = (1 - x[0] - x[2]) / (1 - x[2]); return [-f * (d[1] - d[2]), 0, 0]; }, expected: [1 / 6, 0, 0] },
+ { id: 'sidewinder', name: 'Sidewinding snake', axes: ['rear contact l_r', 'hump span l_h'],
+   about: 'The Abelian reduction (42): the hump is lifted and shifted sideways by w_h, carried forward, and laid down (Figure 13, s_h = 1/3). Each cycle moves the snake by (1/3, −1/6).',
+   shape: polygon([[0, 1 / 3, 0, 1 / 3], [0, 0, 1 / 6, 1 / 3], [2 / 3, 0, 1 / 6, 1 / 3], [2 / 3, 1 / 3, 0, 1 / 3]]),
+   xi: (x, d) => { const f = (1 - x[0] - x[3]) / (1 - x[3]); return [-f * (d[1] - d[3]), -f * d[2], 0]; }, expected: [1 / 3, -1 / 6, 0] },
+ { id: 'tripod', name: 'Six-legged tripod gait', axes: ['leg angle φ₁', 'leg height h₁'], proj: [0, 2],
+   about: 'Legs 1-4-5 and 2-3-6 alternate (§5.3, k = 1, half-width l = 0.2): each tripod sweeps back while on the ground. The curvatures of the two contact states, and their bracket, span all of se(2).',
+   shape: s => { const t = TAU * s, h = (1 + Math.tanh(6 * Math.sin(t))) / 2; return [0.16 * (1 - Math.cos(t)), 0.16 * (1 + Math.cos(t)), h, 1 - h]; },
+   xi: (x, d) => { const a = x[2] > x[3] ? x[2] - x[3] : 0, b = x[3] > x[2] ? x[3] - x[2] : 0; return [a * d[0] + b * d[1], 0, 0.2 * (a * d[0] - b * d[1])]; },
+   expected: [0.63207, 0.01999, 0], start: [0, 0, -0.032] }
+];
+
+/* builders: each returns update(x, g, s) */
+const BUILD = {
+ sphere(root, ex) {
+  const R = 1.4; root.position.y = 1.8;
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 32), new THREE.MeshStandardMaterial({ color: 0xf1eee9, roughness: 0.9, transparent: true, opacity: 0.92 }));
+  ball.castShadow = true; root.add(ball);
+  const circle = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: BRICK })); root.add(circle);
+  const dot = sphere(0.06, INK); root.add(dot);
+  const vArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 0.55, BRICK, 0.14, 0.09);
+  const fArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 0.45, 0x8a847c, 0.11, 0.07);
+  root.add(vArrow, fArrow);
+  const st = { th0: ex.param.value, v: null };
+  const c = (th, ph) => new THREE.Vector3(Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph));
+  const eTh = (th, ph) => new THREE.Vector3(Math.cos(th) * Math.cos(ph), -Math.sin(th), Math.cos(th) * Math.sin(ph));
+  st.resetV = () => { st.v = eTh(st.th0, 0); const pts = []; for (let k = 0; k <= 128; k++) pts.push(c(st.th0, TAU * k / 128).multiplyScalar(R * 1.002));
+    circle.geometry.dispose(); circle.geometry = new THREE.BufferGeometry().setFromPoints(pts); };
+  st.resetV();
+  st.step = (s0, s1) => {                     /* v' = -(v . c') c, on the unit sphere, by RK4 in phi */
+    const n = 8, h = (s1 - s0) * TAU / n; let ph = s0 * TAU;
+    const f = (p, v) => { const cc = c(st.th0, p), cd = new THREE.Vector3(-Math.sin(st.th0) * Math.sin(p), 0, Math.sin(st.th0) * Math.cos(p)); return cc.multiplyScalar(-v.dot(cd)); };
+    for (let i = 0; i < n; i++) { const v = st.v, k1 = f(ph, v), k2 = f(ph + h / 2, v.clone().addScaledVector(k1, h / 2)),
+      k3 = f(ph + h / 2, v.clone().addScaledVector(k2, h / 2)), k4 = f(ph + h, v.clone().addScaledVector(k3, h));
+      st.v = v.clone().addScaledVector(k1, h / 6).addScaledVector(k2, h / 3).addScaledVector(k3, h / 3).addScaledVector(k4, h / 6); ph += h; }
+  };
+  ex.state = st;
+  return (x, g, s) => { const p = c(st.th0, TAU * s).multiplyScalar(R); dot.position.copy(p);
+    vArrow.position.copy(p); vArrow.setDirection(st.v.clone().normalize()); fArrow.position.copy(p); fArrow.setDirection(eTh(st.th0, TAU * s)); };
+ },
+ twowheel(root) {
+  const body = box(1.0, 0.35, 1.6, INK); body.position.y = 0.45; root.add(body);
+  const w1 = wheel(0.35, 0.12, STEEL), w2 = wheel(0.35, 0.12, STEEL); w1.position.set(0, 0.35, -1); w2.position.set(0, 0.35, 1); root.add(w1, w2);
+  const nose = box(0.2, 0.1, 0.3, BRICK); nose.position.set(0.55, 0.65, 0); root.add(nose);
+  return x => { w2.rotation.z = -(x[0] + x[1]) / 0.35; w1.rotation.z = -(x[0] - x[1]) / 0.35; };   /* psi1 is the right wheel */
+ },
+ car(root) {
+  const body = box(1.5, 0.3, 0.75, INK); body.position.set(0.5, 0.42, 0); root.add(body);
+  const cab = box(0.6, 0.22, 0.6, 0x3a3631); cab.position.set(0.35, 0.68, 0); root.add(cab);
+  const ws = [[0, 0.42], [0, -0.42], [1, 0.42], [1, -0.42]].map(([a, b]) => { const w = wheel(0.2, 0.12, STEEL); w.position.set(a, 0.2, -b); root.add(w); return w; });
+  return x => { ws.forEach((w, i) => { w.rotation.set(0, i > 1 ? x[0] : 0, 0); w.children[0].rotation.set(Math.PI / 2, 0, 0); w.rotateZ(-x[1] / 0.2); }); };
+ },
+ fixed(root) {
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.35, 12), mat(INK)); drum.castShadow = true; drum.position.y = 0.45; root.add(drum);
+  const mark = box(0.3, 0.06, 0.08, BRICK); mark.position.set(0.5, 0.65, 0); root.add(mark);
+  const ws = [0, 1, 2].map(k => { const piv = new THREE.Group(), a = TAU * k / 3 + Math.PI / 6; piv.position.set(0.4 * Math.cos(a), 0.15, -0.4 * Math.sin(a));
+    const w = wheel(0.15, 0.08, STEEL); piv.add(w); root.add(piv); return { piv, w }; });
+  return x => ws.forEach(({ piv, w }) => { piv.rotation.y = x[0]; w.rotation.z = -x[1] / 0.15; });
+ },
+ space(root) {
+  ground.visible = grid.visible = false; scene.background = new THREE.Color(0x14120f);
+  const body = box(1.3, 0.25, 0.7, 0xe7e4df); body.position.y = 1.2; root.add(body);
+  const stripe = box(0.5, 0.27, 0.12, BRICK); stripe.position.set(0.2, 1.2, 0); root.add(stripe);
+  const armL = rod(STEEL, 0.04), armR = rod(STEEL, 0.04), mL = sphere(0.14, BRICK), mR = sphere(0.14, BRICK);
+  root.parent.add(armL, armR, mL, mR);
+  return (x, g) => {
+   const th = g[2], e = a => [Math.cos(a), Math.sin(a)], jR = e(th).map(v => 0.5 * v), jL = e(th).map(v => -0.5 * v);
+   const tR = [jR[0] + e(th + x[1])[0], jR[1] + e(th + x[1])[1]], tL = [jL[0] - e(th + x[0])[0], jL[1] - e(th + x[0])[1]];
+   placeRod(armR, P(jR[0], jR[1], 1.2), P(tR[0], tR[1], 1.2)); placeRod(armL, P(jL[0], jL[1], 1.2), P(tL[0], tL[1], 1.2));
+   mR.position.copy(P(tR[0], tR[1], 1.2)); mL.position.copy(P(tL[0], tL[1], 1.2)); };
+ },
+ inchworm(root, ex) {
+  const S = 3, tube = tubeBody(INK), head = sphere(0.07, BRICK); root.parent.add(tube.mesh, head);
+  ex.worldPoint = true;
+  return (x, g) => { const pts = humpPoints(g[0], 0, x[0], x[1], 0, x[2], S); tube.set(pts); head.position.copy(pts[pts.length - 1]); };
+ },
+ sidewinder(root, ex) {
+  const S = 3, tube = tubeBody(0x4b3f2f), head = sphere(0.07, BRICK); root.parent.add(tube.mesh, head);
+  ex.worldPoint = true;
+  return (x, g) => { const pts = humpPoints(g[0], g[1], x[0], x[1], x[2], x[3], S); tube.set(pts); head.position.copy(pts[pts.length - 1]); };
+ },
+ tripod(root) {
+  const body = box(1.2, 0.18, 0.4, INK); body.position.y = 0.45; root.add(body);
+  const headB = box(0.18, 0.16, 0.3, BRICK); headB.position.set(0.68, 0.47, 0); root.add(headB);
+  /* legs: 1 left-front, 3 left-middle, 5 left-rear, 2 right-front, 4 right-middle, 6 right-rear; tripods 1-4-5 and 2-3-6 */
+  const legs = [[1, 0.45, 1, 0], [3, 0, 1, 1], [5, -0.45, 1, 0], [2, 0.45, -1, 1], [4, 0, -1, 0], [6, -0.45, -1, 1]].map(([n, ax, side, grp]) => {
+    const r = rod(STEEL, 0.03), foot = sphere(0.045, grp ? 0x8a847c : BRICK); root.add(r, foot); return { ax, side, grp, r, foot }; });
+  return x => legs.forEach(L => { const phi = L.grp ? x[1] : x[0], h = L.grp ? x[3] : x[2];
+    const hip = new THREE.Vector3(L.ax, 0.45, -L.side * 0.2), foot = new THREE.Vector3(L.ax - 1.2 * (phi - 0.16), 0.045 + 0.22 * (1 - h), -L.side * 0.6);
+    placeRod(L.r, hip, foot); L.foot.position.copy(foot); });
+ }
+};
+
+/* ---------- running state ---------- */
+let ex, root, update, s = 0, g = [0, 0, 0], gStart = [0, 0, 0], cycles = 0, last = null, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let trail, trailPts = [], extraValue = null, followPrev = null;
+const tabs = document.getElementById('tabs');
+tabs.innerHTML = EX.map(e => `<button data-id="${e.id}" aria-pressed="false">${e.name}</button>`).join('');
+const fmt = v => (Math.abs(v) < 5e-6 ? 0 : v).toFixed(4);
+
+function shapeOf(e) {
+  if (e.shapeOf) return e.shapeOf(extraValue);
+  if (e.gaits) return e.gaits[extraValue];
+  return e.shape || (s => [TAU * s, extraValue]);
+}
+function expectedOf(e) {
+  if (e.special) return [(((-TAU * Math.cos(extraValue)) % TAU) + TAU) % TAU];
+  if (e.expectedOf) return e.expectedOf(extraValue);
+  if (e.expectedBy) return e.expectedBy[extraValue];
+  return e.expected;
+}
+function select(id) {
+  ex = EX.find(e => e.id === id);
+  [...tabs.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  document.getElementById('exName').textContent = ex.name;
+  document.getElementById('exAbout').textContent = ex.about;
+  const extra = document.getElementById('extra'); extra.innerHTML = '';
+  if (ex.param) { extraValue = ex.param.value;
+    extra.innerHTML = `<label for="prm">${ex.param.label}</label><input id="prm" type="range" min="${ex.param.min}" max="${ex.param.max}" step="${ex.param.step}" value="${ex.param.value}"><span id="prmv">${(+ex.param.value).toFixed(2)}</span>`;
+    extra.querySelector('#prm').addEventListener('input', ev => { extraValue = +ev.target.value; ex.param.value = extraValue; document.getElementById('prmv').textContent = extraValue.toFixed(2); rebuild(); });
+  } else if (ex.gaits) { if (!(extraValue in ex.gaits)) extraValue = Object.keys(ex.gaits)[0];
+    extra.innerHTML = `<label for="gait">Gait</label><select id="gait">${Object.keys(ex.gaits).map(k => `<option${k === extraValue ? ' selected' : ''}>${k}</option>`).join('')}</select>`;
+    extra.querySelector('#gait').addEventListener('change', ev => { extraValue = ev.target.value; rebuild(); });
+  } else extraValue = null;
+  rebuild();
+}
+function rebuild() {
+  if (root) { scene.remove(root.parent); }
+  ground.visible = grid.visible = true; scene.background = null;
+  const holder = new THREE.Group(); root = new THREE.Group(); holder.add(root); scene.add(holder);
+  ex.shape = ex.special ? null : shapeOf(ex);
+  ex.worldPoint = false;
+  update = BUILD[ex.id](root, ex);
+  if (!ex.special && !ex.shape) ex.shape = shapeOf(ex);
+  if (ex.special) ex.state.th0 = extraValue, ex.state.resetV();
+  s = 0; cycles = 0; last = null; g = (ex.start || [0, 0, 0]).slice(); gStart = g.slice();
+  trailPts = []; trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: BRICK })); holder.add(trail);
+  const cam = { sphere: [3.2, 3.6, 4.2, 0, 1.8], twowheel: [4, 4.5, 6, 0, 0.3], car: [3.5, 3.5, 5, 0.5, 0.3], fixed: [4, 5, 6.5, 0, 0.3],
+    space: [0.5, 5.5, 4.5, 0, 1.2], inchworm: [3.5, 2.6, 3.5, 1.5, 0.2], sidewinder: [3, 3.6, 4, 1.5, 0.2], tripod: [2.6, 2.4, 3.4, 0, 0.3] }[ex.id];
+  camera.position.set(cam[0], cam[1], cam[2]); controls.target.set(cam[3], cam[4], 0); followPrev = null;
+  drawLoop(); renderTable(); place();
+}
+function place() {
+  const x = ex.special ? [TAU * s] : ex.shape(s);
+  if (!ex.special && !ex.worldPoint) { root.position.copy(P(g[0], g[1])); root.rotation.y = g[2]; }
+  update(x, g, s);
+  if (!ex.special) { const ref = ex.worldPoint ? P(3 * g[0], 3 * g[1], 0.01) : P(g[0], g[1], 0.01);
+    if (followPrev) { const d = ref.clone().sub(followPrev); d.y = 0; camera.position.add(d); controls.target.add(d); }   /* the camera follows */
+    followPrev = ref.clone();
+    trailPts.push(ref); if (trailPts.length > 4000) trailPts.shift(); trail.geometry.dispose(); trail.geometry = new THREE.BufferGeometry().setFromPoints(trailPts); }
+  document.getElementById('hud').textContent = `cycle ${cycles + 1} · s = ${(s % 1).toFixed(2)} · drag to orbit, scroll to zoom`;
+  moveDot(x);
+}
+/* the loop in shape space (first two shape coordinates) */
+const svg = document.getElementById('loop'); let proj;
+function drawLoop() {
+  const W = svg.clientWidth || 300, H = svg.clientHeight || 190, f = ex.special ? (u => [TAU * u, extraValue]) : ex.shape;
+  const pts = Array.from({ length: 241 }, (_, k) => f(k / 240)), [i, j] = ex.proj || [0, 1];
+  let x0 = Math.min(...pts.map(p => p[i])), x1 = Math.max(...pts.map(p => p[i])), y0 = Math.min(...pts.map(p => p[j])), y1 = Math.max(...pts.map(p => p[j]));
+  if (x1 - x0 < 1e-9) { x0 -= 0.5; x1 += 0.5; } if (y1 - y0 < 1e-9) { y0 -= 0.5; y1 += 0.5; }
+  const pad = 30, sx = (W - 2 * pad) / (x1 - x0), sy = (H - 2 * pad) / (y1 - y0);
+  proj = p => [pad + (p[i] - x0) * sx, H - pad - (p[j] - y0) * sy];
+  const d = pts.map((p, k) => (k ? 'L' : 'M') + proj(p).map(v => v.toFixed(1)).join(' ')).join('');
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="#c8371e" stroke-width="2"/><circle id="ldot" r="5" fill="currentColor"/>` +
+    `<text x="${W / 2}" y="${H - 8}" font-size="13" text-anchor="middle" fill="currentColor">${ex.axes[0]}</text>` +
+    `<text x="12" y="${H / 2}" font-size="13" transform="rotate(-90 12 ${H / 2})" text-anchor="middle" fill="currentColor">${ex.axes[1]}</text>`;
+}
+function moveDot(x) { const c = document.getElementById('ldot'); if (c && proj) { const [a, b] = proj(ex.special ? [x[0], extraValue] : x);   /* proj reads the indices of ex.proj */ c.setAttribute('cx', a); c.setAttribute('cy', b); } }
+new ResizeObserver(() => { if (ex) drawLoop(); }).observe(svg);
+
+/* the phase table: the live last cycle, against the notebook; a full cycle is also integrated at load as a check */
+function renderTable() {
+  const rows = document.getElementById('phaseRows'), exp = expectedOf(ex), verdict = document.getElementById('verdict');
+  if (ex.special) {
+    const live = last ? last[0] : null;
+    rows.innerHTML = `<tr><td>turn of the arrow</td><td>${live === null ? '–' : fmt(live)}</td><td>${fmt(exp[0])}</td></tr>`;
+    verdict.innerHTML = `Solid angle of the cap 2π(1 − cos θ₀), modulo 2π. ` + (live === null ? 'Completes after the first cycle.' : (Math.abs(live - exp[0]) < 2e-3 || Math.abs(Math.abs(live - exp[0]) - TAU) < 2e-3 ? '<span class="ok">Agrees.</span>' : '<span class="bad">Differs.</span>'));
+    return;
+  }
+  const check = onePhase(ex), names = ['Δx (body frame)', 'Δy (body frame)', 'Δθ'];
+  rows.innerHTML = names.map((n, k) => `<tr><td>${n}</td><td>${last ? fmt(last[k]) : fmt(check[k])}</td><td>${exp ? fmt(exp[k]) : '–'}</td></tr>`).join('');
+  verdict.innerHTML = exp ? (check.every((v, k) => Math.abs(v - exp[k]) < 2e-3) ? '<span class="ok">Agrees with the notebook</span> (one cycle integrated in the page, RK4, 6000 steps).'
+    : '<span class="bad">Differs from the notebook.</span>') : 'Integrated in the page; this gait has no tabulated value in the notebook.';
+}
+
+/* ---------- animation ---------- */
+const speedEl = document.getElementById('speed'), playEl = document.getElementById('play');
+playEl.textContent = playing ? 'Pause' : 'Play';
+playEl.addEventListener('click', () => { playing = !playing; playEl.textContent = playing ? 'Pause' : 'Play'; });
+document.getElementById('reset').addEventListener('click', rebuild);
+tabs.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) select(b.dataset.id); });
+function cycleDone() {
+  cycles++;
+  if (ex.special) { const v0 = new THREE.Vector3(Math.cos(ex.state.th0), -Math.sin(ex.state.th0), 0), n0 = new THREE.Vector3(Math.sin(ex.state.th0), Math.cos(ex.state.th0), 0),
+    e2 = new THREE.Vector3().crossVectors(v0, n0);   /* e_phi at phi = 0 */
+    last = [(((Math.atan2(ex.state.v.dot(e2), ex.state.v.dot(v0))) % TAU) + TAU) % TAU]; ex.state.resetV(); }
+  else { last = relative(gStart, g); gStart = g.slice(); }
+  renderTable();
+}
+let tPrev = performance.now();
+function frame(now) {
+  const dt = Math.min((now - tPrev) / 1000, 0.05); tPrev = now;
+  if (playing) {
+    let remaining = dt * +speedEl.value / 6;                   /* one cycle in six seconds at speed 1 */
+    while (remaining > 1e-12) {                               /* stop exactly at each cycle's end */
+      const toEnd = Math.floor(s) + 1 - s, step = Math.min(remaining, toEnd);
+      if (ex.special) ex.state.step(s, s + step);
+      else { const n = Math.max(4, Math.ceil(step * 2400)), h = step / n; for (let k = 0; k < n; k++) g = rk4(ex, s + k * h, g, h); }
+      s += step; remaining -= step;
+      if (step === toEnd) { s = Math.round(s); cycleDone(); }
+    }
+    place();
+  }
+  controls.update();
+  const w = stage.clientWidth, hh = stage.clientHeight;
+  if (renderer.domElement.width !== Math.floor(w * renderer.getPixelRatio()) || renderer.domElement.height !== Math.floor(hh * renderer.getPixelRatio())) {
+    renderer.setSize(w, hh, false); camera.aspect = w / hh; camera.updateProjectionMatrix(); }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+select('sphere');
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

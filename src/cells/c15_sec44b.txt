@@ -6,10 +6,10 @@ gaits10 = <|
    "1-1, alternate phase" -> Function[t, {1 - Cos[t], Sin[t]}],
    "1-2" -> Function[t, {Sin[t], Sin[2 t]/2}]|>;
 lifted10 = Map[liftedTrajectory[fixedUnit, #, {0, 2 Pi}] &, gaits10];
-Grid[Prepend[KeyValueMap[{#1, Chop[lifted10[#1][2 Pi], 10^-8]} &, gaits10], {"gait (theta : psi)", "net displacement (x, y)"}],
+Grid[Prepend[KeyValueMap[{#1, Chop[N[lifted10[#1][2 Pi]], 10^-8]} &, gaits10], {"gait (theta : psi)", "net displacement (x, y)"}],
   Frame -> All, Background -> {None, {LightBlue, None}}]
 GraphicsRow[{
   ParametricPlot[Evaluate[Through[Values[gaits10][t]]], {t, 0, 2 Pi}, AxesLabel -> {"theta", "psi"},
    PlotLegends -> Keys[gaits10], PlotLabel -> "base space paths", AspectRatio -> 1],
-  ParametricPlot[Evaluate[Through[Values[lifted10][t]]], {t, 0, 2 Pi}, AxesLabel -> {"x", "y"},
+  ListLinePlot[Table[Most[lifted10[k][t]], {k, Keys[gaits10]}, {t, 0, 2 Pi, Pi/200}], AxesLabel -> {"x", "y"},
    PlotLegends -> Keys[gaits10], PlotLabel -> "lifted paths", AspectRatio -> 1]}, ImageSize -> 760]

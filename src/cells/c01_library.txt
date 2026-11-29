@@ -72,8 +72,9 @@ phaseCoords[model_, loop_] := With[{grp = model["group"]},
 
 (* the lifted trajectory, as group coordinates against time *)
 liftedTrajectory[model_, f_, {t0_, t1_}, g0_: Automatic] := Module[
-   {sol = legSolution[model, f, {t0, t1}, If[g0 === Automatic, identityOf[model], g0]]},
-   Function[t, model["group"]["toCoords"][sol[t]]]];
+   {sol = legSolution[model, f, {t0, t1}, If[g0 === Automatic, identityOf[model], g0]], fn},
+   fn[t_?NumericQ] := model["group"]["toCoords"][sol[t]];
+   fn];
 
 (* Abelian groups: the phase is an exact line integral, -Integral_C A  (eq. 30) *)
 abelianPhase[model_, {"polygon", v_List}] := Module[{w = Append[v, First[v]], s, integrand},

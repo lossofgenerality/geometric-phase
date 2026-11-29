@@ -11,7 +11,7 @@
 
 3. **What the notebook computes.** The library (Lie groups, horizontal lifts, reconstruction, the geometric phase of a loop, curvature, the area rule, the subspaces h₁, h₂, … and Proposition 5); §1 parallel parking; §2 the two-wheeled robot, rigid motions, bundles and connections, and the geometric phase on the sphere; §3 connections from constraints and from conservation laws, and the inchworm; §4 the steering algorithm, area rules, controllability and gaits (Figures 9 and 10); §5 the car, sidewinding (with Appendix B) and the tripod gait; Appendix A by vector fields on M × SE(2); a summary table; and what each reference contributes.
 
-4. **Checked against the paper.** 73 checks, run on 29 November 2026. They confirm the paper's results and locate its misprints: equations (2), (7), (10), (11), (16), (17), the SE(3) exponential, the sign of (36), Example 8's curvature, and the sign of y(1) in §5.2. Appendix B, as transcribed, does not yet give a θ-independent connection; this is reported, not forced.
+4. **Checked against the paper.** 76 checks, run from the notebook's own cells on 29 November 2026: 66 print True; the 10 that print False are deliberate tests of the printed formulas. Together they confirm the paper's results and locate its misprints: equations (2), (7), (10), (11), (16), (17), the SE(3) exponential, the sign of (36), Example 8's curvature, and the sign of y(1) in §5.2. Appendix B, as transcribed, does not yet give a θ-independent connection; this is reported, not forced.
 
 5. **Conventions.** Body velocity of a horizontal motion ξ = −A(x)·ẋ; bracket = matrix commutator; curvature DA = dA − [A, A]; for a small loop of signed area ε², the phase is exp(−ε² DA).
 

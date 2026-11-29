@@ -14,5 +14,5 @@ check["the tangent of a curve, carried by the Jacobian, is the tangent in the ot
 chart[{x, y, z}];
 areaForm = x \[DifferentialD]y \[Wedge] \[DifferentialD]z + y \[DifferentialD]z \[Wedge] \[DifferentialD]x + z \[DifferentialD]x \[Wedge] \[DifferentialD]y;
 pulled = pullback[areaForm, Thread[{x, y, z} -> fromNorth[{u, v}]], {u, v}]
-check["the pulled-back area form is 4/(1 + u^2 + v^2)^2 du ^ dv, and its total is 4 Pi",
-  (chart[{u, v}]; Simplify[pulled[{1, 0}, {0, 1}] == 4/(1 + u^2 + v^2)^2] && Integrate[4/(1 + u^2 + v^2)^2, {u, -Infinity, Infinity}, {v, -Infinity, Infinity}] == 4 Pi)]
+check["the pulled-back area form is -4/(1 + u^2 + v^2)^2 du ^ dv: this chart reverses orientation; the area is 4 Pi",
+  (chart[{u, v}]; Simplify[pulled[{1, 0}, {0, 1}] == -4/(1 + u^2 + v^2)^2] && Integrate[4/(1 + u^2 + v^2)^2, {u, -Infinity, Infinity}, {v, -Infinity, Infinity}] == 4 Pi)]

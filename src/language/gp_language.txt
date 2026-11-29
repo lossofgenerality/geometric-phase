@@ -181,8 +181,8 @@ lieAlg /: MakeBoxes[lieAlg[G_, c_], fmt_] := SubscriptBox[RowBox[{"(", RowBox[Ri
 grpElem /: MakeBoxes[g : grpElem[G_, m_], fmt_] := SubscriptBox[
    If[KeyExistsQ[groupData[G], "toCoords"], RowBox[{"(", RowBox[Riffle[MakeBoxes[#, fmt] & /@ coords[g], ","]], ")"}], MakeBoxes[MatrixForm[m], fmt]],
    StyleBox[groupData[G]["name"], FontSize -> 9]];
-gpForm /: MakeBoxes[gpForm[_, a_], fmt_] := RowBox[Riffle[KeyValueMap[Function[{i, c},
+gpForm /: MakeBoxes[gpForm[_, a_], fmt_] := RowBox[Riffle[KeyValueMap[Function[{i, c},   (* terms in the chart's order *)
       RowBox[{If[c === 1, Nothing, RowBox[{MakeBoxes[c, fmt], "\[InvisibleSpace]"}]],
-        RowBox[Riffle[RowBox[{"\[DifferentialD]", MakeBoxes[#, fmt]}] & /@ i, "\[Wedge]"]]}]], a], "+"]];
+        RowBox[Riffle[RowBox[{"\[DifferentialD]", MakeBoxes[#, fmt]}] & /@ i, "\[Wedge]"]]}]], KeySortBy[a, orderKey /@ # &]], "+"]];
 Ad /: MakeBoxes[Ad[g_], fmt_] := SubscriptBox["Ad", MakeBoxes[g, fmt]];
 qPoint /: MakeBoxes[qPoint[x_, g_], fmt_] := RowBox[{"(", MakeBoxes[x, fmt], ",", MakeBoxes[g, fmt], ")"}];

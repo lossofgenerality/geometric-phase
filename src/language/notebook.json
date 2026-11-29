@@ -1,0 +1,16 @@
+[
+ ["Title", "The Algebraic Language of Geometric Phases"],
+ ["Subtitle", "The symbols and operators of S. D. Kelly and R. M. Murray, Geometric Phases and Robotic Locomotion (CDS 94-014, 1994), in Wolfram Language"],
+ ["Text", "By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)\nAI System Programming Laboratory\nComputational Classnotes"],
+ ["Text", "Updated {UPDATED} UTC. © Computational Classnotes · CC BY-NC-SA 4.0"],
+ ["Section", "The idea"],
+ ["Text", "{voice} The paper's formulas are typed as the paper prints them, and each symbol carries its mathematics: g₁ ∘ g₂ composes rigid motions, ξ₁ ⨯ ξ₂ is the Lie bracket, Ad_g ξ the adjoint, ⅆφ a one-form, ∧ the wedge product, ⅆ the exterior derivative, 𝒜 = ξ₁ ⅆφ₁ + ξ₂ ⅆφ₂ a connection, 𝒟[𝒜] its curvature, and geometricPhase[𝒜, loop] the holonomy of a gait. Lie-algebra elements print as tuples subscripted by their algebra, 𝔰𝔢(2), 𝔰𝔬(3) or ℝ; group elements as coordinates subscripted by their group; forms with ⅆ and ∧."],
+ ["Text", "{voice} Operators that Wolfram leaves without meaning (∘, ⊙, ∧, ⟨ ⟩, ⅆ) are given one here; ⨯, Exp, the hat and ^−1 keep their usual meaning and gain one on the new objects only. Functions of our own begin with a lower-case letter. The coordinates of the shape space are declared with chart[{…}] before forms are written."],
+ ["Section", "The language"],
+ ["Input", "gp_language.txt"],
+ ["Section", "Glossary"],
+ ["Input", "gp_glossary.txt"],
+ ["Section", "The paper in its own language"],
+ ["Text", "{eye} Formulas of §2.2, §2.3, §3.2, §3.3, §4.2, §4.3, §5.1 and Appendix A, typed in the language and checked: 26 checks. {voice} Where the paper's sign differs, the check states the computed sign, as in the first notebook: (10), (16) and Example 8."],
+ ["Input", "gp_paper.txt"]
+]

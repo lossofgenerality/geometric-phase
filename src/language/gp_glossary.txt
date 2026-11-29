@@ -1,0 +1,27 @@
+(* ===== Glossary: the paper's notation, what to type, and what it means ===== *)
+glossary = {
+   {"g = (x, y, \[Theta]) \[Element] SE(2)", "gSE[2][x, y, \[Theta]]", "a planar rigid motion", "(7)"},
+   {"g = (p, R) \[Element] SE(3);  R \[Element] SO(3)", "gSE[3][p, R],  gSO[3][R]", "a rigid motion; a rotation", "\[Section]2.2"},
+   {"\[Xi] = (v, \[Omega]) \[Element] \[GothicS]\[GothicE](2)", "lie[gSE[2]][vx, vy, \[Omega]]", "a twist: an element of the Lie algebra", "(4), (9)"},
+   {"g\:2081 \[SmallCircle] g\:2082,  g\:207b\.b9", "g1 \[SmallCircle] g2,  g^-1      (Esc sc Esc)", "group product and inverse", "(8)"},
+   {"\[Xi]\:0302 ,  \[Xi]\:2228", "OverHat[\[Xi]] (\[Xi], Ctrl+7, ^),  vee[G][m]", "twist to matrix, and back", "(4)"},
+   {"exp \[Xi]", "Exp[\[Xi]]", "the exponential map", "(11)"},
+   {"[\[Xi]\:2081, \[Xi]\:2082]", "\[Xi]1 \[Cross] \[Xi]2      (Esc cross Esc)", "the Lie bracket; the cross product on \[GothicS]\[GothicO](3)", "(6), (10)"},
+   {"Ad\:1d4d \[Xi]", "Ad[g][\[Xi]],  Ad\:1d4d[\[Xi]],  Ad\:1d4d \[Xi]", "the adjoint action", "(5), (15)"},
+   {"g\:207b\.b9 \:0121", "bodyVelocity[g, t]", "the body velocity", "(4), (9)"},
+   {"\[CapitalPhi]\:2095(x, g) = (x, h g)", "h \[CircleDot] qPoint[x, g]      (Esc c. Esc)", "the left action on Q = M \[Times] G", "Def. 1, 2"},
+   {"\[Xi]_Q", "generator[\[Xi]][qPoint[x, g]]", "the infinitesimal generator", "(12), (16)"},
+   {"\[LeftAngleBracket]J, \[Xi]\[RightAngleBracket]", "\[LeftAngleBracket]J, \[Xi]\[RightAngleBracket]      (Esc < Esc, Esc > Esc)", "the pairing of \[GothicG]* with \[GothicG]", "Thm 1"},
+   {"dx, \[Omega]\:2081 \[Wedge] \[Omega]\:2082, d\[Omega]", "\[DifferentialD]x,  w1 \[Wedge] w2,  \[DifferentialD]w      (Esc dd Esc, Esc ^ Esc)", "forms, the wedge product, the exterior derivative", "\[Section]4.2"},
+   {"A = \[Xi]\:2081 d\[Phi]\:2081 + \[Xi]\:2082 d\[Phi]\:2082", "\[ScriptCapitalA] = \[Xi]1 \[DifferentialD]\[Phi]1 + \[Xi]2 \[DifferentialD]\[Phi]2      (Esc scA Esc)", "the local connection one-form", "(15)"},
+   {"A(x)\[CenterDot]x\:0307", "\[ScriptCapitalA][{v1, v2}]", "the connection on a velocity", "(15), (29)"},
+   {"DA = dA \[Minus] [A, A]", "\[ScriptCapitalD][\[ScriptCapitalA]]      (Esc scD Esc)", "the curvature", "(38)"},
+   {"DA(X, Y)", "\[ScriptCapitalD][\[ScriptCapitalA]][X, Y]", "the curvature on two vectors", "(41)"},
+   {"\:222b_C A,  \:222c_S dA", "lineIntegral[\[ScriptCapitalA], loop],  areaIntegral[w, {u, ...}, {v, ...}]", "line and area integrals; the area rule", "(30)\[Dash](32)"},
+   {"g(1), the holonomy of C", "geometricPhase[\[ScriptCapitalA], loop]", "the geometric phase", "Def. 4, (29)"},
+   {"x*(t)", "liftedPath[\[ScriptCapitalA], f, {t0, t1}]", "the horizontal lift of a base curve", "\[Section]2.3"},
+   {"C", "polygon[{x1, x2, ...}],  curve[f, {t0, t1}]", "a gait: a closed path in M", "Def. 8"},
+   {"[X, Y]", "X \[Cross] Y  with  vectorField[vars, comps]", "the Lie bracket of vector fields", "App. A"},
+   {"\[GothicH]\:2081, \[GothicH]\:2082, \[Ellipsis]", "hSpaces[\[ScriptCapitalA], k],  controllability[\[ScriptCapitalA], k, x0]", "the subspaces of (41) and Proposition 5", "(41)"}};
+Grid[Prepend[glossary, Style[#, Bold] & /@ {"in the paper", "typed in Wolfram", "meaning", "where"}],
+ Frame -> All, Alignment -> Left, Background -> {None, {LightBlue, None}}, ItemSize -> {{18, 34, 28, 8}}]

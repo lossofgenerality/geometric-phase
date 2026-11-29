@@ -3,5 +3,5 @@
 inchCons = {lr xd + (1 - lr - sh) (xd + lhd - shd)};
 aInch = localConnectionFromConstraints[inchCons, {lrd, lhd, shd}, {xd}]
 check["(26): Gamma = x' + (1 - lr - sh)/(1 - sh) (lh' - sh')",
-  Simplify[xd + aInch . {lrd, lhd, shd} == xd + (1 - lr - sh)/(1 - sh) (lhd - shd)]]
+  Simplify[xd + First[aInch . {lrd, lhd, shd}] == xd + (1 - lr - sh)/(1 - sh) (lhd - shd)]]
 inchModel = connectionModel["inchworm", {lr, lh, sh}, groupR[1], aInch];

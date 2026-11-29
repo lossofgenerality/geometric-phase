@@ -1,0 +1,32 @@
+(* ===== §5.1  The kinematic car ===== *)
+(* the three rolling constraints, in the spatial velocities (x', y', theta') *)
+carCons = {xd Sin[th] - yd Cos[th],
+   xd Sin[th + phi] - yd Cos[th + phi] - l thd Cos[phi],
+   xd Cos[th] + yd Sin[th] - rho psid};
+carLift = Simplify@First@Solve[Thread[carCons == 0], {xd, yd, thd}]
+check["the control form: (x', y', theta') = (rho Cos th, rho Sin th, (rho/l) Tan phi) psi'",
+  Simplify[({xd, yd, thd} /. carLift) == {rho Cos[th], rho Sin[th], (rho/l) Tan[phi]} psid]]
+(* the body velocity of the horizontal motion gives the local form A(r) *)
+carBody = Simplify[{Cos[th] xd + Sin[th] yd, -Sin[th] xd + Cos[th] yd, thd} /. carLift];
+check["A(r) = {{0, -rho}, {0, 0}, {0, -(rho/l) Tan phi}}", Simplify[-D[carBody, {{phid, psid}}] == carModel["A"]]]
+
+(* the connection one-form as printed, and Gamma = Ad_g (xi + A r') *)
+gammaCarPrinted = {xd - (rho Cos[th] + (rho/l) y Tan[phi]) psid + y thd,
+   yd + ((rho/l) x Tan[phi] - rho Sin[th]) psid - x thd, thd - (rho/l) Tan[phi] psid};
+check["Gamma(v_q) = Ad_g (xi + A(r).r')",
+  Simplify[gammaCarPrinted == se2Ad[{x, y, th}] . ({Cos[th] xd + Sin[th] yd, Cos[th] yd - Sin[th] xd, thd} + carModel["A"] . {phid, psid})]]
+(* the curvature: DA = (0, 0, -(rho/l) Sec[phi]^2) d phi ^ d psi, and D Gamma = Ad_g DA *)
+check["DA(d/dphi, d/dpsi) = (0, 0, -(rho/l) Sec^2 phi)", Simplify[curvatureForm[carModel][[1, 2]] == {0, 0, -(rho/l) Sec[phi]^2}]]
+check["D Gamma = Ad_g DA = (-(rho/l) y Sec^2, (rho/l) x Sec^2, -(rho/l) Sec^2)",
+  Simplify[se2Ad[{x, y, th}] . curvatureForm[carModel][[1, 2]] == {-(rho/l) y Sec[phi]^2, (rho/l) x Sec[phi]^2, -(rho/l) Sec[phi]^2}]]
+
+(* h1 ... h4, and strong controllability away from phi = Pi/2 *)
+hCar = hSpaces[carModel, 4];
+Grid[Transpose[{{"h1", "h2", "h3", "h4"}, hCar}], Frame -> All, Alignment -> Left]
+controllability[carModel /. {rho -> 1, l -> 1}, 4, {0.3, 0}]
+check["strongly controllable only from h4 on: ranks of h2 + ... + hk are 1, 2, 3",
+  controllability[carModel /. {rho -> 1, l -> 1}, 4, {0.3, 0}]["rank of h2+...+hk, k=2.."] == {1, 2, 3}]
+
+(* the parallel-parking gait of §1, from [21]: a figure eight in (phi, psi) *)
+Grid[Prepend[Table[{b, phaseCoords[carUnit, parkLoop[1, b]]}, {b, {0.1, 0.2, 0.4, 0.6}}], {"steering amplitude b", "net (x, y, theta)"}],
+  Frame -> All, Background -> {None, {LightBlue, None}}]

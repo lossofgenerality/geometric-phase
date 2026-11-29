@@ -1,0 +1,23 @@
+(* ===== Appendix A  Proposition 5 from Chow's theorem, checked with vector fields on Q = M x SE(2) ===== *)
+(* the car: coordinates (phi, psi, x, y, theta). A group velocity zeta at g is the vector field g.zeta,
+   in coordinates (R(theta).(zeta1, zeta2), zeta3) *)
+qCar = {phi, psi, x, y, th};
+leftField[zeta_] := Join[{0, 0}, {Cos[th] zeta[[1]] - Sin[th] zeta[[2]], Sin[th] zeta[[1]] + Cos[th] zeta[[2]], zeta[[3]]}];
+fibreAtIdentity[vf_] := Simplify[vf[[3 ;; 5]] /. {x -> 0, y -> 0, th -> 0}];
+horLift[i_] := UnitVector[2, i] ~Join~ leftField[-carModel["A"][[All, i]]][[3 ;; 5]];
+xh1 = horLift[1];  xh2 = horLift[2];
+check["(49): the fibre part of X_i^h is -A(X_i)", fibreAtIdentity[xh2] == -carModel["A"][[All, 2]]]
+b12 = vfBracket[xh1, xh2, qCar];
+check["[X1^h, X2^h] is vertical", Simplify[b12[[1 ;; 2]]] == {0, 0}]
+check["(50): its fibre part is -DA(X1, X2)", Simplify[fibreAtIdentity[b12] == -curvatureForm[carModel][[1, 2]]]]
+(* (51): for a vertical Z = g.zeta(x), [X_i^h, Z] has fibre part L_{X_i} zeta - [A(X_i), zeta] *)
+zetaField = {z1[phi, psi], z2[phi, psi], z3[phi, psi]};
+check["(51): fibre part of [X1^h, Z]", Simplify[fibreAtIdentity[vfBracket[xh1, leftField[zetaField], qCar]] ==
+    D[zetaField, phi] - lieBracket[groupSE2, carModel["A"][[All, 1]], zetaField]]]
+check["(51): fibre part of [X2^h, Z]", Simplify[fibreAtIdentity[vfBracket[xh2, leftField[zetaField], qCar]] ==
+    D[zetaField, psi] - lieBracket[groupSE2, carModel["A"][[All, 2]], zetaField]]]
+(* (52): two vertical fields; for fields g.zeta the bracket is +[zeta, eta]. 🗣 The paper's minus sign belongs to
+   fields Gamma(Z).g (its Lemma 6); either sign spans the same subspace *)
+etaField = {e1[phi, psi], e2[phi, psi], e3[phi, psi]};
+check["(52) for left-invariant vertical fields: [Z, W] has fibre part [zeta, eta]",
+  Simplify[fibreAtIdentity[vfBracket[leftField[zetaField], leftField[etaField], qCar]] == lieBracket[groupSE2, zetaField, etaField]]]

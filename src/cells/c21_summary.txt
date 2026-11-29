@@ -1,0 +1,27 @@
+(* ===== §6  Summary: every computed result of the paper, against the page ===== *)
+summary = {
+   {"§1, §5.1", "parallel parking: drive once, steer twice", "pure sideways step (0, 0.649, 0) for b = 0.4", "agrees"},
+   {"§2.1 (2)", "reduced dynamics of the two-wheeled robot", "M psi'' = tau, constant M", "J2 is Jw; entry (2,2) needs + J rho^2/(4w^2)"},
+   {"§2.2 (7)", "SE(2) matrix", "homogeneous (x, y, theta)", "R printed with a 1 in its corner"},
+   {"§2.2 (10)", "Lie bracket on se(2)", "matrix commutator (6)", "printed with the opposite sign"},
+   {"§2.2 (11)", "Rodrigues' formula", "divide the second term by |w|^2", "printed |w|"},
+   {"§2.2", "exponential on SE(3)", "divide by |w|^2", "printed |w|; right only for |w| = 1"},
+   {"§2.3 (16)", "infinitesimal generator", "(0, 0, u - w y, v + w x, w)", "printed u - w x"},
+   {"§2.3 (17)", "Gamma = Ad_g (xi + A x')", "verified, with body velocity (9)", "inner vector printed with the sign of its 2nd entry reversed"},
+   {"Def. 4", "geometric phase on the sphere", "rotation = enclosed solid angle (mod 2 Pi)", "classical check, added"},
+   {"§3.1 (18), (19), (22)", "connections from constraints", "derived from the constraints", "agrees (r = rho, l = w)"},
+   {"§3.2 (23), (24)", "space robot: momentum and connection", "derived from the positions", "off-diagonal needs m rho l, not m rho"},
+   {"§3.3 (26)", "inchworm connection", "derived from zero drag (25)", "agrees"},
+   {"§4.1", "two-step steering algorithm", "x = 1/2 reached: Step 1 gives 5/48, then 4 gaits of depth 19/144", "constructed"},
+   {"§4.2 (33)-(35)", "caterpillar gait", "x(1) = 1/6 by line integral, area rule and reconstruction", "agrees"},
+   {"§4.2 (36)", "fixed-orientation rectangle", "(-b rho (1 - cos a), b rho sin a), counter-clockwise", "printed signs are those of the clockwise loop"},
+   {"§4.3 Ex. 8", "curvature of the two-wheeled robot", "DA = (0, a b, 0); weakly, not strongly, controllable", "printed (0, -a b, 0), from (10)"},
+   {"§4.4 Ex. 9", "Figure 9, inchworm gaits", "best normal ~ (-0.26, 0.68, 0.68), phase 0.145", "computed"},
+   {"§4.4 Ex. 10", "Figure 10 gaits, rho = 1", "1-1: (0, 2.76); alternate phase: (2.33, -1.49); 1-2: (0.72, 0)", "matches the figure"},
+   {"§5.1", "car: h1 ... h4", "ranks of h2 + ... + hk: 1, 2, 3; strongly controllable", "agrees"},
+   {"§5.2 (42)-(43)", "unidirectional sidewinding", "x(1) = 1/3, y(1) = -1/6 for the loop as drawn", "printed y(1) = 1/6"},
+   {"App. B", "full sidewinder connection", "theta-dependent as transcribed", "open: further misprints or another reading"},
+   {"§5.3", "tripod gait", "curvatures and bracket span se(2); 0.632 per stride (illustrative l)", "agrees"},
+   {"App. A (49)-(52)", "brackets of horizontal lifts", "verified with vector fields on M x SE(2)", "(52) sign belongs to right-invariant fields"}};
+Grid[Prepend[summary, Style[#, Bold] & /@ {"where", "result", "computed here", "against the paper"}],
+ Frame -> All, Alignment -> Left, Background -> {None, {LightBlue, None}}, ItemSize -> {{8, 20, 30, 26}}]

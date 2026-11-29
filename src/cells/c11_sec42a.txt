@@ -1,0 +1,15 @@
+(* ===== §4.2  Area rules: Example 6, the caterpillar gait of the inchworm ===== *)
+(* Figure 6(a): sh = 1/3 throughout; buckle the rear (lh 1/3 -> 1/6), pass the hump forward (lr 0 -> 2/3),
+   unbuckle (lh 1/6 -> 1/3), re-extend (lr 2/3 -> 0) *)
+caterpillar = {"polygon", {{0, 1/3, 1/3}, {0, 1/6, 1/3}, {2/3, 1/6, 1/3}, {2/3, 1/3, 1/3}}};
+legPhases = With[{w = Append[caterpillar[[2]], First[caterpillar[[2]]]]},
+   Table[First[-Integrate[aAt[inchModel, w[[i]] + s (w[[i + 1]] - w[[i]])] . (w[[i + 1]] - w[[i]]), {s, 0, 1}]], {i, 4}]]
+check["(33): three of the four stages give nothing; the net motion is x(1) = 1/6", legPhases == {1/6, 0, 0, 0}]
+check["the reconstruction agrees", Abs[phaseCoords[inchModel, caterpillar][[1]] - 1/6] < 10^-9]
+
+(* (34): the exterior derivative, components on (lr, lh), (lr, sh), (lh, sh) *)
+dAinch = curvatureForm[inchModel];
+check["(34): dA = 1/(1 - sh) (-dlr^dlh + dlr^dsh + lr/(1 - sh) dlh^dsh)",
+  Simplify[{dAinch[[1, 2]], dAinch[[1, 3]], dAinch[[2, 3]]} == {{-1/(1 - sh)}, {1/(1 - sh)}, {lr/(1 - sh)^2}}]]
+(* (35): the area rule over the rectangle bounded by the gait *)
+check["(35): the area rule gives 1/6", areaRulePhase[inchModel, {1, 2}, {0, 2/3}, {1/6, 1/3}, {sh -> 1/3}] == {1/6}]

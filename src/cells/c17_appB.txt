@@ -1,0 +1,60 @@
+(* ===== §5.2 and Appendix B  The sidewinder: the connection from zero net drag and moment ===== *)
+(* coefficients of zero net force (F1, F2) and moment (M) in the velocities of (lr, sh, lh, wh, alpha, x, y, theta),
+   transcribed from Appendix B; 🗣 these are the paper's expressions, read from its page images *)
+sv = {lr, sh, lh, wh, al};  svd = {lrd, shd, lhd, whd, ald};
+c1 = -1 + lr + sh;
+f1Coeff = {2 (1 - lr - sh) Sin[al/2] Sin[al/2 + th], c1 Cos[al + th], (1 - lr - sh) Cos[th], c1 Sin[th],
+   -1/2 c1^2 Sin[al + th], 1 - sh, 0,
+   c1 wh Cos[th] + (-lh - lr + lh lr + lr^2/2 + lh sh + lr sh) Sin[th] - 1/2 c1^2 Sin[al + th]};
+f2Coeff = {2 c1 Cos[al/2 + th] Sin[al/2], c1 Sin[al + th], (1 - lr - sh) Sin[th], (1 - lr - sh) Cos[th],
+   1/2 c1^2 Cos[al + th], 0, 1 - sh,
+   (lh + lr - lh lr - lr^2/2 - lh sh - lr sh) Cos[th] + 1/2 c1^2 Cos[al + th] - (1 + lr + sh) wh Sin[th]};
+mCoeff = {c1 Sin[al/2] ((1 + 2 lh + lr - sh) Cos[al/2] + 2 wh Sin[al/2]),
+   c1 (-(wh Cos[al]) + (lh + lr) Sin[al]),
+   1/2 c1 (2 wh + (1 - lr - sh) Sin[al]),
+   1/2 c1 (-2 lh - 2 lr + c1 Cos[al]),
+   1/6 c1^2 (2 - 2 lr - 2 sh + 3 (lh + lr) Cos[al] + 3 wh Sin[al]),
+   c1 wh Cos[th] + (1 - lh - lr + lh lr + lr^2/2 + lh sh + lr sh) Sin[th] + (1/2 + lr - lr^2/2 + sh - lr sh - sh^2/2) Sin[al + th],
+   (lh + lr - lh lr - lr^2/2 - lh sh - lr sh) Cos[th] + 1/2 c1^2 Cos[al + th] + (1 - wh + lr wh + sh wh) Sin[th],
+   1/3 + lh^2 - lr + 2 lh lr - lh^2 lr + 2 lr^2 - 2 lh lr^2 - lr^3 - sh - lh^2 sh + 2 lr sh - 2 lh lr sh - 2 lr^2 sh + sh^2 -
+    lr sh^2 - sh^3/3 + wh^2 - lr wh^2 - sh wh^2 + (lh + lr) c1^2 Cos[al] + c1^2 wh Sin[al]};
+(* the body-frame connection at a numerical shape: solve the three linear conditions for (x', y', theta'),
+   rotate (x', y') into the body frame; A = -d(body velocity)/d(shape velocity) *)
+sideA[shape_?(VectorQ[#, NumericQ] &), theta_?NumericQ, f2_: Automatic] := Module[{rules, mat, rhs, sol, rot},
+   rules = Append[Thread[sv -> shape], th -> theta];
+   mat = {f1Coeff[[6 ;; 8]], If[f2 === Automatic, f2Coeff, f2][[6 ;; 8]], mCoeff[[6 ;; 8]]} /. rules;   (* on (x', y', theta') *)
+   rhs = -{f1Coeff[[1 ;; 5]], If[f2 === Automatic, f2Coeff, f2][[1 ;; 5]], mCoeff[[1 ;; 5]]} /. rules;  (* on the shape velocities *)
+   sol = LinearSolve[N[mat], N[rhs]];                                   (* (x', y', theta') = sol . shape' *)
+   rot = {{Cos[theta], Sin[theta], 0}, {-Sin[theta], Cos[theta], 0}, {0, 0, 1}};
+   -rot . sol];
+SeedRandom[52];
+testShapes = Table[{RandomReal[{0.1, 0.3}], RandomReal[{0.2, 0.4}], RandomReal[{0.1, 0.3}], RandomReal[{0, 0.2}], RandomReal[{-0.5, 0.5}]}, 4];
+thetaSpread[f2_] := Max[Table[Norm[sideA[sh0, 0.2, f2] - sideA[sh0, 1.3, f2]], {sh0, testShapes}]];
+check["Appendix B as transcribed: the body-frame connection is independent of theta", thetaSpread[Automatic] < 10^-9]
+thetaSpread[Automatic]   (* the largest change of A between theta = 0.2 and theta = 1.3 *)
+
+(* 🗣 a candidate misprint, tested: the wh term of F2^theta read as (-1 + lr + sh) wh Sin th, the pattern of F1^theta *)
+f2CoeffAlt = ReplacePart[f2Coeff, 8 -> (f2Coeff[[8]] /. (1 + lr + sh) -> c1)];
+check["... with F2^theta's wh term read as (-1 + lr + sh) wh Sin th: independent of theta", thetaSpread[f2CoeffAlt] < 10^-9]
+thetaSpread[f2CoeffAlt]
+
+(* the printed denominator Delta and third row A_3 of A(x) = (1/Delta) (...) *)
+deltaPrinted = 2 (-1 + sh) (1 + 12 lh^2 lr - 6 lr^2 + 12 lh lr^2 - 12 lh^2 lr^2 + 12 lr^3 - 12 lh lr^3 - 6 lr^4 - 4 sh -
+     12 lh^2 lr sh + 12 lr^2 sh - 12 lh lr^2 sh - 12 lr^3 sh + 6 sh^2 - 6 lr^2 sh^2 - 4 sh^3 + sh^4 + 12 lr wh^2 -
+     12 lr^2 wh^2 - 12 lr sh wh^2 + 6 lr (2 lh + lr) c1^2 Cos[al] + 12 lr c1^2 wh Sin[al]);
+a3Printed = {24 lr (-1 + sh) c1 Sin[al/2] ((1 + 2 lh - sh) Cos[al/2] + 2 wh Sin[al/2]),
+   12 lr (-1 + sh) c1 (-2 wh Cos[al] + (2 lh + lr) Sin[al]),
+   12 lr (1 - sh) c1 (-2 wh + c1 Sin[al]),
+   12 lr (-1 + sh) c1 (-2 lh - lr + c1 Cos[al]),
+   2 (-1 + sh) c1^2 (1 + 2 lr - 3 lr^2 - 2 sh - 2 lr sh + sh^2 + 3 lr (2 lh + lr) Cos[al] + 6 lr wh Sin[al])};
+(* order of a3Printed: (lr, sh, lh, wh, alpha), as sv *)
+best = If[thetaSpread[Automatic] < 10^-9, Automatic, f2CoeffAlt];
+ratios3 = Table[(sideA[sh0, 0.4, best][[3]])/((a3Printed/deltaPrinted) /. Thread[sv -> sh0]), {sh0, testShapes}];
+ratios3 // Chop
+(* reduction: with alpha = theta = 0 the connection must reduce to (42): rows x and y
+   🗣 on 29 November 2026 none of these agreed: as read here, Appendix B gives a connection that depends on theta
+   and does not reduce to (42). Either the appendix carries further misprints, or its variables (which point x, y
+   denote; the frame of the velocities) are meant otherwise. The reduced model (42), which carries every result
+   of §5.2, is derived and checked independently in the next cell. *)
+reduced42[{lr0_, sh0_, lh0_, wh0_}] := With[{f = (1 - lr0 - sh0)/(1 - sh0)}, {{0, -f, f, 0, 0}, {0, 0, 0, f, 0}}];
+Table[{Chop[sideA[Append[sh0[[1 ;; 4]], 0], 0, best][[1 ;; 2]]], reduced42[sh0[[1 ;; 4]]]}, {sh0, testShapes[[1 ;; 2]]}]

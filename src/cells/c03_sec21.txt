@@ -1,0 +1,25 @@
+(* ===== §2.1  Example: the two-wheeled planar robot ===== *)
+(* configuration q = (psi1, psi2, x, y, theta); the rolling constraints (1) *)
+qTw = {ps1, ps2, x, y, th};  qdTw = {ps1d, ps2d, xd, yd, thd};
+twCons = {xd Cos[th] + yd Sin[th] - rho/2 (ps1d + ps2d),
+   -xd Sin[th] + yd Cos[th],
+   thd - rho/(2 w) (ps1d - ps2d)};
+
+(* reconstruction: given the wheel motions, the constraints fix x', y', theta' uniquely *)
+twLift = Simplify@First@Solve[Thread[twCons == 0], {xd, yd, thd}]
+
+(* the reduced dynamics (2), by Lagrange multipliers: q' = B(q) psi', and B^T (M q'' - tau) = 0 *)
+massTw = DiagonalMatrix[{Jw, Jw, m, m, J}];
+bTw = D[qdTw /. twLift, {{ps1d, ps2d}}];               (* 5 x 2 *)
+bTwDot = D[bTw, th] (thd /. twLift);                   (* d/dt of B along the motion *)
+reducedMass = Simplify[Transpose[bTw] . massTw . bTw]
+reducedCoriolis = Simplify[Transpose[bTw] . massTw . bTwDot . {ps1d, ps2d}]
+
+(* the matrix as printed in (2) *)
+printedMass2 = {{m rho^2/4 + J rho^2/(4 w^2) + J2, m rho^2/4 - J rho^2/(4 w^2)},
+   {m rho^2/4 - J rho^2/(4 w^2), m rho^2/4 - J rho^2/(4 w^2) + Jw}};
+check["(2), entry (1,1), with J2 read as Jw", Simplify[reducedMass[[1, 1]] == (printedMass2[[1, 1]] /. J2 -> Jw)]]
+check["(2), off-diagonal entries", Simplify[reducedMass[[1, 2]] == printedMass2[[1, 2]]]]
+check["(2), entry (2,2) as printed", Simplify[reducedMass[[2, 2]] == printedMass2[[2, 2]]]]
+check["(2), entry (2,2) with + J rho^2/(4 w^2)", Simplify[reducedMass[[2, 2]] == m rho^2/4 + J rho^2/(4 w^2) + Jw]]
+check["no velocity terms: the reduced dynamics is M psi'' = tau", Simplify[reducedCoriolis == {0, 0}]]

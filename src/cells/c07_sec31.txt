@@ -1,0 +1,21 @@
+(* ===== §3.1  Constraints as connections ===== *)
+(* Example 2: the mobile robot with fixed orientation; coordinates (theta, psi, x, y), M = (theta, psi), G = (R^2, +) *)
+fixedCons = {xd Sin[th] - yd Cos[th], xd Cos[th] + yd Sin[th] - rho psid};
+omegaFixed = D[fixedCons, {{thd, psid, xd, yd}}];            (* the one-forms omega^1, omega^2 *)
+horFixed = {{1, 0, 0, 0}, {0, 1, rho Cos[th], rho Sin[th]}};   (* H_q Q, as printed *)
+verFixed = {{0, 0, 1, 0}, {0, 0, 0, 1}};                     (* V_q Q *)
+check["the printed H_q Q satisfies the constraints", Simplify[omegaFixed . Transpose[horFixed] == ConstantArray[0, {2, 2}]]]
+check["T_q Q = H_q Q (+) V_q Q", Simplify[Det[Join[horFixed, verFixed]]] =!= 0]
+
+(* (18): the connection one-form, and the local form (19) obtained from the constraints *)
+gammaFixed[{vth_, vps_, wx_, wy_}] := {wx - rho Cos[th] vps, wy - rho Sin[th] vps};
+check["(18): Gamma vanishes on H_q Q", Simplify[gammaFixed /@ horFixed == ConstantArray[0, {2, 2}]]]
+check["(18): Gamma(xi_Q) = xi", gammaFixed[{0, 0, u, v}] == {u, v}]
+aFixed = localConnectionFromConstraints[fixedCons, {thd, psid}, {xd, yd}]
+(* 🗣 (19) prints r for the wheel radius that the text calls rho *)
+fixedModel = connectionModel["mobile robot, fixed orientation", {th, ps}, groupR[2], aFixed];
+
+(* Example 3: the two-wheeled robot as a connection: with phi1 = (psi1 + psi2)/2, phi2 = (psi1 - psi2)/2 *)
+twBodyCons = {xi1 - rho/2 (ps1d + ps2d), xi2, xi3 - rho/(2 w) (ps1d - ps2d)} /. {ps1d -> ph1d + ph2d, ps2d -> ph1d - ph2d};
+aTwo = localConnectionFromConstraints[twBodyCons, {ph1d, ph2d}, {xi1, xi2, xi3}]
+check["(22): A = {{-a, 0}, {0, 0}, {0, -b}} with a = rho, b = rho/w", aTwo == ({{-a, 0}, {0, 0}, {0, -b}} /. {a -> rho, b -> rho/w})]

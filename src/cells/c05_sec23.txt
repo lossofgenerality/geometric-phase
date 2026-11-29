@@ -1,0 +1,33 @@
+(* ===== §2.3  Principal bundles and connections: Example 1, Q = R^2 x SE(2) ===== *)
+(* coordinates q = (f1, f2, x, y, th); velocities (vf1, vf2, vx, vy, vth) *)
+qEx1 = {f1, f2, x, y, th};  vEx1 = {vf1, vf2, vx, vy, vth};
+
+(* the left action Phi_h(f, g) = (f, h g), in coordinates by (8) *)
+leftActionEx1[h_, {a1_, a2_, gx_, gy_, gt_}] := Join[{a1, a2}, compose2[h, {gx, gy, gt}]];
+
+(* (12): the infinitesimal generator; only the first order of exp(s xi) matters at s = 0 *)
+generatorEx1 = Simplify[D[leftActionEx1[s {u, v, om}, qEx1], s] /. s -> 0]
+(* 🗣 (16) prints the third entry as u - w x; the computation gives u - w y, which is also what the paper's own check of Gamma(xi_Q) uses *)
+
+(* the connection of Example 1 *)
+gammaEx1[{a1_, a2_, gx_, gy_, gt_}, {va1_, va2_, wx_, wy_, wt_}] :=
+  {wx - a Cos[gt] va1 + gy (wt - b va2), wy - a Sin[gt] va1 - gx (wt - b va2), wt - b va2};
+check["Definition 3 (1): Gamma(xi_Q) = xi", Simplify[gammaEx1[qEx1, generatorEx1] == {u, v, om}]]
+
+(* Definition 3 (2): Gamma(T Phi_h v) = Ad_h Gamma(v) *)
+pushForward[h_, q_, vq_] := D[leftActionEx1[h, q], {q}] . vq;
+check["Definition 3 (2): Gamma(T Phi_h v) = Ad_h Gamma(v)",
+  Simplify[gammaEx1[leftActionEx1[{hx, hy, ht}, qEx1], pushForward[{hx, hy, ht}, qEx1, vEx1]] ==
+    se2Ad[{hx, hy, ht}] . gammaEx1[qEx1, vEx1]]]
+
+(* (15) and (17): Gamma = Ad_g (xi + A(x).x'), with xi the body velocity (9) and A = {{-a,0},{0,0},{0,-b}} *)
+aEx1 = {{-a, 0}, {0, 0}, {0, -b}};
+bodyVel = {vx Cos[th] + vy Sin[th], -vx Sin[th] + vy Cos[th], vth};
+check["(17): Gamma = Ad_g (xi + A.x')", Simplify[gammaEx1[qEx1, vEx1] == se2Ad[{x, y, th}] . (bodyVel + aEx1 . {vf1, vf2})]]
+check["(17) with the body velocity printed there, (vx Sin th - vy Cos th) second",
+  Simplify[gammaEx1[qEx1, vEx1] == se2Ad[{x, y, th}] . ({vx Cos[th] + vy Sin[th], vx Sin[th] - vy Cos[th], vth} + aEx1 . {vf1, vf2})]]
+
+(* the horizontal lift of a base vector X: the group part moves with body velocity -A.X *)
+horizontalLiftEx1[{X1_, X2_}] := With[{xi = -aEx1 . {X1, X2}},
+   Join[{X1, X2}, {Cos[th] xi[[1]] - Sin[th] xi[[2]], Sin[th] xi[[1]] + Cos[th] xi[[2]], xi[[3]]}]];
+check["the horizontal lift is horizontal: Gamma(X^h) = 0", Simplify[gammaEx1[qEx1, horizontalLiftEx1[{X1, X2}]] == {0, 0, 0}]]

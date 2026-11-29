@@ -1,0 +1,124 @@
+(* ===== Library: Lie groups, connections and the geometric-phase engine ===== *)
+(* Conventions (checked numerically in Sections 2.2, 4.3 and Appendix A):
+   1. a twist is listed as (v, w): SE(3) -> {v1,v2,v3,w1,w2,w3}; SE(2) -> {vx,vy,w}; R^k -> {v1..vk};
+   2. the local connection form A is a (dim g) x (dim M) matrix; column i is A(d/dx_i);
+   3. a horizontal motion has body velocity xi = g^-1 g' = -A(x).x'   (eq. 29);
+   4. the curvature is DA(X,Y) = dA(X,Y) - [A(X),A(Y)], with [ , ] the matrix commutator (eq. 6, eq. 38);
+   5. for a small loop of signed area e^2 in the (x_i,x_j) plane, the geometric phase is exp(-e^2 DA_ij). *)
+
+hat3[{a_, b_, c_}] := {{0, -c, b}, {c, 0, -a}, {-b, a, 0}};
+vee3[m_] := {m[[3, 2]], m[[1, 3]], m[[2, 1]]};
+homogeneous[r_, p_] := Join[MapThread[Append, {r, p}], {Append[ConstantArray[0, Length[p]], 1]}];
+
+groupSE3 = <|"name" -> "SE(3)", "dim" -> 6, "abelian" -> False,
+   "hat" -> Function[x, Join[MapThread[Append, {hat3[x[[4 ;; 6]]], x[[1 ;; 3]]}], {{0, 0, 0, 0}}]],
+   "vee" -> Function[m, Join[m[[1 ;; 3, 4]], vee3[m[[1 ;; 3, 1 ;; 3]]]]]|>;
+groupSE2 = <|"name" -> "SE(2)", "dim" -> 3, "abelian" -> False,
+   "hat" -> Function[x, {{0, -x[[3]], x[[1]]}, {x[[3]], 0, x[[2]]}, {0, 0, 0}}],
+   "vee" -> Function[m, {m[[1, 3]], m[[2, 3]], m[[2, 1]]}],
+   "fromCoords" -> Function[c, {{Cos[c[[3]]], -Sin[c[[3]]], c[[1]]}, {Sin[c[[3]]], Cos[c[[3]]], c[[2]]}, {0, 0, 1}}],
+   "toCoords" -> Function[m, {m[[1, 3]], m[[2, 3]], ArcTan[m[[1, 1]], m[[2, 1]]]}]|>;
+groupR[k_Integer] := <|"name" -> "R^" <> ToString[k], "dim" -> k, "abelian" -> True,
+   "hat" -> Function[x, Join[MapThread[Append, {ConstantArray[0, {k, k}], x}], {ConstantArray[0, k + 1]}]],
+   "vee" -> Function[m, m[[1 ;; k, k + 1]]],
+   "fromCoords" -> Function[c, homogeneous[IdentityMatrix[k], c]],
+   "toCoords" -> Function[m, m[[1 ;; k, k + 1]]]|>;
+
+(* the Lie bracket of g, as the commutator of the matrices *)
+lieBracket[grp_, a_, b_] := grp["vee"][grp["hat"][a] . grp["hat"][b] - grp["hat"][b] . grp["hat"][a]];
+
+(* SO(3) and SE(3) in closed form (Rodrigues; Murray, Li and Sastry [20]) *)
+so3Exp[w_] := Module[{n = Sqrt[w . w]}, If[n == 0, IdentityMatrix[3],
+    IdentityMatrix[3] + Sin[n]/n hat3[w] + (1 - Cos[n])/n^2 hat3[w] . hat3[w]]];
+se3Exp[x_] := Module[{v = x[[1 ;; 3]], w = x[[4 ;; 6]], n, r},
+   n = Sqrt[w . w];
+   If[n == 0, homogeneous[IdentityMatrix[3], v],
+    r = so3Exp[w]; homogeneous[r, ((IdentityMatrix[3] - r) . Cross[w, v] + w (w . v))/n^2]]];
+se3Ad[g_] := With[{r = g[[1 ;; 3, 1 ;; 3]], p = g[[1 ;; 3, 4]]},
+   ArrayFlatten[{{r, hat3[p] . r}, {0, r}}]];
+se3Bracket[x1_, x2_] := Join[Cross[x1[[4 ;; 6]], x2[[1 ;; 3]]] - Cross[x2[[4 ;; 6]], x1[[1 ;; 3]]],
+   Cross[x1[[4 ;; 6]], x2[[4 ;; 6]]]];
+se2Ad[{x_, y_, t_}] := {{Cos[t], -Sin[t], y}, {Sin[t], Cos[t], -x}, {0, 0, 1}};
+
+(* a locomotion system: trivial bundle Q = M x G with local connection form A(x) *)
+connectionModel[name_, base_List, grp_, a_] := <|"name" -> name, "base" -> base, "group" -> grp, "A" -> a|>;
+aAt[model_, x_] := model["A"] /. Thread[model["base"] -> x];
+
+(* the local form from Pfaffian constraints: cons are expressions linear in the base
+   velocities xd and the body velocities xi, all equal to zero; returns A with xi = -A.xd *)
+localConnectionFromConstraints[cons_List, xd_List, xi_List] := Module[{sol},
+   sol = First[Solve[Thread[cons == 0], xi]];
+   Simplify[-D[xi /. sol, {xd}]]];
+
+(* loops in the base: a closed polygon, or a parametrised curve *)
+loopLegs[{"polygon", v_List}] := With[{w = Append[v, First[v]]},
+   Table[With[{p = w[[i]], q = w[[i + 1]]}, {Function[s, p + s (q - p)], {0, 1}}], {i, Length[v]}]];
+loopLegs[{"curve", f_, {t0_, t1_}}] := {{f, {t0, t1}}};
+
+(* reconstruction along one leg: g' = g.hat(-A(x).x') *)
+legSolution[model_, xf_, {t0_, t1_}, g0_] := Module[{grp = model["group"], g, t, xi},
+   xi = -aAt[model, xf[t]] . D[xf[t], t];
+   NDSolveValue[{g'[t] == g[t] . grp["hat"][xi], g[t0] == g0}, g, {t, t0, t1},
+    AccuracyGoal -> 11, PrecisionGoal -> 11, MaxSteps -> 10^6]];
+identityOf[model_] := IdentityMatrix[Length[model["group"]["hat"][ConstantArray[0, model["group"]["dim"]]]]];
+
+(* THE GEOMETRIC PHASE: the group element reached by the horizontal lift of a closed base curve *)
+geometricPhase[model_, loop_, g0_: Automatic] := Module[{g = If[g0 === Automatic, identityOf[model], g0]},
+   Do[g = legSolution[model, leg[[1]], leg[[2]], g][leg[[2, 2]]], {leg, loopLegs[loop]}];
+   Chop[g, 10^-9]];
+phaseCoords[model_, loop_] := With[{grp = model["group"]},
+   If[KeyExistsQ[grp, "toCoords"], grp["toCoords"][geometricPhase[model, loop]],
+    grp["vee"][MatrixLog[geometricPhase[model, loop]]]]];
+
+(* the lifted trajectory, as group coordinates against time *)
+liftedTrajectory[model_, f_, {t0_, t1_}, g0_: Automatic] := Module[
+   {sol = legSolution[model, f, {t0, t1}, If[g0 === Automatic, identityOf[model], g0]]},
+   Function[t, model["group"]["toCoords"][sol[t]]]];
+
+(* Abelian groups: the phase is an exact line integral, -Integral_C A  (eq. 30) *)
+abelianPhase[model_, {"polygon", v_List}] := Module[{w = Append[v, First[v]], s, integrand},
+   integrand[i_] := aAt[model, w[[i]] + s (w[[i + 1]] - w[[i]])] . (w[[i + 1]] - w[[i]]);
+   If[VectorQ[Flatten[v], NumericQ] && ! VectorQ[Flatten[v], ExactNumberQ],
+    -Sum[Map[NIntegrate[#, {s, 0, 1}] &, integrand[i]], {i, Length[v]}],    (* inexact vertices: numerical *)
+    Simplify[-Sum[Integrate[integrand[i], {s, 0, 1}], {i, Length[v]}]]]];  (* exact or symbolic vertices *)
+abelianPhase[model_, {"curve", f_, {t0_, t1_}}] := Module[{t},
+   -Map[NIntegrate[#, {t, t0, t1}] &, aAt[model, f[t]] . D[f[t], t]]];
+
+(* the curvature DA(d/dx_i, d/dx_j), an n x n array of Lie algebra vectors (eq. 38) *)
+curvatureForm[model_] := Module[{cols = Transpose[model["A"]], xs = model["base"], n},
+   n = Length[xs];
+   Table[Simplify[D[cols[[j]], xs[[i]]] - D[cols[[i]], xs[[j]]] -
+      lieBracket[model["group"], cols[[i]], cols[[j]]]], {i, n}, {j, n}]];
+
+(* the area rule (eq. 32), Abelian groups, a rectangle in the (x_i, x_j) plane traversed
+   counter-clockwise when x_i is drawn across and x_j upwards *)
+areaRulePhase[model_, {i_, j_}, {ai_, bi_}, {aj_, bj_}, fixed_List] := Module[{da = curvatureForm[model], xs = model["base"]},
+   Simplify[-Integrate[da[[i, j]] /. fixed, {xs[[i]], ai, bi}, {xs[[j]], aj, bj}]]];
+
+(* the subspaces h1, h2, h3, ... of Section 4.3 (eq. 41) *)
+hSpaces[model_, kmax_] := Module[{grp = model["group"], xs = model["base"], cols, da, h = <||>, n, nz},
+   cols = Transpose[model["A"]]; n = Length[xs]; da = curvatureForm[model];
+   nz = Function[l, DeleteDuplicates@DeleteCases[Simplify /@ l, v_ /; AllTrue[v, PossibleZeroQ]]];
+   h[1] = nz[cols];
+   h[2] = nz[Flatten[Table[da[[i, j]], {i, n}, {j, i + 1, n}], 1]];
+   Do[h[k] = nz[Join[
+       Flatten[Table[D[xi, xs[[i]]] - lieBracket[grp, cols[[i]], xi], {i, n}, {xi, h[k - 1]}], 1],
+       Flatten[Table[lieBracket[grp, eta, xi], {eta, Join @@ Table[h[j], {j, 2, k - 1}]}, {xi, h[k - 1]}], 1]]],
+    {k, 3, kmax}];
+   Table[h[k], {k, kmax}]];
+
+(* Proposition 5: weak and strong (local) controllability at a base point *)
+controllability[model_, kmax_, point_] := Module[{hs = hSpaces[model, kmax], at, rk, d = model["group"]["dim"]},
+   at = Function[l, N[l /. Thread[model["base"] -> point]]];
+   rk = Function[l, If[l === {}, 0, MatrixRank[at[l], Tolerance -> 10^-9]]];
+   <|"dim g" -> d,
+    "rank of h1+...+hk, k=1.." -> Table[rk[Join @@ hs[[1 ;; k]]], {k, kmax}],
+    "rank of h2+...+hk, k=2.." -> Table[rk[Join @@ hs[[2 ;; k]]], {k, 2, kmax}],
+    "locally weakly controllable" -> (rk[Join @@ hs] == d),
+    "locally strongly controllable" -> (rk[Join @@ Rest[hs]] == d)|>];
+
+(* vector fields on Q in coordinates, and their Lie bracket [V,W] = DW.V - DV.W *)
+vfBracket[v_, w_, vars_] := Simplify[D[w, {vars}] . v - D[v, {vars}] . w];
+
+(* a check that prints True or False, with its label *)
+check[label_String, test_] := Row[{Style[label, Bold], ":  ", TrueQ[test]}];

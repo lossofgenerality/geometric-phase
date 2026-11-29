@@ -1,0 +1,57 @@
+(* ===== §2.2  Rigid body motion: every formula checked against the matrix definitions ===== *)
+SeedRandom[1994];
+rv := RandomReal[{-1, 1}, 3];
+{pA, wA, pB, wB, vX, wX, vY, wY} = Table[rv, 8];
+gA = homogeneous[so3Exp[wA], pA];  gB = homogeneous[so3Exp[wB], pB];
+xiX = Join[vX, wX];  xiY = Join[vY, wY];
+hatSE3 = groupSE3["hat"];  veeSE3 = groupSE3["vee"];
+
+check["SE(3) composition: g1 o g2 = (p1 + R1 p2, R1 R2)",
+  Norm[gA . gB - homogeneous[so3Exp[wA] . so3Exp[wB], pA + so3Exp[wA] . pB]] < 10^-12]
+
+(* (4): the body velocity of g(t) = gA exp(t xi) is xi, with blocks R^T R' and R^T p' *)
+gCurve[t_] := gA . MatrixExp[t hatSE3[xiX]];
+gDot = (gCurve[0.3 + 10^-5] - gCurve[0.3 - 10^-5])/(2 10^-5);
+check["(4): g^-1 g' = hat(xi)", Norm[veeSE3[Inverse[gCurve[0.3]] . gDot] - xiX] < 10^-8]
+check["(4): the blocks are R^T R' and R^T p'",
+  Norm[Transpose[gCurve[0.3][[1 ;; 3, 1 ;; 3]]] . gDot[[1 ;; 3, 1 ;; 3]] - hat3[wX]] +
+    Norm[Transpose[gCurve[0.3][[1 ;; 3, 1 ;; 3]]] . gDot[[1 ;; 3, 4]] - vX] < 10^-8]
+
+(* (5): the adjoint, Ad_g xi = vee(g hat(xi) g^-1) *)
+check["(5): Ad_g = {{R, hat(p) R}, {0, R}}", Norm[se3Ad[gA] . xiX - veeSE3[gA . hatSE3[xiX] . Inverse[gA]]] < 10^-12]
+
+(* (6): the Lie bracket *)
+check["(6): [xi1, xi2] = (w1 x v2 - w2 x v1, w1 x w2) is the matrix commutator",
+  Norm[se3Bracket[xiX, xiY] - lieBracket[groupSE3, xiX, xiY]] < 10^-12]
+
+(* (11): Rodrigues' formula. As printed, the second term is divided by |w|; it must be |w|^2 *)
+rodriguesPrinted[w_] := With[{n = Norm[w]}, IdentityMatrix[3] + Sin[n]/n hat3[w] + (1 - Cos[n])/n hat3[w] . hat3[w]];
+check["(11) corrected (|w|^2) equals MatrixExp", Norm[so3Exp[2 wA] - MatrixExp[hat3[2 wA]]] < 10^-12]
+check["(11) as printed (|w|) equals MatrixExp when |w| /= 1", Norm[rodriguesPrinted[2 wA] - MatrixExp[hat3[2 wA]]] < 10^-12]
+
+(* the exponential on SE(3); as printed, both translation terms are divided by |w|, which is right only for |w| = 1 *)
+se3ExpPrinted[x_] := Module[{v = x[[1 ;; 3]], w = x[[4 ;; 6]], n, r},
+   n = Norm[w]; r = MatrixExp[hat3[w]];
+   homogeneous[r, (IdentityMatrix[3] - r) . Cross[w, v]/n + (w . v) w/n]];
+check["SE(3) exp, corrected (divide by |w|^2), equals MatrixExp", Norm[se3Exp[2 xiX] - MatrixExp[hatSE3[2 xiX]]] < 10^-12]
+check["SE(3) exp as printed equals MatrixExp when |w| /= 1", Norm[se3ExpPrinted[2 xiX] - MatrixExp[hatSE3[2 xiX]]] < 10^-12]
+check["... and it agrees when |w| = 1", With[{u = Join[vX, Normalize[wX]]}, Norm[se3ExpPrinted[u] - MatrixExp[hatSE3[u]]] < 10^-12]]
+
+(* SE(2): (7), (8), (9), (10) *)
+compose2[{x1_, y1_, t1_}, {x2_, y2_, t2_}] := {x1 + x2 Cos[t1] - y2 Sin[t1], y1 + x2 Sin[t1] + y2 Cos[t1], t1 + t2};
+check["(8): the composition in coordinates is the product of the homogeneous matrices",
+  Simplify[groupSE2["fromCoords"][compose2[{x1, y1, t1}, {x2, y2, t2}]] ==
+    groupSE2["fromCoords"][{x1, y1, t1}] . groupSE2["fromCoords"][{x2, y2, t2}]]]
+(* 🗣 (7) prints R with a 1 in its top right corner; the homogeneous matrix of (x, y, theta) is groupSE2["fromCoords"] *)
+gS = groupSE2["fromCoords"][{x[t], y[t], th[t]}];
+check["(9): the body velocity is (x' Cos th + y' Sin th, y' Cos th - x' Sin th, th')",
+  Simplify[groupSE2["vee"][Inverse[gS] . D[gS, t]] ==
+    {x'[t] Cos[th[t]] + y'[t] Sin[th[t]], y'[t] Cos[th[t]] - x'[t] Sin[th[t]], th'[t]}]]
+bracketPrinted10[{v1x_, v1y_, w1_}, {v2x_, v2y_, w2_}] := {w1 v2y - w2 v1y, w2 v1x - w1 v2x, 0};
+check["(10) as printed equals the commutator (6)",
+  Simplify[bracketPrinted10[{v1x, v1y, w1}, {v2x, v2y, w2}] == lieBracket[groupSE2, {v1x, v1y, w1}, {v2x, v2y, w2}]]]
+check["(10) as printed equals minus the commutator (6)",
+  Simplify[bracketPrinted10[{v1x, v1y, w1}, {v2x, v2y, w2}] == -lieBracket[groupSE2, {v1x, v1y, w1}, {v2x, v2y, w2}]]]
+check["Ad on SE(2), as used in (17), is vee(g hat(xi) g^-1)",
+  Simplify[se2Ad[{x, y, th}] . {u, v, om} ==
+    groupSE2["vee"][groupSE2["fromCoords"][{x, y, th}] . groupSE2["hat"][{u, v, om}] . Inverse[groupSE2["fromCoords"][{x, y, th}]]]]]

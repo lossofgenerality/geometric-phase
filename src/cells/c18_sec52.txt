@@ -1,0 +1,22 @@
+(* ===== §5.2  Unidirectional sidewinding: the Abelian reduction (42), (43) and the gait of Figure 13 ===== *)
+(* alpha = theta = 0: base (lr, lh, wh, sh), structure group (R^2, +) *)
+sideModel = connectionModel["sidewinder, alpha = theta = 0", {lr, lh, wh, sh}, groupR[2],
+   {{0, (1 - lr - sh)/(1 - sh), 0, -(1 - lr - sh)/(1 - sh)}, {0, 0, (1 - lr - sh)/(1 - sh), 0}}];
+dAside = curvatureForm[sideModel];
+check["(43), x row: 1/(1 - sh) (-dlr^dlh + dlr^dsh + lr/(1 - sh) dlh^dsh)",
+  Simplify[{dAside[[1, 2, 1]], dAside[[1, 4, 1]], dAside[[2, 4, 1]]} == {-1/(1 - sh), 1/(1 - sh), lr/(1 - sh)^2}]]
+check["(43), y row: 1/(1 - sh) (-dlr^dwh + lr/(1 - sh) dwh^dsh)",
+  Simplify[{dAside[[1, 3, 2]], dAside[[3, 4, 2]]} == {-1/(1 - sh), lr/(1 - sh)^2}]]
+check["DA(e_lh, e_lr) = (1/(1 - sh), 0) and DA(e_wh, e_lr) = (0, 1/(1 - sh)): locally strongly controllable for sh /= 1",
+  Simplify[{dAside[[2, 1]], dAside[[3, 1]]} == {{1/(1 - sh), 0}, {0, 1/(1 - sh)}}]]
+
+(* the gait of Figure 13, sh = 1/3: lift and shift the hump (lh 1/3 -> 0, wh 0 -> 1/6), pass it forward (lr 0 -> 2/3),
+   lay it down (lh 0 -> 1/3, wh 1/6 -> 0), re-extend (lr 2/3 -> 0) *)
+sidewind = {"polygon", {{0, 1/3, 0, 1/3}, {0, 0, 1/6, 1/3}, {2/3, 0, 1/6, 1/3}, {2/3, 1/3, 0, 1/3}}};
+sidePhase = abelianPhase[sideModel, sidewind]
+check["x(1) = 1/3, as printed", sidePhase[[1]] == 1/3]
+check["y(1) = 1/6, as printed", sidePhase[[2]] == 1/6]
+check["y(1) = -1/6 for the loop as drawn in Figure 13", sidePhase[[2]] == -1/6]
+(* 🗣 the area rule gives |y| = (3/2)(2/3)(1/6) = 1/6; the sign follows the orientation of the (lr, wh) loop,
+   which Figure 13 draws clockwise; the reconstruction below settles it *)
+phaseCoords[sideModel, sidewind]

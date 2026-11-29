@@ -1,0 +1,33 @@
+(* ===== §5.3  The tripod gait of a six-legged robot ===== *)
+(* the contact function (44), and beta(h1, h2) = alpha(h2, h1) *)
+contactAlpha[h1_, h2_, k_] := Piecewise[{{Abs[h1 - h2]^k, h1 > h2}}, 0];
+tripodModel[k_] := connectionModel["tripod gait", {f1, f2, h1, h2}, groupSE2,
+   {{-contactAlpha[h1, h2, k], -contactAlpha[h2, h1, k], 0, 0}, {0, 0, 0, 0}, {-l contactAlpha[h1, h2, k], l contactAlpha[h2, h1, k], 0, 0}}];
+check["the horizontal lift reproduces the kinematics: x' = Cos th (alpha u1 + beta u2), theta' = l alpha u1 - l beta u2",
+  Simplify[-aAt[tripodModel[2], {f1, f2, h1, h2}] . {u1, u2, v1, v2} ==
+    {contactAlpha[h1, h2, 2] u1 + contactAlpha[h2, h1, 2] u2, 0, l contactAlpha[h1, h2, 2] u1 - l contactAlpha[h2, h1, 2] u2}]]
+Plot3D[contactAlpha[a1, a2, 2], {a1, 0, 1}, {a2, 0, 1}, AxesLabel -> {"h1", "h2", "alpha"},
+ PlotLabel -> "Figure 15: the contact function, k = 2", ImageSize -> 360]
+
+(* the curvature with k = 1 on the two boundary regions of the shape space *)
+region1 = connectionModel["0 = h2 < h1", {f1, f2, h1, h2}, groupSE2, {{-(h1 - h2), 0, 0, 0}, {0, 0, 0, 0}, {-l (h1 - h2), 0, 0, 0}}];
+region2 = connectionModel["0 = h1 < h2", {f1, f2, h1, h2}, groupSE2, {{0, -(h2 - h1), 0, 0}, {0, 0, 0, 0}, {0, l (h2 - h1), 0, 0}}];
+dA1 = curvatureForm[region1];  dA2 = curvatureForm[region2];
+check["DA(q1) = ((dh2 - dh1)^dphi1, 0, l (dh2 - dh1)^dphi1)", dA1[[3, 1]] == {-1, 0, -l} && dA1[[4, 1]] == {1, 0, l}]
+check["DA(q2) = ((dh1 - dh2)^dphi2, 0, l (dh2 - dh1)^dphi2)", dA2[[3, 2]] == {1, 0, -l} && dA2[[4, 2]] == {-1, 0, l}]
+bracket12 = lieBracket[groupSE2, dA1[[4, 1]], dA2[[4, 2]]]
+check["the bracket of the two curvatures adds the lateral direction: rank 3, all of se(2)",
+  MatrixRank[{dA1[[4, 1]], dA2[[4, 2]], bracket12} /. l -> 1] == 3]
+
+(* Figure 16: alternate stance; each tripod sweeps its legs forward (phi increasing) while on the ground.
+   🗣 smooth signals stand in for the paper's trapezoids and triangles, whose corners have no derivative *)
+tripodPath = Function[t, {0.16 (1 - Cos[t]), 0.16 (1 + Cos[t]), (1 + Tanh[6 Sin[t]])/2, (1 - Tanh[6 Sin[t]])/2}];
+tripodUnit = tripodModel[1] /. l -> 0.2;            (* 🗣 illustrative half-width; the paper gives none *)
+(* start turned by half the rocking angle, so that the body rocks about the line of travel *)
+tripodLift = liftedTrajectory[tripodUnit, tripodPath, {0, 20 Pi}, groupSE2["fromCoords"][{0, 0, -0.2 0.32/2}]];
+Column[{
+  Plot[Evaluate[tripodPath[t][[3 ;; 4]]], {t, 0, 6 Pi}, PlotLegends -> {"h1", "h2"}, AxesLabel -> {"t", "height"}, ImageSize -> 520],
+  Plot[Evaluate[tripodPath[t][[1 ;; 2]]], {t, 0, 6 Pi}, PlotLegends -> {"phi1", "phi2"}, AxesLabel -> {"t", "leg angle"}, ImageSize -> 520],
+  ParametricPlot[tripodLift[t][[1 ;; 2]], {t, 0, 20 Pi}, AspectRatio -> 1/4, AxesLabel -> {"x", "y"},
+   PlotLabel -> "the lifted path (rocking about the line of travel)", ImageSize -> 520]}]
+{"net (x, y, theta) after ten strides" -> tripodLift[20 Pi]}

@@ -1,0 +1,34 @@
+(* ===== §3.2  Conservation laws as connections: Example 4, the planar space robot ===== *)
+(* the kinetic energy, built from the positions of the two arm masses *)
+unitVec[t_] := {Cos[t], Sin[t]};
+qSp = {q1, q2, th};  qdSp = {q1d, q2d, thd};
+rRight = rho unitVec[th] + l unitVec[th + q2];
+rLeft = -rho unitVec[th] - l unitVec[th + q1];
+velOf[r_] := D[r, {qSp}] . qdSp;
+kinSpace = 1/2 J thd^2 + 1/2 m (velOf[rRight] . velOf[rRight] + velOf[rLeft] . velOf[rLeft]);
+massSpace = Simplify@TrigReduce@D[kinSpace, {qdSp, 2}];
+MatrixForm[massSpace]
+(* 🗣 the printed matrix has m rho Cos[psi_i] off the diagonal; the computation gives m rho l Cos[psi_i] (equal when l = 1) *)
+check["(23): mu = dL/d theta' as printed (with m rho l)",
+  Simplify[D[kinSpace, thd] == (m l^2 + m rho l Cos[q1]) q1d + (m l^2 + m rho l Cos[q2]) q2d +
+      (J + 2 m l^2 + 2 m rho^2 + 2 m rho l (Cos[q1] + Cos[q2])) thd]]
+
+(* the mechanical connection by Noether's theorem: xi_Q = (0, 0, 1), J(q, q') = <dL/dq', xi_Q>, I = xi_Q^T M xi_Q *)
+xiQ = {0, 0, 1};
+momentumMap = D[kinSpace, {qdSp}] . xiQ;
+lockedInertia = xiQ . massSpace . xiQ;
+gammaSpace = Simplify[momentumMap/lockedInertia];
+aSpace = Simplify[D[gammaSpace, {{q1d, q2d}}]];
+check["(24): Gamma = I^-1 J = v_theta + A.(v_psi1, v_psi2)", Simplify[gammaSpace == thd + aSpace . {q1d, q2d}]]
+spaceModel = connectionModel["planar space robot", {q1, q2}, groupR[1], {aSpace}];
+curvatureForm[spaceModel][[1, 2]] // Simplify   (* dA(d/dpsi1, d/dpsi2) *)
+
+(* the geometric phase: with zero angular momentum, a loop of the arms turns the body *)
+spaceNum = spaceModel /. {m -> 1, l -> 1, rho -> 1/2, J -> 1};   (* 🗣 illustrative values; the paper gives none *)
+(* 🗣 dA is odd under psi1 <-> psi2, so a loop symmetric about the diagonal psi1 = psi2 gives no phase;
+   the arms therefore trace the square [0, c] x [-c, 0] *)
+armSquare[c_] := {"polygon", {{0, -c}, {c, -c}, {c, 0}, {0, 0}}};
+Grid[Prepend[Table[{c, abelianPhase[spaceNum, armSquare[c]] // N, phaseCoords[spaceNum, armSquare[c]],
+     -NIntegrate[First[curvatureForm[spaceNum][[1, 2]]], {q1, 0, c}, {q2, -c, 0}]}, {c, {0.25, 0.5, 1., N[Pi/2]}}],
+   {"arm square side", "-Integral A", "reconstruction", "-Integral dA (area rule)"}],
+  Frame -> All, Background -> {None, {LightBlue, None}}]

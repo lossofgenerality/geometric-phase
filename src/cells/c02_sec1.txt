@@ -1,0 +1,21 @@
+(* ===== §1  Introduction: parallel parking as a geometric phase ===== *)
+(* The kinematic car of §5.1: shape (phi steering angle, psi rear-wheel angle), group SE(2).
+   The connection is derived from the rolling constraints in §5.1; here it is used at once. *)
+carModel = connectionModel["kinematic car", {phi, psi}, groupSE2,
+   {{0, -rho}, {0, 0}, {0, -(rho/l) Tan[phi]}}];
+carUnit = carModel /. {rho -> 1, l -> 1};
+
+(* drive forward and back once (psi = a(1 - Cos t)) while steering back and forth twice
+   (phi = b Sin 2t): a figure eight in the shape space *)
+parkLoop[a_, b_] := {"curve", Function[t, {b Sin[2 t], a (1 - Cos[t])}], {0, 2 Pi}};
+parkPhase = phaseCoords[carUnit, parkLoop[1, 0.4]];
+Grid[{{"net displacement x", "net displacement y", "net rotation theta"}, parkPhase},
+  Frame -> All, Background -> {None, {LightBlue, None}}]
+
+(* the loop in the shape space, and the car's path in the plane *)
+parkPath = liftedTrajectory[carUnit, parkLoop[1, 0.4][[2]], {0, 2 Pi}];
+GraphicsRow[{
+  ParametricPlot[parkLoop[1, 0.4][[2]][t], {t, 0, 2 Pi}, AxesLabel -> {"phi", "psi"},
+   PlotLabel -> "the gait: a loop in shape space", AspectRatio -> 1],
+  ParametricPlot[Most[parkPath[t]], {t, 0, 2 Pi}, AxesLabel -> {"x", "y"},
+   PlotLabel -> "the lifted path: a sideways step", AspectRatio -> Automatic]}, ImageSize -> 640]

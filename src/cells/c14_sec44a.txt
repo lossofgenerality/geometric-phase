@@ -1,0 +1,22 @@
+(* ===== §4.4  Gaits: Example 9, the inchworm, and Figure 9 ===== *)
+(* a circle of radius 1/8 about (lr, lh, sh) = (3/16, *, 1/2), in the plane normal to n;
+   the lh entry of the centre is immaterial, since A does not depend on lh *)
+centre9 = {3/16, 1/3, 1/2};
+gaitPhase9[n_?(VectorQ[#, NumericQ] &)] := Module[{rot = RotationMatrix[{{0, 0, 1}, Normalize[n]}], f},
+   f = Function[t, centre9 + rot . ({Cos[t], Sin[t], 0}/8)];
+   First[abelianPhase[inchModel, {"curve", f, {0, 2 Pi}}]]];
+
+(* the curl of A at the centre predicts the best orientation: phase ~ -Pi r^2 n . curl A *)
+curlA = Module[{a = First[inchModel["A"]], v = inchModel["base"]},
+   {D[a[[3]], v[[2]]] - D[a[[2]], v[[3]]], D[a[[1]], v[[3]]] - D[a[[3]], v[[1]]], D[a[[2]], v[[1]]] - D[a[[1]], v[[2]]]}] /.
+   Thread[inchModel["base"] -> centre9]
+bestNormal = -Normalize[curlA];
+{"best gait normal" -> N[bestNormal], "its phase" -> gaitPhase9[bestNormal], "prediction" -> N[Pi/64 Norm[curlA]],
+ "the antipodal gait" -> gaitPhase9[-bestNormal]}
+
+(* Figure 9: every orientation of the loop, coloured by the displacement it produces (lighter is larger) *)
+pMax = gaitPhase9[bestNormal];
+SphericalPlot3D[1, {u, 0, Pi}, {v, 0, 2 Pi}, PlotPoints -> 24, Mesh -> 12, Axes -> True, Boxed -> True,
+ ColorFunction -> Function[{x, y, z}, GrayLevel[0.15 + 0.85 Abs[gaitPhase9[{x, y, z}]]/pMax]],
+ ColorFunctionScaling -> False, AxesLabel -> {"lr", "lh", "sh"},
+ PlotLabel -> "Figure 9: geometric phase of the inchworm's circular gaits", ImageSize -> 420]

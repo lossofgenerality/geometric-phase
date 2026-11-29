@@ -1,0 +1,13 @@
+(* ===== §4.3  Controllability and curvature: Proposition 5, Example 8, Corollary 6 ===== *)
+hTwoWheel = hSpaces[twoWheel, 4];
+Grid[Transpose[{{"h1", "h2", "h3", "h4"}, hTwoWheel}], Frame -> All, Alignment -> Left]
+controllability[twoWheel /. {a -> 1, b -> 1}, 4, {0.3, 0.2}]
+check["Example 8 as printed: DA = (0, -a b, 0)", curvatureForm[twoWheel][[1, 2]] == {0, -a b, 0}]
+check["computed: DA = (0, a b, 0); the small loops of the geometric-phase cell confirm the sign", curvatureForm[twoWheel][[1, 2]] == {0, a b, 0}]
+(* 🗣 the sign difference comes from the printed bracket (10), which is minus the commutator; spans are unchanged *)
+(* Ambrose-Singer: the holonomy algebra h2 + h3 + ... is spanned by the two translations; loops never turn this robot *)
+check["the holonomy algebra of Example 8 is the translations", MatrixRank[Join @@ Rest[hTwoWheel] /. {a -> 1, b -> 1}] == 2 &&
+   AllTrue[Join @@ Rest[hTwoWheel], PossibleZeroQ[#[[3]]] &]]
+
+(* Corollary 6 for the inchworm (Abelian): h2 alone already spans g = R *)
+controllability[inchModel, 3, {0.2, 0.2, 0.3}]

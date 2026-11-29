@@ -1,0 +1,47 @@
+(* ===== Definition 4 in practice: what a geometric phase is ===== *)
+
+(* 1. The classical example: parallel transport on the unit sphere.
+   The frame bundle of S^2 has structure group SO(2) = R mod 2 Pi; in the frame (e_theta, e_phi/Sin theta)
+   the Levi-Civita connection has local form A = -Cos[theta] d phi. *)
+sphereFrame = connectionModel["orthonormal frames of the unit sphere", {thS, phS}, groupR[1], {{0, -Cos[thS]}}];
+(* the phase of the circle of colatitude t0, phi from 0 to 2 Pi *)
+latitudePhase[t0_] := -Integrate[aAt[sphereFrame, {t0, s}] . {0, 1}, {s, 0, 2 Pi}];
+solidAngle[t0_] := 2 Pi (1 - Cos[t0]);
+
+(* an independent check in R^3: transport a tangent vector along the circle, v' = -(v . c') c *)
+transportAngle[t0_?NumericQ] := Module[{c, v, s, sol, v0, v1},
+   c[s_] := {Sin[t0] Cos[s], Sin[t0] Sin[s], Cos[t0]};
+   v0 = {Cos[t0], 0, -Sin[t0]};                        (* e_theta at phi = 0 *)
+   sol = NDSolveValue[{v'[s] == -(v[s] . c'[s]) c[s], v[0] == v0}, v, {s, 0, 2 Pi},
+     AccuracyGoal -> 12, PrecisionGoal -> 12];
+   v1 = sol[2 Pi];
+   Mod[ArcTan[v1 . v0, v1 . Cross[c[0], v0]], 2 Pi]];
+
+Grid[Prepend[Table[{t0, latitudePhase[t0], Mod[-latitudePhase[t0], 2 Pi], Mod[solidAngle[t0], 2 Pi], N[transportAngle[t0]]},
+    {t0, {Pi/6, Pi/4, Pi/3, Pi/2, 2 Pi/3}}],
+   {"colatitude", "phase -Integral A", "rotation, mod 2 Pi", "solid angle, mod 2 Pi", "transport in R^3"}],
+  Frame -> All, Background -> {None, {LightBlue, None}}]
+(* the area rule: dA = Sin[theta] d theta ^ d phi is the area element, so the phase is the enclosed area (Gauss-Bonnet, K = 1) *)
+check["dA = Sin[theta] d theta ^ d phi", curvatureForm[sphereFrame][[1, 2]] == {Sin[thS]}]
+check["the area of the cap is the solid angle", Integrate[Sin[t], {t, 0, t0}, {p, 0, 2 Pi}] == solidAngle[t0] // Simplify]
+
+(* 2. The same idea in locomotion: the two-wheeled robot of Example 3, a = b = 1 *)
+twoWheel = connectionModel["two-wheeled robot", {p1, p2}, groupSE2, {{-a, 0}, {0, 0}, {0, -b}}];
+twoWheelUnit = twoWheel /. {a -> 1, b -> 1};
+circleLoop[r_, speed_] := {"curve", Function[s, r {Cos[2 Pi speed[s]] - 1, Sin[2 Pi speed[s]]}], {0, 1}};
+hol = geometricPhase[twoWheelUnit, circleLoop[0.5, Identity]];
+
+(* 2a. it is geometric: the same loop traversed at a different pace gives the same phase *)
+check["independent of the parametrisation (pace s -> s^2)",
+  Norm[geometricPhase[twoWheelUnit, circleLoop[0.5, #^2 &]] - hol] < 10^-7]
+(* 2b. reversing the loop inverts the phase *)
+check["the reversed loop gives the inverse",
+  Norm[geometricPhase[twoWheelUnit, circleLoop[0.5, -# &]] . hol - IdentityMatrix[3]] < 10^-7]
+(* 2c. the phase does not depend on where in the fibre one starts: the lift from g0 ends at g0 . hol *)
+g0 = groupSE2["fromCoords"][{1.2, -0.7, 0.9}];
+check["independent of the starting point in the fibre", Norm[geometricPhase[twoWheelUnit, circleLoop[0.5, Identity], g0] - g0 . hol] < 10^-7]
+(* 2d. for small loops, phase = exp(-area x curvature): the curvature is the phase per unit area *)
+square[e_] := {"polygon", {{0, 0}, {e, 0}, {e, e}, {0, e}}};
+Grid[Prepend[Table[{e, phaseCoords[twoWheelUnit, square[e]], phaseCoords[twoWheelUnit, square[e]]/e^2}, {e, {0.2, 0.1, 0.05, 0.02}}],
+   {"side e", "phase (x, y, theta)", "phase / e^2"}], Frame -> All, Background -> {None, {LightBlue, None}}]
+curvatureForm[twoWheel][[1, 2]]   (* DA(d/dp1, d/dp2): the limit of phase/e^2 is -DA *)

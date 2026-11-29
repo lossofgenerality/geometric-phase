@@ -1,0 +1,21 @@
+(* ===== §4.2  Example 7: the mobile robot with fixed orientation ===== *)
+check["dA = (rho Sin th d th^d psi, -rho Cos th d th^d psi)",
+  Simplify[curvatureForm[fixedModel][[1, 2]] == {rho Sin[th], -rho Cos[th]}]]
+
+(* (36): the rectangle of side a in theta and b in psi, from the origin, counter-clockwise as drawn in Figure 7(a) *)
+rectCCW = {"polygon", {{0, 0}, {a, 0}, {a, b}, {0, b}}};
+rectCW = {"polygon", {{0, 0}, {0, b}, {a, b}, {a, 0}}};
+phase36 = abelianPhase[fixedModel, rectCCW]
+printed36 = {b rho (1 - Cos[a]), -b rho Sin[a]};
+check["(36) as printed, for the counter-clockwise rectangle", Simplify[phase36 == printed36]]
+check["(36) as printed is the clockwise rectangle", Simplify[abelianPhase[fixedModel, rectCW] == printed36]]
+(* 🗣 with the reconstruction x' = rho Cos[theta] psi' fixed by the constraints, the loop drawn in Figure 7(a)
+   moves the robot by -(b rho (1 - Cos a), -b rho Sin a); the signs printed belong to the opposite orientation *)
+check["y returns only if b = 0 or a = 2 Pi k, and then x returns too", Simplify[(phase36 /. a -> 2 Pi k) == {0, 0}, k \[Element] Integers]]
+
+(* strong controllability needs dA at all base points: theta = 0 and theta = Pi/2 together span R^2 *)
+check["span{dA(0), dA(Pi/2)} = R^2", MatrixRank[{curvatureForm[fixedModel][[1, 2]] /. th -> 0, curvatureForm[fixedModel][[1, 2]] /. th -> Pi/2}] == 2]
+(* the sideways wiggle at theta = Pi/2, and a loop that bounds nothing: psi from 0 to 2 Pi at theta = 0 *)
+wiggle = phaseCoords[fixedModel /. rho -> 1, {"polygon", {{Pi/2, 0}, {Pi/2 + 0.05, 0}, {Pi/2 + 0.05, 0.05}, {Pi/2, 0.05}}}]
+check["a full turn of the wheels at theta = 0 rolls the robot 2 Pi rho: the line integral, not the area rule",
+  Simplify[-Integrate[aAt[fixedModel, {0, s}] . {0, 1}, {s, 0, 2 Pi}] == {2 Pi rho, 0}]]

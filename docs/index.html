@@ -233,7 +233,14 @@ const BUILD = {
   return x => ws.forEach(({ piv, w }) => { piv.rotation.y = x[0]; w.rotation.z = -x[1] / 0.15; });
  },
  space(root) {
-  ground.visible = grid.visible = false; scene.background = new THREE.Color(0x14120f);
+  ground.visible = grid.visible = false; scene.background = new THREE.Color(0x0d1626);
+  /* space: a field of stars and a faint ring at the body's height, so the turn can be seen against something fixed */
+  const starPos = []; for (let k = 0; k < 900; k++) { const u = Math.random() * 2 - 1, a = Math.random() * TAU, r = 25 + Math.random() * 15, q = Math.sqrt(1 - u * u); starPos.push(r * q * Math.cos(a), r * u, r * q * Math.sin(a)); }
+  const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+  root.parent.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xdfe6f2, size: 0.12, sizeAttenuation: true })));
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.86, 1.9, 128), new THREE.MeshBasicMaterial({ color: 0x5f7896, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = 1.2; root.parent.add(ring);
+  for (let k = 0; k < 12; k++) { const tick = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.01, k % 3 ? 0.15 : 0.3), new THREE.MeshBasicMaterial({ color: 0x8aa3c2 })); const a = TAU * k / 12; tick.position.set(1.88 * Math.cos(a), 1.2, -1.88 * Math.sin(a)); tick.rotation.y = a; root.parent.add(tick); }
+  const glow = new THREE.PointLight(0xffffff, 0.6, 20); glow.position.set(0, 4, 2); root.parent.add(glow);
   const body = box(1.3, 0.25, 0.7, 0xe7e4df); body.position.y = 1.2; root.add(body);
   const stripe = box(0.5, 0.27, 0.12, BRICK); stripe.position.set(0.2, 1.2, 0); root.add(stripe);
   const armL = rod(STEEL, 0.04), armR = rod(STEEL, 0.04), mL = sphere(0.14, BRICK), mR = sphere(0.14, BRICK);
@@ -311,7 +318,7 @@ function rebuild() {
   s = 0; cycles = 0; last = null; g = (ex.start || [0, 0, 0]).slice(); gStart = g.slice();
   trailPts = []; trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: BRICK })); holder.add(trail);
   const cam = { sphere: [3.2, 3.6, 4.2, 0, 1.8], twowheel: [4, 4.5, 6, 0, 0.3], car: [3.5, 3.5, 5, 0.5, 0.3], fixed: [4, 5, 6.5, 0, 0.3],
-    space: [0.5, 5.5, 4.5, 0, 1.2], inchworm: [3.5, 2.6, 3.5, 1.5, 0.2], sidewinder: [3, 3.6, 4, 1.5, 0.2], tripod: [2.6, 2.4, 3.4, 0, 0.3] }[ex.id];
+    space: [0.6, 5.4, 4.8, 0, 1.2], inchworm: [3.5, 2.6, 3.5, 1.5, 0.2], sidewinder: [3, 3.6, 4, 1.5, 0.2], tripod: [2.6, 2.4, 3.4, 0, 0.3] }[ex.id];
   camera.position.set(cam[0], cam[1], cam[2]); controls.target.set(cam[3], cam[4], 0); followPrev = null;
   drawLoop(); renderTable(); place();
 }
@@ -381,6 +388,7 @@ function frame(now) {
       const toEnd = Math.floor(s) + 1 - s, step = Math.min(remaining, toEnd);
       if (ex.special) ex.state.step(s, s + step);
       else { const n = Math.max(4, Math.ceil(step * 2400)), h = step / n; for (let k = 0; k < n; k++) g = rk4(ex, s + k * h, g, h); }
+      if (!g.every(Number.isFinite)) { rebuild(); return requestAnimationFrame(frame); }   /* never draw a lost state */
       s += step; remaining -= step;
       if (step === toEnd) { s = Math.round(s); cycleDone(); }
     }

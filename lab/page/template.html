@@ -8,7 +8,7 @@
    SETTINGS FOR THE STANDALONE FILE: fill these in with a text editor.
 
    WOLFRAM_URL   URL of the kernel's Wolfram Cloud API. The Lab's own kernel
-                 is GeometricPhaseLabKernel (GeometricPhaseLabKernel.nb in the
+                 is GeometricPhaseLabKernel (kernel/ff_gplabkernel.nb in the
                  repository deploys it): it holds the paper's language, so a
                  cell travels alone. Any kernel built like LaplacianLabKernel
                  also works: the Lab then sends the language with each cell.
@@ -205,7 +205,7 @@ async function runWolfram(code, signal) {
   return { content };
 }
 async function detectKernel(signal) {
-  try { const j = await kernelPost({ mode: "info" }, signal); KIND = j && j.kernel === "GeometricPhaseLabKernel" ? "gp" : "plain"; return j; }
+  try { const j = await kernelPost({ mode: "ping" }, signal); KIND = j && typeof j.kernel === "string" && j.kernel.startsWith("GeometricPhaseLabKernel") ? "gp" : "plain"; return j; }
   catch (e) { if (e && e.code === "http_forbidden") throw e; KIND = "plain"; return null; }
 }
 function partsOf(result) {
@@ -533,7 +533,7 @@ function wireConnect() {
     try { if (rem.checked) localStorage.setItem("gp-ccn-key", WL_KEY); else localStorage.removeItem("gp-ccn-key"); } catch (e) {}
     st.className = "wl-status"; st.textContent = "Connecting…";
     try { KIND = null; const info = await detectKernel();
-      if (KIND === "gp") { st.textContent = "Connected to GeometricPhaseLabKernel: the language is on the server" + (info.chat_ready ? "; the TA's chat is ready." : "."); return; }
+      if (KIND === "gp") { st.textContent = "Connected to GeometricPhaseLabKernel: the language is on the server" + (info.apikey_found ? "; the TA's chat key is stored." : "."); return; }
       const j = await kernelPost({ code: "1+1", code_b64: b64e("1+1") }); const t = j.text_b64 ? b64d(j.text_b64) : String(j.text ?? j.raw ?? ""); st.textContent = /2/.test(t) ? "Connected: the kernel answered. The language is sent with each cell." : "The kernel answered, but not as expected: " + t.slice(0, 120); }
     catch (e) { st.className = "wl-status err"; st.textContent = WL_ERR[e && e.code] || "Couldn’t connect."; } });
 }

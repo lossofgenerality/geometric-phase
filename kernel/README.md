@@ -1,0 +1,35 @@
+# GeometricPhaseLabKernel
+
+*Updated 30 November 2026*
+
+`ff_gplabkernel.nb`: the kernel of the Geometric Phase Lab, one cell, made like `ff_hoshinokernel.nb` (ccn-hoshino-and-colleagues, `common/cloud-keys.md` and `common/wolfram-cloud-build-process.md`).
+
+## Deploying (the owner)
+
+1. Once, in a new notebook closed without saving:
+   ```
+   CloudPut["<your own pass key, at least 20 characters>", "GeometricPhaseLab/passkey", Permissions -> "Private"]
+   CloudPut["<the chat key from Anthropic>", "GeometricPhaseLab/apikey", Permissions -> "Private"]
+   ```
+   The chat key is needed only for Ask the TA; the Lab's cells run without it. Or point `passKeyObject` and `chatKeyObject` at the top of the cell to objects you already have.
+2. Open `ff_gplabkernel.nb` fresh, evaluate it, quit. The URL is `https://www.wolframcloud.com/obj/ccn2/GeometricPhaseLabKernel`.
+3. Check: `curl -s -X POST https://www.wolframcloud.com/obj/ccn2/GeometricPhaseLabKernel -d mode=ping` answers which deployment is live, whether the language loaded, and whether both key objects were found (true or false only).
+4. In the Lab, under Connect, type the pass key.
+
+## Modes
+
+| Mode | Key | Does |
+|---|---|---|
+| `ping` | none | the deployment, the language commit, `language_loaded`, `apikey_found`, `passkey_found` |
+| `gp` (default) | pass key | one Lab cell with the paper's language loaded: its ✓/✗ lines, messages and result as `text_b64`, graphics as a PNG |
+| `wolfram` | pass key | the same without the language |
+| `chat` | pass key | for Ask the TA: a conversation passed to the chat service with the stored key, never returned |
+
+A refused key gets the stored and sent lengths and an 8-character fingerprint of the key sent, never the stored key. Spaces and surrounding quotes in a key are dropped.
+
+The language is read from GitHub geometric-phase at the commit named in the cell (`languageCommit`) when the cell is evaluated; after the language changes, that commit is updated here and the cell evaluated again.
+
+## Tested (30 November 2026), with every cloud function blocked
+`ping`; a Lab cell with its check (✓, and the curvature (0, 1, 0) in 𝔰𝔢(2) on ⅆp1∧ⅆp2); a wrong key (lengths and fingerprint); a key with spaces; `chat` without a chat key (503); graphics as PNG. The notebook was saved by the front end and read back: one Input cell, `SyntaxQ` true, 11 `(*` and 11 `*)`.
+
+© Computational Classnotes · CC BY-NC-SA 4.0

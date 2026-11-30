@@ -12,6 +12,10 @@
 | `notebook_ccn2.nb` | the examination runner, for the owner: puts every question to the TA through the kernel and sets Noor's answer beside the TA's |
 | `runner_cells.json` | the runner's cells, from which `notebook_ccn2.nb` is built |
 
+## On the Lab's page
+
+**Ask the TA**, the orange button on every section, opens the panel: it knows the section being read and offers a starter question for it; it shows the code the TA ran and its result under each answer. On GitHub Pages it goes through GeometricPhaseLabKernel (`chat`, and `gp` for each `run_wolfram`), with the CCN Key typed under Connect; inside claude.ai it asks Claude through the page's own capability, with the pack embedded, and runs code through the reader's connector. The TA's text is shown as text, never as markup.
+
 ## Running the examination (the owner)
 
 `mode = ccn2`, the usual state. The notebook only reads; it writes nothing to the CCN Cloud, and one file of results beside itself on the drive.

@@ -53,6 +53,30 @@ __CSS__
 .wl-status.err { color: var(--bad); }
 .gloss td { white-space: normal !important; text-align: left !important; }
 .copyline { font-size: .8rem; color: var(--muted); }
+/* ---- Ask the TA ---- */
+.ta-fab { position: fixed; z-index: 30; right: 18px; bottom: 18px; background: var(--accent); color: #1a0e02; border: 0; border-radius: 999px; padding: 12px 18px; font: 600 .95rem var(--f-body); box-shadow: 0 6px 22px rgba(0,0,0,.2); cursor: pointer; }
+.ta-fab:hover { filter: brightness(1.08); }
+.ta { position: fixed; z-index: 31; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--surface); border-left: 1px solid var(--rule); box-shadow: -10px 0 34px rgba(0,0,0,.18); display: flex; flex-direction: column; }
+.ta[hidden] { display: none; }
+.ta-head { display: flex; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.ta-head h3 { margin: 0; flex: 1; font: 700 1.1rem var(--f-display, var(--f-body)); }
+.ta-ctx { padding: 6px 14px; font-size: .8rem; color: var(--muted); border-bottom: 1px solid var(--rule); }
+.ta-log { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
+.ta-msg { border-radius: 8px; padding: 10px 12px; line-height: 1.5; font-size: .93rem; overflow-wrap: anywhere; }
+.ta-msg.you { background: var(--accent-soft, #fbe6cf); align-self: flex-end; max-width: 88%; }
+.ta-msg.ta-a { background: var(--sunk); }
+.ta-msg p { margin: 0 0 .6em; } .ta-msg p:last-child { margin-bottom: 0; }
+.ta-msg pre { white-space: pre-wrap; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 8px; font: .82rem/1.4 var(--f-mono); margin: .4em 0; }
+.ta-msg code { font: .85em var(--f-mono); }
+.ta-msg details { margin-top: 8px; font-size: .82rem; } .ta-msg summary { cursor: pointer; color: var(--accent-ink); }
+.ta-starters { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 8px; }
+.ta-starters button { font: .82rem var(--f-body); border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 10px; cursor: pointer; text-align: left; }
+.ta-starters button:hover { border-color: var(--accent); }
+.ta-form { display: flex; gap: 8px; padding: 10px 14px 14px; border-top: 1px solid var(--rule); }
+.ta-form textarea { flex: 1; resize: none; min-height: 52px; font: .93rem var(--f-body); }
+.ta-status { padding: 0 14px 8px; font-size: .82rem; color: var(--muted); min-height: 1.2em; }
+.ta-status.err { color: var(--bad); }
+@media (max-width: 600px) { .ta { width: 100vw; } .ta-fab { right: 12px; bottom: 12px; } }
 .appbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .appbar .build { font: 400 .74rem var(--f-mono); }
 .appbar .say { font-size: .82rem; color: var(--accent-ink); max-width: 34ch; }
@@ -90,6 +114,7 @@ __CCNAPP__
 const PRELUDE = String.raw`__PRELUDE__`;
 const SNIPS = __SNIPS__;
 const UPDATED = "__UPDATED__", BUILD = "__BUILD__", PWA = __PWA__;
+const TA_PACK_EMBEDDED = __TAPACK__;
 const MOTION = /github\.io$/.test(location.hostname) ? "../docs/" : "https://claude.ai/artifact/E4YUWZUrHNmAEMjcizpXbz";
 const PARTS = [
  ["Start", [["start", "0", "Start here: the language"]]],
@@ -543,9 +568,112 @@ function wireConnect() {
 const GLOSSARY = __GLOSSARY__;
 try { const k = cleanKey(localStorage.getItem("gp-ccn-key")); if (k) WL_KEY = k; } catch (e) {}
 if (window.claude && claude.use) claude.use("mcp").then(m => { mcp = m; if (built.connect) wireConnect(); }).catch(() => {});
+/* ======================= Ask the TA ======================= */
+/* The TA answers from the Lab's knowledge pack (ta/knowledge.json: the sections, the language, the paper, the results,
+   with the house rules and the one tool, run_wolfram) and computes in the Lab's kernel. Inside claude.ai it asks Claude
+   through the page's own capability and runs code through your connector; as a standalone page it goes through the Lab's
+   kernel in the CCN Cloud, with the CCN Key, exactly as the TA examination (ta/notebook_ccn2.nb) does. */
+let taBusy = false, taPack = TA_PACK_EMBEDDED, taSample = null, taHistory = [], taCtl = null, taCurrent = "start";
+const TA_MODEL = "claude-opus-5-5", TA_ROUNDS = 5;
+const TA_STARTERS = {
+  start: ["What is the geometric phase, in one paragraph?", "How do I read the Lab's language?"],
+  s01: ["Why is the Lie bracket on so(3) the cross product?"], s02: ["How is Green's theorem a case of Stokes' theorem?"],
+  s03: ["Why is the torus's total curvature zero?"], s04: ["Why does the north stereographic chart reverse orientation?"],
+  s05: ["Why does the flow square miss by ε²[X, Y]?"], s06: ["Why does ⅆⅆ = 0?"], s07: ["What does the BCH formula say, and why ε²/2?"],
+  s08: ["Explain Figure 2 of the paper for the two-wheeled robot."], s09: ["Compute the curvature of the two-wheeled robot and compare it with Example 8."],
+  s10: ["Why can a car be parallel parked?"], s11: ["How fast does a Foucault pendulum turn in Dublin?"], s12: ["What is the Berry phase for a cone of half-angle 60°?"],
+  s13: ["How far does the inchworm move per caterpillar cycle, and why?"], s14: ["How does a falling cat turn with zero angular momentum?"],
+  s15: ["What is the slow swimmer?"], s16: ["Where should a gait sit on the curvature map to turn the most?"]
+};
+const taEl = document.createElement("aside"); taEl.className = "ta"; taEl.hidden = true; taEl.setAttribute("aria-label", "Ask the TA");
+taEl.innerHTML = `<div class="ta-head"><h3>Ask the TA</h3><button class="btn" type="button" id="ta-new">New</button><button class="btn" type="button" id="ta-close" aria-label="Close">✕</button></div>
+  <div class="ta-ctx" id="ta-ctx"></div><div class="ta-log" id="ta-log" aria-live="polite"></div><div class="ta-starters" id="ta-starters"></div>
+  <div class="ta-status" id="ta-status"></div>
+  <form class="ta-form" id="ta-form"><textarea id="ta-q" rows="2" placeholder="Ask about this section, the paper or the language…" aria-label="Your question"></textarea><button class="btn primary" type="submit" id="ta-send">Ask</button></form>`;
+document.body.appendChild(taEl);
+const taFab = document.createElement("button"); taFab.className = "ta-fab"; taFab.type = "button"; taFab.textContent = "Ask the TA"; document.body.appendChild(taFab);
+const taSay = (m, err) => { const s = $("#ta-status"); s.textContent = m || ""; s.className = "ta-status" + (err ? " err" : ""); };
+function taTitle(id) { const it = PARTS.flatMap(p => p[1]).find(x => x[0] === id); return it ? (/^s/.test(id) ? "Lab §" + it[1] + " " : "") + it[2] : "the Lab"; }
+function taContext(id) { taCurrent = id; $("#ta-ctx").textContent = "Reading: " + taTitle(id);
+  const st = $("#ta-starters"); st.innerHTML = ""; (TA_STARTERS[id] || TA_STARTERS.start).forEach(q => { const b = document.createElement("button"); b.type = "button"; b.textContent = q; b.onclick = () => taAsk(q); st.appendChild(b); }); }
+/* the TA's text is never markup: escaped first, then a little formatting (paragraphs, **bold**, `code`, code blocks, https links) */
+function taFormat(text) {
+  const parts = String(text).split(/```[a-zA-Z]*\n?/); let html = "";
+  parts.forEach((p, i) => { if (i % 2) { html += "<pre>" + esc(p.replace(/\n$/, "")) + "</pre>"; return; }
+    p.split(/\n{2,}/).forEach(par => { if (!par.trim()) return;
+      let h = esc(par).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/(https:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, "<br>");
+      html += "<p>" + h + "</p>"; }); });
+  return html;
+}
+function taBubble(kind, html) { const d = document.createElement("div"); d.className = "ta-msg " + kind; d.innerHTML = html; $("#ta-log").appendChild(d); d.scrollIntoView({ block: "end" }); return d; }
+async function taLoadPack() {
+  if (taPack) return taPack;
+  const r = await fetch("../ta/knowledge.json", { cache: "no-cache" }); if (!r.ok) throw { code: "no_pack" }; taPack = await r.json(); return taPack;
+}
+function taSystemText(P) { return P.rules + "\n\nTHE KNOWLEDGE PACK (" + P.title + ", built " + P.built + "):\n\n" + P.documents.map(d => "=== " + d.name + " (" + d.source + ") ===\n" + d.text).join("\n\n"); }
+/* run_wolfram: the same path as the Lab's cells (your connector in claude.ai, else the Lab's kernel), and its text */
+async function taRun(code, signal) {
+  const parts = partsOf(await runWolfram(code, signal)); const txt = parts.filter(p => p.t === "text").map(p => p.v).join("\n");
+  return (txt.replace(/^\s*Out\[\d+\]=\s*/gm, "").trim() || "(no output)") + (parts.some(p => p.t === "img") ? "\n(a graphic was produced)" : "");
+}
+async function taViaKernel(P, question, signal, onRun) {
+  const system = [{ type: "text", text: P.rules }, { type: "text", text: taSystemText(P).slice(P.rules.length), cache_control: { type: "ephemeral" } }];
+  const msgs = taHistory.concat([{ role: "user", content: question }]); const texts = [];
+  for (let round = 0; round <= TA_ROUNDS; round++) {
+    const payload = { model: TA_MODEL, max_tokens: 3000, system, messages: msgs, tools: round < TA_ROUNDS ? [P.tool] : [] };
+    const j = await kernelPost({ mode: "chat", payload_b64: b64e(JSON.stringify(payload)) }, signal);
+    if (!j.content_b64) throw { code: "tool_error", message: j.error || j.Failure || "no reply from the chat service" };
+    const content = JSON.parse(b64d(j.content_b64)); msgs.push({ role: "assistant", content });
+    content.filter(c => c.type === "text").forEach(c => texts.push(c.text));
+    if (j.stop_reason !== "tool_use") break;
+    const results = [];
+    for (const u of content.filter(c => c.type === "tool_use")) { const code = (u.input && u.input.code) || ""; let out;
+      try { out = await taRun(code, signal); } catch (e) { out = "the kernel call failed: " + (WL_ERR[e && e.code] || e.message || "error"); }
+      onRun(code, out); results.push({ type: "tool_result", tool_use_id: u.id, content: out }); }
+    msgs.push({ role: "user", content: results });
+  }
+  return texts.join("\n\n");
+}
+async function taViaSample(P, question, signal, onRun, onText) {
+  const history = taHistory.map(m => ({ role: m.role, content: typeof m.content === "string" ? m.content : m.content.filter(c => c.type === "text").map(c => c.text).join("\n") }));
+  const first = taSystemText(P) + "\n\n---\nThe reader's question follows. Answer it as the TA, by the house rules above.\n\n";
+  const input = history.length ? [{ role: "user", content: first + history[0].content }].concat(history.slice(1), [{ role: "user", content: question }]) : [{ role: "user", content: first + question }];
+  const tool = { name: P.tool.name, description: P.tool.description, inputSchema: P.tool.input_schema,
+    execute: async ({ code }) => { const out = await taRun(code || "", signal); onRun(code, out); return out.slice(0, 6000); } };
+  const r = await taSample(input, { tools: [tool], signal, cache: false, modelTier: "complex", onText: ({ text }) => onText(text) });
+  return r.text;
+}
+async function taAsk(q) {
+  q = String(q || "").trim(); if (!q || taBusy) return;
+  if (!taSample && !mcp && (!WL_URL || !WL_KEY)) { taSay("Enter the CCN Key under Connect first, then ask again.", true); return; }
+  taBusy = true; taCtl = new AbortController(); $("#ta-send").textContent = "Stop"; $("#ta-q").value = "";
+  taBubble("you", taFormat(q)); const a = taBubble("ta-a", "<p class=\"muted\">Thinking…</p>"); const runs = [];
+  const onRun = (code, out) => { runs.push([code, out]); taSay("Computed in the CCN Cloud (" + runs.length + ")…"); };
+  const question = "(The reader is on " + taTitle(taCurrent) + ".)\n\n" + q;
+  taSay(taSample ? "Asking…" : "Asking, through the Lab's kernel in the CCN Cloud…");
+  try {
+    const P = await taLoadPack();
+    const text = taSample ? await taViaSample(P, question, taCtl.signal, onRun, t => { a.innerHTML = taFormat(t); })
+                          : await taViaKernel(P, question, taCtl.signal, onRun);
+    a.innerHTML = taFormat(text || "(no answer)") + runs.map(([c, o], i) => `<details><summary>Code the TA ran (${i + 1})</summary><pre>${esc(c)}</pre><pre>${esc(o)}</pre></details>`).join("");
+    taHistory.push({ role: "user", content: question }, { role: "assistant", content: text || "" }); taSay("");
+  } catch (e) {
+    a.remove(); const code = e && e.code;
+    taSay(code === "cancelled" ? "Stopped." : code === "not_granted" ? "Asking the TA needs your permission: press Ask again and allow it." : code === "rate_limited" ? "Too many questions just now: wait a minute, then ask again." :
+      code === "no_pack" ? "The TA's knowledge pack could not be loaded. Check you are online." : WL_ERR[code] || ("The TA could not answer: " + (e && e.message || "error")), code !== "cancelled");
+  } finally { taBusy = false; taCtl = null; $("#ta-send").textContent = "Ask"; }
+}
+taFab.onclick = () => { taEl.hidden = false; taFab.hidden = true; taContext(location.hash.slice(1) || "start"); $("#ta-q").focus(); };
+$("#ta-close").onclick = () => { taEl.hidden = true; taFab.hidden = false; };
+$("#ta-new").onclick = () => { if (taCtl) taCtl.abort(); taHistory = []; $("#ta-log").innerHTML = ""; taSay(""); };
+$("#ta-form").addEventListener("submit", e => { e.preventDefault(); if (taCtl) { taCtl.abort(); return; } taAsk($("#ta-q").value); });
+$("#ta-q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#ta-form").requestSubmit(); } });
+window.addEventListener("hashchange", () => { if (!taEl.hidden) taContext(location.hash.slice(1) || "start"); });
+if (window.claude && claude.use) claude.use("sample").then(s => { taSample = s || null; }).catch(() => {});
+
 /* ======================= install and update (common/app-delivery.md, 7) ======================= */
 const say = msg => { const el = $("#ccn-say"); if (el) { el.textContent = msg; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); } };
-const busy = () => wlRunning > 0;
+const busy = () => wlRunning > 0 || taBusy;
 $("#ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
 if (PWA) ccnApp({ cachePrefix: "gp-lab-", build: BUILD, what: "the Lab", What: "The Lab", title: "the Geometric Phase Lab", busy, say,
   busyText: "A Wolfram cell is running: let it finish, then update.",

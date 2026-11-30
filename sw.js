@@ -1,7 +1,7 @@
 // Geometric phase · the home page's service worker: keeps the home page itself available offline.
 // © Computational Classnotes · CC BY-NC-SA 4.0
 // It answers only for the home page's own files; the Lab has its own service worker, and nothing from the Wolfram kernel is cached.
-const BUILD = '2026.11.30-0413';
+const BUILD = '2026.11.30-0459';
 const CACHE = 'gp-home-' + BUILD;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'lab/icons/icon-192.png', 'lab/icons/icon-512.png', 'lab/icons/icon-maskable-512.png', 'lab/icons/apple-touch-icon.png', 'lab/icons/favicon-64.png', 'lab/icons/icon.svg'];
 const ROOT = new URL('./', self.location).pathname, OWN = new Set(SHELL.map(u => new URL(u, self.location).pathname));

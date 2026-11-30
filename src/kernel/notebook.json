@@ -1,0 +1,62 @@
+[
+[
+"Title",
+"GeometricPhaseLabKernel: the Lab's own Wolfram Cloud kernel"
+],
+[
+"Text",
+"\u00a9 Computational Classnotes \u00b7 CC BY-NC-SA 4.0. Built on the LaplacianLabKernel design. Evaluate this notebook in a Mathematica or Wolfram Cloud session that is signed in to the CCN account (ccn2); the conversational-construct's kernel cannot deploy. No secret is written in this notebook: the CCN-KEY and the chat key are typed once into masked fields and kept in private cloud objects that only the deployed API reads."
+],
+[
+"Section",
+"1. The keys, once (private cloud objects)"
+],
+[
+"Text",
+"The CCN-KEY is what readers type under Connect in the Lab. The chat key is only for Ask the TA, which comes later; leave it empty until then."
+],
+[
+"Input",
+"ccnKey = AuthenticationDialog[\"Password\", \"WindowTitle\" -> \"CCN-KEY for the Geometric Phase Lab\"];\nIf[AssociationQ[ccnKey], CloudPut[ccnKey[\"Password\"], \"GeometricPhaseLab/ccnkey\", Permissions -> \"Private\"]];\nchatKey = AuthenticationDialog[\"Password\", \"WindowTitle\" -> \"Chat service key (for Ask the TA; may be left empty)\"];\nIf[AssociationQ[chatKey] && chatKey[\"Password\"] =!= \"\", CloudPut[chatKey[\"Password\"], \"GeometricPhaseLab/chatkey\", Permissions -> \"Private\"]];\nClearAll[ccnKey, chatKey];"
+],
+[
+"Section",
+"2. The language, from the repository (run again after the language changes)"
+],
+[
+"Input",
+"gpLanguageSource = \"https://raw.githubusercontent.com/lossofgenerality/geometric-phase/main/src/language/gp_language.txt\";\ngpLanguage = Import[gpLanguageSource, \"Text\"];\nCloudPut[<|\"text\" -> gpLanguage, \"source\" -> gpLanguageSource, \"stored\" -> DateString[\"ISODateTime\"], \"sha256\" -> Hash[gpLanguage, \"SHA256\", \"HexString\"]|>, \"GeometricPhaseLab/language\", Permissions -> \"Private\"]"
+],
+[
+"Section",
+"3. The evaluation core"
+],
+[
+"Input",
+"ToExpression[Import[\"https://raw.githubusercontent.com/lossofgenerality/geometric-phase/main/src/kernel/gp_kernel_core.txt\", \"Text\"], InputForm];"
+],
+[
+"Section",
+"4. Deploy (the same name keeps the URL)"
+],
+[
+"Text",
+"Modes: \"gp\" (the default) evaluates a Lab cell with the language loaded; \"wolfram\" evaluates plain Wolfram Language; \"info\" names the kernel and the language it holds; \"chat\" passes a TA request to the chat service with the stored key, which is never returned. Text travels as base64 of UTF-8 (code_b64, text_b64), so the paper's symbols arrive intact."
+],
+[
+"Input",
+"With[{keyObj = CloudObject[\"GeometricPhaseLab/ccnkey\"], chatObj = CloudObject[\"GeometricPhaseLab/chatkey\"], langObj = CloudObject[\"GeometricPhaseLab/language\"]},\n CloudDeploy[\n  APIFunction[\n   {\"code\" -> \"String\" -> \"\", \"code_b64\" -> \"String\" -> \"\", \"key\" -> \"String\" -> \"\", \"mode\" -> \"String\" -> \"gp\", \"payload_b64\" -> \"String\" -> \"\"},\n   Module[{secret, chat, lang, code, chatCall},\n    secret = Quiet@Check[CloudGet[keyObj], None];\n    If[! StringQ[secret] || #key =!= secret, Return[Failure[\"Forbidden\", <|\"Message\" -> \"bad key\"|>], Module]];\n    chat = Quiet@Check[CloudGet[chatObj], \"\"]; chat = If[StringQ[chat], StringTrim[chat], \"\"];\n    lang = Quiet@Check[CloudGet[langObj], <||>];\n    code = If[#[\"code_b64\"] =!= \"\", gpKernelFromB64[#[\"code_b64\"]], #code];\n    chatCall[payload_String, apiKey_String] := Module[{p, model, resp, body, status},\n      p = Quiet@Check[ImportByteArray[StringToByteArray[payload], \"RawJSON\"], $Failed];\n      If[! AssociationQ[p] || ! ListQ[p[\"messages\"]], Return[<|\"error\" -> \"bad payload\", \"status\" -> 400|>, Module]];\n      model = Replace[p[\"model\"], Except[_String?(StringStartsQ[\"claude-\"])] -> \"claude-sonnet-5-5\"];\n      resp = URLRead[HTTPRequest[\"https://api.anthropic.com/v1/messages\", <|\"Method\" -> \"POST\",\n          \"Headers\" -> {\"x-api-key\" -> apiKey, \"anthropic-version\" -> \"2023-06-01\", \"content-type\" -> \"application/json\"},\n          \"Body\" -> ExportByteArray[DeleteMissing@<|\"model\" -> model, \"max_tokens\" -> Clip[Replace[p[\"max_tokens\"], Except[_Integer] -> 2000], {1, 8000}],\n              \"system\" -> p[\"system\"], \"messages\" -> p[\"messages\"]|>, \"RawJSON\", \"Compact\" -> True]|>], TimeConstraint -> 110];\n      If[FailureQ[resp], Return[<|\"error\" -> \"chat service unreachable\", \"status\" -> 502|>, Module]];\n      status = resp[\"StatusCode\"]; body = Quiet@Check[ImportByteArray[resp[\"BodyByteArray\"], \"RawJSON\"], <||>];\n      If[status === 200 && AssociationQ[body],\n       <|\"text_b64\" -> gpKernelB64@StringJoin[Cases[Lookup[body, \"content\", {}], KeyValuePattern[{\"type\" -> \"text\", \"text\" -> t_String}] :> t]], \"stop_reason\" -> Lookup[body, \"stop_reason\", \"\"]|>,\n       <|\"error\" -> If[AssociationQ[body], Lookup[Lookup[body, \"error\", <||>], \"message\", \"chat request failed\"], \"chat request failed\"], \"status\" -> status|>]];\n    Switch[#mode,\n     \"info\", <|\"kernel\" -> \"GeometricPhaseLabKernel\", \"language_sha256\" -> Lookup[lang, \"sha256\", \"\"], \"language_stored\" -> Lookup[lang, \"stored\", \"\"], \"chat_ready\" -> chat =!= \"\"|>,\n     \"chat\", If[chat === \"\", <|\"error\" -> \"no chat key stored\", \"status\" -> 503|>, chatCall[gpKernelFromB64[#[\"payload_b64\"]], chat]],\n     \"wolfram\", Append[gpKernelEval[code, \"\"], \"kernel\" -> \"GeometricPhaseLabKernel\"],\n     _, Append[gpKernelEval[code, Lookup[lang, \"text\", \"\"]], \"kernel\" -> \"GeometricPhaseLabKernel\"]]] &,\n   \"JSON\"],\n  \"GeometricPhaseLabKernel\", Permissions -> \"Public\"]]"
+],
+[
+"Section",
+"5. Check it"
+],
+[
+"Text",
+"Replace the URL if CloudDeploy printed another. The first line names the kernel; the second evaluates a cell of \u00a79 and should end with two \u2713 lines."
+],
+[
+"Input",
+"gpURL = \"https://www.wolframcloud.com/obj/ccn2/GeometricPhaseLabKernel\";\nk = AuthenticationDialog[\"Password\", \"WindowTitle\" -> \"CCN-KEY\"][\"Password\"];\nURLExecute[HTTPRequest[gpURL, <|\"Method\" -> \"POST\", \"Body\" -> {\"key\" -> k, \"mode\" -> \"info\"}|>], \"RawJSON\"]\nByteArrayToString@BaseDecode@URLExecute[HTTPRequest[gpURL, <|\"Method\" -> \"POST\", \"Body\" -> {\"key\" -> k, \"code_b64\" -> BaseEncode@StringToByteArray[\"chart[{p1, p2}]; \\[ScriptCapitalA] = lie[gSE[2]][-1, 0, 0] \\[DifferentialD]p1 + lie[gSE[2]][0, 0, -1] \\[DifferentialD]p2; \\[ScriptCapitalD][\\[ScriptCapitalA]]\"]}|>], \"RawJSON\"][\"text_b64\"]"
+]
+]

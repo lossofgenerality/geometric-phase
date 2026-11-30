@@ -111,8 +111,8 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 function canvasFig(el, draw) {
   const c = document.createElement("canvas"); el.prepend(c);
   const ctx = c.getContext("2d");
-  const ro = new ResizeObserver(() => { const r = el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); c.width = r.width * d; c.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw(ctx, r.width, r.height); });
-  ro.observe(el); return { ctx, redraw: () => { const r = el.getBoundingClientRect(); draw(ctx, r.width, r.height); } };
+  const ro = new ResizeObserver(() => { const r = el.getBoundingClientRect(); if (r.width < 20 || r.height < 20) return; const d = Math.min(devicePixelRatio || 1, 2); c.width = r.width * d; c.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw(ctx, r.width, r.height); });
+  ro.observe(el); return { ctx, redraw: () => { const r = el.getBoundingClientRect(); if (r.width >= 20 && r.height >= 20) draw(ctx, r.width, r.height); } };
 }
 function rk4(f, t, y, h) { const k1 = f(t, y), k2 = f(t + h / 2, y.map((v, i) => v + h / 2 * k1[i])), k3 = f(t + h / 2, y.map((v, i) => v + h / 2 * k2[i])), k4 = f(t + h, y.map((v, i) => v + h * k3[i])); return y.map((v, i) => v + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); }
 /* SE(2) reconstruction: g' = g xi, xi = -A(x) x', in coordinates (x, y, theta) */
@@ -194,7 +194,7 @@ function render(body, parts) {
   parts.forEach(p => {
     if (p.t === "img") { const im = document.createElement("img"); im.src = p.v; im.alt = "Wolfram graphics output"; body.appendChild(im); return; }
     const msgs = [], main = [];
-    p.v.split("\n").forEach(l => { if (/^Symbol::undefined2:|^General::messages|^SetSystemOptions::/.test(l)) return; (/^[A-Za-z$`]+::[A-Za-z0-9]+:/.test(l) ? msgs : main).push(l); });
+    p.v.split("\n").map(l => l.replace(/^During evaluation of In\[\d+\]:=\s*/, "").replace(/^\s*Out\[\d+\]=\s*/, "")).forEach(l => { if (/^Symbol::undefined2:|^General::messages|^SetSystemOptions::/.test(l)) return; (/^[A-Za-z$`]+::[A-Za-z0-9]+:/.test(l) ? msgs : main).push(l); });
     if (msgs.length) { const pre = document.createElement("pre"); pre.className = "msgs"; pre.textContent = fromWL(msgs.join("\n")); body.appendChild(pre); }
     const txt = fromWL(main.join("\n").replace(/^\s*Out\[\d+\]=\s*/, "").trim());
     if (txt) { const pre = document.createElement("pre");
@@ -262,7 +262,6 @@ DEMOS.s02 = (fig, ctr, read) => {
     g.fillStyle = "rgba(224,122,18,.18)"; g.strokeStyle = css("--accent"); g.lineWidth = 2; g.beginPath(); g.rect(X(0), Y(B), X(A) - X(0), Y(0) - Y(B)); g.fill(); g.stroke(); g.lineWidth = 1;
     let circ = 0; const n = 400, seg = [[0, 0, A, 0], [A, 0, A, B], [A, B, 0, B], [0, B, 0, 0]];
     seg.forEach(([x0, y0, x1, y1]) => { for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = x0 + t * (x1 - x0), y = y0 + t * (y1 - y0); circ += (P(x, y) * (x1 - x0) + Q(x, y) * (y1 - y0)) / n; } });
-    const area = A * (B * B / 2) + A * B ** 4 * 3 / 4 / B * B / B; const exact = A * (B * B / 2 + 3 * B ** 4 / 4) / 1;
     read.textContent = `∮ w round the rectangle = ${circ.toFixed(5)}   ·   ∬ ⅆw = ∬ (y + 3y²) dx dy = ${(A * (B * B / 2 + B ** 3)).toFixed(5)}`; });
   slider(ctr, "width a", 0.2, 2, 0.01, A, v => { A = v; redraw(); }); slider(ctr, "height b", 0.2, 3, 0.01, B, v => { B = v; redraw(); });
 };
@@ -426,7 +425,7 @@ DEMOS.s15 = (fig, ctr, read) => {
     const xs = [0, x[0], x[0] + x[1]].map(v => X0 + v * sc); G.strokeStyle = css("--muted"); G.lineWidth = 2; G.beginPath(); G.moveTo(xs[0], cy); G.lineTo(xs[2], cy); G.stroke(); G.lineWidth = 1;
     xs.forEach(px => { G.fillStyle = css("--cold"); G.beginPath(); G.arc(px, cy, Math.max(4, a * sc * 6), 0, TAU); G.fill(); }); });
   const step = () => { if (run && fig.offsetParent) { const p = liftSE2(A, shape, s, s + 0.004, 4, g); g = p[p.length - 1]; s += 0.004; if (s >= 1) { s -= 1; cycles++; } redraw();
-    read.textContent = `per square stroke: Δx = ${per.toExponential(3)} · (7/12) a (ε/L)² = ${(7 / 12 * a * (eps / L) ** 2).toExponential(3)} · with a → 0 the stroke moves nothing (scallop theorem) · cycles ${cycles}`; } requestAnimationFrame(step); };
+    read.textContent = `per square stroke: Δx = ${per.toExponential(3)} · small-stroke law (7/12) a (ε/L)² = ${(7 / 12 * a * (eps / L) ** 2).toExponential(3)} · with a → 0 the stroke moves nothing (scallop theorem) · cycles ${cycles}`; } requestAnimationFrame(step); };
   slider(ctr, "sphere radius a", 0, 0.5, 0.01, a, v => { a = v; setup(); }); slider(ctr, "stroke ε", 0.2, 3, 0.05, eps, v => { eps = v; setup(); });
   const pb = document.createElement("button"); pb.className = "btn"; pb.textContent = run ? "Pause" : "Play"; pb.onclick = () => { run = !run; pb.textContent = run ? "Pause" : "Play"; }; ctr.appendChild(pb);
   setup(); requestAnimationFrame(step);
@@ -481,7 +480,8 @@ function build(id) {
     m.appendChild(c); }
   const p = document.createElement("div"); p.className = "pager"; const i = MODS.indexOf(id), prev = MODS[i - 1], next = MODS[i + 1];
   p.innerHTML = (prev ? `<a class="btn" href="#${prev}">← ${esc(titleOf(prev))}</a>` : "<span></span>") + (next ? `<a class="btn" href="#${next}">${esc(titleOf(next))} →</a>` : "");
-  m.appendChild(p); const foot = document.createElement("p"); foot.className = "copyline"; foot.textContent = `Hikari Noor Hoshino (星野ヌール) and Dara O Shayda, AI System Programming Laboratory, Computational Classnotes · updated ${UPDATED} UTC · © Computational Classnotes · CC BY-NC-SA 4.0`; m.appendChild(foot);
+  m.appendChild(p); const foot = document.createElement("footer"); foot.className = "credits";
+  foot.innerHTML = `<div>Based on <b>Scott D. Kelly and Richard M. Murray, “Geometric phases and robotic locomotion”</b>, Caltech CDS Technical Report 94-014 (1994); J. Robotic Systems 12(6), 417–431 (1995) · <a href="http://www.cds.caltech.edu/~murray/preprints/cds94-014.pdf" target="_blank" rel="noopener">preprint</a></div><div>Language, notebooks and sources: <a href="https://github.com/lossofgenerality/geometric-phase" target="_blank" rel="noopener">github.com/lossofgenerality/geometric-phase</a> · Companion: <a href="https://claude.ai/artifact/E4YUWZUrHNmAEMjcizpXbz" target="_blank" rel="noopener">Geometric phases in motion</a> · updated ${UPDATED} UTC</div><div>© Computational Classnotes · CC BY-NC-SA 4.0</div>`; m.appendChild(foot);
   if (!m.parentNode) main.appendChild(m); built[id] = m;
   if (id === "connect") wireConnect();
 }

@@ -22,6 +22,7 @@ snips["paper"] = uni(paper.strip())
 g = (R/"src/language/gp_glossary.txt").read_text()
 rows = re.findall(r'\{"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\}', g)
 tb = '<table class="data gloss"><thead><tr><th class="l">In the paper</th><th class="l">What to type</th><th class="l">Meaning</th><th class="l">Eq.</th></tr></thead><tbody>'
+rows = [r for r in rows if r[0] != "in the paper"]
 for r in rows: tb += "<tr>" + "".join(f'<td class="l">{html.escape(uni(c))}</td>' for c in r) + "</tr>"
 tb += "</tbody></table>"
 css = (R.parent/"lossofgenerality/laplacian-lab/index.html").read_text().split("<style>")[1].split("</style>")[0]

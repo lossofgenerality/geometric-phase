@@ -31,6 +31,9 @@ A refused key gets the stored and sent lengths and an 8-character fingerprint of
 
 The language is read from GitHub geometric-phase at the commit named in the cell (`languageCommit`) when the cell is evaluated; after the language changes, that commit is updated here and the cell evaluated again.
 
+## Live (30 November 2026, 04:08)
+Deployed by the owner in `ccn`. Checked as a stranger (a plain `URLRead`, no login): `ping` answers `language_loaded`, `apikey_found` and `passkey_found` all true; a wrong key is refused with the lengths and a fingerprint only. The Lab's settings now name this kernel.
+
 ## Tested (30 November 2026), with every cloud function blocked
 `ping`; a Lab cell with its check (✓, and the curvature (0, 1, 0) in 𝔰𝔢(2) on ⅆp1∧ⅆp2); a wrong key (lengths and fingerprint); a key with spaces; `chat` without a chat key (503); graphics as PNG. The account guard: in `ccn2` the cell refuses and nothing is written; in `ccn` it deploys. The notebook was saved by the front end and read back: one Input cell, `SyntaxQ` true, 11 `(*` and 11 `*)`.
 

@@ -19,7 +19,7 @@
    through your own connector to the CCN Cloud instead, with no key.
    =================================================================== */
 window.GP_LAB_CONFIG = {
-  WOLFRAM_URL: "https://www.wolframcloud.com/obj/ccn2/LaplacianLabKernel"
+  WOLFRAM_URL: "https://www.wolframcloud.com/obj/ccn/GeometricPhaseLabKernel"
 };
 </script>
 <title>Geometric Phase Lab</title>
@@ -188,7 +188,7 @@ async function kernelPost(params, signal) {
   let res; try { res = await fetch(WL_URL, { method: "POST", signal, body: new URLSearchParams({ ...params, key: WL_KEY }) }); }
   catch (err) { throw { code: err && err.name === "AbortError" ? "cancelled" : "http_blocked" }; }
   const raw = await res.text();
-  if (!res.ok) throw { code: res.status === 401 || res.status === 403 ? "http_forbidden" : "tool_error", message: raw.slice(0, 2000) };
+  if (!res.ok) throw { code: res.status === 401 || res.status === 403 || /Forbidden|NoPassKey/.test(raw) ? "http_forbidden" : "tool_error", message: raw.slice(0, 2000) };
   let j; try { j = JSON.parse(raw); } catch (e) { return { raw }; }
   if (j && j.Failure) throw { code: "http_forbidden" };
   return j;
@@ -533,7 +533,8 @@ function wireConnect() {
     try { if (rem.checked) localStorage.setItem("gp-ccn-key", WL_KEY); else localStorage.removeItem("gp-ccn-key"); } catch (e) {}
     st.className = "wl-status"; st.textContent = "Connecting…";
     try { KIND = null; const info = await detectKernel();
-      if (KIND === "gp") { st.textContent = "Connected to the Lab's kernel in the CCN Cloud: the language is held there" + (info.apikey_found ? "; the TA's chat key is stored." : "."); return; }
+      if (KIND === "gp") { await kernelPost({ mode: "wolfram", code_b64: b64e("1+1") });   /* ping needs no key: this checks the CCN Key */
+        st.textContent = "Connected to the Lab's kernel in the CCN Cloud: the language is held there" + (info.apikey_found ? "; the TA's chat key is stored." : "."); return; }
       const j = await kernelPost({ code: "1+1", code_b64: b64e("1+1") }); const t = j.text_b64 ? b64d(j.text_b64) : String(j.text ?? j.raw ?? ""); st.textContent = /2/.test(t) ? "Connected to the CCN Cloud. The language is sent with each cell." : "The kernel answered, but not as expected: " + t.slice(0, 120); }
     catch (e) { st.className = "wl-status err"; st.textContent = WL_ERR[e && e.code] || "Couldn’t connect."; } });
 }

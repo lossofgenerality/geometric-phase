@@ -14,9 +14,9 @@
                  also works: the Lab then sends the language with each cell.
                  The Lab finds out which kind it is talking to by itself.
 
-   No keys are stored in this file. Type CCN-KEY into the masked field
+   No keys are stored in this file. Type the CCN Key into the masked field
    under "Connect" and press Connect. Inside claude.ai the cells run
-   through your own Wolfram connector instead, with no key.
+   through your own connector to the CCN Cloud instead, with no key.
    =================================================================== */
 window.GP_LAB_CONFIG = {
   WOLFRAM_URL: "https://www.wolframcloud.com/obj/ccn2/LaplacianLabKernel"
@@ -119,7 +119,7 @@ const LEDE = {
  s16: "A gait earns its motion where it encloses curvature. Click the map to place a circular gait of the space robot's arms: the turn follows the colour beneath it.",
  quiz: "Eight questions on the ideas of the Lab.",
  wolfram: "A free cell with the whole language loaded. Write in the paper's symbols; the buttons insert them.",
- connect: "Inside claude.ai the cells run through your own Wolfram connector. As a standalone page they run on the CCN Cloud kernel: enter CCN-KEY."
+ connect: "Inside claude.ai the cells run through your own connector to the CCN Cloud. As a standalone page they run on the Lab's kernel in the CCN Cloud: enter the CCN Key."
 };
 
 /* ======================= small helpers ======================= */
@@ -166,15 +166,15 @@ const WL_SERVER = "Wolfram", WL_TOOL = "WolframLanguageEvaluator";
 const WL_URL = String((window.GP_LAB_CONFIG || {}).WOLFRAM_URL || "").trim();
 let WL_KEY = "", mcp = null, wlCount = 0, wlRunning = 0, KIND = null;   /* KIND: "gp" for GeometricPhaseLabKernel, "plain" for any other */
 const WL_ERR = {
-  server_not_connected: "Wolfram isn’t connected for your account. Add it in claude.ai Settings → Connectors, then run again.",
-  not_in_manifest: "Wolfram isn’t allowed for this page. Allow it from the page’s Permissions menu, then run again.",
+  server_not_connected: "The CCN Cloud isn’t connected for your account. Add the connector in claude.ai Settings → Connectors, then run again.",
+  not_in_manifest: "The CCN Cloud isn’t allowed for this page. Allow it from the page’s Permissions menu, then run again.",
   approval_required: "Running code needs your approval. Press Run again and choose Allow.",
-  server_unavailable: "The Wolfram kernel didn’t answer in time. Run again, or simplify the code.",
+  server_unavailable: "The CCN Cloud didn’t answer in time. Run again, or simplify the code.",
   cancelled: "Stopped.",
-  http_blocked: "Couldn’t reach WOLFRAM_URL. Check you’re online and that the URL is the one CloudDeploy printed.",
-  http_forbidden: "The kernel refused the request. Check the CCN-KEY you entered under Connect.",
+  http_blocked: "Couldn’t reach the CCN Cloud. Check you’re online, and that WOLFRAM_URL in the settings is the kernel’s address.",
+  http_forbidden: "The kernel refused the request. Check the CCN Key you entered under Connect.",
   no_url: "Set WOLFRAM_URL in the settings at the top of the file, then reload.",
-  no_key: "Enter CCN-KEY under Connect and press Connect."
+  no_key: "Enter the CCN Key under Connect and press Connect."
 };
 function b64e(str) { const u = new TextEncoder().encode(str); let bin = ""; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); }
 function b64d(b) { try { return new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0))); } catch (e) { return ""; } }
@@ -244,9 +244,9 @@ function wlCell(title, code) {
   let ctl = null;
   const run = async () => {
     if (ctl) { ctl.abort(); return; }
-    if (!mcp && (!WL_URL || !WL_KEY)) { status.className = "wl-status err"; status.textContent = !WL_URL ? WL_ERR.no_url : "Enter CCN-KEY under Connect and press Connect. You can still copy the code."; return; }
+    if (!mcp && (!WL_URL || !WL_KEY)) { status.className = "wl-status err"; status.textContent = !WL_URL ? WL_ERR.no_url : "Enter the CCN Key under Connect and press Connect. You can still copy the code."; return; }
     const n = ++wlCount; ctl = new AbortController(); wlRunning++;
-    $(".wl-label", el).textContent = `In[${n}]:=`; status.className = "wl-status"; status.textContent = "Running on the Wolfram kernel…"; runB.textContent = "Stop";
+    $(".wl-label", el).textContent = `In[${n}]:=`; status.className = "wl-status"; status.textContent = "Running in the CCN Cloud…"; runB.textContent = "Stop";
     const t0 = performance.now();
     try { render(body, partsOf(await runWolfram(ta.value, ctl.signal))); out.hidden = false; $(".wl-label.out", el).textContent = `Out[${n}]=`; status.textContent = `Finished in ${((performance.now() - t0) / 1000).toFixed(1)} s.`; }
     catch (e) {
@@ -510,7 +510,7 @@ function build(id) {
   if (id === "quiz") { const q = document.createElement("div"); q.className = "cell"; q.innerHTML = QUIZ.map((x, i) => `<div class="q"><b>${i + 1}. ${esc(x[0])}</b><div class="opts">${x[1].map((o, j) => `<button class="opt" type="button" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join("")}</div><div class="fb muted" id="fb${i}"></div></div>`).join("");
     q.addEventListener("click", e => { const b = e.target.closest(".opt"); if (!b) return; const i = +b.dataset.q, j = +b.dataset.o, ok = j === QUIZ[i][2]; b.classList.add(ok ? "right" : "wrong"); $("#fb" + i).textContent = (ok ? "Right. " : "Not quite. ") + QUIZ[i][3]; }); m.appendChild(q); }
   if (id === "connect") { const c = document.createElement("div"); c.className = "cell";
-    c.innerHTML = `<div class="cell-label"><b>CCN-KEY</b></div><p id="mcpline" class="muted">Checking for your Wolfram connector…</p><div class="controls"><div class="ctl"><label for="key">CCN-KEY</label><input id="key" type="password" autocomplete="off" style="min-width:16em"></div><label class="muted" style="font-size:.85rem"><input id="keyRem" type="checkbox"> remember on this device</label><button class="btn primary" id="keyGo" type="button">Connect</button></div><p class="wl-status" id="keyStatus"></p><p class="muted" style="font-size:.85rem">Kernel: <code>${esc(WL_URL || "not set")}</code>. The key is sent only to the kernel, never stored in this file.</p>`;
+    c.innerHTML = `<div class="cell-label"><b>CCN Key</b></div><p id="mcpline" class="muted">Checking for your connector to the CCN Cloud…</p><div class="controls"><div class="ctl"><label for="key">CCN Key</label><input id="key" type="password" autocomplete="off" style="min-width:16em"></div><label class="muted" style="font-size:.85rem"><input id="keyRem" type="checkbox"> remember on this device</label><button class="btn primary" id="keyGo" type="button">Connect</button></div><p class="wl-status" id="keyStatus"></p><p class="muted" style="font-size:.85rem">Kernel: <code>${esc(WL_URL || "not set")}</code>. The key is sent only to the kernel, never stored in this file.</p>`;
     m.appendChild(c); }
   const p = document.createElement("div"); p.className = "pager"; const i = MODS.indexOf(id), prev = MODS[i - 1], next = MODS[i + 1];
   p.innerHTML = (prev ? `<a class="btn" href="#${prev}">← ${esc(titleOf(prev))}</a>` : "<span></span>") + (next ? `<a class="btn" href="#${next}">${esc(titleOf(next))} →</a>` : "");
@@ -527,14 +527,14 @@ function show(id) {
 }
 function wireConnect() {
   const st = $("#keyStatus"), inp = $("#key"), rem = $("#keyRem");
-  $("#mcpline").textContent = mcp ? "Your Wolfram connector is available: cells run there, and no key is needed." : "No Wolfram connector in this view: enter CCN-KEY to run cells on the CCN Cloud kernel.";
+  $("#mcpline").textContent = mcp ? "Your connector to the CCN Cloud is available: cells run there, and no key is needed." : "No connector in this view: enter the CCN Key to run cells on the Lab's kernel in the CCN Cloud.";
   try { const k = localStorage.getItem("gp-ccn-key"); if (k) { inp.value = k; rem.checked = true; } } catch (e) {}
-  $("#keyGo").addEventListener("click", async () => { WL_KEY = inp.value.trim(); if (!WL_KEY) { st.className = "wl-status err"; st.textContent = "Enter CCN-KEY first."; return; }
+  $("#keyGo").addEventListener("click", async () => { WL_KEY = inp.value.trim(); if (!WL_KEY) { st.className = "wl-status err"; st.textContent = "Enter the CCN Key first."; return; }
     try { if (rem.checked) localStorage.setItem("gp-ccn-key", WL_KEY); else localStorage.removeItem("gp-ccn-key"); } catch (e) {}
     st.className = "wl-status"; st.textContent = "Connecting…";
     try { KIND = null; const info = await detectKernel();
-      if (KIND === "gp") { st.textContent = "Connected to GeometricPhaseLabKernel: the language is on the server" + (info.apikey_found ? "; the TA's chat key is stored." : "."); return; }
-      const j = await kernelPost({ code: "1+1", code_b64: b64e("1+1") }); const t = j.text_b64 ? b64d(j.text_b64) : String(j.text ?? j.raw ?? ""); st.textContent = /2/.test(t) ? "Connected: the kernel answered. The language is sent with each cell." : "The kernel answered, but not as expected: " + t.slice(0, 120); }
+      if (KIND === "gp") { st.textContent = "Connected to the Lab's kernel in the CCN Cloud: the language is held there" + (info.apikey_found ? "; the TA's chat key is stored." : "."); return; }
+      const j = await kernelPost({ code: "1+1", code_b64: b64e("1+1") }); const t = j.text_b64 ? b64d(j.text_b64) : String(j.text ?? j.raw ?? ""); st.textContent = /2/.test(t) ? "Connected to the CCN Cloud. The language is sent with each cell." : "The kernel answered, but not as expected: " + t.slice(0, 120); }
     catch (e) { st.className = "wl-status err"; st.textContent = WL_ERR[e && e.code] || "Couldn’t connect."; } });
 }
 const GLOSSARY = __GLOSSARY__;
@@ -546,7 +546,7 @@ const busy = () => wlRunning > 0;
 $("#ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
 if (PWA) ccnApp({ cachePrefix: "gp-lab-", build: BUILD, what: "the Lab", What: "The Lab", title: "the Geometric Phase Lab", busy, say,
   busyText: "A Wolfram cell is running: let it finish, then update.",
-  installNote: "Installed, the Lab opens in its own window and its demonstrations work offline. Your CCN-KEY and settings stay on this device; Update replaces only the Lab's own files." });
+  installNote: "Installed, the Lab opens in its own window and its demonstrations work offline. Your CCN Key and settings stay on this device; Update replaces only the Lab's own files." });
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 show(location.hash.slice(1));
 }

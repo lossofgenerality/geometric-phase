@@ -32,7 +32,7 @@ Once installed, the button reads **Installed**.
 
 3.1. **Update**, at the top of the Lab, is always there. It fetches the newest release and reinstalls the Lab inside itself, without uninstalling. Beside it the Lab shows its build and the time it was updated.
 
-3.2. What it keeps: your **CCN-KEY** (if you ticked *remember on this device*) and anything else the Lab stores on the device. Only the Lab's own files are replaced; the installed icon stays.
+3.2. What it keeps: your **CCN Key** (if you ticked *remember on this device*) and anything else the Lab stores on the device. Only the Lab's own files are replaced; the installed icon stays.
 
 3.3. Offline, it changes nothing and says *No connection: the Lab was not changed*. While a Wolfram cell is running, it asks you to let the cell finish first.
 
@@ -44,7 +44,7 @@ Once installed, the button reads **Installed**.
 
 4.1. The sections are a row at the top: swipe it sideways. Each section has its demonstration (drag the 3D ones to turn them, pinch to zoom), then its Wolfram cell, with a row of buttons that insert the paper's symbols.
 
-4.2. **Run** sends the cell to the Wolfram kernel: inside claude.ai through your Wolfram connector, here through the CCN Cloud kernel once CCN-KEY is entered under **Connect**. Without a key, the demonstrations work and **Copy** puts the cell on the clipboard for Mathematica.
+4.2. **Run** sends the cell to the CCN Cloud: inside claude.ai through your own connector, here through the Lab's kernel once the CCN Key is entered under **Connect**. Without a key, the demonstrations work and **Copy** puts the cell on the clipboard for Mathematica.
 
 | | |
 |---|---|
@@ -54,7 +54,7 @@ Once installed, the button reads **Installed**.
 
 ## 5. Tested
 
-Online: a new release arrives through **Update**, the address bar is left clean, and the CCN-KEY is kept. Offline: the Lab opens from its own cache with its 3D demonstrations, and **Update** changes nothing.
+Online: a new release arrives through **Update**, the address bar is left clean, and the CCN Key is kept. Offline: the Lab opens from its own cache with its 3D demonstrations, and **Update** changes nothing.
 
 ---
 © Computational Classnotes · CC BY-NC-SA 4.0

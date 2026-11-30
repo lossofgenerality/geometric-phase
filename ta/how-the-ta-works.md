@@ -16,7 +16,7 @@ When a question needs a number or a formula, the TA **writes Wolfram Language co
 1. **What the TA computed:** the code it sent to the kernel, exactly as it wrote it.
 2. **What the CCN Cloud answered:** what came back. A line beginning ✓ is a check that came out true; ✗ would be a check that failed; the last lines are the values the code asked for.
 
-The boxes are the TA's working, shown so that you need not take its numbers on trust. This document reads five such computations line by line. The first two are real answers of the TA, recorded on 30 November 2026, with the code it wrote. The other three are the computations behind three of the Lab's sections, run in the same kernel, of the kind the TA runs for those questions. Every output is quoted exactly as the kernel returned it.
+The boxes are the TA's working, shown so that you need not take its numbers on trust. This document reads five such computations line by line. The first three are real answers of the TA, recorded on 30 November 2026, with the code it wrote. The other two are the computations behind two of the Lab's sections, run in the same kernel, of the kind the TA runs for those questions. Every output is quoted exactly as the kernel returned it.
 
 ---
 
@@ -246,46 +246,89 @@ So the curvature is (0, ab, 0), and the paper's (0, −ab, 0) inherits the mispr
 
 ---
 
-## Example 3 · Turning without pushing: the space robot (Lab §14)
+## Example 3 · Turning without pushing: the space robot (Lab §14; the paper's §3.2, Example 4) · a recorded answer of the TA
 
-**A question of this kind:** *"By how much does the space robot's body turn in one cycle of the square arm gait?"*
+**The question:** *"The space robot, which turns −4.97° per arm cycle with zero angular momentum."*
+
+**The TA's answer, in brief.** Yes, −4.97° is right, but only for one particular gait and one set of parameters that the Lab chose. The turn is not a fixed property of the robot.
+
+- **The connection.** With zero angular momentum, Noether's law becomes a connection, 𝒜 = I⁻¹⟨J, ·⟩. For the Lab's values m = l = J = 1 and ρ = 1/2, it reads θ′ = −(a₁ψ₁′ + a₂ψ₂′), with aᵢ = (1 + cos ψᵢ/2)/(7/2 + cos ψ₁ + cos ψ₂).
+- **The gait:** the arms trace the square (0, −1.2) → (1.2, −1.2) → (1.2, 0) → (0, 0) in (ψ₁, ψ₂).
+- **The turn:** −0.0867166 rad, which is −4.97°.
+- **The parameters:** the paper gives no numerical values, and the Lab marks these as illustrative.
+- **A correction to the paper.** The momentum (23) as printed has m ρ cos ψᵢ off the diagonal; the correct coefficient is m ρ l cos ψᵢ. The two agree only when l = 1, as in the Lab's values.
+- **To turn further, enclose more curvature:** Lab §16, *Choosing a gait*, maps ⅆ𝒜 and finds the best place for a circular gait.
+
+### What the TA computed
 
 ```
+chart[{q1, q2}];
 massSpace = {{1, 0, 1 + Cos[q1]/2}, {0, 1, 1 + Cos[q2]/2},
              {1 + Cos[q1]/2, 1 + Cos[q2]/2, 7/2 + Cos[q1] + Cos[q2]}};
-chart[{q1, q2}];
-lockedI = massSpace[[3, 3]];
-cat = lie[gR[1]][massSpace[[3, 1]]/lockedI] ⅆq1 + lie[gR[1]][massSpace[[3, 2]]/lockedI] ⅆq2;
-turn = geometricPhase[cat, polygon[{{0, -1.2}, {1.2, -1.2}, {1.2, 0}, {0, 0}}]]
+cat = lie[gR[1]][massSpace[[3, 1]]/massSpace[[3, 3]]] ⅆq1 + lie[gR[1]][massSpace[[3, 2]]/massSpace[[3, 3]]] ⅆq2;
+turn = coords[geometricPhase[cat, polygon[{{0, -6/5}, {6/5, -6/5}, {6/5, 0}, {0, 0}}]]][[1]];
+areaRule = -NIntegrate[components[(ⅆcat)[{1, 0}, {0, 1}]][[1]], {q1, 0, 1.2}, {q2, -1.2, 0}];
+sym = coords[geometricPhase[cat, polygon[{{-1/2, -1/2}, {1/2, -1/2}, {1/2, 1/2}, {-1/2, 1/2}}]]][[1]];
+{N[turn], N[turn/Degree], areaRule, areaRule/Degree, sym}
 ```
 
-**Line by line.**
+### Line by line
 
-**1. `massSpace = {…}`: the robot's inertia.** A body floats in space with two arms; q₁ and q₂ are the arm angles, and θ is the body's orientation. The 3 × 3 matrix gives the kinetic energy in the velocities (q₁′, q₂′, θ′), for the Lab's parameters (the paper's m = l = J = 1 and ρ = 1/2).
+**1. `chart[{q1, q2}]`: the shape space.** The robot's shapes are its two arm angles, ψ₁ and ψ₂, written `q1` and `q2`.
 
-- **The last row:** how strongly each arm's motion couples to the body's rotation.
-- **Its last entry:** the total moment of inertia, `lockedI`.
+**2. `massSpace = {…}`: the robot's inertia.** A body floats in space with an arm on each side. Its configuration is the two arm angles and the body's orientation θ. Its kinetic energy is ½ v·M v, with v = (ψ₁′, ψ₂′, θ′) and M this 3 × 3 matrix, for the Lab's values (the paper's m = l = J = 1 and ρ = 1/2).
 
-**2. `chart[{q1, q2}]`:** the shapes are the two arm angles.
+- **The first two diagonal entries, 1:** the inertia of each arm turning on its own.
+- **The last row (and column), 1 + cos ψᵢ/2:** how strongly each arm's motion is coupled to the body's rotation. This is the momentum of eq. (23), with its corrected coefficient m ρ l, equal to 1/2 here.
+- **The last entry, 7/2 + cos ψ₁ + cos ψ₂:** the moment of inertia of the whole robot about its centre, the *locked* inertia I. It depends on the arms' angles.
 
-**3. `cat = …`: the mechanical connection.** The robot starts at rest and nothing outside pushes it, so its angular momentum stays **zero**. Zero angular momentum is one linear equation in the velocities:
+**3. `cat = …`: the mechanical connection.**
 
-    θ′ = −(I₃₁ q₁′ + I₃₂ q₂′) / I₃₃
+- **Zero angular momentum.** The robot starts at rest and nothing outside acts on it, so its angular momentum, the last row of M times v, stays zero. That is one linear equation:
 
-That is a connection, with the circle of turns as its group (written `gR[1]`: one angle). The kernel writes it as
+      θ′ = −(M₃₁ ψ₁′ + M₃₂ ψ₂′) / M₃₃
 
-    ((2 + cos q₁)/(7 + 2 cos q₁ + 2 cos q₂)) ⅆq₁ + ((2 + cos q₂)/(7 + 2 cos q₁ + 2 cos q₂)) ⅆq₂
+- **As a connection:** 𝒜 = (M₃₁/M₃₃) ⅆψ₁ + (M₃₂/M₃₃) ⅆψ₂, which is the paper's I⁻¹⟨J, ·⟩.
+- **`massSpace[[3, 1]]/massSpace[[3, 3]]`:** entry (3, 1) of the matrix over entry (3, 3), that is, a₁.
+- **`lie[gR[1]][…]`:** the body's orientation is one angle, so the group is one-dimensional and commutative. Orientations add.
+- **The name `cat`** is the Lab's: the same law lets a falling cat turn over with no angular momentum.
 
-The same law lets a falling cat land on its feet.
+**4. `turn = coords[geometricPhase[cat, polygon[…]]][[1]]`: one cycle of the arms.**
 
-**4. `turn = geometricPhase[…]`: one cycle of the arms.** The gait is a square in arm angles:
+- **The gait** is the square with corners (0, −6/5), (6/5, −6/5), (6/5, 0), (0, 0), in that order:
+  1. arm 1 swings from 0 to 1.2 rad while arm 2 is held at −1.2;
+  2. arm 2 swings up to 0;
+  3. arm 1 swings back;
+  4. arm 2 swings back.
+- **Exact fractions:** the TA wrote the corners as 6/5, so that the integration starts from exact numbers.
+- **`geometricPhase`:** integrates θ′ round the square. `coords[…][[1]]` takes the one coordinate of the result, the angle turned.
 
-1. move arm 1 from 0 to 1.2 radians, with arm 2 held at −1.2;
-2. move arm 2 up to 0;
-3. move arm 1 back to 0;
-4. move arm 2 back down to −1.2.
+**5. `areaRule = -NIntegrate[…]`: the same turn, from the curvature.**
 
-**What the CCN Cloud answered:** `(-0.08671664303237597)ℝ`. The body has turned by **−0.0867 rad, about −4.97°**, although no torque ever acted on it. The turn is the curvature of this connection integrated over the square. A gait symmetric about the diagonal q₁ = q₂ encloses curvature of both signs equally, and gives no turn at all.
+- **`(ⅆcat)[{1, 0}, {0, 1}]`:** the curvature ⅆ𝒜 evaluated on the two unit directions of the shape space, its coefficient. The kernel gives it as
+
+      2 (2 sin ψ₁ + sin(ψ₁ − ψ₂) − 2 sin ψ₂) / (7 + 2 cos ψ₁ + 2 cos ψ₂)²
+
+- **`NIntegrate[…, {q1, 0, 1.2}, {q2, -1.2, 0}]`:** integrates that over the square the gait encloses.
+- **The minus sign** is the paper's convention, phase = exp(−∮𝒜) = exp(−∬ ⅆ𝒜).
+- **Why the two must agree.** Because the group is commutative, Stokes's theorem makes the turn round the loop equal to the curvature integrated over its inside: the area rule, exactly, not only for small loops.
+
+**6. `sym = …`: a gait placed on the diagonal.** The same kind of square, now centred on ψ₁ = ψ₂ (from −1/2 to 1/2 in each angle). The curvature's formula changes sign when ψ₁ and ψ₂ are exchanged. So a square symmetric about the diagonal encloses as much positive curvature as negative, and should turn the body by exactly nothing.
+
+**7. The last line:** the turn in radians and in degrees, the area rule in radians and in degrees, and the symmetric gait's turn.
+
+### What the CCN Cloud answered
+
+    {-0.08671664303237603, -4.968497659297683, -0.08671664315826323, -4.968497666510489, 0}
+
+### Reading it
+
+- **The turn:** −0.0867166 rad, which is −4.9685°. The body has rotated by about five degrees, although no torque ever acted on it and its angular momentum was zero throughout.
+- **The area rule:** −0.0867166 rad again. The two methods differ only in the tenth decimal place, the accuracy of the numerical integration: the line integral round the gait and the curvature integrated over its inside are the same number.
+- **The symmetric gait:** exactly 0, as the symmetry requires. That is why the Lab places its gait off the diagonal.
+- **The turn depends on the gait and on the parameters.** −4.97° is one gait, for one illustrative robot; a gait enclosing more curvature turns further (Lab §16).
+
+**Checked independently.** The same code was run again separately and gave the same values to every digit shown; the paper's notebook (§3.2) confirms that the parameters are illustrative and that (23) needs m ρ l.
 
 ---
 
@@ -359,7 +402,7 @@ The kernel writes it as `(-Sin[th/2]^2)ℝ ⅆph`.
 
 ## Notes
 
-- **Where the code comes from.** Examples 1 and 2 are the TA's own, as it wrote them on 30 November 2026. Examples 3 to 5 are the Lab's own cells (§14, §11, §12), shortened. Every output above is quoted as the kernel returned it.
+- **Where the code comes from.** Examples 1 to 3 are the TA's own, as it wrote them on 30 November 2026. Examples 4 and 5 are the Lab's own cells (§11, §12), shortened. Every output above is quoted as the kernel returned it.
 - **What the TA can be trusted for.** Its explanations are its own words, and can be wrong; its computations are what the kernel returned. Where the two disagree, believe the kernel, and ask again. The TA is examined on fifteen questions, with a reference answer beside each (`ta/exam.json`), and its record will be published here.
 - **The paper.** S. D. Kelly and R. M. Murray, "Geometric phases and robotic locomotion", Caltech CDS Technical Report 94-014 (1994); *J. Robotic Systems* 12(6), 417–431 (1995).
 - **The swimmer.** A. Najafi and R. Golestanian, *Phys. Rev. E* 69, 062901 (2004); D. J. Earl, C. M. Pooley, J. F. Ryder, I. Bredberg and J. M. Yeomans, *J. Chem. Phys.* 126, 064703 (2007).

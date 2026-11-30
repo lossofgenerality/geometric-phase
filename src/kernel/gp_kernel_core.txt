@@ -14,7 +14,8 @@ gpKernelEval[code_String, language_String, limit_ : 60] := Module[{lines = {}, r
   msgs = Select[Lookup[data, "MessagesText", {}], ! StringContainsQ[#, "Symbol::undefined2" | "General::messages"] &];
   img = If[FreeQ[res, _Graphics | _Graphics3D | _Image | _Legended | _Graph], "",
     BaseEncode[ExportByteArray[Rasterize[res /. Null -> Nothing, ImageResolution -> 110], "PNG"]]];
-  out = If[res === Null, "", ToString[res /. g : (_Graphics | _Graphics3D | _Image | _Legended | _Graph) :> "-Graphics-", InputForm]];
+  out = Which[res === Null, "", MatchQ[res, _Graphics | _Graphics3D | _Image | _Legended | _Graph], "",
+    True, ToString[res /. g : (_Graphics | _Graphics3D | _Image | _Legended | _Graph) :> Graphics, InputForm]];
   txt = StringRiffle[Join[msgs, lines, If[out === "", {}, {out}]], "\n"];
   <|"text" -> txt, "text_b64" -> gpKernelB64[txt], "image" -> img,
     "checks" -> <|"passed" -> Count[lines, l_ /; StringStartsQ[l, "\:2713"]], "failed" -> Count[lines, l_ /; StringStartsQ[l, "\:2717"]]|>,

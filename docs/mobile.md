@@ -10,7 +10,9 @@
 
 1.2. No separate store builds are made: the Wolfram cells already run in the Wolfram Cloud, so a native build would only wrap the same page, and every store adds a review, signing keys and a release to keep in step. A store build is made only at the owner's word.
 
-1.3. *Geometric phases in motion* (`docs/`, the 3D animations of the paper's robots) is a plain web page and is not installed.
+1.3. The home page (https://lossofgenerality.github.io/geometric-phase/) is installable too, as *Geometric phase*, with the Lab and the robots one tap away. *Geometric phases in motion* (`docs/`, the 3D animations of the robots) is a plain page and is not installed.
+
+1.4. **Every page has an orange Update button**: the home page and the Lab beside **Install**, the animations page on its own. All three pages carry one build number, shown beside the button or at the foot of the page.
 
 ## 2. Installing
 

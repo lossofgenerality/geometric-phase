@@ -1,0 +1,27 @@
+{
+  "name": "Geometric phase · Computational Classnotes",
+  "short_name": "Geometric phase",
+  "description": "Kelly and Murray's Geometric Phases and Robotic Locomotion, computed in Wolfram Language: the Geometric Phase Lab, the robots in 3D, and the notebooks.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101826",
+  "theme_color": "#101826",
+  "lang": "en-GB",
+  "categories": ["education", "science"],
+  "icons": [
+    { "src": "lab/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "lab/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "lab/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Geometric Phase Lab", "url": "./lab/", "icons": [{ "src": "lab/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Geometric phases in motion", "url": "./docs/", "icons": [{ "src": "lab/icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "lab/screenshots/wide-bundle.png", "sizes": "1440x900", "type": "image/png", "form_factor": "wide", "label": "The Lab: bundles and connections" },
+    { "src": "lab/screenshots/narrow-gait.png", "sizes": "1170x2532", "type": "image/png", "form_factor": "narrow", "label": "The Lab on a phone" }
+  ]
+}

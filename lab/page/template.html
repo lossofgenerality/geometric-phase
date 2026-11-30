@@ -54,7 +54,10 @@ __CSS__
 .appbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .appbar .build { font: 400 .74rem var(--f-mono); }
 .appbar .say { font-size: .82rem; color: var(--accent-ink); max-width: 34ch; }
-.appbar .btn.new { background: var(--accent); border-color: var(--accent); color: #1a0e02; }
+.appbar .btn { background: var(--accent); border-color: var(--accent); color: #1a0e02; font-weight: 600; }
+.appbar .btn:hover { filter: brightness(1.08); }
+.appbar .btn[disabled] { opacity: .75; }
+.appbar .btn.new { box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent); }
 .install-help { position: fixed; z-index: 20; right: 12px; top: 64px; max-width: 360px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: .9rem; display: flex; flex-direction: column; gap: 8px; }
 .install-help table td { padding: 3px 6px 3px 0; vertical-align: top; }
 @media (max-width: 600px) { .topbar > .muted { display: none; } .appbar .build { flex-basis: 100%; font-size: .68rem; } }
@@ -77,6 +80,7 @@ __CSS__
 <script src="__ORBIT__"></script>
 <script>
 __BUNDLE__
+__CCNAPP__
 </script>
 <script>
 {
@@ -530,61 +534,9 @@ if (window.claude && claude.use) claude.use("mcp").then(m => { mcp = m; if (buil
 const say = msg => { const el = $("#ccn-say"); if (el) { el.textContent = msg; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); } };
 const busy = () => wlRunning > 0;
 $("#ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
-if (PWA) {
-  const CACHE_PREFIX = "gp-lab-";
-  if (/[?&]reinstall=/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => say("Updated to build " + BUILD + "."), 300); }
-  async function ccnReinstall() {
-    if (location.protocol === "file:") return say("Updating needs the Lab's web address.");
-    if (busy()) return say("A Wolfram cell is running: let it finish, then update.");
-    say("Updating…");
-    try { const r = await fetch(location.pathname + "?u=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; }
-    catch (e) { return say("No connection: the Lab was not changed. Try again online."); }
-    const base = location.origin + location.pathname.replace(/[^/]*$/, "");
-    const own = [...new Set(performance.getEntriesByType("resource").map(e => e.name).filter(u => u.startsWith(base)))];
-    try { for (const k of await caches.keys()) if (k.startsWith(CACHE_PREFIX)) await caches.delete(k); } catch (e) {}
-    try { const reg = await (navigator.serviceWorker && navigator.serviceWorker.getRegistration()); if (reg) await reg.unregister(); } catch (e) {}
-    await Promise.all(own.concat([base + "manifest.webmanifest", base + "sw.js"]).map(u => fetch(u, { cache: "reload" }).catch(() => {})));
-    location.replace(location.pathname + "?reinstall=" + Date.now() + location.hash);
-  }
-  $("#ccn-update").onclick = ccnReinstall;
-  /* a new release found by itself: offered, never applied without a click */
-  const offer = () => { const b = $("#ccn-update"); b.textContent = "Update now"; b.classList.add("new"); say("A new release of the Lab is ready."); };
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
-      const watch = w => w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) offer(); });
-      if (reg.waiting && navigator.serviceWorker.controller) offer();
-      reg.addEventListener("updatefound", () => watch(reg.installing));
-      const check = () => reg.update().catch(() => {});
-      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
-      setInterval(check, 30 * 60 * 1000);
-    }).catch(() => {});
-  }
-  /* install: the browser's own prompt where it offers one, otherwise the steps for this device */
-  let deferred = null;
-  const standalone = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches || navigator.standalone === true;
-  const instB = $("#ccn-install");
-  const markInstalled = () => { instB.textContent = "Installed"; instB.disabled = true; instB.title = "The Lab is installed on this device"; };
-  if (standalone()) markInstalled();
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
-  window.addEventListener("appinstalled", () => { deferred = null; markInstalled(); say("Installed: the Lab now has its own icon and window."); });
-  function installHelp() {
-    const old = $(".install-help"); if (old) { old.remove(); return; }
-    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), mac = /Macintosh/.test(ua) && !ios, android = /Android/.test(ua), safari = /Safari/.test(ua) && !/Chrome|CriOS|Edg|Android/.test(ua);
-    const step = ios ? "Tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>, then <b>Add</b>."
-      : android ? "Open the browser's menu <b>⋮</b> and choose <b>Install app</b> (on some phones, <b>Add to Home screen</b>)."
-      : mac && safari ? "Choose <b>File → Add to Dock</b>."
-      : "Click the install icon at the right of the address bar, or open the menu <b>⋮</b> → <b>Cast, save and share</b> → <b>Install page as app</b>. Firefox on a computer does not install web apps: open the Lab in Chrome, Edge or Safari.";
-    const d = document.createElement("div"); d.className = "install-help"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Install the Lab");
-    d.innerHTML = `<b>Install the Geometric Phase Lab</b><p>${step}</p><p class="muted" style="font-size:.84rem">Installed, the Lab opens in its own window and its demonstrations work offline. Your CCN-KEY and settings stay on this device; Update replaces only the Lab's own files.</p><button class="btn" type="button">Close</button>`;
-    $("button", d).onclick = () => d.remove(); document.body.appendChild(d);
-  }
-  instB.onclick = async () => {
-    if (standalone()) return say("The Lab is already installed.");
-    if (location.protocol === "file:") return say("Installing needs the Lab's web address.");
-    if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; if (r && r.outcome === "dismissed") say("Not installed. Press Install again whenever you like."); return; }
-    installHelp();
-  };
-}
+if (PWA) ccnApp({ cachePrefix: "gp-lab-", build: BUILD, what: "the Lab", What: "The Lab", title: "the Geometric Phase Lab", busy, say,
+  busyText: "A Wolfram cell is running: let it finish, then update.",
+  installNote: "Installed, the Lab opens in its own window and its demonstrations work offline. Your CCN-KEY and settings stay on this device; Update replaces only the Lab's own files." });
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 show(location.hash.slice(1));
 }

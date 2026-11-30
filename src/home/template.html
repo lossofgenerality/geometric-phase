@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric phase · Computational Classnotes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101826">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Geometric phase">
+<link rel="apple-touch-icon" href="lab/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="lab/icons/favicon-64.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root { --bg: #eef1f5; --surface: #fff; --ink: #1b2530; --muted: #5c6b7a; --rule: #d6dde5; --accent: #e07a12; --accent-ink: #b45f08; --accent-soft: #fbe6cf; }
+@media (prefers-color-scheme: dark) { :root { --bg: #10151b; --surface: #161e27; --ink: #e2e8ee; --muted: #93a2b2; --rule: #2a3643; --accent: #f59a3c; --accent-ink: #ffb468; --accent-soft: #3a2914; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 48px 20px 60px; display: flex; flex-direction: column; gap: 28px; }
+h1 { font: 700 2.4rem/1.1 "Bricolage Grotesque", sans-serif; margin: 0; }
+h1 b { color: var(--accent-ink); }
+h2 { font: 700 1.3rem/1.2 "Bricolage Grotesque", sans-serif; margin: 0; }
+p { margin: 0; max-width: 70ch; }
+.eyebrow { font: 600 .75rem sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+a.card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 22px; color: inherit; text-decoration: none; }
+a.card:hover { border-color: var(--accent); background: var(--accent-soft); }
+a.card .go { margin-top: auto; font-weight: 600; color: var(--accent-ink); }
+.muted { color: var(--muted); }
+ul { margin: 0; padding-left: 1.2em; }
+a { color: var(--accent-ink); }
+code { font-family: "JetBrains Mono", monospace; font-size: .88em; }
+.appbar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.appbar .build { font: .74rem "JetBrains Mono", monospace; color: var(--muted); }
+.appbar .say { font-size: .85rem; color: var(--accent-ink); }
+.abtn { font: 600 .92rem "IBM Plex Sans", sans-serif; background: var(--accent); border: 1px solid var(--accent); color: #1a0e02; border-radius: 6px; padding: 7px 14px; cursor: pointer; min-height: 40px; }
+.abtn:hover { filter: brightness(1.08); }
+.abtn[disabled] { opacity: .75; cursor: default; }
+.abtn.new { box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent); }
+.install-help { position: fixed; z-index: 20; right: 12px; top: 12px; max-width: 360px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: .9rem; display: flex; flex-direction: column; gap: 8px; }
+.install-help .btn { font: inherit; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 6px 12px; cursor: pointer; align-self: flex-start; }
+footer { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="appbar"><span class="eyebrow" style="margin-right:auto">Computational Classnotes</span><span class="say" id="ccn-say" role="status" aria-live="polite"></span><button class="abtn" id="ccn-install" type="button">Install</button><button class="abtn" id="ccn-update" type="button">Update</button></div>
+  <h1>Geometric <b>phase</b></h1>
+  <p>Kelly and Murray's <i>Geometric Phases and Robotic Locomotion</i> (1994), computed section by section in Wolfram Language, and the paper's mathematics written as a language of its own. A gait is a closed loop of shapes; the motion it buys is the holonomy of a connection, and for a small loop it is the curvature times the enclosed area.</p>
+  <div class="cards">
+    <a class="card" href="lab/">
+      <div class="eyebrow">Interactive lab</div>
+      <h2>Geometric Phase Lab</h2>
+      <p class="muted">Sixteen sections, from vectors and frames to swimming at low Reynolds number. Each has a live demonstration and a Wolfram cell written in the paper's symbols.</p>
+      <span class="go">Open the Lab →</span>
+    </a>
+    <a class="card" href="docs/">
+      <div class="eyebrow">3D animations</div>
+      <h2>Geometric phases in motion</h2>
+      <p class="muted">Eight of the paper's robots animated in three.js. Each connection is integrated live and compared, cycle by cycle, with the notebook.</p>
+      <span class="go">Watch the robots →</span>
+    </a>
+  </div>
+  <section>
+    <h2 style="margin-bottom:8px">Notebooks and sources</h2>
+    <ul>
+      <li><a href="Geometric-Phases-Locomotion.nb"><code>Geometric-Phases-Locomotion.nb</code></a>: the paper, section by section (76 checks).</li>
+      <li><a href="Geometric-Phase-Language.nb"><code>Geometric-Phase-Language.nb</code></a>: the paper's algebraic language, a glossary, and the paper written in it (26 checks).</li>
+      <li><a href="Geometric-Phase-Lab.nb"><code>Geometric-Phase-Lab.nb</code></a>: the Lab as a notebook (55 checks).</li>
+      <li>Everything else, as text: <a href="https://github.com/lossofgenerality/geometric-phase">github.com/lossofgenerality/geometric-phase</a>.</li>
+    </ul>
+  </section>
+  <p class="muted" style="font-size:.9rem">On this site, the Lab's Wolfram cells run on the CCN Cloud kernel once CCN-KEY is entered under <i>Connect</i>. Without a key, the demonstrations still work and the cells can be copied into Mathematica.</p>
+  <p class="appbar"><span class="build" id="ccn-build"></span></p>
+  <footer>Based on S. D. Kelly and R. M. Murray, “Geometric phases and robotic locomotion”, Caltech CDS Technical Report 94-014 (1994) · <a href="http://www.cds.caltech.edu/~murray/preprints/cds94-014.pdf">preprint</a><br>© Computational Classnotes · CC BY-NC-SA 4.0</footer>
+</main>
+<script>
+/* CCNAPP:BEGIN */
+/* CCNAPP:END */
+</script>
+<script>
+{
+  const BUILD = "__BUILD__", UPDATED = "__UPDATED__";
+  const el = document.getElementById("ccn-say"), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); };
+  document.getElementById("ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
+  ccnApp({ cachePrefix: "gp-home-", build: BUILD, what: "the home page", What: "Geometric phase", title: "Geometric phase", say,
+    installNote: "Installed, it opens in its own window, with the Lab and the robots one tap away. The Lab can also be installed on its own, from its own Install button." });
+}
+</script>
+</body>
+</html>

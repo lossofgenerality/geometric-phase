@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geometric phase · Computational Classnotes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101826">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Geometric phase">
+<link rel="apple-touch-icon" href="lab/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="lab/icons/favicon-64.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono&display=swap">
 <style>
 :root { --bg: #eef1f5; --surface: #fff; --ink: #1b2530; --muted: #5c6b7a; --rule: #d6dde5; --accent: #e07a12; --accent-ink: #b45f08; --accent-soft: #fbe6cf; }
@@ -24,12 +31,21 @@ a.card .go { margin-top: auto; font-weight: 600; color: var(--accent-ink); }
 ul { margin: 0; padding-left: 1.2em; }
 a { color: var(--accent-ink); }
 code { font-family: "JetBrains Mono", monospace; font-size: .88em; }
+.appbar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.appbar .build { font: .74rem "JetBrains Mono", monospace; color: var(--muted); }
+.appbar .say { font-size: .85rem; color: var(--accent-ink); }
+.abtn { font: 600 .92rem "IBM Plex Sans", sans-serif; background: var(--accent); border: 1px solid var(--accent); color: #1a0e02; border-radius: 6px; padding: 7px 14px; cursor: pointer; min-height: 40px; }
+.abtn:hover { filter: brightness(1.08); }
+.abtn[disabled] { opacity: .75; cursor: default; }
+.abtn.new { box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 35%, transparent); }
+.install-help { position: fixed; z-index: 20; right: 12px; top: 12px; max-width: 360px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: .9rem; display: flex; flex-direction: column; gap: 8px; }
+.install-help .btn { font: inherit; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 6px 12px; cursor: pointer; align-self: flex-start; }
 footer { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .85rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">Computational Classnotes</div>
+  <div class="appbar"><span class="eyebrow" style="margin-right:auto">Computational Classnotes</span><span class="say" id="ccn-say" role="status" aria-live="polite"></span><button class="abtn" id="ccn-install" type="button">Install</button><button class="abtn" id="ccn-update" type="button">Update</button></div>
   <h1>Geometric <b>phase</b></h1>
   <p>Kelly and Murray's <i>Geometric Phases and Robotic Locomotion</i> (1994), computed section by section in Wolfram Language, and the paper's mathematics written as a language of its own. A gait is a closed loop of shapes; the motion it buys is the holonomy of a connection, and for a small loop it is the curvature times the enclosed area.</p>
   <div class="cards">
@@ -56,7 +72,87 @@ footer { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .85rem
     </ul>
   </section>
   <p class="muted" style="font-size:.9rem">On this site, the Lab's Wolfram cells run on the CCN Cloud kernel once CCN-KEY is entered under <i>Connect</i>. Without a key, the demonstrations still work and the cells can be copied into Mathematica.</p>
+  <p class="appbar"><span class="build" id="ccn-build"></span></p>
   <footer>Based on S. D. Kelly and R. M. Murray, “Geometric phases and robotic locomotion”, Caltech CDS Technical Report 94-014 (1994) · <a href="http://www.cds.caltech.edu/~murray/preprints/cds94-014.pdf">preprint</a><br>© Computational Classnotes · CC BY-NC-SA 4.0</footer>
 </main>
+<script>
+/* CCNAPP:BEGIN */
+/* ===== CCN installable app: Install and Update buttons (ccn-hoshino-and-colleagues, common/app-delivery.md, 7) =====
+   © Computational Classnotes · CC BY-NC-SA 4.0
+   ccnApp({ cachePrefix, build, what, What, title, installNote, busyText, busy, say }) wires #ccn-install and #ccn-update. */
+function ccnApp(o) {
+  const $ = (s, el = document) => el.querySelector(s), say = o.say, busy = o.busy || (() => false), CACHE_PREFIX = o.cachePrefix;
+  if (/[?&]reinstall=/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => say("Updated to build " + o.build + "."), 300); }
+  async function ccnReinstall() {
+    if (location.protocol === "file:") return say("Updating needs the page's web address.");
+    if (busy()) return say(o.busyText);
+    say("Updating…");
+    try { const r = await fetch(location.pathname + "?u=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; }
+    catch (e) { return say("No connection: " + o.what + " was not changed. Try again online."); }
+    const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+    const own = [...new Set(performance.getEntriesByType("resource").map(e => e.name).filter(u => u.startsWith(base)))];
+    try { for (const k of await caches.keys()) if (k.startsWith(CACHE_PREFIX)) await caches.delete(k); } catch (e) {}
+    if (o.sw !== false) try { const reg = await (navigator.serviceWorker && navigator.serviceWorker.getRegistration()); if (reg) await reg.unregister(); } catch (e) {}   /* a page without its own worker leaves the site's alone */
+    await Promise.all(own.concat(o.sw === false ? [] : [base + "manifest.webmanifest", base + "sw.js"]).map(u => fetch(u, { cache: "reload" }).catch(() => {})));
+    location.replace(location.pathname + "?reinstall=" + Date.now() + location.hash);
+  }
+  $("#ccn-update").onclick = ccnReinstall;
+  /* a new release found by itself: offered, never applied without a click */
+  const offer = () => { const b = $("#ccn-update"); b.textContent = "Update now"; b.classList.add("new"); say("A new release of " + o.what + " is ready."); };
+  if (o.sw === false) {   /* no service worker: compare the build in the page's ccn-build meta tag with the one on the server */
+    const check = () => fetch(location.pathname + "?u=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(txt => {
+      const m = txt.match(/<meta name="ccn-build" content="([^"]+)"/); if (m && m[1] !== o.build) offer(); }).catch(() => {});
+    if (location.protocol !== "file:") { setTimeout(check, 4000); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); }); setInterval(check, 30 * 60 * 1000); }
+  }
+  if (o.sw !== false && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+      const watch = w => w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) offer(); });
+      if (reg.waiting && navigator.serviceWorker.controller) offer();
+      reg.addEventListener("updatefound", () => watch(reg.installing));
+      const check = () => reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+      setInterval(check, 30 * 60 * 1000);
+    }).catch(() => {});
+  }
+  /* install: the browser's own prompt where it offers one, otherwise the steps for this device */
+  let deferred = null;
+  const standalone = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches || navigator.standalone === true;
+  const instB = $("#ccn-install");
+  if (!instB) return;   /* a page that is not installed has Update only */
+  const markInstalled = () => { instB.textContent = "Installed"; instB.disabled = true; instB.title = o.What + " is installed on this device"; };
+  if (standalone()) markInstalled();
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", () => { deferred = null; markInstalled(); say("Installed: " + o.what + " now has its own icon and window."); });
+  function installHelp() {
+    const old = $(".install-help"); if (old) { old.remove(); return; }
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), mac = /Macintosh/.test(ua) && !ios, android = /Android/.test(ua), safari = /Safari/.test(ua) && !/Chrome|CriOS|Edg|Android/.test(ua);
+    const step = ios ? "Tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>, then <b>Add</b>."
+      : android ? "Open the browser's menu <b>⋮</b> and choose <b>Install app</b> (on some phones, <b>Add to Home screen</b>)."
+      : mac && safari ? "Choose <b>File → Add to Dock</b>."
+      : "Click the install icon at the right of the address bar, or open the menu <b>⋮</b> → <b>Cast, save and share</b> → <b>Install page as app</b>. Firefox on a computer does not install web apps: open the page in Chrome, Edge or Safari.";
+    const d = document.createElement("div"); d.className = "install-help"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Install " + o.title);
+    d.innerHTML = `<b>Install ${o.title}</b><p>${step}</p><p class="muted" style="font-size:.84rem">${o.installNote}</p><button class="btn" type="button">Close</button>`;
+    $("button", d).onclick = () => d.remove(); document.body.appendChild(d);
+  }
+  instB.onclick = async () => {
+    if (standalone()) return say(o.What + " is already installed.");
+    if (location.protocol === "file:") return say("Installing needs the page's web address.");
+    if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; if (r && r.outcome === "dismissed") say("Not installed. Press Install again whenever you like."); return; }
+    installHelp();
+  };
+
+}
+
+/* CCNAPP:END */
+</script>
+<script>
+{
+  const BUILD = "2026.11.30-0048", UPDATED = "2026-11-30 00:48";
+  const el = document.getElementById("ccn-say"), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); };
+  document.getElementById("ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
+  ccnApp({ cachePrefix: "gp-home-", build: BUILD, what: "the home page", What: "Geometric phase", title: "Geometric phase", say,
+    installNote: "Installed, it opens in its own window, with the Lab and the robots one tap away. The Lab can also be installed on its own, from its own Install button." });
+}
+</script>
 </body>
 </html>

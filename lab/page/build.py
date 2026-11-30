@@ -27,10 +27,12 @@ for r in rows: tb += "<tr>" + "".join(f'<td class="l">{html.escape(uni(c))}</td>
 tb += "</tbody></table>"
 css = (R.parent/"lossofgenerality/laplacian-lab/index.html").read_text().split("<style>")[1].split("</style>")[0]
 t0 = (R/"lab/page/template.html").read_text()
+import sys
 now = datetime.datetime.now(datetime.timezone.utc)
-BUILD = now.strftime("%Y.%m.%d-%H%M")
+BUILD = sys.argv[1] if len(sys.argv) > 1 else now.strftime("%Y.%m.%d-%H%M")
+UPD = sys.argv[2] if len(sys.argv) > 2 else now.strftime("%Y-%m-%d %H:%M")
 common = t0.replace("__CSS__", css).replace("__PRELUDE__", prelude).replace("__SNIPS__", json.dumps(snips, ensure_ascii=False)) \
-     .replace("__GLOSSARY__", json.dumps(tb, ensure_ascii=False)).replace("__UPDATED__", now.strftime("%Y-%m-%d %H:%M")).replace("__BUILD__", BUILD).replace("__BUNDLE__", (R/"src/js/bundle.js").read_text())
+     .replace("__GLOSSARY__", json.dumps(tb, ensure_ascii=False)).replace("__UPDATED__", UPD).replace("__BUILD__", BUILD).replace("__BUNDLE__", (R/"src/js/bundle.js").read_text()).replace("__CCNAPP__", (R/"src/js/ccn-app.js").read_text())
 PWA_HEAD = """<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101826">
 <meta name="apple-mobile-web-app-capable" content="yes">

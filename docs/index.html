@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geometric phases in motion</title>
+<meta name="ccn-build" content="2026.11.30-0048">
+<link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +21,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Gr
 header{padding:22px max(4vw,16px) 8px}
 h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:700}
 .lede{margin:0;max-width:68ch;color:var(--muted)}
+.appbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;margin-bottom:6px}
+.appbar .build{font-size:12px;color:var(--muted)}.appbar .say{font-size:14px;color:var(--brick)}
+button.abtn{background:#e07a12;border-color:#e07a12;color:#1a0e02;font-weight:600}
+button.abtn:hover{filter:brightness(1.08)}button.abtn.new{box-shadow:0 0 0 3px rgba(224,122,18,.35)}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px) 10px;scroll-snap-type:x proximity}
 .tabs button{flex:none;scroll-snap-align:start}
 button,select,input{font:inherit}
@@ -58,6 +64,7 @@ footer{padding:12px max(4vw,16px) 28px;font-size:13px;color:var(--muted)}
 </head>
 <body>
 <header>
+<div class="appbar"><a href="../" style="margin-right:auto;color:var(--muted);font-size:14px">← Geometric phase</a><span class="say" id="ccn-say" role="status" aria-live="polite"></span><span class="build" id="ccn-build"></span><button class="abtn" id="ccn-update" type="button">Update</button></div>
 <h1>Geometric phases in motion</h1>
 <p class="lede">Each mechanism repeats a loop of shapes and ends somewhere new. That net change, the geometric phase, comes from the connection of its constraints alone, and is integrated here live, cycle by cycle, from Kelly and Murray's models (CDS 94-014, 1994).</p>
 </header>
@@ -100,6 +107,74 @@ By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programmin
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
+/* CCNAPP:BEGIN */
+/* ===== CCN installable app: Install and Update buttons (ccn-hoshino-and-colleagues, common/app-delivery.md, 7) =====
+   © Computational Classnotes · CC BY-NC-SA 4.0
+   ccnApp({ cachePrefix, build, what, What, title, installNote, busyText, busy, say }) wires #ccn-install and #ccn-update. */
+function ccnApp(o) {
+  const $ = (s, el = document) => el.querySelector(s), say = o.say, busy = o.busy || (() => false), CACHE_PREFIX = o.cachePrefix;
+  if (/[?&]reinstall=/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => say("Updated to build " + o.build + "."), 300); }
+  async function ccnReinstall() {
+    if (location.protocol === "file:") return say("Updating needs the page's web address.");
+    if (busy()) return say(o.busyText);
+    say("Updating…");
+    try { const r = await fetch(location.pathname + "?u=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; }
+    catch (e) { return say("No connection: " + o.what + " was not changed. Try again online."); }
+    const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+    const own = [...new Set(performance.getEntriesByType("resource").map(e => e.name).filter(u => u.startsWith(base)))];
+    try { for (const k of await caches.keys()) if (k.startsWith(CACHE_PREFIX)) await caches.delete(k); } catch (e) {}
+    if (o.sw !== false) try { const reg = await (navigator.serviceWorker && navigator.serviceWorker.getRegistration()); if (reg) await reg.unregister(); } catch (e) {}   /* a page without its own worker leaves the site's alone */
+    await Promise.all(own.concat(o.sw === false ? [] : [base + "manifest.webmanifest", base + "sw.js"]).map(u => fetch(u, { cache: "reload" }).catch(() => {})));
+    location.replace(location.pathname + "?reinstall=" + Date.now() + location.hash);
+  }
+  $("#ccn-update").onclick = ccnReinstall;
+  /* a new release found by itself: offered, never applied without a click */
+  const offer = () => { const b = $("#ccn-update"); b.textContent = "Update now"; b.classList.add("new"); say("A new release of " + o.what + " is ready."); };
+  if (o.sw === false) {   /* no service worker: compare the build in the page's ccn-build meta tag with the one on the server */
+    const check = () => fetch(location.pathname + "?u=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(txt => {
+      const m = txt.match(/<meta name="ccn-build" content="([^"]+)"/); if (m && m[1] !== o.build) offer(); }).catch(() => {});
+    if (location.protocol !== "file:") { setTimeout(check, 4000); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); }); setInterval(check, 30 * 60 * 1000); }
+  }
+  if (o.sw !== false && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+      const watch = w => w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) offer(); });
+      if (reg.waiting && navigator.serviceWorker.controller) offer();
+      reg.addEventListener("updatefound", () => watch(reg.installing));
+      const check = () => reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+      setInterval(check, 30 * 60 * 1000);
+    }).catch(() => {});
+  }
+  /* install: the browser's own prompt where it offers one, otherwise the steps for this device */
+  let deferred = null;
+  const standalone = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches || navigator.standalone === true;
+  const instB = $("#ccn-install");
+  if (!instB) return;   /* a page that is not installed has Update only */
+  const markInstalled = () => { instB.textContent = "Installed"; instB.disabled = true; instB.title = o.What + " is installed on this device"; };
+  if (standalone()) markInstalled();
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", () => { deferred = null; markInstalled(); say("Installed: " + o.what + " now has its own icon and window."); });
+  function installHelp() {
+    const old = $(".install-help"); if (old) { old.remove(); return; }
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), mac = /Macintosh/.test(ua) && !ios, android = /Android/.test(ua), safari = /Safari/.test(ua) && !/Chrome|CriOS|Edg|Android/.test(ua);
+    const step = ios ? "Tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>, then <b>Add</b>."
+      : android ? "Open the browser's menu <b>⋮</b> and choose <b>Install app</b> (on some phones, <b>Add to Home screen</b>)."
+      : mac && safari ? "Choose <b>File → Add to Dock</b>."
+      : "Click the install icon at the right of the address bar, or open the menu <b>⋮</b> → <b>Cast, save and share</b> → <b>Install page as app</b>. Firefox on a computer does not install web apps: open the page in Chrome, Edge or Safari.";
+    const d = document.createElement("div"); d.className = "install-help"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Install " + o.title);
+    d.innerHTML = `<b>Install ${o.title}</b><p>${step}</p><p class="muted" style="font-size:.84rem">${o.installNote}</p><button class="btn" type="button">Close</button>`;
+    $("button", d).onclick = () => d.remove(); document.body.appendChild(d);
+  }
+  instB.onclick = async () => {
+    if (standalone()) return say(o.What + " is already installed.");
+    if (location.protocol === "file:") return say("Installing needs the page's web address.");
+    if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; if (r && r.outcome === "dismissed") say("Not installed. Press Install again whenever you like."); return; }
+    installHelp();
+  };
+
+}
+
+/* CCNAPP:END */
 /* BUNDLE:BEGIN */
 /* ===== The bundle picture (Kelly and Murray, Figure 2), for every system =====
    © Computational Classnotes · CC BY-NC-SA 4.0
@@ -593,6 +668,9 @@ function frame(now) {
 }
 select('sphere');
 requestAnimationFrame(frame);
+{ const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
+  document.getElementById('ccn-build').textContent = 'build 2026.11.30-0048';
+  ccnApp({ cachePrefix: 'gp-docs-', build: '2026.11.30-0048', what: 'this page', What: 'This page', title: 'Geometric phases in motion', say, sw: false }); }
 }
 </script>
 </body>

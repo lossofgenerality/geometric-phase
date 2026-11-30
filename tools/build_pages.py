@@ -1,5 +1,6 @@
 """Build every page of the site with one build number: the home page, the animations page and the Lab.
    One source each: src/home/, src/docs-template.html, lab/page/; shared scripts in src/js/."""
+import base64 as _b64
 import pathlib, datetime, re, subprocess, sys
 R = pathlib.Path(__file__).resolve().parents[1]
 now = datetime.datetime.now(datetime.timezone.utc); BUILD = now.strftime("%Y.%m.%d-%H%M"); UPD = now.strftime("%Y-%m-%d %H:%M")
@@ -21,3 +22,11 @@ html = subprocess.run(["pandoc", str(R/"ta/how-the-ta-works.md"), "-f", "markdow
 page = (R/"src/ta-doc-template.html").read_text().replace("__BODY__", html).replace("__BUILD__", BUILD)
 (R/"ta/how-the-ta-works.html").write_text(page)
 print("site build", BUILD)
+# the hosted copies admit no images from other sites: the logo travels inside them, as data
+def _datauri(name):
+    return "data:image/png;base64," + _b64.b64encode((R/"brand"/(name + "-360.png")).read_bytes()).decode()
+SITE = "https://lossofgenerality.github.io/geometric-phase/brand/"
+for f in [R/"docs/artifact.html", R/"lab/page/artifact.html"]:
+    s = f.read_text()
+    s = s.replace(SITE + "ccn-brand-stacked-on-dark.png", _datauri("ccn-brand-stacked-on-dark")).replace(SITE + "ccn-brand-stacked.png", _datauri("ccn-brand-stacked"))
+    f.write_text(s)

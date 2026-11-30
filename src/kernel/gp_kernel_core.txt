@@ -1,0 +1,21 @@
+(* GeometricPhaseLabKernel · the evaluation core.   © Computational Classnotes · CC BY-NC-SA 4.0
+   gpKernelEval[code, language] evaluates one Lab cell with the paper's language loaded, and returns
+   <|"text", "text_b64", "image", "checks", "messages"|>.  Prints and check[...] lines are collected in order;
+   messages are returned as text; graphics come back as one PNG. *)
+gpKernelB64[s_String] := BaseEncode[StringToByteArray[s]];
+gpKernelFromB64[b_String] := Quiet@Check[ByteArrayToString[BaseDecode[b]], ""];
+gpKernelEval[code_String, language_String, limit_ : 60] := Module[{lines = {}, res, data, img, txt, out, msgs},
+  data = EvaluationData[
+    Block[{Print = (AppendTo[lines, StringJoin[ToString[#, OutputForm] & /@ {##}]]; Null) &},
+     ToExpression[language, InputForm];
+     check[label_String, test_] := (AppendTo[lines, If[TrueQ[test], "\:2713 ", "\:2717 "] <> label]; Null);
+     TimeConstrained[ToExpression[code, InputForm], limit, $Aborted]]];
+  res = data["Result"];
+  msgs = Select[Lookup[data, "MessagesText", {}], ! StringContainsQ[#, "Symbol::undefined2" | "General::messages"] &];
+  img = If[FreeQ[res, _Graphics | _Graphics3D | _Image | _Legended | _Graph], "",
+    BaseEncode[ExportByteArray[Rasterize[res /. Null -> Nothing, ImageResolution -> 110], "PNG"]]];
+  out = If[res === Null, "", ToString[res /. g : (_Graphics | _Graphics3D | _Image | _Legended | _Graph) :> "-Graphics-", InputForm]];
+  txt = StringRiffle[Join[msgs, lines, If[out === "", {}, {out}]], "\n"];
+  <|"text" -> txt, "text_b64" -> gpKernelB64[txt], "image" -> img,
+    "checks" -> <|"passed" -> Count[lines, l_ /; StringStartsQ[l, "\:2713"]], "failed" -> Count[lines, l_ /; StringStartsQ[l, "\:2717"]]|>,
+    "aborted" -> res === $Aborted|>];

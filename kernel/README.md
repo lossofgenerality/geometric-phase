@@ -34,7 +34,7 @@ A refused key gets the stored and sent lengths and an 8-character fingerprint of
 The language is read from GitHub geometric-phase at the commit named in the cell (`languageCommit`) when the cell is evaluated; after the language changes, that commit is updated here and the cell evaluated again.
 
 ## Releases
-- **05:43, 30 November 2026:** the language at commit `adf0f50`, which prints the Lab's symbols in their own notation through `Print` as well (the TA's `Print` lines had shown the inner form). To be released by the owner, as below.
+- **05:43, 30 November 2026:** the language at commit `adf0f50`, which prints the Lab's symbols in their own notation through `Print` as well (the TA's `Print` lines had shown the inner form). Released by the owner at 05:58; `ping` (05:59) names this deployment and commit, with the language loaded and both keys found.
 - **04:08, 30 November 2026:** the first release, the language at commit `32c1f80`.
 
 ## Live (30 November 2026, 04:08)

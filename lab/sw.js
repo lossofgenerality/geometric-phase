@@ -1,7 +1,7 @@
 // Geometric Phase Lab · service worker: keeps the Lab itself available offline.
 // © Computational Classnotes · CC BY-NC-SA 4.0
 // Only the Lab's own files are cached. Calls to the Wolfram kernel are never cached or replayed.
-const BUILD = '2026.11.30-0608';
+const BUILD = '2026.11.30-0610';
 const CACHE = 'gp-lab-' + BUILD;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'vendor/three.min.js', 'vendor/OrbitControls.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png', 'brand/ccn-brand-stacked.png', 'brand/ccn-brand-stacked-on-dark.png'];

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geometric phases in motion</title>
-<meta name="ccn-build" content="2026.11.30-0608">
+<meta name="ccn-build" content="2026.11.30-0610">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -669,8 +669,8 @@ function frame(now) {
 select('sphere');
 requestAnimationFrame(frame);
 { const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
-  document.getElementById('ccn-build').textContent = 'build 2026.11.30-0608';
-  ccnApp({ cachePrefix: 'gp-docs-', build: '2026.11.30-0608', what: 'this page', What: 'This page', title: 'Geometric phases in motion', say, sw: false }); }
+  document.getElementById('ccn-build').textContent = 'build 2026.11.30-0610';
+  ccnApp({ cachePrefix: 'gp-docs-', build: '2026.11.30-0610', what: 'this page', What: 'This page', title: 'Geometric phases in motion', say, sw: false }); }
 }
 </script>
 </body>

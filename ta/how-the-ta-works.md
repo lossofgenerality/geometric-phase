@@ -16,7 +16,7 @@ When a question needs a number or a formula, the TA **writes Wolfram Language co
 1. **What the TA computed:** the code it sent to the kernel, exactly as it wrote it.
 2. **What the CCN Cloud answered:** what came back. A line beginning ✓ is a check that came out true; ✗ would be a check that failed; the last lines are the values the code asked for.
 
-The boxes are the TA's working, shown so that you need not take its numbers on trust. This document reads five such computations line by line. The first four are real answers of the TA, recorded on 30 November 2026, with the code it wrote. The fifth is the computation behind one of the Lab's sections, run in the same kernel, of the kind the TA runs for those questions. Every output is quoted exactly as the kernel returned it.
+The boxes are the TA's working, shown so that you need not take its numbers on trust. This document reads five such computations line by line. All five are real answers of the TA, recorded on 30 November 2026, with the code it wrote and what the kernel returned. Every claim and every number in them was then checked independently, by running the TA's code again.
 
 ---
 
@@ -407,43 +407,81 @@ check["Dublin: 360 sin(53.35 deg) per sidereal day", Abs[d["turn per day (deg)"]
 
 ---
 
-## Example 5 · Berry's phase (Lab §12)
+## Example 5 · Berry's phase (Lab §12) · a recorded answer of the TA
 
-**A question of this kind:** *"A spin-½ is turned slowly round a cone of half-angle 60°. What is its Berry phase?"*
+**The question:** *"A spin-½ is turned slowly round a cone of half-angle 60°. What is its Berry phase?"*
+
+**The TA's answer, in brief.** The Berry phase is **−π/2**, about −1.5708 rad, for the cone's axis along the field and one turn in the positive φ direction.
+
+- **The rule** (Lab §12): a spin-½ turned slowly round a cone comes back with phase −½ Ω, where Ω = 2π(1 − cos θ₀) is the cone's solid angle. For θ₀ = 60°, cos θ₀ = ½, so Ω = π, and the phase is −π/2.
+- **In the Lab's terms:** the Berry connection is 𝒜 = −sin²(θ/2) ⅆφ. Its derivative is ⅆ𝒜 = −½ sin θ ⅆθ∧ⅆφ, minus half the sphere's area element, so "curvature × area" gives −½ times the area of the cap. This is the sphere's connection from §11 (Foucault's pendulum) at half strength.
+- **What changes the sign:**
+  - turning the other way gives +π/2;
+  - the spin-down state picks up the opposite sign, +π/2.
+- **The source.** Both of these are correct (checked below), though the second goes beyond the pack, which treats only the spin-up state. The house rules ask the TA to say so, and here it did not.
+
+### What the TA computed
 
 ```
 spinUp[t_, p_] := {Cos[t/2], E^(I p) Sin[t/2]};
 chart[{th, ph}];
-AB = lie[gR[1]][Simplify[I Conjugate[spinUp[th, ph]] . D[spinUp[th, ph], ph], {th, ph} ∈ Reals]] ⅆph;
-bp = lineIntegral[AB, curve[Function[s, {Pi/3, s}], {0, 2 Pi}]];
-{AB, bp, N[components[bp][[1]]], ⅆAB}
+𝒜B = lie[gR[1]][Simplify[I Conjugate[spinUp[th, ph]] . D[spinUp[th, ph], ph], {th, ph} ∈ Reals]] ⅆph;
+berry = lineIntegral[𝒜B, curve[Function[s, {Pi/3, s}], {0, 2 Pi}]]
+check["Berry phase at 60 deg is -Pi/2 = -(1/2) solid angle", components[berry][[1]] == -Pi/2 && 2 Pi (1 - Cos[Pi/3]) == Pi]
+N[components[berry][[1]]]
 ```
 
-**Line by line.**
+### Line by line
 
-**1. `spinUp[t_, p_]`: the state.** The quantum state of a spin-½ pointing along the direction with colatitude θ and longitude φ: two complex amplitudes, cos(θ/2) and e^(iφ) sin(θ/2).
+**1. `spinUp[t_, p_] := {Cos[t/2], E^(I p) Sin[t/2]}`: the quantum state.**
 
-**2. `chart[{th, ph}]`:** again the sphere of directions.
+- **What it is:** the state of a spin-½ pointing along the direction with colatitude θ and longitude φ, written as two complex amplitudes, the parts "up" and "down" along the axis: cos(θ/2) and e^(iφ) sin(θ/2).
+- **The half-angles:** characteristic of spin-½. Turning the direction by 360° changes the state only by a sign.
+- **`E^(I p)`:** the complex phase e^(iφ). `I` is the imaginary unit.
 
-**3. `AB = …`: Berry's connection.** As the direction changes slowly, the state picks up a phase.
+**2. `chart[{th, ph}]`:** the sphere of directions, by colatitude θ and longitude φ.
 
-- **`I Conjugate[ψ] . D[ψ, ph]`:** the rate of that phase per unit of longitude, i⟨ψ|∂ψ/∂φ⟩.
-- **`Simplify[…, … ∈ Reals]`:** simplifies it for real angles, to −sin²(θ/2).
-- **`lie[gR[1]][…] ⅆph`:** makes it a connection with the circle of phases as its group.
+**3. `𝒜B = lie[gR[1]][…] ⅆph`: Berry's connection.** As the direction is turned slowly, the state follows it, and picks up a phase. Read from the inside out:
 
-The kernel writes it as `(-Sin[th/2]^2)ℝ ⅆph`.
+1. **`D[spinUp[th, ph], ph]`:** how the state changes as φ changes, ∂ψ/∂φ.
+2. **`Conjugate[spinUp[th, ph]] . …`:** the overlap ⟨ψ|∂ψ/∂φ⟩: the part of that change that lies along the state itself.
+3. **`I …`:** times i. The rate at which the state's phase turns per unit of φ is i⟨ψ|∂ψ/∂φ⟩.
+4. **`Simplify[…, {th, ph} ∈ Reals]`:** simplifies it for real angles, to −sin²(θ/2).
+5. **`lie[gR[1]][…] ⅆph`:** makes it a connection on the sphere with the circle of phases as its group, so the language can integrate it and differentiate it like every other connection in the Lab.
 
-**4. `bp = lineIntegral[…]`: once round the cone.** The circle of colatitude π/3 (60°), traced once. The kernel answers **−π/2**, which is −1.5708.
+**4. `berry = lineIntegral[𝒜B, curve[Function[s, {Pi/3, s}], {0, 2 Pi}]]`: once round the cone.**
 
-**5. `ⅆAB`: the curvature.** It is **−(1/2) sin θ ⅆθ∧ⅆφ**: minus half the sphere's area element. By the area rule, the phase round any loop is minus half the solid angle it encloses. Here the solid angle is 2π(1 − cos 60°) = π, so the phase is −π/2.
+- **The loop:** the circle of colatitude π/3 (that is, 60°), traced once as φ runs from 0 to 2π. This is the spin's direction going round the cone.
+- **`lineIntegral`:** integrates the connection round it. For a commutative group the phase is this integral, read as an angle.
+- **No semicolon:** the line ends without one, so its value is computed, but the kernel returns only the value of the cell's last line.
 
-**Reading it.** This is the geometry of Foucault's pendulum at half strength: the pendulum's frame comes back turned by minus the solid angle (modulo a full turn), the spin-½ by minus half of it. In the physicists' picture, the spin's Berry connection is the field of a magnetic monopole of strength ½ at the centre of the sphere.
+**5. The `check`:** two claims at once, joined by `&&` ("and"):
+
+- the phase is exactly −π/2;
+- the cone's solid angle, 2π(1 − cos 60°), is exactly π.
+
+Together they say that the phase is minus half the solid angle.
+
+**6. `N[components[berry][[1]]]`:** the phase as a decimal number.
+
+### What the CCN Cloud answered
+
+    ✓ Berry phase at 60 deg is -Pi/2 = -(1/2) solid angle
+    -1.5707963267948966
+
+### Reading it
+
+- **The phase:** exactly −π/2, which is −1.5707963… The check passed. The phase is minus half the cone's solid angle.
+- **Why half.** The connection's derivative is ⅆ𝒜 = −½ sin θ ⅆθ∧ⅆφ, and the sphere's area element is sin θ ⅆθ∧ⅆφ. So the curvature is minus one half per unit area, and by the area rule the phase round any loop is minus half the solid angle it encloses.
+- **The same geometry as Foucault's pendulum.** The pendulum's frame comes back turned by minus the solid angle (modulo a full turn), the spin-½ by minus half of it. In the physicists' picture, the spin's Berry connection is the field of a magnetic monopole of strength ½ at the centre of the sphere.
+
+**Checked independently.** The same code was run again separately, and gave −π/2. Going round the other way gives +π/2. The spin-down state, (−e^(−iφ) sin(θ/2), cos(θ/2)), has connection +sin²(θ/2) ⅆφ and phase +π/2. The TA's two further statements are therefore correct.
 
 ---
 
 ## Notes
 
-- **Where the code comes from.** Examples 1 to 4 are the TA's own, as it wrote them on 30 November 2026. Example 5 is the Lab's own cell (§12), shortened. Every output above is quoted as the kernel returned it.
+- **Where the code comes from.** All five are the TA's own, as it wrote them on 30 November 2026. It adapted the Lab's cells (§9, §11, §12, §14, §15) for each question. Every output above is quoted as the kernel returned it.
 - **What the TA can be trusted for.** Its explanations are its own words, and can be wrong; its computations are what the kernel returned. Where the two disagree, believe the kernel, and ask again. The TA is examined on fifteen questions, with a reference answer beside each (`ta/exam.json`), and its record will be published here.
 - **The paper.** S. D. Kelly and R. M. Murray, "Geometric phases and robotic locomotion", Caltech CDS Technical Report 94-014 (1994); *J. Robotic Systems* 12(6), 417–431 (1995).
 - **The swimmer.** A. Najafi and R. Golestanian, *Phys. Rev. E* 69, 062901 (2004); D. J. Earl, C. M. Pooley, J. F. Ryder, I. Bredberg and J. M. Yeomans, *J. Chem. Phys.* 126, 064703 (2007).

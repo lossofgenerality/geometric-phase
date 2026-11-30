@@ -27,7 +27,7 @@ Every example uses the same few pieces of the Lab's language. They are defined i
 | Written | Read as | What it does |
 |---|---|---|
 | `chart[{q1, q2}]` | "the shapes are described by q₁ and q₂" | names the coordinates of the base space M, the space of shapes. Every form after it is written in these coordinates. |
-| `lie[G][c₁, c₂, …]` | "the element (c₁, c₂, …) of the Lie algebra of G" | a velocity of the group: for SE(2), `lie[gSE[2]][vx, vy, ω]` is a sideways, forward and turning velocity; for the line ℝ, `lie[gR[1]][v]` is just a speed v. |
+| `lie[G][c₁, c₂, …]` | "the element (c₁, c₂, …) of the Lie algebra of G" | a velocity of the group: for SE(2), `lie[gSE[2]][vx, vy, ω]` is a forward, sideways and turning velocity, in the body's own frame; for the line ℝ, `lie[gR[1]][v]` is just a speed v. |
 | `ξ ⅆq1 + η ⅆq2` | "ξ per unit change of q₁, plus η per unit change of q₂" | a **connection** 𝒜: the rule that turns a change of shape (q₁′, q₂′) into a motion of the body, ξ_body = −𝒜(q′) (the paper's eq. 29). |
 | `ⅆ`, `∧`, `𝒟` | "exterior derivative", "wedge", "curvature" | `ⅆ𝒜` differentiates the connection; `𝒟[𝒜] = ⅆ𝒜 − [𝒜, 𝒜]` is its curvature (the paper's eq. 38). A two-form such as `ⅆq1∧ⅆq2` measures signed area. |
 | `geometricPhase[𝒜, loop]` | "the net motion after this closed gait" | integrates the motion along a closed loop of shapes, `polygon[{…}]` or `curve[f, {t0, t1}]`, and returns the group element reached: the **geometric phase**, or holonomy. `coords[…]` gives its coordinates; `components[…]` the components of a Lie algebra element. |

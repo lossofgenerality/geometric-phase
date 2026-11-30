@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How the Lab’s TA answers</title>
+  
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
+<style>
+:root{--bg:#f6f7f9;--ink:#1d2731;--muted:#5c6b7a;--rule:#d6dde5;--accent:#e07a12;--accent-ink:#b45f08;--code:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#10151b;--ink:#e2e8ee;--muted:#93a2b2;--rule:#2a3643;--accent:#f59a3c;--accent-ink:#ffb468;--code:#161e27}}
+html{background:var(--bg);color:var(--ink)}
+body{max-width:52rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;font:17px/1.65 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header#title-block-header{border-bottom:3px solid var(--accent);margin-bottom:1.5rem;padding-bottom:.6rem}
+h1.title{font:700 2.1rem/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin:0}
+p.subtitle{color:var(--muted);margin:.3rem 0 0}
+h1{font:700 1.7rem/1.2 system-ui,sans-serif;margin-top:2.2rem}
+h2{font:700 1.3rem/1.25 system-ui,sans-serif;margin-top:2.4rem;color:var(--accent-ink)}
+h3{font:600 1.05rem system-ui,sans-serif;margin-top:1.6rem}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace}
+pre{background:var(--code);border:1px solid var(--rule);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;line-height:1.45}
+pre code{font-size:.84rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+a{color:var(--accent-ink)}
+hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
+.back{font-size:.9rem;margin-bottom:1rem}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono&display=swap">
+</head>
+<body>
+<p class="back"><a href="../lab/">← The Geometric Phase Lab</a> · <a href="../">Geometric phase</a></p>
+<header id="title-block-header">
+<h1 class="title">How the Lab’s TA answers</h1>
+<p class="subtitle">The Geometric Phase Lab · worked examples, with
+every line of code explained</p>
+</header>
+<h1 id="how-the-labs-ta-answers">How the Lab’s TA answers</h1>
+<p>The <strong>TA</strong> (teaching assistant) of the Geometric Phase
+Lab is an <strong>AI-model</strong>: a large language model that answers
+questions in ordinary language. It does not answer from memory alone.
+Each time you ask, it is given the Lab’s <strong>knowledge
+pack</strong>: the sixteen sections and their Wolfram Language cells,
+the algebraic language the Lab uses for Kelly and Murray’s paper, the
+paper itself section by section, and a list of the results the Lab has
+checked. It is also given <strong>house rules</strong>:</p>
+<ul>
+<li>answer from the pack, and say where;</li>
+<li>compute rather than recall;</li>
+<li>use the corrected values where the paper or the literature has a
+misprint;</li>
+<li>say so when something is open or unknown.</li>
+</ul>
+<p>When a question needs a number or a formula, the TA <strong>writes
+Wolfram Language code and runs it</strong> in the Lab’s kernel in the
+CCN Cloud. It then answers from what the kernel returns. Under each such
+answer, <strong>Code the TA ran</strong> opens two boxes:</p>
+<ol type="1">
+<li><strong>What the TA computed:</strong> the code it sent to the
+kernel, exactly as it wrote it.</li>
+<li><strong>What the CCN Cloud answered:</strong> what came back. A line
+beginning ✓ is a check that came out true; ✗ would be a check that
+failed; the last lines are the values the code asked for.</li>
+</ol>
+<p>The boxes are the TA’s working, shown so that you need not take its
+numbers on trust. This document reads five such computations line by
+line. The first is a real answer of the TA, recorded on 30 November
+2026. The other four are the computations behind four of the Lab’s
+sections, run in the same kernel, of the kind the TA runs for those
+questions; their outputs are quoted exactly as the kernel returned
+them.</p>
+<hr />
+<h2 id="the-language-in-five-pieces">The language in five pieces</h2>
+<p>Every example uses the same few pieces of the Lab’s language. They
+are defined in <code>src/language/gp_language.txt</code>, and listed in
+the glossary on the Lab’s start page.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Written</th>
+<th>Read as</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>chart[{q1, q2}]</code></td>
+<td>“the shapes are described by q₁ and q₂”</td>
+<td>names the coordinates of the base space M, the space of shapes.
+Every form after it is written in these coordinates.</td>
+</tr>
+<tr class="even">
+<td><code>lie[G][c₁, c₂, …]</code></td>
+<td>“the element (c₁, c₂, …) of the Lie algebra of G”</td>
+<td>a velocity of the group: for SE(2),
+<code>lie[gSE[2]][vx, vy, ω]</code> is a sideways, forward and turning
+velocity; for the line ℝ, <code>lie[gR[1]][v]</code> is just a speed
+v.</td>
+</tr>
+<tr class="odd">
+<td><code>ξ ⅆq1 + η ⅆq2</code></td>
+<td>“ξ per unit change of q₁, plus η per unit change of q₂”</td>
+<td>a <strong>connection</strong> 𝒜: the rule that turns a change of
+shape (q₁′, q₂′) into a motion of the body, ξ_body = −𝒜(q′) (the paper’s
+eq. 29).</td>
+</tr>
+<tr class="even">
+<td><code>ⅆ</code>, <code>∧</code>, <code>𝒟</code></td>
+<td>“exterior derivative”, “wedge”, “curvature”</td>
+<td><code>ⅆ𝒜</code> differentiates the connection;
+<code>𝒟[𝒜] = ⅆ𝒜 − [𝒜, 𝒜]</code> is its curvature (the paper’s eq. 38). A
+two-form such as <code>ⅆq1∧ⅆq2</code> measures signed area.</td>
+</tr>
+<tr class="odd">
+<td><code>geometricPhase[𝒜, loop]</code></td>
+<td>“the net motion after this closed gait”</td>
+<td>integrates the motion along a closed loop of shapes,
+<code>polygon[{…}]</code> or <code>curve[f, {t0, t1}]</code>, and
+returns the group element reached: the <strong>geometric phase</strong>,
+or holonomy. <code>coords[…]</code> gives its coordinates;
+<code>components[…]</code> the components of a Lie algebra element.</td>
+</tr>
+</tbody>
+</table>
+<p>One identity runs through all of them: <strong>the curvature is the
+phase per unit area.</strong> For a small loop of area ε², the phase is
+approximately exp(−ε² 𝒟𝒜); when the group is commutative (ℝ, or the
+circle of turns), the phase is exactly the integral of ⅆ𝒜 over the
+enclosed area. That is the <strong>area rule</strong> (Lab §9).</p>
+<p><code>check["what is claimed", test]</code> prints ✓ or ✗ with the
+claim: the Lab’s way of writing a statement and testing it at once.</p>
+<hr />
+<h2
+id="example-1-the-slow-swimmer-lab-15-a-recorded-answer-of-the-ta">Example
+1 · The slow swimmer (Lab §15) · a recorded answer of the TA</h2>
+<p><strong>The question:</strong> <em>“What is the slow
+swimmer?”</em></p>
+<p><strong>The TA’s answer, in brief.</strong> It is the three-sphere
+swimmer of Najafi and Golestanian: three small spheres in a line, in a
+very viscous fluid such as syrup, which moves only by changing its two
+arm lengths L₁ and L₂.</p>
+<ul>
+<li><strong>No inertia.</strong> At low Reynolds number the total force
+on the swimmer is zero at every instant, so its velocity is a linear
+function of the arm velocities. That linear rule is a connection on the
+shape space (L₁, L₂), with the line ℝ as its group.</li>
+<li><strong>No interaction, no motion.</strong> If the spheres do not
+push on one another through the fluid, the connection is exact and no
+stroke moves the swimmer: Purcell’s scallop theorem.</li>
+<li><strong>With interaction, a small step.</strong> The curvature at L₁
+= L₂ = L is −7a/(12L²), so a small square stroke of side ε moves the
+swimmer about (7/12) a (ε/L)² per cycle.</li>
+</ul>
+<p>It cited the corrected coefficient (Earl, Pooley, Ryder, Bredberg and
+Yeomans, <em>J. Chem. Phys.</em> 126, 064703, 2007, correcting the 2004
+paper), and noted that the swimmer is not in Kelly and Murray’s paper,
+its nearest relative there being the inchworm. Then it checked its
+claims in the kernel.</p>
+<h3 id="what-the-ta-computed">What the TA computed</h3>
+<pre><code>mob[L1_, L2_] := {{1/(6 Pi a), 1/(4 Pi L1), 1/(4 Pi (L1 + L2))},
+                  {1/(4 Pi L1), 1/(6 Pi a), 1/(4 Pi L2)},
+                  {1/(4 Pi (L1 + L2)), 1/(4 Pi L2), 1/(6 Pi a)}};
+vels = {xd, xd + L1d, xd + L1d + L2d};
+xdot = xd /. First@Solve[Total[Inverse[mob[L1, L2]] . vels] == 0, xd];
+xdot1 = Normal@Series[xdot, {a, 0, 1}] // Simplify;
+chart[{L1, L2}];
+swim = lie[gR[1]][-D[xdot1, L1d]] ⅆL1 + lie[gR[1]][-D[xdot1, L2d]] ⅆL2;
+check[&quot;scallop theorem: a -&gt; 0 gives dA = 0&quot;, With[{w0 = swim /. a -&gt; 0}, (ⅆw0) === 0]]
+curvSwim = Simplify[components[(ⅆswim)[{1, 0}, {0, 1}]][[1]]];
+check[&quot;curvature at L1 = L2 = L is -7a/(12 L^2)&quot;,
+  Simplify[(curvSwim /. {L1 -&gt; L, L2 -&gt; L}) == -7 a/(12 L^2)]]
+{curvSwim /. {L1 -&gt; L, L2 -&gt; L},
+ N[coords[geometricPhase[swim /. a -&gt; 1/10, polygon[{{10, 10}, {11, 10}, {11, 11}, {10, 11}}]]]],
+ N[7/12 (1/10) (1/10)^2]}</code></pre>
+<h3 id="line-by-line">Line by line</h3>
+<p><strong>1. <code>mob[L1_, L2_] := {…}</code>: how the spheres move
+when pushed.</strong> In syrup, a force on a sphere sets a velocity
+directly, with no acceleration. For three spheres on a line, the
+velocities are a matrix times the forces, <strong>v = M f</strong>,
+where M is the <strong>mobility matrix</strong>. This line defines M for
+arm lengths L₁ and L₂ (the viscosity is set to 1):</p>
+<ul>
+<li><strong>On the diagonal, 1/(6π a):</strong> Stokes’s law. A sphere
+of radius a pushed with force f moves at f/(6π a).</li>
+<li><strong>Off the diagonal, 1/(4π r):</strong> the Oseen interaction.
+A force on one sphere stirs the fluid, and the stirred fluid carries a
+sphere at distance r along the line at f/(4π r). The spheres are L₁
+apart (first and second), L₂ apart (second and third) and L₁ + L₂ apart
+(first and third).</li>
+<li><strong>The pattern</strong> <code>L1_</code>: makes
+<code>mob</code> a function of any two lengths.</li>
+</ul>
+<p><strong>2. <code>vels = {xd, xd + L1d, xd + L1d + L2d}</code>: the
+three velocities.</strong> Let x be the position of the first sphere and
+xd its velocity, the unknown. The second sphere sits at x + L₁, so it
+moves at xd + L₁′ (written <code>L1d</code>). The third sits at x + L₁ +
+L₂, so it moves at xd + L₁′ + L₂′.</p>
+<p><strong>3.
+<code>xdot = xd /. First@Solve[Total[Inverse[mob[L1, L2]] . vels] == 0, xd]</code>:
+no force, no inertia.</strong></p>
+<ul>
+<li><strong><code>Inverse[mob[L1, L2]] . vels</code>:</strong> the
+forces needed to give those velocities, <strong>f = M⁻¹ v</strong>.</li>
+<li><strong><code>Total[…] == 0</code>:</strong> the swimmer has no
+engine pushing on the outside world, and no inertia to carry it, so the
+three forces add up to zero at every instant. This is the whole physics
+of swimming at low Reynolds number.</li>
+<li><strong><code>Solve[…, xd]</code>:</strong> this one equation is
+linear in xd, so it fixes the swimmer’s speed in terms of the arm speeds
+L₁′ and L₂′.</li>
+<li><strong><code>First@</code> and <code>/.</code>:</strong> take that
+solution and substitute it, so <code>xdot</code> is the swimmer’s
+velocity.</li>
+</ul>
+<p><strong>4.
+<code>xdot1 = Normal@Series[xdot, {a, 0, 1}] // Simplify</code>: small
+spheres.</strong> The exact expression is long. The spheres are small
+compared with the arms, so it is expanded to first order in the radius a
+and simplified. The kernel returns</p>
+<pre><code>xdot1 = ( a L₁² (2L₁′ + L₂′) − 2 L₁ L₂ (L₁ + L₂)(2L₁′ + L₂′) − a L₂² (L₁′ + 2L₂′) ) / ( 6 L₁ L₂ (L₁ + L₂) )</code></pre>
+<p>This is linear in the arm speeds L₁′ and L₂′, as it must be: double
+the speed of the stroke and the swimmer moves twice as fast, but no
+farther per stroke.</p>
+<p><strong>5. <code>chart[{L1, L2}]</code>: the shape space.</strong>
+The shapes of the swimmer are its two arm lengths: from here on, forms
+are written in L₁ and L₂.</p>
+<p><strong>6.
+<code>swim = lie[gR[1]][-D[xdot1, L1d]] ⅆL1 + lie[gR[1]][-D[xdot1, L2d]] ⅆL2</code>:
+the connection.</strong> The velocity is x′ = −(A₁ L₁′ + A₂ L₂′), with
+A₁ = −∂x′/∂L₁′ and A₂ = −∂x′/∂L₂′. <code>D[xdot1, L1d]</code> is that
+partial derivative. <code>lie[gR[1]][…]</code> says each coefficient is
+a velocity of the line ℝ, the swimmer’s group of positions. Written in
+the language, the connection is</p>
+<pre><code>𝒜 = ((4 + a(−2L₁² + L₂²)/(L₁L₂(L₁ + L₂)))/6) ⅆL₁ + ((2 − a(L₁² − 2L₂²)/(L₁L₂(L₁ + L₂)))/6) ⅆL₂</code></pre>
+<p><strong>7. The first <code>check</code>: the scallop
+theorem.</strong></p>
+<ul>
+<li><strong><code>swim /. a -&gt; 0</code>:</strong> sets the radius to
+zero, which switches off the interaction between the spheres: the 1/(6π
+a) terms dominate every Oseen term.</li>
+<li><strong><code>ⅆw0</code>:</strong> the exterior derivative of the
+connection that is left.</li>
+<li><strong><code>=== 0</code>:</strong> asks whether it is exactly
+zero. It is: without interaction the connection is exact, ⅆ𝒜 = 0, every
+closed stroke encloses zero curvature, and no stroke of any shape moves
+the swimmer.</li>
+</ul>
+<p>That is Purcell’s scallop theorem, written as a statement about
+curvature. The kernel answered ✓.</p>
+<p><strong>8.
+<code>curvSwim = Simplify[components[(ⅆswim)[{1, 0}, {0, 1}]][[1]]]</code>:
+the curvature.</strong></p>
+<ul>
+<li><strong><code>ⅆswim</code>:</strong> a two-form, a coefficient times
+ⅆL₁∧ⅆL₂.</li>
+<li><strong><code>(ⅆswim)[{1, 0}, {0, 1}]</code>:</strong> feeds it the
+two unit directions of the shape space, which picks out that
+coefficient, the curvature per unit area of stroke.</li>
+<li><strong><code>components[…][[1]]</code>:</strong> takes its one
+component, since ℝ is one-dimensional.</li>
+</ul>
+<p>The group ℝ is commutative, so 𝒟𝒜 = ⅆ𝒜, and the area rule holds
+exactly.</p>
+<p><strong>9. The second <code>check</code>: the value.</strong> At
+equal arms, L₁ = L₂ = L, the curvature simplifies to exactly −7a/(12L²).
+The kernel answered ✓.</p>
+<p><strong>10. The last line: three numbers, to compare the law with the
+exact motion.</strong></p>
+<ul>
+<li><strong><code>curvSwim /. {L1 -&gt; L, L2 -&gt; L}</code>:</strong>
+the curvature at equal arms, (−7a)/(12L²).</li>
+<li><strong><code>geometricPhase[swim /. a -&gt; 1/10, polygon[{{10, 10}, {11, 10}, {11, 11}, {10, 11}}]]</code>:</strong>
+the actual motion after one stroke, with spheres of radius 1/10. The
+stroke is a square in shape space:
+<ol type="1">
+<li>lengthen arm 1 from 10 to 11;</li>
+<li>lengthen arm 2 from 10 to 11;</li>
+<li>shorten arm 1 back;</li>
+<li>shorten arm 2 back.</li>
+</ol>
+The function integrates the connection exactly round this loop;
+<code>coords</code> gives the distance moved, and <code>N</code> gives
+it as a decimal: <strong>0.000530</strong>.</li>
+<li><strong><code>N[7/12 (1/10) (1/10)^2]</code>:</strong> the
+small-stroke law (7/12) a (ε/L)² with a = 1/10, ε = 1, L = 10:
+<strong>0.000583</strong>.</li>
+</ul>
+<h3 id="what-the-ccn-cloud-answered">What the CCN Cloud answered</h3>
+<pre><code>✓ scallop theorem: a → 0 gives dA = 0
+✓ curvature at L1 = L2 = L is -7a/(12 L^2)
+{(-7*a)/(12*L^2), {0.0005303889882426313}, 0.0005833333333333334}</code></pre>
+<p><strong>Reading it.</strong> Both claims are true. One stroke of side
+1 at arm length 10 moves the swimmer <strong>0.00053</strong>, about one
+twentieth of a percent of its length: hence <em>slow</em>. The
+small-stroke law gives 0.00058. The two differ by about 9 %. The law
+keeps only the leading term, of order (ε/L)², and the next term is
+smaller by a further factor of order ε/L, which is 0.1 here. Halve the
+stroke and the two numbers draw closer.</p>
+<hr />
+<h2
+id="example-2-the-two-wheeled-robot-curvature-lab-9-the-papers-example-8">Example
+2 · The two-wheeled robot: curvature (Lab §9; the paper’s Example
+8)</h2>
+<p><strong>A question of this kind:</strong> <em>“Compute the curvature
+of the two-wheeled robot and compare it with Example 8.”</em></p>
+<pre><code>chart[{p1, p2}];
+A2 = lie[gSE[2]][-a, 0, 0] ⅆp1 + lie[gSE[2]][0, 0, -b] ⅆp2;
+xi = lie[gSE[2]][-a, 0, 0]; eta = lie[gSE[2]][0, 0, -b];
+{ⅆA2, xi ⨯ eta, 𝒟[A2],
+ N[coords[geometricPhase[A2 /. {a -&gt; 1, b -&gt; 1}, polygon[{{0, 0}, {1/10, 0}, {1/10, 1/10}, {0, 1/10}}]]]]}</code></pre>
+<p><strong>Line by line.</strong></p>
+<p><strong>1. <code>chart[{p1, p2}]</code>: the shape space.</strong>
+The paper’s two shape variables φ₁ and φ₂ describe how the two wheels
+are rolled: as the connection on the next line shows, φ₁ drives the
+robot forward and φ₂ turns it.</p>
+<p><strong>2. <code>A2 = …</code>: the connection.</strong></p>
+<ul>
+<li><strong><code>lie[gSE[2]][-a, 0, 0] ⅆp1</code>:</strong> rolling
+both wheels together by dφ₁ drives the body forward at a per unit
+roll.</li>
+<li><strong><code>lie[gSE[2]][0, 0, -b] ⅆp2</code>:</strong> rolling
+them oppositely turns it at b per unit.</li>
+</ul>
+<p>The group is SE(2), the rigid motions of the plane, and its Lie
+algebra 𝔰𝔢(2) has three components (forward, sideways, turn). The minus
+signs follow the paper’s convention ξ = −𝒜 x′ (eq. 29), so the body
+velocity is (a φ₁′, 0, b φ₂′).</p>
+<p><strong>3. <code>xi</code>, <code>eta</code>:</strong> the two
+coefficients, named so that their bracket can be shown.</p>
+<p><strong>4. The four outputs.</strong></p>
+<ul>
+<li><strong><code>ⅆA2</code>:</strong> the coefficients are constants,
+so their derivative is <strong>0</strong>. All the curvature must come
+from the second part of 𝒟𝒜 = ⅆ𝒜 − [𝒜, 𝒜].</li>
+<li><strong><code>xi ⨯ eta</code>:</strong> the Lie bracket of
+<em>drive</em> and <em>turn</em>, the matrix commutator in 𝔰𝔢(2). It is
+<strong>(0, −ab, 0)</strong>: driving and turning in alternation
+produces a <em>sideways</em> velocity, the one direction the wheels
+cannot go directly.</li>
+<li><strong><code>𝒟[A2]</code>:</strong> the curvature, <strong>(0, ab,
+0) ⅆp1∧ⅆp2</strong>. Per unit area of a gait, the robot is pushed
+sideways by ab.</li>
+<li><strong><code>geometricPhase[…]</code>:</strong> a check of the
+small-loop law. With a = b = 1, a square gait of side ε = 0.1 (drive,
+turn, drive back, turn back) moves the robot by (x, y, θ) =
+<strong>(0.000500, −0.00998, 0)</strong>. That is sideways by −0.00998 ≈
+−ε² · ab, as phase ≈ exp(−ε² 𝒟𝒜) predicts, with a small forward
+remainder of higher order and no net turn.</li>
+</ul>
+<p><strong>Against the paper.</strong> Kelly and Murray print the
+curvature as (0, −ab, 0). The difference is their bracket (eq. 10),
+which is printed with the opposite sign to the commutator of their own
+matrices (eq. 6). The Lab’s language computes the bracket from the
+matrices, and the motion it predicts agrees with direct integration.</p>
+<hr />
+<h2
+id="example-3-turning-without-pushing-the-space-robot-lab-14">Example 3
+· Turning without pushing: the space robot (Lab §14)</h2>
+<p><strong>A question of this kind:</strong> <em>“By how much does the
+space robot’s body turn in one cycle of the square arm gait?”</em></p>
+<pre><code>massSpace = {{1, 0, 1 + Cos[q1]/2}, {0, 1, 1 + Cos[q2]/2},
+             {1 + Cos[q1]/2, 1 + Cos[q2]/2, 7/2 + Cos[q1] + Cos[q2]}};
+chart[{q1, q2}];
+lockedI = massSpace[[3, 3]];
+cat = lie[gR[1]][massSpace[[3, 1]]/lockedI] ⅆq1 + lie[gR[1]][massSpace[[3, 2]]/lockedI] ⅆq2;
+turn = geometricPhase[cat, polygon[{{0, -1.2}, {1.2, -1.2}, {1.2, 0}, {0, 0}}]]</code></pre>
+<p><strong>Line by line.</strong></p>
+<p><strong>1. <code>massSpace = {…}</code>: the robot’s
+inertia.</strong> A body floats in space with two arms; q₁ and q₂ are
+the arm angles, and θ is the body’s orientation. The 3 × 3 matrix gives
+the kinetic energy in the velocities (q₁′, q₂′, θ′), for the Lab’s
+parameters (the paper’s m = l = J = 1 and ρ = 1/2).</p>
+<ul>
+<li><strong>The last row:</strong> how strongly each arm’s motion
+couples to the body’s rotation.</li>
+<li><strong>Its last entry:</strong> the total moment of inertia,
+<code>lockedI</code>.</li>
+</ul>
+<p><strong>2. <code>chart[{q1, q2}]</code>:</strong> the shapes are the
+two arm angles.</p>
+<p><strong>3. <code>cat = …</code>: the mechanical connection.</strong>
+The robot starts at rest and nothing outside pushes it, so its angular
+momentum stays <strong>zero</strong>. Zero angular momentum is one
+linear equation in the velocities:</p>
+<pre><code>θ′ = −(I₃₁ q₁′ + I₃₂ q₂′) / I₃₃</code></pre>
+<p>That is a connection, with the circle of turns as its group (written
+<code>gR[1]</code>: one angle). The kernel writes it as</p>
+<pre><code>((2 + cos q₁)/(7 + 2 cos q₁ + 2 cos q₂)) ⅆq₁ + ((2 + cos q₂)/(7 + 2 cos q₁ + 2 cos q₂)) ⅆq₂</code></pre>
+<p>The same law lets a falling cat land on its feet.</p>
+<p><strong>4. <code>turn = geometricPhase[…]</code>: one cycle of the
+arms.</strong> The gait is a square in arm angles:</p>
+<ol type="1">
+<li>move arm 1 from 0 to 1.2 radians, with arm 2 held at −1.2;</li>
+<li>move arm 2 up to 0;</li>
+<li>move arm 1 back to 0;</li>
+<li>move arm 2 back down to −1.2.</li>
+</ol>
+<p><strong>What the CCN Cloud answered:</strong>
+<code>(-0.08671664303237597)ℝ</code>. The body has turned by
+<strong>−0.0867 rad, about −4.97°</strong>, although no torque ever
+acted on it. The turn is the curvature of this connection integrated
+over the square. A gait symmetric about the diagonal q₁ = q₂ encloses
+curvature of both signs equally, and gives no turn at all.</p>
+<hr />
+<h2 id="example-4-foucaults-pendulum-in-dublin-lab-11">Example 4 ·
+Foucault’s pendulum in Dublin (Lab §11)</h2>
+<p><strong>A question of this kind:</strong> <em>“At what rate does a
+Foucault pendulum turn in Dublin?”</em></p>
+<pre><code>chart[{th, ph}];
+AS = lie[gR[1]][-Cos[th]] ⅆph;
+latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}];
+coords[geometricPhase[AS, latitudeLoop[t0]]]
+d = (90 - 53.35) Degree;  ph4 = coords[geometricPhase[AS, latitudeLoop[d]]][[1]];
+{N[ph4], N[(2 Pi - Mod[-ph4, 2 Pi])/Degree], N[(2 Pi - Mod[-ph4, 2 Pi])/Degree/24]}</code></pre>
+<p><strong>Line by line.</strong></p>
+<p><strong>1. <code>chart[{th, ph}]</code>:</strong> points of the
+sphere by colatitude θ (the angle from the North Pole) and longitude
+φ.</p>
+<p><strong>2. <code>AS = lie[gR[1]][-Cos[th]] ⅆph</code>: the sphere’s
+connection.</strong> A pendulum’s swing plane is carried by the Earth
+without being twisted: it is <strong>parallel transported</strong>.
+Measured against the local north–east frame, a direction carried east
+along a circle of latitude turns at −cos θ per unit of longitude. That
+is the sphere’s own (Levi-Civita) connection, with the circle of
+directions as its group.</p>
+<p><strong>3.
+<code>latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}]</code>:
+one day.</strong> The circle of colatitude t₀, traced once in longitude
+as the Earth turns.</p>
+<p><strong>4. <code>coords[geometricPhase[AS, latitudeLoop[t0]]]</code>:
+the general law.</strong> The kernel answers <strong>2π cos t₀</strong>.
+Modulo a full turn, this is the solid angle 2π(1 − cos t₀) enclosed by
+the circle: the curvature of the sphere (1 per unit area) times the area
+of the cap.</p>
+<p><strong>5. The last two lines: Dublin.</strong></p>
+<ul>
+<li><strong>The colatitude</strong> is 90° − 53.35° = 36.65°.</li>
+<li><strong><code>ph4</code>:</strong> the phase round that circle,
+<strong>5.041 rad</strong>.</li>
+<li><strong>The swing plane</strong> therefore turns, relative to the
+ground, by 360° − (that phase in degrees, modulo 360°) = <strong>288.83°
+a day</strong>, which is 360° × sin 53.35°.</li>
+<li><strong>Divided by 24:</strong> <strong>12.03° an
+hour</strong>.</li>
+</ul>
+<p><strong>Reading it.</strong> At the North Pole the plane turns once a
+day; at the Equator not at all; in Dublin about 12° an hour. Strictly,
+the Earth turns once a <em>sidereal</em> day (23.93 hours), which gives
+12.07° an hour; the Lab’s cell divides by 24.</p>
+<hr />
+<h2 id="example-5-berrys-phase-lab-12">Example 5 · Berry’s phase (Lab
+§12)</h2>
+<p><strong>A question of this kind:</strong> <em>“A spin-½ is turned
+slowly round a cone of half-angle 60°. What is its Berry
+phase?”</em></p>
+<pre><code>spinUp[t_, p_] := {Cos[t/2], E^(I p) Sin[t/2]};
+chart[{th, ph}];
+AB = lie[gR[1]][Simplify[I Conjugate[spinUp[th, ph]] . D[spinUp[th, ph], ph], {th, ph} ∈ Reals]] ⅆph;
+bp = lineIntegral[AB, curve[Function[s, {Pi/3, s}], {0, 2 Pi}]];
+{AB, bp, N[components[bp][[1]]], ⅆAB}</code></pre>
+<p><strong>Line by line.</strong></p>
+<p><strong>1. <code>spinUp[t_, p_]</code>: the state.</strong> The
+quantum state of a spin-½ pointing along the direction with colatitude θ
+and longitude φ: two complex amplitudes, cos(θ/2) and e^(iφ)
+sin(θ/2).</p>
+<p><strong>2. <code>chart[{th, ph}]</code>:</strong> again the sphere of
+directions.</p>
+<p><strong>3. <code>AB = …</code>: Berry’s connection.</strong> As the
+direction changes slowly, the state picks up a phase.</p>
+<ul>
+<li><strong><code>I Conjugate[ψ] . D[ψ, ph]</code>:</strong> the rate of
+that phase per unit of longitude, i⟨ψ|∂ψ/∂φ⟩.</li>
+<li><strong><code>Simplify[…, … ∈ Reals]</code>:</strong> simplifies it
+for real angles, to −sin²(θ/2).</li>
+<li><strong><code>lie[gR[1]][…] ⅆph</code>:</strong> makes it a
+connection with the circle of phases as its group.</li>
+</ul>
+<p>The kernel writes it as <code>(-Sin[th/2]^2)ℝ ⅆph</code>.</p>
+<p><strong>4. <code>bp = lineIntegral[…]</code>: once round the
+cone.</strong> The circle of colatitude π/3 (60°), traced once. The
+kernel answers <strong>−π/2</strong>, which is −1.5708.</p>
+<p><strong>5. <code>ⅆAB</code>: the curvature.</strong> It is
+<strong>−(1/2) sin θ ⅆθ∧ⅆφ</strong>: minus half the sphere’s area
+element. By the area rule, the phase round any loop is minus half the
+solid angle it encloses. Here the solid angle is 2π(1 − cos 60°) = π, so
+the phase is −π/2.</p>
+<p><strong>Reading it.</strong> This is the geometry of Foucault’s
+pendulum at half strength: the pendulum’s frame comes back turned by
+minus the solid angle (modulo a full turn), the spin-½ by minus half of
+it. In the physicists’ picture, the spin’s Berry connection is the field
+of a magnetic monopole of strength ½ at the centre of the sphere.</p>
+<hr />
+<h2 id="notes">Notes</h2>
+<ul>
+<li><strong>Where the code comes from.</strong> Example 1 is the TA’s
+own, as it wrote it on 30 November 2026. Examples 2 to 5 are the Lab’s
+own cells (§9, §14, §11, §12), shortened. Every output above is quoted
+as the kernel returned it.</li>
+<li><strong>What the TA can be trusted for.</strong> Its explanations
+are its own words, and can be wrong; its computations are what the
+kernel returned. Where the two disagree, believe the kernel, and ask
+again. The TA is examined on fifteen questions, with a reference answer
+beside each (<code>ta/exam.json</code>), and its record will be
+published here.</li>
+<li><strong>The paper.</strong> S. D. Kelly and R. M. Murray, “Geometric
+phases and robotic locomotion”, Caltech CDS Technical Report 94-014
+(1994); <em>J. Robotic Systems</em> 12(6), 417–431 (1995).</li>
+<li><strong>The swimmer.</strong> A. Najafi and R. Golestanian,
+<em>Phys. Rev. E</em> 69, 062901 (2004); D. J. Earl, C. M. Pooley, J. F.
+Ryder, I. Bredberg and J. M. Yeomans, <em>J. Chem. Phys.</em> 126,
+064703 (2007).</li>
+</ul>
+<hr />
+<p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
+</body>
+</html>

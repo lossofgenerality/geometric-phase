@@ -15,7 +15,7 @@
                  The Lab finds out which kind it is talking to by itself.
 
    No keys are stored in this file. Type the CCN Key into the masked field
-   under "Connect" and press Connect. Inside claude.ai the cells run
+   under "Connect" and press Connect. In the hosted copy the cells run
    through your own connector to the CCN Cloud instead, with no key.
    =================================================================== */
 window.GP_LAB_CONFIG = {
@@ -68,7 +68,8 @@ __CSS__
 .ta-msg p { margin: 0 0 .6em; } .ta-msg p:last-child { margin-bottom: 0; }
 .ta-msg pre { white-space: pre-wrap; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 8px; font: .82rem/1.4 var(--f-mono); margin: .4em 0; }
 .ta-msg code { font: .85em var(--f-mono); }
-.ta-msg details { margin-top: 8px; font-size: .82rem; } .ta-msg summary { cursor: pointer; color: var(--accent-ink); }
+.ta-msg details { margin-top: 8px; font-size: .82rem; }
+.ta-lbl { font: 600 .72rem var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 6px; } .ta-msg summary { cursor: pointer; color: var(--accent-ink); }
 .ta-starters { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 8px; }
 .ta-starters button { font: .82rem var(--f-body); border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 10px; cursor: pointer; text-align: left; }
 .ta-starters button:hover { border-color: var(--accent); }
@@ -144,7 +145,7 @@ const LEDE = {
  s16: "A gait earns its motion where it encloses curvature. Click the map to place a circular gait of the space robot's arms: the turn follows the colour beneath it.",
  quiz: "Eight questions on the ideas of the Lab.",
  wolfram: "A free cell with the whole language loaded. Write in the paper's symbols; the buttons insert them.",
- connect: "Inside claude.ai the cells run through your own connector to the CCN Cloud. As a standalone page they run on the Lab's kernel in the CCN Cloud: enter the CCN Key."
+ connect: "In the hosted copy of the Lab, the cells run through your own connector to the CCN Cloud. On the Lab's own site they run on the Lab's kernel in the CCN Cloud: enter the CCN Key."
 };
 
 /* ======================= small helpers ======================= */
@@ -193,7 +194,7 @@ const WL_URL = String((window.GP_LAB_CONFIG || {}).WOLFRAM_URL || "").trim();
 const cleanKey = k => String(k || "").replace(/[\s"'`\u2018\u2019\u201A\u201B\u201C\u201D\u201E\u201F\u2032\u2033\u00AB\u00BB\u2039\u203A\uFF02\uFF07]/g, "");
 let WL_KEY = "", mcp = null, wlCount = 0, wlRunning = 0, KIND = null;   /* KIND: "gp" for GeometricPhaseLabKernel, "plain" for any other */
 const WL_ERR = {
-  server_not_connected: "The CCN Cloud isn’t connected for your account. Add the connector in claude.ai Settings → Connectors, then run again.",
+  server_not_connected: "The CCN Cloud isn’t connected for your account. Add the connector in your account’s Settings → Connectors, then run again.",
   not_in_manifest: "The CCN Cloud isn’t allowed for this page. Allow it from the page’s Permissions menu, then run again.",
   approval_required: "Running code needs your approval. Press Run again and choose Allow.",
   server_unavailable: "The CCN Cloud didn’t answer in time. Run again, or simplify the code.",
@@ -570,9 +571,10 @@ try { const k = cleanKey(localStorage.getItem("gp-ccn-key")); if (k) WL_KEY = k;
 if (window.claude && claude.use) claude.use("mcp").then(m => { mcp = m; if (built.connect) wireConnect(); }).catch(() => {});
 /* ======================= Ask the TA ======================= */
 /* The TA answers from the Lab's knowledge pack (ta/knowledge.json: the sections, the language, the paper, the results,
-   with the house rules and the one tool, run_wolfram) and computes in the Lab's kernel. Inside claude.ai it asks Claude
+   with the house rules and the one tool, run_wolfram) and computes in the Lab's kernel. In the hosted copy it asks the AI-model
    through the page's own capability and runs code through your connector; as a standalone page it goes through the Lab's
    kernel in the CCN Cloud, with the CCN Key, exactly as the TA examination (ta/notebook_ccn2.nb) does. */
+const TA_DOC = /github\.io$/.test(location.hostname) ? "../ta/how-the-ta-works.html" : "https://lossofgenerality.github.io/geometric-phase/ta/how-the-ta-works.html";
 let taBusy = false, taPack = TA_PACK_EMBEDDED, taSample = null, taHistory = [], taCtl = null, taCurrent = "start";
 const TA_MODEL = "claude-opus-5-5", TA_ROUNDS = 5;
 const TA_STARTERS = {
@@ -587,7 +589,7 @@ const TA_STARTERS = {
 };
 const taEl = document.createElement("aside"); taEl.className = "ta"; taEl.hidden = true; taEl.setAttribute("aria-label", "Ask the TA");
 taEl.innerHTML = `<div class="ta-head"><h3>Ask the TA</h3><button class="btn" type="button" id="ta-new">New</button><button class="btn" type="button" id="ta-close" aria-label="Close">✕</button></div>
-  <div class="ta-ctx" id="ta-ctx"></div><div class="ta-log" id="ta-log" aria-live="polite"></div><div class="ta-starters" id="ta-starters"></div>
+  <div class="ta-ctx"><span id="ta-ctx"></span> · <a href="${TA_DOC}" target="_blank" rel="noopener">How the TA answers</a></div><div class="ta-log" id="ta-log" aria-live="polite"></div><div class="ta-starters" id="ta-starters"></div>
   <div class="ta-status" id="ta-status"></div>
   <form class="ta-form" id="ta-form"><textarea id="ta-q" rows="2" placeholder="Ask about this section, the paper or the language…" aria-label="Your question"></textarea><button class="btn primary" type="submit" id="ta-send">Ask</button></form>`;
 document.body.appendChild(taEl);
@@ -611,7 +613,7 @@ async function taLoadPack() {
   const r = await fetch("../ta/knowledge.json", { cache: "no-cache" }); if (!r.ok) throw { code: "no_pack" }; taPack = await r.json(); return taPack;
 }
 function taSystemText(P) { return P.rules + "\n\nTHE KNOWLEDGE PACK (" + P.title + ", built " + P.built + "):\n\n" + P.documents.map(d => "=== " + d.name + " (" + d.source + ") ===\n" + d.text).join("\n\n"); }
-/* run_wolfram: the same path as the Lab's cells (your connector in claude.ai, else the Lab's kernel), and its text */
+/* run_wolfram: the same path as the Lab's cells (your connector in the hosted copy, else the Lab's kernel), and its text */
 async function taRun(code, signal) {
   const parts = partsOf(await runWolfram(code, signal)); const txt = parts.filter(p => p.t === "text").map(p => p.v).join("\n");
   return (txt.replace(/^\s*Out\[\d+\]=\s*/gm, "").trim() || "(no output)") + (parts.some(p => p.t === "img") ? "\n(a graphic was produced)" : "");
@@ -655,7 +657,7 @@ async function taAsk(q) {
     const P = await taLoadPack();
     const text = taSample ? await taViaSample(P, question, taCtl.signal, onRun, t => { a.innerHTML = taFormat(t); })
                           : await taViaKernel(P, question, taCtl.signal, onRun);
-    a.innerHTML = taFormat(text || "(no answer)") + runs.map(([c, o], i) => `<details><summary>Code the TA ran (${i + 1})</summary><pre>${esc(c)}</pre><pre>${esc(o)}</pre></details>`).join("");
+    a.innerHTML = taFormat(text || "(no answer)") + runs.map(([c, o], i) => `<details><summary>Code the TA ran (${i + 1})</summary><div class="ta-lbl">What the TA computed</div><pre>${esc(c)}</pre><div class="ta-lbl">What the CCN Cloud answered</div><pre>${esc(o)}</pre></details>`).join("");
     taHistory.push({ role: "user", content: question }, { role: "assistant", content: text || "" }); taSay("");
   } catch (e) {
     a.remove(); const code = e && e.code;

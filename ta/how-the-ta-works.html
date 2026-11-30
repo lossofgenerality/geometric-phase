@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="ccn-build" content="2026.11.30-0516">
+<meta name="ccn-build" content="2026.11.30-0541">
 <title>How the Lab's TA answers · Geometric Phase Lab</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono&display=swap">
@@ -68,11 +68,11 @@ failed; the last lines are the values the code asked for.</li>
 </ol>
 <p>The boxes are the TA’s working, shown so that you need not take its
 numbers on trust. This document reads five such computations line by
-line. The first is a real answer of the TA, recorded on 30 November
-2026. The other four are the computations behind four of the Lab’s
-sections, run in the same kernel, of the kind the TA runs for those
-questions; their outputs are quoted exactly as the kernel returned
-them.</p>
+line. The first two are real answers of the TA, recorded on 30 November
+2026, with the code it wrote. The other three are the computations
+behind three of the Lab’s sections, run in the same kernel, of the kind
+the TA runs for those questions. Every output is quoted exactly as the
+kernel returned it.</p>
 <hr />
 <h2 id="the-language-in-five-pieces">The language in five pieces</h2>
 <p>Every example uses the same few pieces of the Lab’s language. They
@@ -307,60 +307,185 @@ smaller by a further factor of order ε/L, which is 0.1 here. Halve the
 stroke and the two numbers draw closer.</p>
 <hr />
 <h2
-id="example-2-the-two-wheeled-robot-curvature-lab-9-the-papers-example-8">Example
-2 · The two-wheeled robot: curvature (Lab §9; the paper’s Example
-8)</h2>
-<p><strong>A question of this kind:</strong> <em>“Compute the curvature
-of the two-wheeled robot and compare it with Example 8.”</em></p>
+id="example-2-the-two-wheeled-robot-curvature-and-the-sign-in-the-paper-lab-9-a-recorded-answer-of-the-ta">Example
+2 · The two-wheeled robot: curvature, and the sign in the paper (Lab §9)
+· a recorded answer of the TA</h2>
+<p><strong>The question:</strong> <em>“The two-wheeled robot’s
+curvature, and why the paper’s Example 8 has the wrong sign.”</em></p>
+<p><strong>The TA’s answer, in brief.</strong></p>
+<ul>
+<li><strong>The curvature</strong> is 𝒟𝒜 = (0, ab, 0) ⅆφ₁∧ⅆφ₂, where the
+connection is 𝒜 = (−a, 0, 0) ⅆφ₁ + (0, 0, −b) ⅆφ₂, with a = ρ and b =
+ρ/w (the paper’s eq. 22).</li>
+<li><strong>The paper prints (0, −ab, 0)</strong> in Example 8 (§4.3).
+That is a knock-on error: the paper’s bracket on 𝔰𝔢(2), equation (10),
+is printed with the opposite sign to its own definition (6), the matrix
+commutator.</li>
+<li><strong>The curvature is 𝒟𝒜 = ⅆ𝒜 − [𝒜, 𝒜]</strong> (eq. 38). Here ⅆ𝒜
+= 0, because the coefficients are constant, so the curvature comes
+entirely from the bracket.
+<ul>
+<li><strong>With the commutator (6):</strong> [(−a, 0, 0), (0, 0, −b)] =
+(0, −ab, 0), so 𝒟𝒜 = (0, ab, 0).</li>
+<li><strong>With (10) as printed:</strong> the bracket’s sign flips, and
+so does the curvature, giving Example 8’s (0, −ab, 0).</li>
+</ul></li>
+<li><strong>Settling the sign without either formula.</strong> A small
+loop of area ε² has phase ≈ exp(−ε² 𝒟𝒜). Integrating smaller and smaller
+square loops, with a = b = 1, gives phase/ε² approaching (0, −1, 0),
+which is −(0, ab, 0). So the commutator is right.</li>
+<li><strong>What the sign does not change.</strong> The brackets span
+the same directions with either sign. So the paper’s conclusions stand:
+the robot’s loops move it sideways but never turn it, and it is weakly
+but not strongly controllable (Lab §9; the paper’s Proposition 5).</li>
+</ul>
+<h3 id="what-the-ta-computed-1">What the TA computed</h3>
 <pre><code>chart[{p1, p2}];
-A2 = lie[gSE[2]][-a, 0, 0] ⅆp1 + lie[gSE[2]][0, 0, -b] ⅆp2;
-xi = lie[gSE[2]][-a, 0, 0]; eta = lie[gSE[2]][0, 0, -b];
-{ⅆA2, xi ⨯ eta, 𝒟[A2],
- N[coords[geometricPhase[A2 /. {a -&gt; 1, b -&gt; 1}, polygon[{{0, 0}, {1/10, 0}, {1/10, 1/10}, {0, 1/10}}]]]]}</code></pre>
-<p><strong>Line by line.</strong></p>
+𝒜1 = lie[gSE[2]][-a, 0, 0] ⅆp1 + lie[gSE[2]][0, 0, -b] ⅆp2;
+A1 = lie[gSE[2]][-a, 0, 0]; A2 = lie[gSE[2]][0, 0, -b];
+Print[&quot;DA = &quot;, 𝒟[𝒜1]];
+Print[&quot;dA = &quot;, ⅆ𝒜1];
+Print[&quot;[A1, A2] by the commutator (6): &quot;, A1 ⨯ A2];
+printed10[{v1x_, v1y_, w1_}, {v2x_, v2y_, w2_}] := {w1 v2y - w2 v1y, w2 v1x - w1 v2x, 0};
+Print[&quot;[A1, A2] by (10) as printed: &quot;, printed10[{-a, 0, 0}, {0, 0, -b}]];
+check[&quot;DA = (0, a b, 0) dp1∧dp2&quot;, 𝒟[𝒜1] == lie[gSE[2]][0, a b, 0] (ⅆp1 ∧ ⅆp2)]
+check[&quot;(10) as printed is minus the commutator&quot;,
+  Simplify[printed10[{v1x, v1y, w1}, {v2x, v2y, w2}] ==
+    -components[lie[gSE[2]][v1x, v1y, w1] ⨯ lie[gSE[2]][v2x, v2y, w2]]]]
+phasePerArea[e_] := components[vee[gSE[2]][MatrixLog[matrixOf[
+     geometricPhase[𝒜1 /. {a -&gt; 1, b -&gt; 1}, polygon[{{0, 0}, {e, 0}, {e, e}, {0, e}}]]]]]]/e^2;
+Print[Table[{e, phasePerArea[e]}, {e, {0.1, 0.02, 0.01}}]];
+check[&quot;small loops: phase/e^2 -&gt; -DA = (0, -1, 0) at a = b = 1&quot;, Norm[phasePerArea[0.01] - {0, -1, 0}] &lt; 0.02]</code></pre>
+<h3 id="line-by-line-1">Line by line</h3>
 <p><strong>1. <code>chart[{p1, p2}]</code>: the shape space.</strong>
-The paper’s two shape variables φ₁ and φ₂ describe how the two wheels
-are rolled: as the connection on the next line shows, φ₁ drives the
-robot forward and φ₂ turns it.</p>
-<p><strong>2. <code>A2 = …</code>: the connection.</strong></p>
+The robot’s shape is described by the paper’s two variables φ₁ and φ₂,
+here <code>p1</code> and <code>p2</code>, which say how its two wheels
+have been rolled.</p>
+<p><strong>2.
+<code>𝒜1 = lie[gSE[2]][-a, 0, 0] ⅆp1 + lie[gSE[2]][0, 0, -b] ⅆp2</code>:
+the connection.</strong></p>
 <ul>
-<li><strong><code>lie[gSE[2]][-a, 0, 0] ⅆp1</code>:</strong> rolling
-both wheels together by dφ₁ drives the body forward at a per unit
-roll.</li>
-<li><strong><code>lie[gSE[2]][0, 0, -b] ⅆp2</code>:</strong> rolling
-them oppositely turns it at b per unit.</li>
+<li><strong>The group</strong> is SE(2), the rigid motions of the plane.
+A velocity of it, an element of 𝔰𝔢(2), has three components: forward,
+sideways and turning.</li>
+<li><strong><code>lie[gSE[2]][-a, 0, 0] ⅆp1</code>:</strong> changing φ₁
+drives the body forward, by a per unit of φ₁.</li>
+<li><strong><code>lie[gSE[2]][0, 0, -b] ⅆp2</code>:</strong> changing φ₂
+turns it, by b per unit.</li>
+<li><strong>The minus signs</strong> are the paper’s convention: the
+body’s velocity is ξ = −𝒜(φ′) (eq. 29), so it is (a φ₁′, 0, b φ₂′).</li>
+<li><strong>The name:</strong> the TA called it <code>𝒜1</code> so as
+not to overwrite anything else named <code>𝒜</code>.</li>
 </ul>
-<p>The group is SE(2), the rigid motions of the plane, and its Lie
-algebra 𝔰𝔢(2) has three components (forward, sideways, turn). The minus
-signs follow the paper’s convention ξ = −𝒜 x′ (eq. 29), so the body
-velocity is (a φ₁′, 0, b φ₂′).</p>
-<p><strong>3. <code>xi</code>, <code>eta</code>:</strong> the two
-coefficients, named so that their bracket can be shown.</p>
-<p><strong>4. The four outputs.</strong></p>
+<p><strong>3. <code>A1 = …; A2 = …</code>: the two
+coefficients</strong>, the 𝔰𝔢(2) elements multiplying ⅆp1 and ⅆp2, named
+so that their bracket can be computed.</p>
+<p><strong>4. The three <code>Print</code> lines: the pieces of the
+curvature, shown before they are tested.</strong></p>
 <ul>
-<li><strong><code>ⅆA2</code>:</strong> the coefficients are constants,
-so their derivative is <strong>0</strong>. All the curvature must come
-from the second part of 𝒟𝒜 = ⅆ𝒜 − [𝒜, 𝒜].</li>
-<li><strong><code>xi ⨯ eta</code>:</strong> the Lie bracket of
-<em>drive</em> and <em>turn</em>, the matrix commutator in 𝔰𝔢(2). It is
-<strong>(0, −ab, 0)</strong>: driving and turning in alternation
-produces a <em>sideways</em> velocity, the one direction the wheels
-cannot go directly.</li>
-<li><strong><code>𝒟[A2]</code>:</strong> the curvature, <strong>(0, ab,
-0) ⅆp1∧ⅆp2</strong>. Per unit area of a gait, the robot is pushed
-sideways by ab.</li>
-<li><strong><code>geometricPhase[…]</code>:</strong> a check of the
-small-loop law. With a = b = 1, a square gait of side ε = 0.1 (drive,
-turn, drive back, turn back) moves the robot by (x, y, θ) =
-<strong>(0.000500, −0.00998, 0)</strong>. That is sideways by −0.00998 ≈
-−ε² · ab, as phase ≈ exp(−ε² 𝒟𝒜) predicts, with a small forward
-remainder of higher order and no net turn.</li>
+<li><strong><code>𝒟[𝒜1]</code>:</strong> the curvature itself, computed
+by the language as ⅆ𝒜 − [𝒜, 𝒜].</li>
+<li><strong><code>ⅆ𝒜1</code>:</strong> the exterior derivative alone. It
+is zero, because <code>a</code> and <code>b</code> are constants.</li>
+<li><strong><code>A1 ⨯ A2</code>:</strong> the Lie bracket of
+<em>drive</em> and <em>turn</em>. In the language, <code>⨯</code> on
+𝔰𝔢(2) is the matrix commutator of the paper’s definition (6): the 3 × 3
+matrices of the two twists, multiplied in both orders and
+subtracted.</li>
 </ul>
-<p><strong>Against the paper.</strong> Kelly and Murray print the
-curvature as (0, −ab, 0). The difference is their bracket (eq. 10),
-which is printed with the opposite sign to the commutator of their own
-matrices (eq. 6). The Lab’s language computes the bracket from the
-matrices, and the motion it predicts agrees with direct integration.</p>
+<p><strong>5.
+<code>printed10[…] := {w1 v2y - w2 v1y, w2 v1x - w1 v2x, 0}</code>: the
+paper’s formula (10), as printed.</strong> The TA typed in equation (10)
+exactly as the paper prints it, as a function of two twists (v₁ₓ, v₁ᵧ,
+ω₁) and (v₂ₓ, v₂ᵧ, ω₂), so that it can be compared with the commutator.
+The underscores (<code>v1x_</code>) make the names placeholders, so the
+function applies to any two twists.</p>
+<p><strong>6.
+<code>Print[…, printed10[{-a, 0, 0}, {0, 0, -b}]]</code>:</strong>
+formula (10) applied to the robot’s two coefficients.</p>
+<p><strong>7. The first <code>check</code>: the curvature.</strong> It
+compares <code>𝒟[𝒜1]</code> with the two-form (0, ab, 0) ⅆp1∧ⅆp2. Here
+<code>lie[gSE[2]][0, a b, 0]</code> is the 𝔰𝔢(2) element pointing
+sideways, and <code>(ⅆp1 ∧ ⅆp2)</code> is the area form of the shape
+space.</p>
+<p><strong>8. The second <code>check</code>: formula (10) against the
+commutator, in general.</strong></p>
+<ul>
+<li><strong>Symbolic twists:</strong> both sides are computed for two
+arbitrary twists, with symbols v1x, v1y, w1, v2x, v2y, w2 in place of
+numbers.</li>
+<li><strong><code>components[…]</code>:</strong> turns the commutator’s
+result into a plain list, for comparison with <code>printed10</code>’s
+list.</li>
+<li><strong><code>Simplify[… == -…]</code>:</strong> asks whether
+formula (10) equals <em>minus</em> the commutator for every pair of
+twists, not just the robot’s.</li>
+</ul>
+<p><strong>9. <code>phasePerArea[e_] := …</code>: the small-loop law, as
+a function of the loop’s size.</strong> Read from the inside out:</p>
+<ol type="1">
+<li><strong><code>𝒜1 /. {a -&gt; 1, b -&gt; 1}</code>:</strong> fixes a
+= b = 1, so the answer is a number.</li>
+<li><strong><code>polygon[{{0, 0}, {e, 0}, {e, e}, {0, e}}]</code>:</strong>
+the gait, a square of side e in shape space: drive, turn, drive back,
+turn back.</li>
+<li><strong><code>geometricPhase[…]</code>:</strong> integrates the
+motion round the square exactly. It returns the group element reached, a
+rigid motion of the plane.</li>
+<li><strong><code>matrixOf[…]</code>:</strong> that motion as its 3 × 3
+matrix.</li>
+<li><strong><code>MatrixLog[…]</code>:</strong> the matrix logarithm,
+the twist whose exponential is that motion. This is the honest “phase
+per area”: exp(−ε² 𝒟𝒜) is a statement about logarithms.</li>
+<li><strong><code>vee[gSE[2]][…]</code>,
+<code>components[…]</code>:</strong> turn the twist matrix back into its
+three components.</li>
+<li><strong><code>/e^2</code>:</strong> divides by the area.</li>
+</ol>
+<p><strong>10.
+<code>Print[Table[{e, phasePerArea[e]}, {e, {0.1, 0.02, 0.01}}]]</code>:</strong>
+the law, for three shrinking squares.</p>
+<p><strong>11. The last <code>check</code>:</strong> at e = 0.01,
+phase/ε² lies within 0.02 of (0, −1, 0), which is −𝒟𝒜 at a = b = 1.</p>
+<h3 id="what-the-ccn-cloud-answered-1">What the CCN Cloud answered</h3>
+<pre><code>DA = gpForm[2, &lt;|{p1, p2} -&gt; lieAlg[gSE[2], {0, a b, 0}]|&gt;]
+dA = 0
+[A1, A2] by the commutator (6): lieAlg[gSE[2], {0, -(a b), 0}]
+[A1, A2] by (10) as printed: {0, a b, 0}
+✓ DA = (0, a b, 0) dp1⋀dp2
+✓ (10) as printed is minus the commutator
+{{0.1, {0.0499583, -0.998334, 0.}}, {0.02, {0.00999967, -0.999933, 0.}}, {0.01, {0.00499996, -0.999983, 0.}}}
+✓ small loops: phase/e^2 -&gt; -DA = (0, -1, 0) at a = b = 1</code></pre>
+<h3 id="reading-it">Reading it</h3>
+<ul>
+<li><strong>The first line</strong> is the language’s internal form of
+(0, ab, 0) ⅆp1∧ⅆp2. A two-form (<code>gpForm[2, …]</code>) has, on the
+pair (p1, p2), the 𝔰𝔢(2) value (0, ab, 0). Lines printed with
+<code>Print</code> show this inner form; the check lines show the usual
+notation.</li>
+<li><strong>The derivative and the bracket.</strong> ⅆ𝒜 = 0, and the
+commutator of drive and turn is (0, −ab, 0). So 𝒟𝒜 = 0 − (0, −ab, 0) =
+(0, ab, 0).</li>
+<li><strong>Formula (10) as printed</strong> gives (0, ab, 0) for the
+same bracket: the opposite sign. The second check shows that this is no
+accident of these two twists. Formula (10) is minus the commutator for
+every pair, so it flips the sign of every curvature computed from
+it.</li>
+<li><strong>The table is the decisive evidence</strong>, because it uses
+neither formula. For squares of side 0.1, 0.02 and 0.01, the sideways
+phase per area is −0.9983, −0.99993 and −0.99998: it settles at −1 =
+−ab, as phase ≈ exp(−ε² 𝒟𝒜) requires when 𝒟𝒜 = (0, ab, 0).
+<ul>
+<li><strong>The forward entry,</strong> 0.050, 0.010 and 0.005, is ε/2.
+It goes to zero as the loop shrinks: a higher-order remainder.</li>
+<li><strong>The turning entry</strong> is zero throughout: the loops
+never turn the robot.</li>
+</ul></li>
+</ul>
+<p>So the curvature is (0, ab, 0), and the paper’s (0, −ab, 0) inherits
+the misprint in (10).</p>
+<p><strong>Checked independently.</strong> The same code was run again
+separately and gave the same values to every digit shown.</p>
 <hr />
 <h2
 id="example-3-turning-without-pushing-the-space-robot-lab-14">Example 3
@@ -501,9 +626,9 @@ of a magnetic monopole of strength ½ at the centre of the sphere.</p>
 <hr />
 <h2 id="notes">Notes</h2>
 <ul>
-<li><strong>Where the code comes from.</strong> Example 1 is the TA’s
-own, as it wrote it on 30 November 2026. Examples 2 to 5 are the Lab’s
-own cells (§9, §14, §11, §12), shortened. Every output above is quoted
+<li><strong>Where the code comes from.</strong> Examples 1 and 2 are the
+TA’s own, as it wrote them on 30 November 2026. Examples 3 to 5 are the
+Lab’s own cells (§14, §11, §12), shortened. Every output above is quoted
 as the kernel returned it.</li>
 <li><strong>What the TA can be trusted for.</strong> Its explanations
 are its own words, and can be wrong; its computations are what the

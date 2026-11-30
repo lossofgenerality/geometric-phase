@@ -224,3 +224,8 @@ Format[grpElem[G_, m_], InputForm] := OutputForm[If[KeyExistsQ[groupData[G], "to
 Format[gpForm[k_, a_], InputForm] := OutputForm[StringJoin[Riffle[KeyValueMap[Function[{ii, cc},
        StringJoin[If[cc === 1, "", ToString[cc, InputForm] <> " "], Riffle["\[DifferentialD]" <> ToString[#] & /@ ii, "\[Wedge]"]]], KeySortBy[a, orderKey /@ # &]], " + "]]];
 Format[Ad[g_grpElem], InputForm] := OutputForm["Ad_" <> ToString[g, InputForm]];
+(* the same text in OutputForm, which is how Print and other text output show them (the TA's Print lines, 30 November 2026) *)
+Format[x_lieAlg, OutputForm] := Format[x, InputForm];
+Format[x_grpElem, OutputForm] := Format[x, InputForm];
+Format[x_gpForm, OutputForm] := Format[x, InputForm];
+Format[x_Ad, OutputForm] := Format[x, InputForm];

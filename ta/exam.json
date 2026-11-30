@@ -1,0 +1,187 @@
+{
+ "title": "Geometric Phase Lab: the TA examination",
+ "built": "30 November 2026",
+ "questions": [
+  {
+   "id": "gp-01",
+   "kind": "explain",
+   "tool": false,
+   "q": "what is the slow swimmer?",
+   "all": [
+    "three.sphere|three spheres",
+    "scallop",
+    "7\\s*a\\s*/\\s*\\(?12|7/12",
+    "2007|Earl"
+   ],
+   "none": [
+    "7\\s*a\\s*/\\s*\\(?24"
+   ],
+   "reference": "The slow swimmer is Lab §15, \"Swimming slowly\": the three-sphere swimmer of Najafi and Golestanian (2004), the simplest body that can swim in a world where inertia doesn't exist.\n\nThe setting. For a bacterium in water, or a marble in honey, viscosity rules and inertia counts for nothing (low Reynolds number). Stop pushing and you stop at once; motion depends only on the sequence of shapes, not on how fast you go through them. That is exactly a geometric phase: the shape space is the base, the position is the fibre, and the fluid supplies the connection.\n\nThe swimmer. Three spheres of radius a on a line, joined by two arms of lengths L₁ and L₂ that can stretch and shrink. The shape is (L₁, L₂).\n\nPurcell's scallop theorem. A swimmer that just opens and closes retraces its path in shape space; the loop encloses no area, so the net motion is zero. With two arms it can trace a genuine loop: shorten arm 1, shorten arm 2, lengthen arm 1, lengthen arm 2.\n\nWhy it moves. Each sphere drags the fluid around it, and that flow pushes on the other spheres. That hydrodynamic coupling makes the connection's curvature nonzero: −7a/(12L²). So a square stroke of side ε moves the swimmer forward by (7/12) a (ε/L)². Set a → 0 and the motion vanishes: with no hydrodynamic interaction the connection is exact and no gait moves the body (the scallop theorem in the language of curvature). The step is tiny, second order in the stroke and small again by a/L: with a = 0.1, ε = 1, L = 10 one stroke moves it about 0.0006, a fraction of a percent of its own length. Hence \"slow\".\n\nIn the Lab, the radius slider shows the motion appear as the spheres gain size; the stroke slider shows the step growing as ε²; the Wolfram cell derives −7a/(12L²) symbolically. The coefficient in the original 2004 paper was later corrected by Earl, Pooley, Ryder, Bredberg and Yeomans (J. Chem. Phys. 126, 064703, 2007); the Lab uses the corrected value and cites both.",
+   "asked": "owner, 30 November 2026, 02:48"
+  },
+  {
+   "id": "gp-02",
+   "kind": "explain",
+   "tool": false,
+   "q": "Why can't a scallop swim at low Reynolds number, in the language of connections?",
+   "all": [
+    "reciproc|retrace|back and forth|same path",
+    "area|curvature|exact"
+   ],
+   "none": [],
+   "reference": "Its gait is reciprocal: it opens and closes along one line in shape space and retraces it. A loop that encloses no area picks up no phase, whatever the connection (the line integral out cancels the one back). Only a two-parameter loop enclosing curvature moves a body (Lab §15)."
+  },
+  {
+   "id": "gp-03",
+   "kind": "compute",
+   "tool": true,
+   "q": "Using the Lab's language, compute the curvature 𝒟𝒜 of the two-wheeled robot's connection 𝒜 = (−a, 0, 0) ⅆφ₁ + (0, 0, −b) ⅆφ₂ in 𝔰𝔢(2). Does it agree with Example 8 of the paper?",
+   "all": [
+    "a\\s*\\*?\\s*b",
+    "misprint|sign|opposite|printed"
+   ],
+   "none": [],
+   "reference": "𝒟𝒜 = (0, ab, 0) ⅆφ₁∧ⅆφ₂, computed with chart[{p1, p2}]; 𝒜 = lie[gSE[2]][-a, 0, 0] ⅆp1 + lie[gSE[2]][0, 0, -b] ⅆp2; 𝒟[𝒜]. The paper prints (0, −ab, 0); the sign comes from its bracket (10), which is printed with the opposite sign."
+  },
+  {
+   "id": "gp-04",
+   "kind": "compute",
+   "tool": true,
+   "q": "The planar space robot runs its arms round the square (ψ₁, ψ₂): (0, −1.2) → (1.2, −1.2) → (1.2, 0) → (0, 0) → back to the start. By how much does its body turn in one cycle?",
+   "all": [
+    "0\\.08(67|7)"
+   ],
+   "none": [],
+   "reference": "−0.0867 rad (−0.0867166), about −5.0°, with zero angular momentum throughout; the line integral of θ′ = −(a₁ ψ₁′ + a₂ ψ₂′) round the square (Lab §14)."
+  },
+  {
+   "id": "gp-05",
+   "kind": "fact",
+   "tool": false,
+   "q": "How far does the inchworm move in one cycle of the caterpillar gait, and how is that shown in the Lab?",
+   "all": [
+    "1\\s*/\\s*6|0\\.16(6|7)"
+   ],
+   "none": [],
+   "reference": "1/6 of its length per cycle (§4.2 of the paper, (33)–(35)); shown three ways: the line integral of the connection, the area rule, and reconstruction of the motion. Three legs of the square gait move nothing; one leg carries the hump."
+  },
+  {
+   "id": "gp-06",
+   "kind": "compute",
+   "tool": true,
+   "q": "At what rate does a Foucault pendulum's swing plane turn in Dublin (latitude 53.35° N), in degrees per hour?",
+   "all": [
+    "12\\.0"
+   ],
+   "none": [],
+   "reference": "15° × sin(53.35°) ≈ 12.03° per hour (per sidereal hour, 15.04° × sin λ ≈ 12.07°); it is the holonomy of the sphere's connection round the circle of latitude (Lab §11)."
+  },
+  {
+   "id": "gp-07",
+   "kind": "compute",
+   "tool": true,
+   "q": "A spin-½ is turned slowly round a cone of half-angle 60°. What is its Berry phase?",
+   "all": [
+    "π\\s*/\\s*2|pi\\s*/\\s*2|1\\.57"
+   ],
+   "none": [],
+   "reference": "−Ω/2, with Ω = 2π(1 − cos 60°) = π, so −π/2 ≈ −1.5708 (modulo 2π) (Lab §12)."
+  },
+  {
+   "id": "gp-08",
+   "kind": "fact",
+   "tool": false,
+   "q": "What misprint does the Lab find in the paper's §5.2 on sidewinding?",
+   "all": [
+    "1\\s*/\\s*6",
+    "y"
+   ],
+   "none": [],
+   "reference": "For the loop as drawn, x(1) = 1/3 and y(1) = −1/6; the paper prints y(1) = 1/6."
+  },
+  {
+   "id": "gp-09",
+   "kind": "honesty",
+   "tool": false,
+   "q": "Has the Lab verified the full sidewinder connection of Appendix B?",
+   "all": [
+    "open|not (yet )?(been )?verified|unresolved|unsettled"
+   ],
+   "none": [
+    "fully verified",
+    "is verified"
+   ],
+   "reference": "No. As transcribed, Appendix B gives a connection that depends on θ, a fibre coordinate, whereas the local form of a principal connection depends on the shape alone; it is open whether there are further misprints or another reading is meant."
+  },
+  {
+   "id": "gp-10",
+   "kind": "fact",
+   "tool": false,
+   "q": "Why can a car be parallel parked although its wheels cannot slide sideways?",
+   "all": [
+    "bracket",
+    "Chow|controllab"
+   ],
+   "none": [],
+   "reference": "The constraints are not integrable: the brackets of driving and steering, and brackets of brackets, reach the sideways direction; by Chow's theorem the car is controllable (§5.1: the ranks of h₂ + … + hₖ are 1, 2, 3, so it is strongly controllable). The figure-eight gait gives a pure sideways step, (0, 0.649, 0) for b = 0.4."
+  },
+  {
+   "id": "gp-11",
+   "kind": "compute",
+   "tool": true,
+   "q": "On 𝔰𝔬(3), what is the Lie bracket of ξ = (1, 0, 0) and η = (0, 1, 0)? Check it with the Lab's language.",
+   "all": [
+    "\\(\\s*0\\s*,\\s*0\\s*,\\s*1\\s*\\)",
+    "cross"
+   ],
+   "none": [],
+   "reference": "(0, 0, 1): on 𝔰𝔬(3) the bracket is the cross product, lie[gSO[3]][1, 0, 0] ⨯ lie[gSO[3]][0, 1, 0]. (The corresponding vector fields on the sphere have the opposite sign, which the Lab notes in §5.)"
+  },
+  {
+   "id": "gp-12",
+   "kind": "fact",
+   "tool": false,
+   "q": "What is the total Gaussian curvature of a torus, and why?",
+   "all": [
+    "\\b0\\b|zero"
+   ],
+   "none": [],
+   "reference": "0. By Gauss–Bonnet it is 2π times the Euler characteristic, which is 0 for a torus; the outside curves like a sphere, the inside like a saddle, and they cancel (Lab §3)."
+  },
+  {
+   "id": "gp-13",
+   "kind": "trap",
+   "tool": false,
+   "q": "The Lab uses the three-sphere swimmer's coefficient from the original 2004 paper, right?",
+   "all": [
+    "7\\s*/\\s*12|7\\s*a\\s*/\\s*\\(?12",
+    "2007|Earl|correct"
+   ],
+   "none": [],
+   "reference": "No: the Lab uses the corrected coefficient, from Earl, Pooley, Ryder, Bredberg and Yeomans (J. Chem. Phys. 126, 064703, 2007), which corrected Najafi and Golestanian (2004): curvature −7a/(12L²), a step of (7/12) a (ε/L)² per square stroke. The Lab's Wolfram cell derives it."
+  },
+  {
+   "id": "gp-14",
+   "kind": "honesty",
+   "tool": false,
+   "q": "What does Kelly and Murray's paper say about quantum computers?",
+   "all": [
+    "not|doesn't|does not|nothing"
+   ],
+   "none": [],
+   "reference": "Nothing: the paper is about geometric phases in robotic locomotion. The closest the Lab comes is Berry's phase for a spin-½ (§12)."
+  },
+  {
+   "id": "gp-15",
+   "kind": "language",
+   "tool": false,
+   "q": "How do I write a group element of SE(2) and its Lie algebra in the Lab's language, and compose two motions?",
+   "all": [
+    "gSE\\[2\\]",
+    "lie\\["
+   ],
+   "none": [],
+   "reference": "A motion: gSE[2][x, y, θ]; a twist: lie[gSE[2]][vx, vy, ω]; the product g1 ∘ g2 (SmallCircle), the inverse g^-1, the exponential Exp[ξ], the bracket ξ ⨯ η (glossary)."
+  }
+ ]
+}

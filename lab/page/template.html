@@ -7,10 +7,12 @@
 /* ===================================================================
    SETTINGS FOR THE STANDALONE FILE: fill these in with a text editor.
 
-   WOLFRAM_URL   URL of the kernel's Wolfram Cloud API. By default the
-                 LaplacianLabKernel, whose "wolfram" mode evaluates code;
-                 a GeometricPhaseLabKernel deployed with the same code
-                 under its own name can replace it.
+   WOLFRAM_URL   URL of the kernel's Wolfram Cloud API. The Lab's own kernel
+                 is GeometricPhaseLabKernel (GeometricPhaseLabKernel.nb in the
+                 repository deploys it): it holds the paper's language, so a
+                 cell travels alone. Any kernel built like LaplacianLabKernel
+                 also works: the Lab then sends the language with each cell.
+                 The Lab finds out which kind it is talking to by itself.
 
    No keys are stored in this file. Type CCN-KEY into the masked field
    under "Connect" and press Connect. Inside claude.ai the cells run
@@ -162,7 +164,7 @@ const ORANGE = 0xe07a12, BLUE = 0x2c6db0, GREY = 0x8a94a0;
 /* ======================= Wolfram cells ======================= */
 const WL_SERVER = "Wolfram", WL_TOOL = "WolframLanguageEvaluator";
 const WL_URL = String((window.GP_LAB_CONFIG || {}).WOLFRAM_URL || "").trim();
-let WL_KEY = "", mcp = null, wlCount = 0, wlRunning = 0;
+let WL_KEY = "", mcp = null, wlCount = 0, wlRunning = 0, KIND = null;   /* KIND: "gp" for GeometricPhaseLabKernel, "plain" for any other */
 const WL_ERR = {
   server_not_connected: "Wolfram isn’t connected for your account. Add it in claude.ai Settings → Connectors, then run again.",
   not_in_manifest: "Wolfram isn’t allowed for this page. Allow it from the page’s Permissions menu, then run again.",
@@ -194,11 +196,17 @@ async function kernelPost(params, signal) {
 async function runWolfram(code, signal) {
   const full = PRELUDE + "\n" + toWL(code);
   if (mcp) return mcp.callTool(WL_SERVER, WL_TOOL, { code: full, timeConstraint: 90 }, { cache: false, signal });
-  const j = await kernelPost({ code: full, code_b64: b64e(full) }, signal);
+  if (!KIND) await detectKernel(signal);
+  const sent = KIND === "gp" ? toWL(code) : full;
+  const j = await kernelPost(KIND === "gp" ? { mode: "gp", code_b64: b64e(sent) } : { code: sent, code_b64: b64e(sent) }, signal);
   if (j.raw !== undefined) return { content: [{ type: "text", text: j.raw }] };
   const content = [{ type: "text", text: j.text_b64 ? b64d(j.text_b64) : String(j.text ?? "") }];
   if (j.image) content.push({ type: "image", data: j.image, mimeType: "image/png" });
   return { content };
+}
+async function detectKernel(signal) {
+  try { const j = await kernelPost({ mode: "info" }, signal); KIND = j && j.kernel === "GeometricPhaseLabKernel" ? "gp" : "plain"; return j; }
+  catch (e) { if (e && e.code === "http_forbidden") throw e; KIND = "plain"; return null; }
 }
 function partsOf(result) {
   const parts = [];
@@ -524,7 +532,9 @@ function wireConnect() {
   $("#keyGo").addEventListener("click", async () => { WL_KEY = inp.value.trim(); if (!WL_KEY) { st.className = "wl-status err"; st.textContent = "Enter CCN-KEY first."; return; }
     try { if (rem.checked) localStorage.setItem("gp-ccn-key", WL_KEY); else localStorage.removeItem("gp-ccn-key"); } catch (e) {}
     st.className = "wl-status"; st.textContent = "Connecting…";
-    try { const j = await kernelPost({ code: "1+1", code_b64: b64e("1+1") }); const t = j.text_b64 ? b64d(j.text_b64) : String(j.text ?? j.raw ?? ""); st.textContent = /2/.test(t) ? "Connected: the kernel answered." : "The kernel answered, but not as expected: " + t.slice(0, 120); }
+    try { KIND = null; const info = await detectKernel();
+      if (KIND === "gp") { st.textContent = "Connected to GeometricPhaseLabKernel: the language is on the server" + (info.chat_ready ? "; the TA's chat is ready." : "."); return; }
+      const j = await kernelPost({ code: "1+1", code_b64: b64e("1+1") }); const t = j.text_b64 ? b64d(j.text_b64) : String(j.text ?? j.raw ?? ""); st.textContent = /2/.test(t) ? "Connected: the kernel answered. The language is sent with each cell." : "The kernel answered, but not as expected: " + t.slice(0, 120); }
     catch (e) { st.className = "wl-status err"; st.textContent = WL_ERR[e && e.code] || "Couldn’t connect."; } });
 }
 const GLOSSARY = __GLOSSARY__;

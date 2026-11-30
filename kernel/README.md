@@ -33,6 +33,10 @@ A refused key gets the stored and sent lengths and an 8-character fingerprint of
 
 The language is read from GitHub geometric-phase at the commit named in the cell (`languageCommit`) when the cell is evaluated; after the language changes, that commit is updated here and the cell evaluated again.
 
+## Releases
+- **05:43, 30 November 2026:** the language at commit `adf0f50`, which prints the Lab's symbols in their own notation through `Print` as well (the TA's `Print` lines had shown the inner form). To be released by the owner, as below.
+- **04:08, 30 November 2026:** the first release, the language at commit `32c1f80`.
+
 ## Live (30 November 2026, 04:08)
 Deployed by the owner in `ccn`. Checked as a stranger (a plain `URLRead`, no login): `ping` answers `language_loaded`, `apikey_found` and `passkey_found` all true; a wrong key is refused with the lengths and a fingerprint only. The Lab's settings now name this kernel.
 

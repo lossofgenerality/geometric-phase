@@ -233,7 +233,7 @@ check["small loops: phase/e^2 -> -DA = (0, -1, 0) at a = b = 1", Norm[phasePerAr
 
 ### Reading it
 
-- **The first line** is the language's internal form of (0, ab, 0) ⅆp1∧ⅆp2. A two-form (`gpForm[2, …]`) has, on the pair (p1, p2), the 𝔰𝔢(2) value (0, ab, 0). Lines printed with `Print` show this inner form; the check lines show the usual notation.
+- **The first line** is the language's internal form of (0, ab, 0) ⅆp1∧ⅆp2. A two-form (`gpForm[2, …]`) has, on the pair (p1, p2), the 𝔰𝔢(2) value (0, ab, 0). When this answer was recorded, lines printed with `Print` showed this inner form, while the check lines showed the usual notation. Since the kernel's release of 30 November 2026, 05:58, `Print` lines show the usual notation too.
 - **The derivative and the bracket.** ⅆ𝒜 = 0, and the commutator of drive and turn is (0, −ab, 0). So 𝒟𝒜 = 0 − (0, −ab, 0) = (0, ab, 0).
 - **Formula (10) as printed** gives (0, ab, 0) for the same bracket: the opposite sign. The second check shows that this is no accident of these two twists. Formula (10) is minus the commutator for every pair, so it flips the sign of every curvature computed from it.
 - **The table is the decisive evidence**, because it uses neither formula. For squares of side 0.1, 0.02 and 0.01, the sideways phase per area is −0.9983, −0.99993 and −0.99998: it settles at −1 = −ab, as phase ≈ exp(−ε² 𝒟𝒜) requires when 𝒟𝒜 = (0, ab, 0).

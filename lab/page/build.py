@@ -26,8 +26,27 @@ rows = [r for r in rows if r[0] != "in the paper"]
 for r in rows: tb += "<tr>" + "".join(f'<td class="l">{html.escape(uni(c))}</td>' for c in r) + "</tr>"
 tb += "</tbody></table>"
 css = (R.parent/"lossofgenerality/laplacian-lab/index.html").read_text().split("<style>")[1].split("</style>")[0]
-t = (R/"lab/page/template.html").read_text()
-t = t.replace("__CSS__", css).replace("__PRELUDE__", prelude).replace("__SNIPS__", json.dumps(snips, ensure_ascii=False)) \
-     .replace("__GLOSSARY__", json.dumps(tb, ensure_ascii=False)).replace("__UPDATED__", datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"))
-(R/"lab/index.html").write_text(t)
-print(len(rows), "glossary rows;", len(snips), "cells;", len(t), "bytes")
+t0 = (R/"lab/page/template.html").read_text()
+now = datetime.datetime.now(datetime.timezone.utc)
+BUILD = now.strftime("%Y.%m.%d-%H%M")
+common = t0.replace("__CSS__", css).replace("__PRELUDE__", prelude).replace("__SNIPS__", json.dumps(snips, ensure_ascii=False)) \
+     .replace("__GLOSSARY__", json.dumps(tb, ensure_ascii=False)).replace("__UPDATED__", now.strftime("%Y-%m-%d %H:%M")).replace("__BUILD__", BUILD)
+PWA_HEAD = """<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101826">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GP Lab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">"""
+# the installable web app, served from GitHub Pages: own copies of three.js, manifest, service worker
+site = common.replace("__PWA_HEAD__", PWA_HEAD).replace("__THREE__", "vendor/three.min.js").replace("__ORBIT__", "vendor/OrbitControls.js") \
+     .replace("__PWA__", "true").replace(" __APPBAR_HIDDEN__", "")
+(R/"lab/index.html").write_text(site)
+(R/"lab/sw.js").write_text((R/"lab/page/sw.template.js").read_text().replace("__BUILD__", BUILD))
+# the single-file copy for claude.ai: three.js from the CDN, no install or update (the host keeps it current)
+art = common.replace("__PWA_HEAD__", "").replace("__THREE__", "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js") \
+     .replace("__ORBIT__", "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js").replace("__PWA__", "false").replace(" __APPBAR_HIDDEN__", " hidden")
+(R/"lab/page/artifact.html").write_text(art)
+print(len(rows), "glossary rows;", len(snips), "cells; build", BUILD, ";", len(site), "and", len(art), "bytes")

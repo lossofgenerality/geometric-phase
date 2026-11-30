@@ -21,6 +21,7 @@ window.GP_LAB_CONFIG = {
 };
 </script>
 <title>Geometric Phase Lab</title>
+__PWA_HEAD__
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -50,6 +51,13 @@ __CSS__
 .wl-status.err { color: var(--bad); }
 .gloss td { white-space: normal !important; text-align: left !important; }
 .copyline { font-size: .8rem; color: var(--muted); }
+.appbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.appbar .build { font: 400 .74rem var(--f-mono); }
+.appbar .say { font-size: .82rem; color: var(--accent-ink); max-width: 34ch; }
+.appbar .btn.new { background: var(--accent); border-color: var(--accent); color: #1a0e02; }
+.install-help { position: fixed; z-index: 20; right: 12px; top: 64px; max-width: 360px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: .9rem; display: flex; flex-direction: column; gap: 8px; }
+.install-help table td { padding: 3px 6px 3px 0; vertical-align: top; }
+@media (max-width: 600px) { .topbar > .muted { display: none; } .appbar .build { flex-basis: 100%; font-size: .68rem; } }
 @media (max-width: 860px) { .shell { grid-template-columns: minmax(0, 1fr); } nav.index { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--rule); display: flex; overflow-x: auto; gap: 4px; padding-block: 8px; } nav.index .grp { display: none; } nav.index a { flex: none; } .fig { height: 300px; } }
 @media (prefers-reduced-motion: reduce) { .fig .hint::after { content: " · animation paused: press Play"; } }
 </style>
@@ -58,20 +66,21 @@ __CSS__
 <header class="topbar">
   <div class="brand"><h1>Geometric Phase <b>Lab</b></h1><span class="ver">β1.0</span></div>
   <span class="spacer"></span>
+  <span class="appbar" id="appbar" __APPBAR_HIDDEN__><span class="build muted" id="ccn-build"></span><span class="say" id="ccn-say" role="status" aria-live="polite"></span><button class="btn" id="ccn-install" type="button">Install</button><button class="btn" id="ccn-update" type="button">Update</button></span>
   <span class="muted" style="font-size:.85rem">Computational Classnotes</span>
 </header>
 <div class="shell">
 <nav class="index" id="nav" aria-label="Sections"></nav>
 <main id="main"></main>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="__THREE__"></script>
+<script src="__ORBIT__"></script>
 <script>
 {
 /* ======================= content ======================= */
 const PRELUDE = String.raw`__PRELUDE__`;
 const SNIPS = __SNIPS__;
-const UPDATED = "__UPDATED__";
+const UPDATED = "__UPDATED__", BUILD = "__BUILD__", PWA = __PWA__;
 const MOTION = /github\.io$/.test(location.hostname) ? "../docs/" : "https://claude.ai/artifact/E4YUWZUrHNmAEMjcizpXbz";
 const PARTS = [
  ["Start", [["start", "0", "Start here: the language"]]],
@@ -146,7 +155,7 @@ const ORANGE = 0xe07a12, BLUE = 0x2c6db0, GREY = 0x8a94a0;
 /* ======================= Wolfram cells ======================= */
 const WL_SERVER = "Wolfram", WL_TOOL = "WolframLanguageEvaluator";
 const WL_URL = String((window.GP_LAB_CONFIG || {}).WOLFRAM_URL || "").trim();
-let WL_KEY = "", mcp = null, wlCount = 0;
+let WL_KEY = "", mcp = null, wlCount = 0, wlRunning = 0;
 const WL_ERR = {
   server_not_connected: "Wolfram isn’t connected for your account. Add it in claude.ai Settings → Connectors, then run again.",
   not_in_manifest: "Wolfram isn’t allowed for this page. Allow it from the page’s Permissions menu, then run again.",
@@ -221,7 +230,7 @@ function wlCell(title, code) {
   const run = async () => {
     if (ctl) { ctl.abort(); return; }
     if (!mcp && (!WL_URL || !WL_KEY)) { status.className = "wl-status err"; status.textContent = !WL_URL ? WL_ERR.no_url : "Enter CCN-KEY under Connect and press Connect. You can still copy the code."; return; }
-    const n = ++wlCount; ctl = new AbortController();
+    const n = ++wlCount; ctl = new AbortController(); wlRunning++;
     $(".wl-label", el).textContent = `In[${n}]:=`; status.className = "wl-status"; status.textContent = "Running on the Wolfram kernel…"; runB.textContent = "Stop";
     const t0 = performance.now();
     try { render(body, partsOf(await runWolfram(ta.value, ctl.signal))); out.hidden = false; $(".wl-label.out", el).textContent = `Out[${n}]=`; status.textContent = `Finished in ${((performance.now() - t0) / 1000).toFixed(1)} s.`; }
@@ -229,7 +238,7 @@ function wlCell(title, code) {
       status.className = "wl-status err";
       if (e && e.code === "tool_error") { status.textContent = "The kernel reported an error:"; render(body, [{ t: "text", v: e.message || "Unknown error" }]); out.hidden = false; }
       else status.textContent = WL_ERR[e && e.code] || "Something interrupted the run before a result came back. Run again.";
-    } finally { ctl = null; runB.textContent = "Run"; }
+    } finally { ctl = null; wlRunning--; runB.textContent = "Run"; }
   };
   runB.addEventListener("click", run);
   ta.addEventListener("keydown", e => { if (e.key === "Enter" && e.shiftKey) { e.preventDefault(); run(); } });
@@ -437,12 +446,13 @@ DEMOS.s16 = (fig, ctr, read) => {
   const turn = () => { let tot = 0; const n = 600; for (let k = 0; k < n; k++) { const t = TAU * (k + 0.5) / n, q = [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)], d = [-r * Math.sin(t) * TAU / n, r * Math.cos(t) * TAU / n], a = A_CAT(q); tot -= a[0] * d[0] + a[1] * d[1]; } return tot; };
   let img = null;
   const { redraw } = canvasFig(fig, (g, W, H) => { const S = Math.min(W, H) - 20, ox = (W - S) / 2, oy = 10, toPx = q => [ox + (q[0] + Math.PI) / TAU * S, oy + (Math.PI - q[1]) / TAU * S];
-    if (!img || img.width !== Math.round(S)) { img = g.createImageData(Math.round(S), Math.round(S)); let mx = 0; const vals = []; for (let j = 0; j < img.height; j++) for (let i = 0; i < img.width; i++) { const v = curv(-Math.PI + TAU * i / img.width, Math.PI - TAU * j / img.height); vals.push(v); mx = Math.max(mx, Math.abs(v)); }
+    const dd = Math.min(devicePixelRatio || 1, 2), SP = Math.round(S * dd);   /* the map is drawn in device pixels */
+    if (!img || img.width !== SP) { img = g.createImageData(SP, SP); let mx = 0; const vals = []; for (let j = 0; j < img.height; j++) for (let i = 0; i < img.width; i++) { const v = curv(-Math.PI + TAU * i / img.width, Math.PI - TAU * j / img.height); vals.push(v); mx = Math.max(mx, Math.abs(v)); }
       vals.forEach((v, k) => { const t = v / mx; img.data[4 * k] = t > 0 ? 255 : 255 * (1 + t); img.data[4 * k + 1] = 255 * (1 - Math.abs(t) * 0.6); img.data[4 * k + 2] = t < 0 ? 255 : 255 * (1 - t); img.data[4 * k + 3] = 255; }); }
-    g.clearRect(0, 0, W, H); const d = Math.min(devicePixelRatio || 1, 2); g.putImageData(img, ox * d, oy * d);
+    g.clearRect(0, 0, W, H); g.putImageData(img, Math.round(ox * dd), Math.round(oy * dd));
     const p = toPx(c); g.strokeStyle = css("--ink"); g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], r / TAU * S, 0, TAU); g.stroke(); g.lineWidth = 1;
     const tr = turn(), est = -curv(c[0], c[1]) * Math.PI * r * r;
-    read.textContent = `centre (ψ₁, ψ₂) = (${c[0].toFixed(2)}, ${c[1].toFixed(2)}) · turn of one circular gait = ${tr.toFixed(5)} rad · curvature × area = ${est.toFixed(5)} · red: dA > 0, blue: dA < 0`; });
+    read.textContent = `centre (ψ₁, ψ₂) = (${c[0].toFixed(2)}, ${c[1].toFixed(2)}) · turn of one circular gait = ${tr.toFixed(5)} rad · curvature × area = ${est.toFixed(5)} · orange: dA > 0, blue: dA < 0`; });
   fig.addEventListener("click", ev => { const R = fig.getBoundingClientRect(), S = Math.min(R.width, R.height) - 20, ox = (R.width - S) / 2; c = [-Math.PI + (ev.clientX - R.left - ox) / S * TAU, Math.PI - (ev.clientY - R.top - 10) / S * TAU]; redraw(); });
   slider(ctr, "gait radius r", 0.05, 0.8, 0.01, r, v => { r = v; redraw(); });
 };
@@ -505,6 +515,65 @@ function wireConnect() {
 const GLOSSARY = __GLOSSARY__;
 try { const k = localStorage.getItem("gp-ccn-key"); if (k) WL_KEY = k; } catch (e) {}
 if (window.claude && claude.use) claude.use("mcp").then(m => { mcp = m; if (built.connect) wireConnect(); }).catch(() => {});
+/* ======================= install and update (common/app-delivery.md, 7) ======================= */
+const say = msg => { const el = $("#ccn-say"); if (el) { el.textContent = msg; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); } };
+const busy = () => wlRunning > 0;
+$("#ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
+if (PWA) {
+  const CACHE_PREFIX = "gp-lab-";
+  if (/[?&]reinstall=/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => say("Updated to build " + BUILD + "."), 300); }
+  async function ccnReinstall() {
+    if (location.protocol === "file:") return say("Updating needs the Lab's web address.");
+    if (busy()) return say("A Wolfram cell is running: let it finish, then update.");
+    say("Updating…");
+    try { const r = await fetch(location.pathname + "?u=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; }
+    catch (e) { return say("No connection: the Lab was not changed. Try again online."); }
+    const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+    const own = [...new Set(performance.getEntriesByType("resource").map(e => e.name).filter(u => u.startsWith(base)))];
+    try { for (const k of await caches.keys()) if (k.startsWith(CACHE_PREFIX)) await caches.delete(k); } catch (e) {}
+    try { const reg = await (navigator.serviceWorker && navigator.serviceWorker.getRegistration()); if (reg) await reg.unregister(); } catch (e) {}
+    await Promise.all(own.concat([base + "manifest.webmanifest", base + "sw.js"]).map(u => fetch(u, { cache: "reload" }).catch(() => {})));
+    location.replace(location.pathname + "?reinstall=" + Date.now() + location.hash);
+  }
+  $("#ccn-update").onclick = ccnReinstall;
+  /* a new release found by itself: offered, never applied without a click */
+  const offer = () => { const b = $("#ccn-update"); b.textContent = "Update now"; b.classList.add("new"); say("A new release of the Lab is ready."); };
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+      const watch = w => w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) offer(); });
+      if (reg.waiting && navigator.serviceWorker.controller) offer();
+      reg.addEventListener("updatefound", () => watch(reg.installing));
+      const check = () => reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+      setInterval(check, 30 * 60 * 1000);
+    }).catch(() => {});
+  }
+  /* install: the browser's own prompt where it offers one, otherwise the steps for this device */
+  let deferred = null;
+  const standalone = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches || navigator.standalone === true;
+  const instB = $("#ccn-install");
+  const markInstalled = () => { instB.textContent = "Installed"; instB.disabled = true; instB.title = "The Lab is installed on this device"; };
+  if (standalone()) markInstalled();
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", () => { deferred = null; markInstalled(); say("Installed: the Lab now has its own icon and window."); });
+  function installHelp() {
+    const old = $(".install-help"); if (old) { old.remove(); return; }
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), mac = /Macintosh/.test(ua) && !ios, android = /Android/.test(ua), safari = /Safari/.test(ua) && !/Chrome|CriOS|Edg|Android/.test(ua);
+    const step = ios ? "Tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>, then <b>Add</b>."
+      : android ? "Open the browser's menu <b>⋮</b> and choose <b>Install app</b> (on some phones, <b>Add to Home screen</b>)."
+      : mac && safari ? "Choose <b>File → Add to Dock</b>."
+      : "Click the install icon at the right of the address bar, or open the menu <b>⋮</b> → <b>Cast, save and share</b> → <b>Install page as app</b>. Firefox on a computer does not install web apps: open the Lab in Chrome, Edge or Safari.";
+    const d = document.createElement("div"); d.className = "install-help"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Install the Lab");
+    d.innerHTML = `<b>Install the Geometric Phase Lab</b><p>${step}</p><p class="muted" style="font-size:.84rem">Installed, the Lab opens in its own window and its demonstrations work offline. Your CCN-KEY and settings stay on this device; Update replaces only the Lab's own files.</p><button class="btn" type="button">Close</button>`;
+    $("button", d).onclick = () => d.remove(); document.body.appendChild(d);
+  }
+  instB.onclick = async () => {
+    if (standalone()) return say("The Lab is already installed.");
+    if (location.protocol === "file:") return say("Installing needs the Lab's web address.");
+    if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; if (r && r.outcome === "dismissed") say("Not installed. Press Install again whenever you like."); return; }
+    installHelp();
+  };
+}
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 show(location.hash.slice(1));
 }

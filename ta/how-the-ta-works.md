@@ -345,7 +345,7 @@ sym = coords[geometricPhase[cat, polygon[{{-1/2, -1/2}, {1/2, -1/2}, {1/2, 1/2},
 
 ### What the TA computed
 
-It used the Lab's §11 cell unchanged, with the latitude set to Dublin's:
+It used the Lab's §11 cell unchanged, with the latitude set to Dublin's, and printed three further numbers:
 
 ```
 chart[{th, ph}];
@@ -353,7 +353,10 @@ chart[{th, ph}];
 latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}];
 foucault[latitudeDeg_] := With[{turn = Mod[-coords[geometricPhase[𝒜S, latitudeLoop[(90 - latitudeDeg) Degree]]][[1]], 2 Pi]},
    <|"latitude" -> latitudeDeg, "turn per day (deg)" -> N[(2 Pi - turn)/Degree], "degrees per hour" -> N[(2 Pi - turn)/Degree/24]|>];
-d = foucault[53.35]
+d = foucault[53.35];
+Print[d];
+Print["per solar hour: ", N[d["turn per day (deg)"]/(23 + 56/60 + 4.0905/3600)]];
+Print["hours per full turn (sidereal days): ", N[1/Sin[53.35 Degree]]];
 check["Dublin: 360 sin(53.35 deg) per sidereal day", Abs[d["turn per day (deg)"] - 360 Sin[53.35 Degree]] < 10^-6]
 ```
 
@@ -375,26 +378,32 @@ check["Dublin: 360 sin(53.35 deg) per sidereal day", Abs[d["turn per day (deg)"]
 2. **`geometricPhase[𝒜S, latitudeLoop[…]]`:** the holonomy round that circle, the angle by which a direction carried once round comes back turned against the local frame. For colatitude t₀ it is 2π cos t₀.
 3. **`Mod[-…, 2 Pi]`:** minus that angle, taken modulo a full turn. Angles that differ by full turns describe the same direction.
 4. **`2 Pi - turn`:** the swing plane's turn relative to the ground. In the course of the day the local frame itself turns once with the Earth, and the pendulum's plane falls behind it by this much.
-5. **`/Degree`, and `/Degree/24`:** that turn in degrees per day, and per hour.
+5. **`/Degree`, and `/Degree/24`:** that turn in degrees per day, and per sidereal hour.
 6. **`<|"latitude" -> …, … |>`:** an association, a small labelled table of the three numbers.
 
-**5. `d = foucault[53.35]`:** Dublin, at latitude 53.35° N (from general knowledge, as the TA said).
+**5. `d = foucault[53.35]; Print[d]`:** Dublin, at latitude 53.35° N (from general knowledge, as the TA said), and its table printed.
 
-**6. The `check`:** the turn per day must equal 360° × sin 53.35°, the classical Foucault law, to within 10⁻⁶ of a degree.
+**6. `Print["per solar hour: ", N[d["turn per day (deg)"]/(23 + 56/60 + 4.0905/3600)]]`: per clock hour.** The Earth turns once relative to the stars in a sidereal day of 23 h 56 min 4.0905 s. That length, written in hours, is 23 + 56/60 + 4.0905/3600. Dividing the day's turn by it gives the rate per ordinary hour.
+
+**7. `Print["hours per full turn (sidereal days): ", N[1/Sin[53.35 Degree]]]`: how long one full turn of the plane takes.** The plane turns 360° × sin λ per sidereal day, so a full 360° takes 1/sin λ sidereal days. The label's first word is a slip: the number printed is in **sidereal days**, not hours. The TA's answer gives it correctly, 1.246 days, about 29.8 hours.
+
+**8. The `check`:** the turn per day must equal 360° × sin 53.35°, the classical Foucault law, to within 10⁻⁶ of a degree.
 
 ### What the CCN Cloud answered
 
-    <|"latitude" -> 53.35, "turn per day (deg)" -> 288.82687147539013, "degrees per hour" -> 12.034452978141255|>
+    <|latitude -> 53.35, turn per day (deg) -> 288.827, degrees per hour -> 12.0345|>
+    per solar hour: 12.0674
+    hours per full turn (sidereal days): 1.24642
     ✓ Dublin: 360 sin(53.35 deg) per sidereal day
 
 ### Reading it
 
 - **Per day:** the swing plane turns **288.83°** relative to the ground in one turn of the Earth, which is 360° × sin 53.35°. The check passed.
-- **Per hour:** 288.83° / 24 = **12.03°** per sidereal hour. The Earth turns once in a sidereal day of 23.93 ordinary hours, so per clock hour it is 288.83° / 23.93 = **12.07°**.
-- **One full turn of the plane:** 360° / 288.83° = 1.246 sidereal days, about **29.8 hours**.
+- **Per hour:** 288.83° / 24 = **12.03°** per sidereal hour, and 288.83° / 23.93 = **12.07°** per ordinary clock hour.
+- **One full turn of the plane:** 1.246 sidereal days, which is 1.246 × 23.93 = about **29.8 hours**.
 - **The general law** behind the cell is the phase 2π cos t₀ round the circle of colatitude t₀. Modulo a full turn, that is minus the solid angle the circle encloses: the curvature of the sphere times the area of the cap. Foucault's pendulum is the area rule on the sphere.
 
-**Checked independently.** The same code was run again separately and gave the same values to every digit shown, together with 12.07° per clock hour, 1.246 days and 29.8 hours.
+**Checked independently.** The same computation was run again separately and gave the same values: 288.827°, 12.0345° and 12.0674° an hour, 1.24642 days, which is 29.83 hours.
 
 ---
 

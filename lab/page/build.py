@@ -44,11 +44,11 @@ PWA_HEAD = """<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">"""
 # the installable web app, served from GitHub Pages: own copies of three.js, manifest, service worker
 site = common.replace("__PWA_HEAD__", PWA_HEAD).replace("__THREE__", "vendor/three.min.js").replace("__ORBIT__", "vendor/OrbitControls.js") \
-     .replace("__PWA__", "true").replace(" __APPBAR_HIDDEN__", "").replace("__TAPACK__", "null")
+     .replace("__PWA__", "true").replace(" __APPBAR_HIDDEN__", "").replace("__TAPACK__", "null").replace("__CCNLOGO__", '''<a class="ccn-logo" href="../" aria-label="Computational Classnotes"><picture><source srcset="brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="96" style="display:block;height:auto"></picture></a>''')
 (R/"lab/index.html").write_text(site)
 (R/"lab/sw.js").write_text((R/"lab/page/sw.template.js").read_text().replace("__BUILD__", BUILD))
 # the single-file copy for claude.ai: three.js from the CDN, no install or update (the host keeps it current)
 art = common.replace("__PWA_HEAD__", "").replace("__THREE__", "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js") \
-     .replace("__ORBIT__", "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js").replace("__PWA__", "false").replace(" __APPBAR_HIDDEN__", " hidden").replace("__TAPACK__", (R/"ta/knowledge.json").read_text().replace("</", "<\\/"))
+     .replace("__ORBIT__", "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js").replace("__PWA__", "false").replace(" __APPBAR_HIDDEN__", " hidden").replace("__CCNLOGO__", '''<a class="ccn-logo" href="https://lossofgenerality.github.io/geometric-phase/" aria-label="Computational Classnotes"><picture><source srcset="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="96" style="display:block;height:auto"></picture></a>''').replace("__TAPACK__", (R/"ta/knowledge.json").read_text().replace("</", "<\\/"))
 (R/"lab/page/artifact.html").write_text(art)
 print(len(rows), "glossary rows;", len(snips), "cells; build", BUILD, ";", len(site), "and", len(art), "bytes")

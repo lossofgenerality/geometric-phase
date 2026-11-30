@@ -12,8 +12,12 @@ d = (R/"src/docs-template.html").read_text()
 d = inline(inline(d, "CCNAPP", "src/js/ccn-app.js"), "BUNDLE", "src/js/bundle.js").replace("__BUILD__", BUILD)
 (R/"docs/index.html").write_text(d)
 # the claude.ai copy of the animations page: the same page without the Update bar (the host keeps it current)
-a = re.sub(r'<div class="appbar">.*?</div>\n', "", d, count=1, flags=re.S)
+a = re.sub(r'<div class="appbar">.*?</div>\n', '<div class="appbar"><a class="ccn-logo" href="https://lossofgenerality.github.io/geometric-phase/" aria-label="Computational Classnotes"><picture><source srcset="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a></div>\n', d, count=1, flags=re.S)
 a = re.sub(r"\{ const el = document.getElementById\('ccn-say'\).*?sw: false \}\); \}", "", a, flags=re.S)
 (R/"docs/artifact.html").write_text(a)
 subprocess.run([sys.executable, str(R/"lab/page/build.py"), BUILD, UPD], check=True)
+# the public document on the TA: Markdown to a page in the site's style, the CCN logo at its top left
+html = subprocess.run(["pandoc", str(R/"ta/how-the-ta-works.md"), "-f", "markdown", "-t", "html5"], capture_output=True, text=True, check=True).stdout
+page = (R/"src/ta-doc-template.html").read_text().replace("__BODY__", html).replace("__BUILD__", BUILD)
+(R/"ta/how-the-ta-works.html").write_text(page)
 print("site build", BUILD)

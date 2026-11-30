@@ -1,3 +1,5 @@
+<img src="brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="180">
+
 # Geometric phase
 
 *Updated 30 November 2026, 03:00 UTC. By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.*

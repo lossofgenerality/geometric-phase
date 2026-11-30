@@ -1,3 +1,5 @@
+<img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="180">
+
 # GeometricPhaseLabKernel
 
 *Updated 30 November 2026*

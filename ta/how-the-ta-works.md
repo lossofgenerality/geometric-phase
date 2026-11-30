@@ -1,9 +1,8 @@
----
-title: "How the Lab's TA answers"
-subtitle: "The Geometric Phase Lab · worked examples, with every line of code explained"
----
+<img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="180">
 
 # How the Lab's TA answers
+
+*The Geometric Phase Lab · worked examples, with every line of code explained*
 
 The **TA** (teaching assistant) of the Geometric Phase Lab is an **AI-model**: a large language model that answers questions in ordinary language. It does not answer from memory alone. Each time you ask, it is given the Lab's **knowledge pack**: the sixteen sections and their Wolfram Language cells, the algebraic language the Lab uses for Kelly and Murray's paper, the paper itself section by section, and a list of the results the Lab has checked. It is also given **house rules**:
 

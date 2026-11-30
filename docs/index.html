@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geometric phases in motion</title>
-<meta name="ccn-build" content="2026.11.30-0513">
+<meta name="ccn-build" content="2026.11.30-0516">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@ footer{padding:12px max(4vw,16px) 28px;font-size:13px;color:var(--muted)}
 </head>
 <body>
 <header>
-<div class="appbar"><a href="../" style="margin-right:auto;color:var(--muted);font-size:14px">← Geometric phase</a><span class="say" id="ccn-say" role="status" aria-live="polite"></span><span class="build" id="ccn-build"></span><button class="abtn" id="ccn-update" type="button">Update</button></div>
+<div class="appbar"><span style="margin-right:auto;display:flex;align-items:center;gap:14px"><a class="ccn-logo" href="../" aria-label="Computational Classnotes"><picture><source srcset="../brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a><a href="../" style="color:var(--muted);font-size:14px">← Geometric phase</a></span><span class="say" id="ccn-say" role="status" aria-live="polite"></span><span class="build" id="ccn-build"></span><button class="abtn" id="ccn-update" type="button">Update</button></div>
 <h1>Geometric phases in motion</h1>
 <p class="lede">Each mechanism repeats a loop of shapes and ends somewhere new. That net change, the geometric phase, comes from the connection of its constraints alone, and is integrated here live, cycle by cycle, from Kelly and Murray's models (CDS 94-014, 1994).</p>
 </header>
@@ -669,8 +669,8 @@ function frame(now) {
 select('sphere');
 requestAnimationFrame(frame);
 { const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
-  document.getElementById('ccn-build').textContent = 'build 2026.11.30-0513';
-  ccnApp({ cachePrefix: 'gp-docs-', build: '2026.11.30-0513', what: 'this page', What: 'This page', title: 'Geometric phases in motion', say, sw: false }); }
+  document.getElementById('ccn-build').textContent = 'build 2026.11.30-0516';
+  ccnApp({ cachePrefix: 'gp-docs-', build: '2026.11.30-0516', what: 'this page', What: 'This page', title: 'Geometric phases in motion', say, sw: false }); }
 }
 </script>
 </body>

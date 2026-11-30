@@ -1,3 +1,5 @@
+<img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="180">
+
 # Geometric Phase Lab · on every device
 
 *Build 2026.11.30 · updated 30 November 2026*

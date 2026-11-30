@@ -72,6 +72,7 @@ __CSS__
 const PRELUDE = String.raw`__PRELUDE__`;
 const SNIPS = __SNIPS__;
 const UPDATED = "__UPDATED__";
+const MOTION = /github\.io$/.test(location.hostname) ? "../docs/" : "https://claude.ai/artifact/E4YUWZUrHNmAEMjcizpXbz";
 const PARTS = [
  ["Start", [["start", "0", "Start here: the language"]]],
  ["Part I · Foundations", [["s01", "1", "Vectors and frames"], ["s02", "2", "Vector calculus as forms"], ["s03", "3", "Curves and surfaces"]]],
@@ -399,7 +400,7 @@ DEMOS.s13 = (fig, ctr, read) => {
   const step = () => { if (run && fig.offsetParent) { const p = liftSE2(A, shape, s, s + 0.004, 4, g); g = p[p.length - 1]; s += 0.004; if (s >= 1) { s -= 1; cycles++; } redraw();
     read.textContent = `cycles: ${cycles} · tail position x = ${g[0].toFixed(4)} · each caterpillar cycle moves the tail 1/6 = 0.1667 (ticks every 1/6)`; } requestAnimationFrame(step); };
   const pb = document.createElement("button"); pb.className = "btn"; pb.textContent = run ? "Pause" : "Play"; pb.onclick = () => { run = !run; pb.textContent = run ? "Pause" : "Play"; }; ctr.appendChild(pb);
-  const a = document.createElement("a"); a.className = "btn"; a.href = "https://claude.ai/artifact/E4YUWZUrHNmAEMjcizpXbz"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "All eight robots in 3D ↗"; ctr.appendChild(a);
+  const a = document.createElement("a"); a.className = "btn"; a.href = MOTION; a.target = "_blank"; a.rel = "noopener"; a.textContent = "All eight robots in 3D ↗"; ctr.appendChild(a);
   requestAnimationFrame(step);
 };
 const A_CAT = (x) => { const D = 3.5 + Math.cos(x[0]) + Math.cos(x[1]); return [(1 + 0.5 * Math.cos(x[0])) / D, (1 + 0.5 * Math.cos(x[1])) / D]; };
@@ -481,7 +482,7 @@ function build(id) {
   const p = document.createElement("div"); p.className = "pager"; const i = MODS.indexOf(id), prev = MODS[i - 1], next = MODS[i + 1];
   p.innerHTML = (prev ? `<a class="btn" href="#${prev}">← ${esc(titleOf(prev))}</a>` : "<span></span>") + (next ? `<a class="btn" href="#${next}">${esc(titleOf(next))} →</a>` : "");
   m.appendChild(p); const foot = document.createElement("footer"); foot.className = "credits";
-  foot.innerHTML = `<div>Based on <b>Scott D. Kelly and Richard M. Murray, “Geometric phases and robotic locomotion”</b>, Caltech CDS Technical Report 94-014 (1994); J. Robotic Systems 12(6), 417–431 (1995) · <a href="http://www.cds.caltech.edu/~murray/preprints/cds94-014.pdf" target="_blank" rel="noopener">preprint</a></div><div>Language, notebooks and sources: <a href="https://github.com/lossofgenerality/geometric-phase" target="_blank" rel="noopener">github.com/lossofgenerality/geometric-phase</a> · Companion: <a href="https://claude.ai/artifact/E4YUWZUrHNmAEMjcizpXbz" target="_blank" rel="noopener">Geometric phases in motion</a> · updated ${UPDATED} UTC</div><div>© Computational Classnotes · CC BY-NC-SA 4.0</div>`; m.appendChild(foot);
+  foot.innerHTML = `<div>Based on <b>Scott D. Kelly and Richard M. Murray, “Geometric phases and robotic locomotion”</b>, Caltech CDS Technical Report 94-014 (1994); J. Robotic Systems 12(6), 417–431 (1995) · <a href="http://www.cds.caltech.edu/~murray/preprints/cds94-014.pdf" target="_blank" rel="noopener">preprint</a></div><div>Language, notebooks and sources: <a href="https://github.com/lossofgenerality/geometric-phase" target="_blank" rel="noopener">github.com/lossofgenerality/geometric-phase</a> · Companion: <a href="${MOTION}" target="_blank" rel="noopener">Geometric phases in motion</a> · updated ${UPDATED} UTC</div><div>© Computational Classnotes · CC BY-NC-SA 4.0</div>`; m.appendChild(foot);
   if (!m.parentNode) main.appendChild(m); built[id] = m;
   if (id === "connect") wireConnect();
 }

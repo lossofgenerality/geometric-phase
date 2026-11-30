@@ -164,6 +164,8 @@ const ORANGE = 0xe07a12, BLUE = 0x2c6db0, GREY = 0x8a94a0;
 /* ======================= Wolfram cells ======================= */
 const WL_SERVER = "Wolfram", WL_TOOL = "WolframLanguageEvaluator";
 const WL_URL = String((window.GP_LAB_CONFIG || {}).WOLFRAM_URL || "").trim();
+/* keys: spaces and every kind of quote mark are dropped, on the page as in the kernel (working-practice.md, Keys and passkeys) */
+const cleanKey = k => String(k || "").replace(/[\s"'`\u2018\u2019\u201A\u201B\u201C\u201D\u201E\u201F\u2032\u2033\u00AB\u00BB\u2039\u203A\uFF02\uFF07]/g, "");
 let WL_KEY = "", mcp = null, wlCount = 0, wlRunning = 0, KIND = null;   /* KIND: "gp" for GeometricPhaseLabKernel, "plain" for any other */
 const WL_ERR = {
   server_not_connected: "The CCN Cloud isn’t connected for your account. Add the connector in claude.ai Settings → Connectors, then run again.",
@@ -184,7 +186,7 @@ const FROM_WL = [["\\[GothicS]", "𝔰"], ["\\[GothicE]", "𝔢"], ["\\[GothicO]
 function toWL(code) { let c = code; TO_WL.forEach(([a, b]) => { c = c.split(a).join(b); }); return c; }
 function fromWL(text) { let t = text; FROM_WL.forEach(([a, b]) => { t = t.split(a).join(b); }); return t; }
 async function kernelPost(params, signal) {
-  if (!WL_URL) throw { code: "no_url" }; if (!WL_KEY) throw { code: "no_key" };
+  if (!WL_URL) throw { code: "no_url" }; WL_KEY = cleanKey(WL_KEY); if (!WL_KEY) throw { code: "no_key" };
   let res; try { res = await fetch(WL_URL, { method: "POST", signal, body: new URLSearchParams({ ...params, key: WL_KEY }) }); }
   catch (err) { throw { code: err && err.name === "AbortError" ? "cancelled" : "http_blocked" }; }
   const raw = await res.text();
@@ -529,7 +531,7 @@ function wireConnect() {
   const st = $("#keyStatus"), inp = $("#key"), rem = $("#keyRem");
   $("#mcpline").textContent = mcp ? "Your connector to the CCN Cloud is available: cells run there, and no key is needed." : "No connector in this view: enter the CCN Key to run cells on the Lab's kernel in the CCN Cloud.";
   try { const k = localStorage.getItem("gp-ccn-key"); if (k) { inp.value = k; rem.checked = true; } } catch (e) {}
-  $("#keyGo").addEventListener("click", async () => { WL_KEY = inp.value.trim(); if (!WL_KEY) { st.className = "wl-status err"; st.textContent = "Enter the CCN Key first."; return; }
+  $("#keyGo").addEventListener("click", async () => { WL_KEY = cleanKey(inp.value); inp.value = WL_KEY; if (!WL_KEY) { st.className = "wl-status err"; st.textContent = "Enter the CCN Key first."; return; }
     try { if (rem.checked) localStorage.setItem("gp-ccn-key", WL_KEY); else localStorage.removeItem("gp-ccn-key"); } catch (e) {}
     st.className = "wl-status"; st.textContent = "Connecting…";
     try { KIND = null; const info = await detectKernel();
@@ -539,7 +541,7 @@ function wireConnect() {
     catch (e) { st.className = "wl-status err"; st.textContent = WL_ERR[e && e.code] || "Couldn’t connect."; } });
 }
 const GLOSSARY = __GLOSSARY__;
-try { const k = localStorage.getItem("gp-ccn-key"); if (k) WL_KEY = k; } catch (e) {}
+try { const k = cleanKey(localStorage.getItem("gp-ccn-key")); if (k) WL_KEY = k; } catch (e) {}
 if (window.claude && claude.use) claude.use("mcp").then(m => { mcp = m; if (built.connect) wireConnect(); }).catch(() => {});
 /* ======================= install and update (common/app-delivery.md, 7) ======================= */
 const say = msg => { const el = $("#ccn-say"); if (el) { el.textContent = msg; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); } };

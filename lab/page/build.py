@@ -30,7 +30,7 @@ t0 = (R/"lab/page/template.html").read_text()
 now = datetime.datetime.now(datetime.timezone.utc)
 BUILD = now.strftime("%Y.%m.%d-%H%M")
 common = t0.replace("__CSS__", css).replace("__PRELUDE__", prelude).replace("__SNIPS__", json.dumps(snips, ensure_ascii=False)) \
-     .replace("__GLOSSARY__", json.dumps(tb, ensure_ascii=False)).replace("__UPDATED__", now.strftime("%Y-%m-%d %H:%M")).replace("__BUILD__", BUILD)
+     .replace("__GLOSSARY__", json.dumps(tb, ensure_ascii=False)).replace("__UPDATED__", now.strftime("%Y-%m-%d %H:%M")).replace("__BUILD__", BUILD).replace("__BUNDLE__", (R/"src/js/bundle.js").read_text())
 PWA_HEAD = """<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101826">
 <meta name="apple-mobile-web-app-capable" content="yes">

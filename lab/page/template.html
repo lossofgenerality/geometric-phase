@@ -76,6 +76,9 @@ __CSS__
 <script src="__THREE__"></script>
 <script src="__ORBIT__"></script>
 <script>
+__BUNDLE__
+</script>
+<script>
 {
 /* ======================= content ======================= */
 const PRELUDE = String.raw`__PRELUDE__`;
@@ -99,7 +102,7 @@ const LEDE = {
  s05: "Follow X, then Y, then back along X, then back along Y: you miss the start by ε²[X, Y]. The Lie bracket measures how flows fail to commute. Here X = ∂x and Y = x∂y, so [X, Y] = ∂y.",
  s06: "A two-form eats two vectors and returns a signed area: ⅆx∧ⅆy(u, v) = det[u v]. Swap the vectors and the sign flips; make them parallel and it vanishes. That antisymmetry is what makes ⅆⅆ = 0.",
  s07: "Lie groups compose motions. Moving by exp(εξ) then exp(εη) is not exp(ε(ξ + η)): the gap is ε²/2 [ξ, η], the Baker–Campbell–Hausdorff formula, the group form of the flow square of §5.",
- s08: "A configuration splits into a shape (the base) and a position (the fibre). The connection lifts each loop of shapes into a path of positions. The lifted loop does not close: the gap is the geometric phase.",
+ s08: "Figure 2 of the paper, for every system. A configuration splits into a shape x in the base M and a position g in the fibre {x} × G. The connection lifts each loop of shapes c(t) to a horizontal curve c*(t). The lift does not close: the gap h on the starting fibre is the geometric phase, and seen from the ground it is the motion increment of one cycle. Choose a system and the fibre coordinate to stand on.",
  s09: "Shrink the loop and the phase shrinks with its area: phase ≈ exp(−ε² 𝒟𝒜). The ratio phase/ε² converges to minus the curvature. Here, the two-wheeled robot with a = b = 1.",
  s10: "The car's rolling constraints are not integrable: Frobenius fails, because their bracket leaves their span. Chow's theorem says the brackets reach every direction, which is why a car can be parked sideways.",
  s11: "Carried once round its circle of latitude in a sidereal day, a pendulum's swing plane turns by 360° × sin(latitude): about 11.3° an hour at the Panthéon in Paris, where Foucault showed it in 1851.",
@@ -336,16 +339,24 @@ DEMOS.s07 = (fig, ctr, read) => {
 };
 const A_TWO = (x, d) => [d[0], 0, d[1]];   /* two wheels, a = b = 1: xi = -A x' */
 DEMOS.s08 = (fig, ctr, read) => {
-  const T = three(fig, [3.2, 2.4, 3.4], [0, 0.3, 0]); let R = 0.6, line, base, gap;
-  T.scene.add(new THREE.GridHelper(4, 16, 0x9aa5b1, 0xcbd5df));
-  const build = () => { [line, base, gap].forEach(o => o && T.scene.remove(o));
-    const shape = s => [R * (Math.cos(TAU * s) - 1), R * Math.sin(TAU * s)], path = liftSE2(A_TWO, shape, 0, 1, 600);
-    const pts = path.map((g, k) => { const x = shape(k / 600); return new THREE.Vector3(x[0] + R, -g[1] * 1.0, -x[1]); });
-    line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: ORANGE })); T.scene.add(line);
-    base = new THREE.Line(new THREE.BufferGeometry().setFromPoints(path.map((g, k) => { const x = shape(k / 600); return new THREE.Vector3(x[0] + R, 0, -x[1]); })), new THREE.LineBasicMaterial({ color: BLUE })); T.scene.add(base);
-    gap = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pts[0], pts[pts.length - 1]]), new THREE.LineDashedMaterial({ color: 0x23784a, dashSize: 0.05, gapSize: 0.04 })); gap.computeLineDistances(); T.scene.add(gap);
-    const end = path[path.length - 1]; read.textContent = `blue: the loop of shapes (φ₁, φ₂) · orange: its lift, height = the fibre coordinate y · green: the gap, the geometric phase (Δx, Δy, Δθ) = (${end.map(v => v.toFixed(4)).join(", ")})`; };
-  slider(ctr, "loop radius", 0.1, 1.2, 0.01, R, v => { R = v; build(); }); build(); return T;
+  fig.style.height = "480px"; const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light";
+  const B = makeBundle(fig, { colors: { base: dark ? 0x26303b : 0xd9dee4, ink: dark ? 0xc9d2dc : 0x1d2731, text: dark ? "#e2e8ee" : "#1d2731", fibre: 0x93a2b2 } });
+  const w = document.createElement("div"); w.className = "ctl"; w.innerHTML = `<label for="bsys">System</label><select id="bsys">${GP_SYSTEMS.map((z, i) => `<option value="${i}">${esc(z.name)}</option>`).join("")}</select>`; ctr.appendChild(w);
+  const w2 = document.createElement("div"); w2.className = "ctl"; w2.innerHTML = `<label for="bfib">Height on the fibre</label><select id="bfib"></select>`; ctr.appendChild(w2);
+  const sel = $("select", w), fib = $("select", w2), f4 = v => (Math.abs(v) < 5e-6 ? 0 : v).toFixed(4);
+  const tbl = document.createElement("div"); tbl.className = "scroll-x"; read.after(tbl);
+  const go = () => { const z = GP_SYSTEMS[+sel.value], info = B.set(z);
+    fib.innerHTML = z.fibres.map((f, i) => `<option value="${i}"${i === z.fibre ? " selected" : ""}>${f}</option>`).join("");
+    read.textContent = `G = ${z.group} · shape axes: ${z.axes.join(", ")} · ${z.note}`;
+    if (z.lift) { const a = -TAU * Math.cos(z.th0); tbl.innerHTML = `<table class="data"><tbody><tr><td class="l">geometric phase h (angle α)</td><td>${f4(a)} ≡ ${f4(((a % TAU) + TAU) % TAU)} mod 2π</td></tr><tr><td class="l">solid angle of the cap 2π(1 − cos θ₀)</td><td>${f4(TAU * (1 - Math.cos(z.th0)))}</td></tr></tbody></table>`; return; }
+    const c3 = info.cycles[2], s0 = z.start || [0, 0, 0];
+    tbl.innerHTML = `<table class="data"><thead><tr><th class="l">One cycle</th><th>Δx</th><th>Δy</th><th>Δθ</th></tr></thead><tbody>
+      <tr><td class="l">geometric phase h = g(0)⁻¹ g(1), body frame</td><td>${f4(info.phase[0])}</td><td>${f4(info.phase[1])}</td><td>${f4(info.phase[2])}</td></tr>
+      <tr><td class="l">motion increment, seen from the ground</td><td>${f4(info.increment[0])}</td><td>${f4(info.increment[1])}</td><td>${f4(info.increment[2])}</td></tr>
+      <tr><td class="l">after three cycles, from the ground</td><td>${f4(c3[0] - s0[0])}</td><td>${f4(c3[1] - s0[1])}</td><td>${f4(c3[2] - s0[2])}</td></tr></tbody></table>`; };
+  sel.addEventListener("change", go); fib.addEventListener("change", () => B.setFibre(+fib.value)); go();
+  let t0 = performance.now(); const tick = now => { if (fig.offsetParent && !reduced) B.setS((now - t0) / 6000); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  return { r: { domElement: fig }, set visible(v) { B.state.visible = v; } };
 };
 DEMOS.s09 = (fig, ctr, read) => {
   const { redraw } = canvasFig(fig, (g, W, H) => { g.clearRect(0, 0, W, H);

@@ -17,7 +17,7 @@ for f in sorted((R/"lab/cells").glob("s*.txt")):
     k = f.name[:3]
     if k != "s00": snips[k] = uni(f.read_text().strip())
 paper = (R/"src/language/gp_paper.txt").read_text()
-paper = re.sub(r'^check\[label_String.*\n', '', paper)
+paper = re.sub(r'^check\[label_String.*\n', '', paper, flags=re.M)
 snips["paper"] = uni(paper.strip())
 g = (R/"src/language/gp_glossary.txt").read_text()
 rows = re.findall(r'\{"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"\}', g)
@@ -27,6 +27,6 @@ tb += "</tbody></table>"
 css = (R.parent/"lossofgenerality/laplacian-lab/index.html").read_text().split("<style>")[1].split("</style>")[0]
 t = (R/"lab/page/template.html").read_text()
 t = t.replace("__CSS__", css).replace("__PRELUDE__", prelude).replace("__SNIPS__", json.dumps(snips, ensure_ascii=False)) \
-     .replace("__GLOSSARY__", json.dumps(tb, ensure_ascii=False)).replace("__UPDATED__", datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M"))
+     .replace("__GLOSSARY__", json.dumps(tb, ensure_ascii=False)).replace("__UPDATED__", datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"))
 (R/"lab/index.html").write_text(t)
 print(len(rows), "glossary rows;", len(snips), "cells;", len(t), "bytes")

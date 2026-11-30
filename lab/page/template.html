@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* ===================================================================
+   SETTINGS FOR THE STANDALONE FILE: fill these in with a text editor.
+
+   WOLFRAM_URL   URL of the kernel's Wolfram Cloud API. By default the
+                 LaplacianLabKernel, whose "wolfram" mode evaluates code;
+                 a GeometricPhaseLabKernel deployed with the same code
+                 under its own name can replace it.
+
+   No keys are stored in this file. Type CCN-KEY into the masked field
+   under "Connect" and press Connect. Inside claude.ai the cells run
+   through your own Wolfram connector instead, with no key.
+   =================================================================== */
+window.GP_LAB_CONFIG = {
+  WOLFRAM_URL: "https://www.wolframcloud.com/obj/ccn2/LaplacianLabKernel"
+};
+</script>
+<title>Geometric Phase Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+__CSS__
+/* ---- Geometric Phase Lab additions ---- */
+.fig { position: relative; width: 100%; height: 360px; background: var(--sunk); border-radius: 6px; overflow: hidden; }
+.fig > canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.fig .hint { position: absolute; left: 10px; bottom: 8px; font: 400 .75rem var(--f-mono); color: var(--muted); pointer-events: none; }
+.wl { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; display: flex; flex-direction: column; min-width: 0; }
+.wl-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+.wl-tag { font: 600 .7rem var(--f-body); letter-spacing: .09em; text-transform: uppercase; color: var(--accent-ink); }
+.wl-title { flex: 1; font-weight: 600; min-width: 0; }
+.wl-symrow { padding: 6px 14px 0; }
+.symbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.symbar .lbl { font: 500 .72rem var(--f-mono); color: var(--muted); margin-right: 4px; }
+.symbar button { font: 500 .9rem var(--f-mono); min-width: 32px; min-height: 32px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 5px; cursor: pointer; }
+.symbar button:hover { border-color: var(--accent); }
+.wl-in, .wl-out { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; padding: 10px 14px; }
+.wl-label { font: 500 .76rem var(--f-mono); color: var(--cold); padding-top: 6px; }
+.wl-label.out { color: var(--accent-ink); }
+.wl-in textarea { width: 100%; font: 400 .86rem/1.45 var(--f-mono); resize: vertical; tab-size: 2; }
+.wl-body pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .86rem/1.45 var(--f-mono); }
+.wl-body pre.msgs { color: var(--muted); font-size: .76rem; margin-bottom: 8px; }
+.wl-body img { max-width: 100%; height: auto; background: #fff; border-radius: 4px; }
+.wl-body .ok { color: var(--good); } .wl-body .no { color: var(--bad); }
+.wl-status { font-size: .84rem; color: var(--muted); }
+.wl-status.err { color: var(--bad); }
+.gloss td { white-space: normal !important; text-align: left !important; }
+.copyline { font-size: .8rem; color: var(--muted); }
+@media (max-width: 860px) { .shell { grid-template-columns: minmax(0, 1fr); } nav.index { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--rule); display: flex; overflow-x: auto; gap: 4px; padding-block: 8px; } nav.index .grp { display: none; } nav.index a { flex: none; } .fig { height: 300px; } }
+@media (prefers-reduced-motion: reduce) { .fig .hint::after { content: " · animation paused: press Play"; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><h1>Geometric Phase <b>Lab</b></h1><span class="ver">β1.0</span></div>
+  <span class="spacer"></span>
+  <span class="muted" style="font-size:.85rem">Computational Classnotes</span>
+</header>
+<div class="shell">
+<nav class="index" id="nav" aria-label="Sections"></nav>
+<main id="main"></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* ======================= content ======================= */
+const PRELUDE = String.raw`__PRELUDE__`;
+const SNIPS = __SNIPS__;
+const UPDATED = "__UPDATED__";
+const PARTS = [
+ ["Start", [["start", "0", "Start here: the language"]]],
+ ["Part I · Foundations", [["s01", "1", "Vectors and frames"], ["s02", "2", "Vector calculus as forms"], ["s03", "3", "Curves and surfaces"]]],
+ ["Part II · Manifolds", [["s04", "4", "Charts and tangent vectors"], ["s05", "5", "Vector fields and flows"], ["s06", "6", "Differential forms"], ["s07", "7", "Lie groups"]]],
+ ["Part III · Bundles", [["s08", "8", "Bundles and connections"], ["s09", "9", "Curvature and holonomy"], ["s10", "10", "Nonholonomic constraints"]]],
+ ["Part IV · The geometric phase", [["s11", "11", "Foucault's pendulum"], ["s12", "12", "Berry's phase"], ["s13", "13", "Locomotion"], ["s14", "14", "Turning without pushing"], ["s15", "15", "Swimming slowly"], ["s16", "16", "Choosing a gait"]]],
+ ["Practice", [["quiz", "✓", "Self-check"], ["wolfram", "WL", "Wolfram Language"], ["connect", "🔑", "Connect"]]]
+];
+const LEDE = {
+ start: "Every section of this Lab is written in one algebraic language: the symbols of Kelly and Murray's Geometric Phases and Robotic Locomotion (1994), given their mathematics in Wolfram Language. One identity runs through all sixteen sections: a connection's curvature is the phase per unit area.",
+ s01: "A rotation is the exponential of an element of 𝔰𝔬(3). The hat turns a vector ω into the matrix of ω×, and the Lie bracket of 𝔰𝔬(3) is the cross product. Turn the axis and the angle; the orange frame is exp(ω̂) applied to the grey one.",
+ s02: "grad, curl and div are one operator, the exterior derivative ⅆ. Green's theorem is Stokes' theorem in the plane: the circulation of w round a rectangle equals the integral of ⅆw over it. Resize the rectangle: the two numbers move together.",
+ s03: "A surface's frame connection has the Gauss curvature times the area as its derivative, so Gauss–Bonnet is an area rule. On the torus the outside curves like a sphere and the inside like a saddle; they cancel exactly.",
+ s04: "A manifold is covered by charts. Two stereographic charts of the sphere meet everywhere but the poles; their transition map is (u, v)/(u² + v²). Move the point: its coordinates in both charts are drawn, and the transition map carries one to the other.",
+ s05: "Follow X, then Y, then back along X, then back along Y: you miss the start by ε²[X, Y]. The Lie bracket measures how flows fail to commute. Here X = ∂x and Y = x∂y, so [X, Y] = ∂y.",
+ s06: "A two-form eats two vectors and returns a signed area: ⅆx∧ⅆy(u, v) = det[u v]. Swap the vectors and the sign flips; make them parallel and it vanishes. That antisymmetry is what makes ⅆⅆ = 0.",
+ s07: "Lie groups compose motions. Moving by exp(εξ) then exp(εη) is not exp(ε(ξ + η)): the gap is ε²/2 [ξ, η], the Baker–Campbell–Hausdorff formula, the group form of the flow square of §5.",
+ s08: "A configuration splits into a shape (the base) and a position (the fibre). The connection lifts each loop of shapes into a path of positions. The lifted loop does not close: the gap is the geometric phase.",
+ s09: "Shrink the loop and the phase shrinks with its area: phase ≈ exp(−ε² 𝒟𝒜). The ratio phase/ε² converges to minus the curvature. Here, the two-wheeled robot with a = b = 1.",
+ s10: "The car's rolling constraints are not integrable: Frobenius fails, because their bracket leaves their span. Chow's theorem says the brackets reach every direction, which is why a car can be parked sideways.",
+ s11: "Carried once round its circle of latitude in a sidereal day, a pendulum's swing plane turns by 360° × sin(latitude): about 11.3° an hour at the Panthéon in Paris, where Foucault showed it in 1851.",
+ s12: "A spin-½ turned slowly round a cone returns with phase −½ × (the solid angle of the cone). It is the sphere's connection at half strength.",
+ s13: "Kelly and Murray's robots, written in the language: the inchworm's caterpillar gait moves it by 1/6 of its length each cycle. The full 3D animations of all eight robots are on the companion page, Geometric phases in motion.",
+ s14: "A body floating with zero angular momentum turns by moving its arms in a loop: Noether's law becomes a connection. This is how a falling cat lands on its feet.",
+ s15: "Three spheres in syrup. Without hydrodynamic interaction no stroke moves them (Purcell's scallop theorem). With it, the curvature is −7a/(12L²), and a square stroke of side ε moves the swimmer (7/12) a (ε/L)².",
+ s16: "A gait earns its motion where it encloses curvature. Click the map to place a circular gait of the space robot's arms: the turn follows the colour beneath it.",
+ quiz: "Eight questions on the ideas of the Lab.",
+ wolfram: "A free cell with the whole language loaded. Write in the paper's symbols; the buttons insert them.",
+ connect: "Inside claude.ai the cells run through your own Wolfram connector. As a standalone page they run on the CCN Cloud kernel: enter CCN-KEY."
+};
+
+/* ======================= small helpers ======================= */
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const TAU = 2 * Math.PI, reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#888";
+function canvasFig(el, draw) {
+  const c = document.createElement("canvas"); el.prepend(c);
+  const ctx = c.getContext("2d");
+  const ro = new ResizeObserver(() => { const r = el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); c.width = r.width * d; c.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw(ctx, r.width, r.height); });
+  ro.observe(el); return { ctx, redraw: () => { const r = el.getBoundingClientRect(); draw(ctx, r.width, r.height); } };
+}
+function rk4(f, t, y, h) { const k1 = f(t, y), k2 = f(t + h / 2, y.map((v, i) => v + h / 2 * k1[i])), k3 = f(t + h / 2, y.map((v, i) => v + h / 2 * k2[i])), k4 = f(t + h, y.map((v, i) => v + h * k3[i])); return y.map((v, i) => v + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); }
+/* SE(2) reconstruction: g' = g xi, xi = -A(x) x', in coordinates (x, y, theta) */
+function liftSE2(Afun, shape, s0, s1, n, g0 = [0, 0, 0]) {
+  const d = (s) => { const h = 1e-5, a = shape(s + h), b = shape(s - h); return a.map((v, i) => (v - b[i]) / (2 * h)); };
+  const f = (s, g) => { const xi = Afun(shape(s), d(s)), c = Math.cos(g[2]), sn = Math.sin(g[2]); return [c * xi[0] - sn * xi[1], sn * xi[0] + c * xi[1], xi[2]]; };
+  let g = g0.slice(); const path = [g.slice()]; const h = (s1 - s0) / n;
+  for (let k = 0; k < n; k++) { g = rk4(f, s0 + k * h, g, h); path.push(g.slice()); }
+  return path;
+}
+function slider(parent, label, min, max, step, value, on) {
+  const w = document.createElement("div"); w.className = "ctl"; const id = "r" + Math.random().toString(36).slice(2);
+  w.innerHTML = `<label for="${id}">${esc(label)} <span class="readout"></span></label><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}">`;
+  const inp = $("input", w), ro = $(".readout", w); const upd = () => { ro.textContent = (+inp.value).toFixed(2); on(+inp.value); };
+  inp.addEventListener("input", upd); parent.appendChild(w); ro.textContent = (+value).toFixed(2); return inp;
+}
+function three(el, camPos, target = [0, 0, 0]) {
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); el.prepend(r.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.01, 100); cam.position.set(...camPos);
+  const ctl = new THREE.OrbitControls(cam, r.domElement); ctl.target.set(...target); ctl.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x77808a, 0.85)); const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(3, 5, 4); scene.add(sun);
+  const st = { r, scene, cam, ctl, frame: null, visible: false };
+  const loop = () => { if (st.visible) { const w = el.clientWidth, h = el.clientHeight; if (r.domElement.width !== Math.floor(w * r.getPixelRatio()) || r.domElement.height !== Math.floor(h * r.getPixelRatio())) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } if (st.frame) st.frame(); ctl.update(); r.render(scene, cam); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop); return st;
+}
+const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 });
+function arrow(dir, origin, len, color) { return new THREE.ArrowHelper(new THREE.Vector3(...dir).normalize(), new THREE.Vector3(...origin), len, color, 0.12 * len / 0.9, 0.07 * len / 0.9); }
+const ORANGE = 0xe07a12, BLUE = 0x2c6db0, GREY = 0x8a94a0;
+
+/* ======================= Wolfram cells ======================= */
+const WL_SERVER = "Wolfram", WL_TOOL = "WolframLanguageEvaluator";
+const WL_URL = String((window.GP_LAB_CONFIG || {}).WOLFRAM_URL || "").trim();
+let WL_KEY = "", mcp = null, wlCount = 0;
+const WL_ERR = {
+  server_not_connected: "Wolfram isn’t connected for your account. Add it in claude.ai Settings → Connectors, then run again.",
+  not_in_manifest: "Wolfram isn’t allowed for this page. Allow it from the page’s Permissions menu, then run again.",
+  approval_required: "Running code needs your approval. Press Run again and choose Allow.",
+  server_unavailable: "The Wolfram kernel didn’t answer in time. Run again, or simplify the code.",
+  cancelled: "Stopped.",
+  http_blocked: "Couldn’t reach WOLFRAM_URL. Check you’re online and that the URL is the one CloudDeploy printed.",
+  http_forbidden: "The kernel refused the request. Check the CCN-KEY you entered under Connect.",
+  no_url: "Set WOLFRAM_URL in the settings at the top of the file, then reload.",
+  no_key: "Enter CCN-KEY under Connect and press Connect."
+};
+function b64e(str) { const u = new TextEncoder().encode(str); let bin = ""; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); }
+function b64d(b) { try { return new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0))); } catch (e) { return ""; } }
+/* the page shows the paper's symbols; the kernel receives Wolfram's named characters */
+const TO_WL = [["⨯", "\\[Cross]"], ["⋀", "\\[Wedge]"], ["∧", "\\[Wedge]"], ["∘", "\\[SmallCircle]"], ["⊙", "\\[CircleDot]"], ["⟨", "\\[LeftAngleBracket]"], ["⟩", "\\[RightAngleBracket]"], ["ⅆ", "\\[DifferentialD]"], ["𝒜", "\\[ScriptCapitalA]"], ["𝒟", "\\[ScriptCapitalD]"]];
+const FROM_WL = [["\\[GothicS]", "𝔰"], ["\\[GothicE]", "𝔢"], ["\\[GothicO]", "𝔬"], ["\\[DoubleStruckCapitalR]", "ℝ"], ["\\[Wedge]", "∧"], ["⋀", "∧"], ["\\[DifferentialD]", "ⅆ"], ["\\[ScriptCapitalA]", "𝒜"], ["\\[ScriptCapitalD]", "𝒟"], ["\\[Xi]", "ξ"], ["\\[Eta]", "η"], ["\\[Omega]", "ω"], ["\\[Theta]", "θ"], ["\\[Phi]", "φ"], ["\\[Psi]", "ψ"]];
+function toWL(code) { let c = code; TO_WL.forEach(([a, b]) => { c = c.split(a).join(b); }); return c; }
+function fromWL(text) { let t = text; FROM_WL.forEach(([a, b]) => { t = t.split(a).join(b); }); return t; }
+async function kernelPost(params, signal) {
+  if (!WL_URL) throw { code: "no_url" }; if (!WL_KEY) throw { code: "no_key" };
+  let res; try { res = await fetch(WL_URL, { method: "POST", signal, body: new URLSearchParams({ ...params, key: WL_KEY }) }); }
+  catch (err) { throw { code: err && err.name === "AbortError" ? "cancelled" : "http_blocked" }; }
+  const raw = await res.text();
+  if (!res.ok) throw { code: res.status === 401 || res.status === 403 ? "http_forbidden" : "tool_error", message: raw.slice(0, 2000) };
+  let j; try { j = JSON.parse(raw); } catch (e) { return { raw }; }
+  if (j && j.Failure) throw { code: "http_forbidden" };
+  return j;
+}
+async function runWolfram(code, signal) {
+  const full = PRELUDE + "\n" + toWL(code);
+  if (mcp) return mcp.callTool(WL_SERVER, WL_TOOL, { code: full, timeConstraint: 90 }, { cache: false, signal });
+  const j = await kernelPost({ code: full, code_b64: b64e(full) }, signal);
+  if (j.raw !== undefined) return { content: [{ type: "text", text: j.raw }] };
+  const content = [{ type: "text", text: j.text_b64 ? b64d(j.text_b64) : String(j.text ?? "") }];
+  if (j.image) content.push({ type: "image", data: j.image, mimeType: "image/png" });
+  return { content };
+}
+function partsOf(result) {
+  const parts = [];
+  (result && result.content || []).forEach(b => { if (b.type === "text") parts.push({ t: "text", v: b.text }); else if (b.type === "image" && b.data) parts.push({ t: "img", v: `data:${b.mimeType || "image/png"};base64,${b.data}` }); });
+  if (!parts.length && result && result.payload != null) parts.push({ t: "text", v: typeof result.payload === "string" ? result.payload : JSON.stringify(result.payload, null, 1) });
+  return parts;
+}
+function render(body, parts) {
+  body.innerHTML = "";
+  parts.forEach(p => {
+    if (p.t === "img") { const im = document.createElement("img"); im.src = p.v; im.alt = "Wolfram graphics output"; body.appendChild(im); return; }
+    const msgs = [], main = [];
+    p.v.split("\n").forEach(l => { if (/^Symbol::undefined2:|^General::messages|^SetSystemOptions::/.test(l)) return; (/^[A-Za-z$`]+::[A-Za-z0-9]+:/.test(l) ? msgs : main).push(l); });
+    if (msgs.length) { const pre = document.createElement("pre"); pre.className = "msgs"; pre.textContent = fromWL(msgs.join("\n")); body.appendChild(pre); }
+    const txt = fromWL(main.join("\n").replace(/^\s*Out\[\d+\]=\s*/, "").trim());
+    if (txt) { const pre = document.createElement("pre");
+      pre.innerHTML = esc(txt).replace(/\)(𝔰𝔢\(2\)|𝔰𝔢\(3\)|𝔰𝔬\(3\)|ℝ\d?|SE\(2\)|SE\(3\)|SO\(3\))/g, ")<sub>$1</sub>").replace(/^(✓.*)$/gm, '<span class="ok">$1</span>').replace(/^(✗.*)$/gm, '<span class="no">$1</span>');
+      body.appendChild(pre); }
+  });
+}
+const SYMS = [["∘", "∘"], ["⨯", "⨯"], ["ⅆ", "ⅆ"], ["∧", "∧"], ["⊙", "⊙"], ["⟨ ⟩", "⟨, ⟩"], ["𝒜", "𝒜"], ["𝒟", "𝒟["], ["ξ", "ξ"], ["η", "η"], ["ω", "ω"], ["θ", "θ"], ["φ", "φ"], ["ψ", "ψ"], ["SE(2)", "gSE[2]["], ["𝔰𝔢(2)", "lie[gSE[2]]["], ["Exp", "Exp["], ["Ad", "Ad["], ["chart", "chart[{"], ["phase", "geometricPhase["]];
+function insertAt(ta, text) { const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? a; ta.value = ta.value.slice(0, a) + text + ta.value.slice(b); ta.focus(); ta.selectionStart = ta.selectionEnd = a + text.length; }
+function wlCell(title, code) {
+  const el = document.createElement("div"); el.className = "wl";
+  el.innerHTML = `<div class="wl-head"><span class="wl-tag">Wolfram Language</span><span class="wl-title"></span><button class="btn primary wl-run" type="button">Run</button><button class="btn wl-copy" type="button">Copy</button><button class="btn wl-reset" type="button">Reset</button></div>
+   <div class="wl-symrow"><div class="symbar"><span class="lbl">Insert</span></div></div>
+   <div class="wl-in"><span class="wl-label">In[ ]:=</span><textarea spellcheck="false" aria-label="Wolfram Language input"></textarea></div>
+   <div class="wl-out" hidden><span class="wl-label out">Out[ ]=</span><div class="wl-body"></div></div>
+   <div class="wl-in" style="padding-top:0"><span></span><span class="wl-status"></span></div>`;
+  const ta = $("textarea", el), runB = $(".wl-run", el), status = $(".wl-status", el), out = $(".wl-out", el), body = $(".wl-body", el);
+  $(".wl-title", el).textContent = title;
+  SYMS.forEach(([l, ins]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = l; b.title = "Insert " + ins; b.addEventListener("click", () => insertAt(ta, ins)); $(".symbar", el).appendChild(b); });
+  const setCode = c => { ta.value = c; ta.rows = Math.min(18, c.split("\n").length + 1); };
+  setCode(code);
+  let ctl = null;
+  const run = async () => {
+    if (ctl) { ctl.abort(); return; }
+    if (!mcp && (!WL_URL || !WL_KEY)) { status.className = "wl-status err"; status.textContent = !WL_URL ? WL_ERR.no_url : "Enter CCN-KEY under Connect and press Connect. You can still copy the code."; return; }
+    const n = ++wlCount; ctl = new AbortController();
+    $(".wl-label", el).textContent = `In[${n}]:=`; status.className = "wl-status"; status.textContent = "Running on the Wolfram kernel…"; runB.textContent = "Stop";
+    const t0 = performance.now();
+    try { render(body, partsOf(await runWolfram(ta.value, ctl.signal))); out.hidden = false; $(".wl-label.out", el).textContent = `Out[${n}]=`; status.textContent = `Finished in ${((performance.now() - t0) / 1000).toFixed(1)} s.`; }
+    catch (e) {
+      status.className = "wl-status err";
+      if (e && e.code === "tool_error") { status.textContent = "The kernel reported an error:"; render(body, [{ t: "text", v: e.message || "Unknown error" }]); out.hidden = false; }
+      else status.textContent = WL_ERR[e && e.code] || "Something interrupted the run before a result came back. Run again.";
+    } finally { ctl = null; runB.textContent = "Run"; }
+  };
+  runB.addEventListener("click", run);
+  ta.addEventListener("keydown", e => { if (e.key === "Enter" && e.shiftKey) { e.preventDefault(); run(); } });
+  $(".wl-reset", el).addEventListener("click", () => { setCode(code); out.hidden = true; status.textContent = ""; });
+  $(".wl-copy", el).addEventListener("click", async () => { try { await navigator.clipboard.writeText(ta.value); status.className = "wl-status"; status.textContent = "Copied."; } catch (e) { ta.focus(); ta.select(); status.textContent = "Selected. Press Ctrl+C or ⌘C to copy."; } });
+  return el;
+}
+
+/* ======================= demonstrations ======================= */
+const DEMOS = {};
+const rodrigues = w => { const th = Math.hypot(...w); if (th < 1e-12) return [[1, 0, 0], [0, 1, 0], [0, 0, 1]]; const k = w.map(v => v / th), K = [[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]], s = Math.sin(th), c = 1 - Math.cos(th);
+  return [0, 1, 2].map(i => [0, 1, 2].map(j => (i === j ? 1 : 0) + s * K[i][j] + c * [0, 1, 2].reduce((a, m) => a + K[i][m] * K[m][j], 0))); };
+DEMOS.s01 = (fig, ctr, read) => {
+  const T = three(fig, [2.6, 2.0, 3.0]); const w = [0.4, 0.3, 1.1]; const grp = new THREE.Group(); T.scene.add(grp);
+  const grey = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(e => arrow([e[0], e[2], -e[1]], [0, 0, 0], 1, GREY)); grey.forEach(a => T.scene.add(a));
+  let arrows = [], axisLine;
+  const upd = () => { arrows.forEach(a => grp.remove(a)); if (axisLine) grp.remove(axisLine);
+    const R = rodrigues(w); arrows = [0, 1, 2].map(j => { const col = [R[0][j], R[1][j], R[2][j]]; return arrow([col[0], col[2], -col[1]], [0, 0, 0], 1, ORANGE); }); arrows.forEach(a => grp.add(a));
+    const n = Math.hypot(...w) || 1; axisLine = arrow([w[0] / n, w[2] / n, -w[1] / n], [0, 0, 0], 1.6, BLUE); grp.add(axisLine);
+    const det = R[0][0] * (R[1][1] * R[2][2] - R[1][2] * R[2][1]) - R[0][1] * (R[1][0] * R[2][2] - R[1][2] * R[2][0]) + R[0][2] * (R[1][0] * R[2][1] - R[1][1] * R[2][0]);
+    read.textContent = `angle |ω| = ${Math.hypot(...w).toFixed(3)} rad · det R = ${det.toFixed(6)} · R = exp(ω̂) = [${R.map(r => r.map(v => v.toFixed(3)).join(", ")).join(" ; ")}]`; };
+  ["ω₁", "ω₂", "ω₃"].forEach((l, i) => slider(ctr, l, -3, 3, 0.01, w[i], v => { w[i] = v; upd(); })); upd(); return T;
+};
+DEMOS.s02 = (fig, ctr, read) => {
+  let A = 1, B = 2; const P = (x, y) => x * x - y ** 3, Q = (x, y) => x * y;
+  const { redraw } = canvasFig(fig, (g, W, H) => { g.clearRect(0, 0, W, H); const s = Math.min(W / 3.4, H / 3.4), ox = W / 2 - 1.5 * s * 0.5, oy = H - 30;
+    const X = x => ox + x * s * 0.9, Y = y => oy - y * s * 0.9 * 0.55;
+    g.strokeStyle = css("--rule"); g.beginPath(); g.moveTo(X(-0.4), Y(0)); g.lineTo(X(2.4), Y(0)); g.moveTo(X(0), Y(-0.3)); g.lineTo(X(0), Y(3.2)); g.stroke();
+    for (let i = 0; i <= 8; i++) for (let j = 0; j <= 10; j++) { const x = -0.2 + i * 0.3, y = -0.1 + j * 0.32, p = P(x, y), q = Q(x, y), m = Math.hypot(p, q) || 1, L = 10;
+      g.strokeStyle = css("--muted"); g.beginPath(); g.moveTo(X(x), Y(y)); g.lineTo(X(x) + L * p / m, Y(y) - L * q / m); g.stroke(); }
+    g.fillStyle = "rgba(224,122,18,.18)"; g.strokeStyle = css("--accent"); g.lineWidth = 2; g.beginPath(); g.rect(X(0), Y(B), X(A) - X(0), Y(0) - Y(B)); g.fill(); g.stroke(); g.lineWidth = 1;
+    let circ = 0; const n = 400, seg = [[0, 0, A, 0], [A, 0, A, B], [A, B, 0, B], [0, B, 0, 0]];
+    seg.forEach(([x0, y0, x1, y1]) => { for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = x0 + t * (x1 - x0), y = y0 + t * (y1 - y0); circ += (P(x, y) * (x1 - x0) + Q(x, y) * (y1 - y0)) / n; } });
+    const area = A * (B * B / 2) + A * B ** 4 * 3 / 4 / B * B / B; const exact = A * (B * B / 2 + 3 * B ** 4 / 4) / 1;
+    read.textContent = `∮ w round the rectangle = ${circ.toFixed(5)}   ·   ∬ ⅆw = ∬ (y + 3y²) dx dy = ${(A * (B * B / 2 + B ** 3)).toFixed(5)}`; });
+  slider(ctr, "width a", 0.2, 2, 0.01, A, v => { A = v; redraw(); }); slider(ctr, "height b", 0.2, 3, 0.01, B, v => { B = v; redraw(); });
+};
+DEMOS.s03 = (fig, ctr, read) => {
+  const T = three(fig, [0, 3.2, 4.2]); let R0 = 1.4, r0 = 0.55, mesh;
+  const build = () => { if (mesh) T.scene.remove(mesh); const geo = new THREE.TorusGeometry(R0, r0, 64, 128), pos = geo.attributes.position, cols = [];
+    let total = 0; const nu = 400, nv = 400; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const v = TAU * (j + 0.5) / nv; total += Math.cos(v) * (TAU / nu) * (TAU / nv); }
+    for (let k = 0; k < pos.count; k++) { const x = pos.getX(k), y = pos.getY(k), z = pos.getZ(k), rho = Math.hypot(x, y), cv = (rho - R0) / r0, K = cv / (r0 * (R0 + r0 * cv)), t = Math.max(-1, Math.min(1, K * 1.2));
+      const c = t > 0 ? new THREE.Color(1, 1 - 0.55 * t, 1 - 0.95 * t) : new THREE.Color(1 + 0.8 * t, 1 + 0.45 * t, 1); cols.push(c.r, c.g, c.b); }
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3)); mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 })); mesh.rotation.x = -Math.PI / 2; T.scene.add(mesh);
+    read.textContent = `orange: K > 0 (like a sphere) · blue: K < 0 (like a saddle) · K = cos v / (r(R + r cos v)) · total curvature ∬K dA = ${Math.abs(total) < 1e-9 ? "0" : total.toExponential(2)} (Gauss–Bonnet: the torus has Euler characteristic 0)`; };
+  slider(ctr, "R", 0.9, 2, 0.01, R0, v => { R0 = v; build(); }); slider(ctr, "r", 0.2, 0.85, 0.01, r0, v => { r0 = Math.min(v, R0 - 0.05); build(); }); build(); return T;
+};
+DEMOS.s04 = (fig, ctr, read) => {
+  let th = 1.1, ph = 0.6;
+  const { redraw } = canvasFig(fig, (g, W, H) => { g.clearRect(0, 0, W, H);
+    const p = [Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)];
+    const north = [p[0] / (1 - p[2]), p[1] / (1 - p[2])], south = [p[0] / (1 + p[2]), p[1] / (1 + p[2])];   /* north: from the north pole */
+    const panel = (cx, title, q, other) => { const s = Math.min(W / 4.6, H / 2.6); g.strokeStyle = css("--rule"); g.strokeRect(cx - 1.6 * s, H / 2 - 1.6 * s, 3.2 * s, 3.2 * s);
+      g.beginPath(); g.arc(cx, H / 2, s, 0, TAU); g.setLineDash([4, 4]); g.stroke(); g.setLineDash([]);
+      g.fillStyle = css("--muted"); g.font = "12px JetBrains Mono, monospace"; g.fillText(title, cx - 1.55 * s, H / 2 - 1.45 * s);
+      const X = Math.max(-1.55, Math.min(1.55, q[0])), Y = Math.max(-1.55, Math.min(1.55, q[1]));
+      g.fillStyle = css("--accent"); g.beginPath(); g.arc(cx + X * s, H / 2 - Y * s, 6, 0, TAU); g.fill(); };
+    panel(W * 0.27, "north chart (u, v)", north); panel(W * 0.73, "south chart (u', v')", south);
+    const tr = [north[0] / (north[0] ** 2 + north[1] ** 2), north[1] / (north[0] ** 2 + north[1] ** 2)];
+    read.textContent = `(u, v) = (${north.map(v => v.toFixed(3)).join(", ")})  ·  (u', v') = (${south.map(v => v.toFixed(3)).join(", ")})  ·  transition (u, v)/(u² + v²) = (${tr.map(v => v.toFixed(3)).join(", ")})`; });
+  slider(ctr, "colatitude θ", 0.15, 3.0, 0.01, th, v => { th = v; redraw(); }); slider(ctr, "longitude φ", -3.1, 3.1, 0.01, ph, v => { ph = v; redraw(); });
+};
+DEMOS.s05 = (fig, ctr, read) => {
+  let e = 0.6; const p0 = [-0.6, -0.4];
+  const { redraw } = canvasFig(fig, (g, W, H) => { g.clearRect(0, 0, W, H); const s = Math.min(W, H) / 3.2, X = x => W / 2 + x * s, Y = y => H / 2 - y * s;
+    /* flows: X = d/dx moves x; Y = x d/dy moves y by x t */
+    const pts = [p0.slice()]; let p = p0.slice();
+    p = [p[0] + e, p[1]]; pts.push(p.slice()); p = [p[0], p[1] + p[0] * e]; pts.push(p.slice()); p = [p[0] - e, p[1]]; pts.push(p.slice()); p = [p[0], p[1] - p[0] * e]; pts.push(p.slice());
+    g.strokeStyle = css("--accent"); g.lineWidth = 2; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(X(q[0]), Y(q[1])) : g.moveTo(X(q[0]), Y(q[1]))); g.stroke(); g.lineWidth = 1;
+    g.fillStyle = css("--cold"); g.beginPath(); g.arc(X(p0[0]), Y(p0[1]), 5, 0, TAU); g.fill(); g.fillStyle = css("--accent"); g.beginPath(); g.arc(X(p[0]), Y(p[1]), 5, 0, TAU); g.fill();
+    read.textContent = `miss = (${(p[0] - p0[0]).toFixed(4)}, ${(p[1] - p0[1]).toFixed(4)})  ·  ε²[X, Y] = (0, ${(e * e).toFixed(4)})  ·  here the miss is exactly ε² ∂y`; });
+  slider(ctr, "ε", 0.05, 1.2, 0.01, e, v => { e = v; redraw(); });
+};
+DEMOS.s06 = (fig, ctr, read) => {
+  let u = [1.2, 0.3], v = [0.4, 1.0];
+  const { redraw } = canvasFig(fig, (g, W, H) => { g.clearRect(0, 0, W, H); const s = Math.min(W, H) / 4, O = [W / 2 - s * 0.5, H / 2 + s * 0.6], P = q => [O[0] + q[0] * s, O[1] - q[1] * s];
+    const det = u[0] * v[1] - u[1] * v[0];
+    g.fillStyle = det >= 0 ? "rgba(224,122,18,.25)" : "rgba(44,109,176,.25)"; g.beginPath(); [[0, 0], u, [u[0] + v[0], u[1] + v[1]], v].forEach((q, i) => { const r = P(q); i ? g.lineTo(...r) : g.moveTo(...r); }); g.closePath(); g.fill();
+    [[u, css("--accent")], [v, css("--cold")]].forEach(([q, c]) => { g.strokeStyle = c; g.lineWidth = 3; g.beginPath(); g.moveTo(...P([0, 0])); g.lineTo(...P(q)); g.stroke(); }); g.lineWidth = 1;
+    read.textContent = `ⅆx∧ⅆy(u, v) = det[u v] = ${det.toFixed(3)}  ·  ⅆx∧ⅆy(v, u) = ${(-det).toFixed(3)}  ·  ${Math.abs(det) < 1e-3 ? "parallel vectors: zero area" : det > 0 ? "positively oriented" : "negatively oriented"}`; });
+  slider(ctr, "u angle", -3.14, 3.14, 0.01, Math.atan2(u[1], u[0]), a => { const r = Math.hypot(...u); u = [r * Math.cos(a), r * Math.sin(a)]; redraw(); });
+  slider(ctr, "v angle", -3.14, 3.14, 0.01, Math.atan2(v[1], v[0]), a => { const r = Math.hypot(...v); v = [r * Math.cos(a), r * Math.sin(a)]; redraw(); });
+  const b = document.createElement("button"); b.className = "btn"; b.textContent = "Swap u and v"; b.onclick = () => { [u, v] = [v, u]; redraw(); }; ctr.appendChild(b);
+};
+const se2exp = ([vx, vy, w]) => { if (Math.abs(w) < 1e-12) return [vx, vy, 0]; const s = Math.sin(w), c = Math.cos(w); return [(s * vx - (1 - c) * vy) / w, ((1 - c) * vx + s * vy) / w, w]; };
+const se2mul = (a, b) => [a[0] + Math.cos(a[2]) * b[0] - Math.sin(a[2]) * b[1], a[1] + Math.sin(a[2]) * b[0] + Math.cos(a[2]) * b[1], a[2] + b[2]];
+DEMOS.s07 = (fig, ctr, read) => {
+  let e = 0.5; const xi = [1, 2, 1.5], eta = [-1, 0.5, 1], br = [xi[2] * eta[1] * -1 + eta[2] * xi[1], -eta[2] * xi[0] + xi[2] * eta[0], 0];   /* [xi, eta] as the matrix commutator */
+  const { redraw } = canvasFig(fig, (g, W, H) => { g.clearRect(0, 0, W, H); const s = Math.min(W, H) / 3.2, X = x => W / 2 + x * s, Y = y => H / 2 + s - y * s;
+    const pose = (q, col, lab) => { g.save(); g.translate(X(q[0]), Y(q[1])); g.rotate(-q[2]); g.fillStyle = col; g.beginPath(); g.moveTo(16, 0); g.lineTo(-9, 8); g.lineTo(-9, -8); g.closePath(); g.fill(); g.restore(); g.fillStyle = col; g.font = "12px JetBrains Mono, monospace"; g.fillText(lab, X(q[0]) + 12, Y(q[1]) - 10); };
+    const a = se2mul(se2exp(xi.map(v => e * v)), se2exp(eta.map(v => e * v))), b = se2exp(xi.map((v, i) => e * (v + eta[i]))), c = se2exp(xi.map((v, i) => e * (v + eta[i]) + e * e / 2 * br[i]));
+    pose([0, 0, 0], css("--muted"), "e"); pose(a, css("--accent"), "exp(εξ)∘exp(εη)"); pose(b, css("--cold"), "exp(ε(ξ+η))"); pose(c, css("--good"), "+ ε²/2 [ξ,η]");
+    const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+    read.textContent = `gap without the bracket: ${d(a, b).toFixed(5)}  ·  with ε²/2 [ξ, η]: ${d(a, c).toFixed(5)}  ·  halve ε: the first falls by 4, the second by 8`; });
+  slider(ctr, "ε", 0.02, 1, 0.01, e, v => { e = v; redraw(); });
+};
+const A_TWO = (x, d) => [d[0], 0, d[1]];   /* two wheels, a = b = 1: xi = -A x' */
+DEMOS.s08 = (fig, ctr, read) => {
+  const T = three(fig, [3.2, 2.4, 3.4], [0, 0.3, 0]); let R = 0.6, line, base, gap;
+  T.scene.add(new THREE.GridHelper(4, 16, 0x9aa5b1, 0xcbd5df));
+  const build = () => { [line, base, gap].forEach(o => o && T.scene.remove(o));
+    const shape = s => [R * (Math.cos(TAU * s) - 1), R * Math.sin(TAU * s)], path = liftSE2(A_TWO, shape, 0, 1, 600);
+    const pts = path.map((g, k) => { const x = shape(k / 600); return new THREE.Vector3(x[0] + R, -g[1] * 1.0, -x[1]); });
+    line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: ORANGE })); T.scene.add(line);
+    base = new THREE.Line(new THREE.BufferGeometry().setFromPoints(path.map((g, k) => { const x = shape(k / 600); return new THREE.Vector3(x[0] + R, 0, -x[1]); })), new THREE.LineBasicMaterial({ color: BLUE })); T.scene.add(base);
+    gap = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pts[0], pts[pts.length - 1]]), new THREE.LineDashedMaterial({ color: 0x23784a, dashSize: 0.05, gapSize: 0.04 })); gap.computeLineDistances(); T.scene.add(gap);
+    const end = path[path.length - 1]; read.textContent = `blue: the loop of shapes (φ₁, φ₂) · orange: its lift, height = the fibre coordinate y · green: the gap, the geometric phase (Δx, Δy, Δθ) = (${end.map(v => v.toFixed(4)).join(", ")})`; };
+  slider(ctr, "loop radius", 0.1, 1.2, 0.01, R, v => { R = v; build(); }); build(); return T;
+};
+DEMOS.s09 = (fig, ctr, read) => {
+  const { redraw } = canvasFig(fig, (g, W, H) => { g.clearRect(0, 0, W, H);
+    const es = [0.8, 0.6, 0.4, 0.3, 0.2, 0.1, 0.05, 0.025], vals = es.map(e => { const sq = polyShape([[0, 0], [e, 0], [e, e], [0, e]]); const p = liftSE2(A_TWO, sq, 0, 1, 2000).pop(); return p[1] / (e * e); });
+    const X = i => 50 + i * (W - 80) / (es.length - 1), Y = v => 30 + (v + 1.2) * -(H - 70) / 1.0 + (H - 40);
+    g.strokeStyle = css("--rule"); g.setLineDash([5, 4]); g.beginPath(); g.moveTo(40, Y(-1)); g.lineTo(W - 20, Y(-1)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = css("--muted"); g.font = "11px JetBrains Mono, monospace"; g.fillText("−𝒟𝒜 = −1", W - 90, Y(-1) - 6);
+    g.strokeStyle = css("--accent"); g.lineWidth = 2; g.beginPath(); vals.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke(); g.lineWidth = 1;
+    vals.forEach((v, i) => { g.fillStyle = css("--accent"); g.beginPath(); g.arc(X(i), Y(v), 4, 0, TAU); g.fill(); g.fillStyle = css("--muted"); g.fillText("ε=" + es[i], X(i) - 18, H - 8); });
+    read.textContent = "Δy/ε² for squares of side ε: " + vals.map((v, i) => `${es[i]} → ${v.toFixed(4)}`).join(" · "); });
+};
+function polyShape(V) { const n = V.length, ease = u => u * u * (3 - 2 * u); return s => { s = ((s % 1) + 1) % 1; const k = Math.min(n - 1, Math.floor(s * n)), u = ease(s * n - k), a = V[k], b = V[(k + 1) % n]; return a.map((v, i) => v + u * (b[i] - v)); }; }
+DEMOS.s10 = (fig, ctr, read) => {
+  let b = 0.4, s = 0, g = [0, 0, 0], trail = [], run = !reduced, last = null;
+  const shape = t => [b * Math.sin(2 * TAU * t), 1 - Math.cos(TAU * t)], A = (x, d) => [d[1], 0, Math.tan(x[0]) * d[1]];
+  const { redraw } = canvasFig(fig, (G, W, H) => { G.clearRect(0, 0, W, H); const sc = Math.min(W, H) / 4, X = x => W / 2 + (x - 1) * sc, Y = y => H / 2 + sc - y * sc * 1.0;
+    G.strokeStyle = css("--accent"); G.beginPath(); trail.forEach((q, i) => i ? G.lineTo(X(q[0]), Y(q[1])) : G.moveTo(X(q[0]), Y(q[1]))); G.stroke();
+    G.save(); G.translate(X(g[0]), Y(g[1])); G.rotate(-g[2]); G.fillStyle = css("--ink"); G.fillRect(-0.15 * sc, -0.18 * sc, 1.3 * sc, 0.36 * sc);
+    G.save(); G.translate(sc, 0); G.rotate(-shape(s)[0]); G.fillStyle = css("--accent"); G.fillRect(-0.12 * sc, -0.22 * sc, 0.24 * sc, 0.06 * sc); G.fillRect(-0.12 * sc, 0.16 * sc, 0.24 * sc, 0.06 * sc); G.restore(); G.restore(); });
+  const step = () => { if (run && fig.offsetParent) { const n = 8, h = 0.004 / n; for (let k = 0; k < n; k++) { const p = liftSE2(A, shape, s, s + h, 1, g); g = p[1]; s += h; }
+      if (s >= 1) { s -= 1; last = g.slice(); } trail.push(g.slice()); if (trail.length > 3000) trail.shift(); redraw();
+      read.textContent = `steering amplitude b = ${b.toFixed(2)}  ·  after each cycle the car has stepped sideways: ${last ? `(x, y, θ) = (${last.map(v => v.toFixed(3)).join(", ")})` : "…"}`; } requestAnimationFrame(step); };
+  slider(ctr, "steering amplitude b", 0.05, 0.7, 0.01, b, v => { b = v; s = 0; g = [0, 0, 0]; trail = []; last = null; });
+  const pb = document.createElement("button"); pb.className = "btn"; pb.textContent = run ? "Pause" : "Play"; pb.onclick = () => { run = !run; pb.textContent = run ? "Pause" : "Play"; }; ctr.appendChild(pb);
+  requestAnimationFrame(step);
+};
+DEMOS.s11 = (fig, ctr, read) => {
+  const T = three(fig, [2.6, 2.4, 3.2]); let lat = 48.846, ph = 0, v = null, run = !reduced;
+  const R = 1.2, ball = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 32), new THREE.MeshStandardMaterial({ color: 0x9ec2e6, roughness: 0.9 })); T.scene.add(ball);
+  const ring = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: ORANGE })); T.scene.add(ring);
+  const swing = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 0.5, ORANGE, 0.1, 0.06), east = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 0.4, GREY, 0.08, 0.05); T.scene.add(swing, east);
+  const th0 = () => (90 - lat) * Math.PI / 180, c = (t, p) => new THREE.Vector3(Math.sin(t) * Math.cos(p), Math.cos(t), Math.sin(t) * Math.sin(p)), eTh = (t, p) => new THREE.Vector3(Math.cos(t) * Math.cos(p), -Math.sin(t), Math.cos(t) * Math.sin(p));
+  const reset = () => { ph = 0; v = eTh(th0(), 0); const pts = []; for (let k = 0; k <= 128; k++) pts.push(c(th0(), TAU * k / 128).multiplyScalar(R * 1.003)); ring.geometry.dispose(); ring.geometry = new THREE.BufferGeometry().setFromPoints(pts);
+    read.textContent = `latitude ${lat.toFixed(2)}° · the swing plane turns 360° sin(latitude) = ${(360 * Math.sin(lat * Math.PI / 180)).toFixed(1)}° a day, ${(15 * Math.sin(lat * Math.PI / 180)).toFixed(2)}° an hour`; };
+  T.frame = () => { if (run) { const t = th0(), n = 6, h = 0.01 / n; for (let i = 0; i < n; i++) { const p = ph, cd = new THREE.Vector3(-Math.sin(t) * Math.sin(p), 0, Math.sin(t) * Math.cos(p)); v = v.clone().addScaledVector(c(t, p), -v.dot(cd) * h); v.addScaledVector(c(t, p), -v.dot(c(t, p))).normalize(); ph += h; } if (ph > TAU) reset(); }
+    const p = c(th0(), ph).multiplyScalar(R); swing.position.copy(p); swing.setDirection(v); east.position.copy(p); east.setDirection(eTh(th0(), ph)); };
+  slider(ctr, "latitude (°)", 1, 89, 0.5, lat, x => { lat = x; reset(); }); reset(); return T;
+};
+DEMOS.s12 = (fig, ctr, read) => {
+  let t0 = 1.1; const { redraw } = canvasFig(fig, (g, W, H) => { g.clearRect(0, 0, W, H); const s = Math.min(W, H) / 2.8, cx = W / 2, cy = H / 2 + 10;
+    g.strokeStyle = css("--rule"); g.beginPath(); g.arc(cx, cy, s, 0, TAU); g.stroke(); g.beginPath(); g.ellipse(cx, cy, s, s * 0.3, 0, 0, TAU); g.stroke();
+    const z = Math.cos(t0), r = Math.sin(t0); g.strokeStyle = css("--accent"); g.lineWidth = 2; g.beginPath(); g.ellipse(cx, cy - z * s, r * s, r * s * 0.3, 0, 0, TAU); g.stroke(); g.lineWidth = 1;
+    g.strokeStyle = css("--cold"); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + r * s, cy - z * s); g.stroke();
+    /* Pancharatnam: 400 states round the cone */
+    let re = 1, im = 0; const st = k => { const p = TAU * k / 400; return [Math.cos(t0 / 2), 0, Math.sin(t0 / 2) * Math.cos(p), Math.sin(t0 / 2) * Math.sin(p)]; };
+    for (let k = 0; k < 400; k++) { const a = st(k), b = st(k + 1); const ore = a[0] * b[0] + a[2] * b[2] + a[3] * b[3], oim = a[2] * b[3] - a[3] * b[2]; [re, im] = [re * ore - im * oim, re * oim + im * ore]; }
+    const disc = -Math.atan2(im, re), theory = -Math.PI * (1 - Math.cos(t0)), wrap = x => ((x + Math.PI) % TAU + TAU) % TAU - Math.PI;
+    read.textContent = `cone angle θ₀ = ${t0.toFixed(2)} · solid angle Ω = ${(TAU * (1 - Math.cos(t0))).toFixed(4)} · Berry phase −Ω/2 = ${theory.toFixed(4)} · Pancharatnam's product of 400 overlaps: ${disc.toFixed(4)} (equal modulo 2π: ${Math.abs(wrap(disc - theory)) < 1e-3 ? "yes" : "no"})`; });
+  slider(ctr, "cone angle θ₀", 0.05, 3.09, 0.01, t0, v => { t0 = v; redraw(); });
+};
+DEMOS.s13 = (fig, ctr, read) => {
+  const shape = polyShape([[0, 1 / 3, 1 / 3], [0, 1 / 6, 1 / 3], [2 / 3, 1 / 6, 1 / 3], [2 / 3, 1 / 3, 1 / 3]]), A = (x, d) => { const f = (1 - x[0] - x[2]) / (1 - x[2]); return [-f * (d[1] - d[2]), 0, 0]; };
+  let s = 0, g = [0, 0, 0], run = !reduced, cycles = 0;
+  const { redraw } = canvasFig(fig, (G, W, H) => { G.clearRect(0, 0, W, H); const sc = W / 3.2, X = x => 30 + (x - Math.floor(g[0] * 2) / 2) * sc, base = H * 0.65, x = shape(s), x0 = g[0];
+    G.strokeStyle = css("--rule"); G.beginPath(); G.moveTo(0, base); G.lineTo(W, base); G.stroke();
+    for (let k = -1; k < 8; k++) { const mx = X(Math.floor(g[0] * 2) / 2 + k / 6); G.fillStyle = css("--muted"); G.fillRect(mx, base + 2, 1, 6); }
+    const span = x[1], H0 = Math.sqrt(Math.max((x[2] / 2) ** 2 - (span / 2) ** 2, 0)) * 1.3, pts = [[x0, 0], [x0 + x[0], 0]];
+    for (let k = 1; k < 16; k++) { const u = k / 16; pts.push([x0 + x[0] + u * span, H0 * Math.sin(Math.PI * u)]); } pts.push([x0 + x[0] + span, 0], [x0 + x[0] + span + 1 - x[0] - x[2], 0]);
+    G.strokeStyle = css("--ink"); G.lineWidth = 6; G.lineCap = "round"; G.beginPath(); pts.forEach((p, i) => i ? G.lineTo(X(p[0]), base - p[1] * sc) : G.moveTo(X(p[0]), base - p[1] * sc)); G.stroke(); G.lineWidth = 1;
+    G.fillStyle = css("--accent"); G.beginPath(); G.arc(X(x0), base - 4, 5, 0, TAU); G.fill(); });
+  const step = () => { if (run && fig.offsetParent) { const p = liftSE2(A, shape, s, s + 0.004, 4, g); g = p[p.length - 1]; s += 0.004; if (s >= 1) { s -= 1; cycles++; } redraw();
+    read.textContent = `cycles: ${cycles} · tail position x = ${g[0].toFixed(4)} · each caterpillar cycle moves the tail 1/6 = 0.1667 (ticks every 1/6)`; } requestAnimationFrame(step); };
+  const pb = document.createElement("button"); pb.className = "btn"; pb.textContent = run ? "Pause" : "Play"; pb.onclick = () => { run = !run; pb.textContent = run ? "Pause" : "Play"; }; ctr.appendChild(pb);
+  const a = document.createElement("a"); a.className = "btn"; a.href = "https://claude.ai/artifact/E4YUWZUrHNmAEMjcizpXbz"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "All eight robots in 3D ↗"; ctr.appendChild(a);
+  requestAnimationFrame(step);
+};
+const A_CAT = (x) => { const D = 3.5 + Math.cos(x[0]) + Math.cos(x[1]); return [(1 + 0.5 * Math.cos(x[0])) / D, (1 + 0.5 * Math.cos(x[1])) / D]; };
+DEMOS.s14 = (fig, ctr, read) => {
+  const shape = polyShape([[0, -1.2], [1.2, -1.2], [1.2, 0], [0, 0]]), A = (x, d) => { const a = A_CAT(x); return [0, 0, -(a[0] * d[0] + a[1] * d[1])]; };
+  let s = 0, g = [0, 0, 0], run = !reduced, cycles = 0;
+  const { redraw } = canvasFig(fig, (G, W, H) => { G.clearRect(0, 0, W, H); const sc = Math.min(W, H) / 5.5, cx = W / 2, cy = H / 2, x = shape(s), th = g[2];
+    const e = a => [Math.cos(a), Math.sin(a)], P = q => [cx + q[0] * sc, cy - q[1] * sc];
+    G.save(); G.translate(cx, cy); G.rotate(-th); G.fillStyle = css("--sunk"); G.strokeStyle = css("--ink"); G.lineWidth = 2; G.fillRect(-0.65 * sc, -0.35 * sc, 1.3 * sc, 0.7 * sc); G.strokeRect(-0.65 * sc, -0.35 * sc, 1.3 * sc, 0.7 * sc);
+    G.fillStyle = css("--accent"); G.fillRect(0.1 * sc, -0.06 * sc, 0.45 * sc, 0.12 * sc); G.restore();
+    const jR = e(th).map(v => 0.5 * v), jL = e(th).map(v => -0.5 * v), tR = [jR[0] + e(th + x[1])[0], jR[1] + e(th + x[1])[1]], tL = [jL[0] - e(th + x[0])[0], jL[1] - e(th + x[0])[1]];
+    [[jR, tR], [jL, tL]].forEach(([j, t]) => { G.strokeStyle = css("--muted"); G.lineWidth = 4; G.beginPath(); G.moveTo(...P(j)); G.lineTo(...P(t)); G.stroke(); G.fillStyle = css("--cold"); G.beginPath(); G.arc(...P(t), 9, 0, TAU); G.fill(); }); G.lineWidth = 1; });
+  const step = () => { if (run && fig.offsetParent) { const p = liftSE2(A, shape, s, s + 0.003, 4, g); g = p[p.length - 1]; s += 0.003; if (s >= 1) { s -= 1; cycles++; } redraw();
+    read.textContent = `cycles: ${cycles} · body angle ${g[2].toFixed(4)} rad · each cycle of the arms turns the body −0.0867 rad, with zero angular momentum throughout`; } requestAnimationFrame(step); };
+  const pb = document.createElement("button"); pb.className = "btn"; pb.textContent = run ? "Pause" : "Play"; pb.onclick = () => { run = !run; pb.textContent = run ? "Pause" : "Play"; }; ctr.appendChild(pb);
+  requestAnimationFrame(step);
+};
+DEMOS.s15 = (fig, ctr, read) => {
+  let a = 0.1, eps = 1, L = 10; const A = (x, d) => { const [L1, L2] = x, q = L1 * L2 * (L1 + L2); return [-((4 + a * (-2 * L1 * L1 + L2 * L2) / q) / 6 * d[0] + (2 - a * (L1 * L1 - 2 * L2 * L2) / q) / 6 * d[1]), 0, 0]; };
+  let shape, s = 0, g = [0, 0, 0], run = !reduced, cycles = 0, per = 0;
+  const setup = () => { shape = polyShape([[L, L], [L + eps, L], [L + eps, L + eps], [L, L + eps]]); s = 0; g = [0, 0, 0]; cycles = 0; per = liftSE2(A, shape, 0, 1, 2000).pop()[0]; };
+  const { redraw } = canvasFig(fig, (G, W, H) => { G.clearRect(0, 0, W, H); const x = shape(s), sc = (W - 80) / (2 * L + 2 * eps + 4), cy = H / 2, X0 = 40 + ((g[0] * 40) % (W / 3));
+    const xs = [0, x[0], x[0] + x[1]].map(v => X0 + v * sc); G.strokeStyle = css("--muted"); G.lineWidth = 2; G.beginPath(); G.moveTo(xs[0], cy); G.lineTo(xs[2], cy); G.stroke(); G.lineWidth = 1;
+    xs.forEach(px => { G.fillStyle = css("--cold"); G.beginPath(); G.arc(px, cy, Math.max(4, a * sc * 6), 0, TAU); G.fill(); }); });
+  const step = () => { if (run && fig.offsetParent) { const p = liftSE2(A, shape, s, s + 0.004, 4, g); g = p[p.length - 1]; s += 0.004; if (s >= 1) { s -= 1; cycles++; } redraw();
+    read.textContent = `per square stroke: Δx = ${per.toExponential(3)} · (7/12) a (ε/L)² = ${(7 / 12 * a * (eps / L) ** 2).toExponential(3)} · with a → 0 the stroke moves nothing (scallop theorem) · cycles ${cycles}`; } requestAnimationFrame(step); };
+  slider(ctr, "sphere radius a", 0, 0.5, 0.01, a, v => { a = v; setup(); }); slider(ctr, "stroke ε", 0.2, 3, 0.05, eps, v => { eps = v; setup(); });
+  const pb = document.createElement("button"); pb.className = "btn"; pb.textContent = run ? "Pause" : "Play"; pb.onclick = () => { run = !run; pb.textContent = run ? "Pause" : "Play"; }; ctr.appendChild(pb);
+  setup(); requestAnimationFrame(step);
+};
+DEMOS.s16 = (fig, ctr, read) => {
+  let c = [-2.26, 2.26], r = 0.3;
+  const curv = (q1, q2) => { const h = 1e-4; return (A_CAT([q1 + h, q2])[1] - A_CAT([q1 - h, q2])[1]) / (2 * h) - (A_CAT([q1, q2 + h])[0] - A_CAT([q1, q2 - h])[0]) / (2 * h); };
+  const turn = () => { let tot = 0; const n = 600; for (let k = 0; k < n; k++) { const t = TAU * (k + 0.5) / n, q = [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)], d = [-r * Math.sin(t) * TAU / n, r * Math.cos(t) * TAU / n], a = A_CAT(q); tot -= a[0] * d[0] + a[1] * d[1]; } return tot; };
+  let img = null;
+  const { redraw } = canvasFig(fig, (g, W, H) => { const S = Math.min(W, H) - 20, ox = (W - S) / 2, oy = 10, toPx = q => [ox + (q[0] + Math.PI) / TAU * S, oy + (Math.PI - q[1]) / TAU * S];
+    if (!img || img.width !== Math.round(S)) { img = g.createImageData(Math.round(S), Math.round(S)); let mx = 0; const vals = []; for (let j = 0; j < img.height; j++) for (let i = 0; i < img.width; i++) { const v = curv(-Math.PI + TAU * i / img.width, Math.PI - TAU * j / img.height); vals.push(v); mx = Math.max(mx, Math.abs(v)); }
+      vals.forEach((v, k) => { const t = v / mx; img.data[4 * k] = t > 0 ? 255 : 255 * (1 + t); img.data[4 * k + 1] = 255 * (1 - Math.abs(t) * 0.6); img.data[4 * k + 2] = t < 0 ? 255 : 255 * (1 - t); img.data[4 * k + 3] = 255; }); }
+    g.clearRect(0, 0, W, H); const d = Math.min(devicePixelRatio || 1, 2); g.putImageData(img, ox * d, oy * d);
+    const p = toPx(c); g.strokeStyle = css("--ink"); g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], r / TAU * S, 0, TAU); g.stroke(); g.lineWidth = 1;
+    const tr = turn(), est = -curv(c[0], c[1]) * Math.PI * r * r;
+    read.textContent = `centre (ψ₁, ψ₂) = (${c[0].toFixed(2)}, ${c[1].toFixed(2)}) · turn of one circular gait = ${tr.toFixed(5)} rad · curvature × area = ${est.toFixed(5)} · red: dA > 0, blue: dA < 0`; });
+  fig.addEventListener("click", ev => { const R = fig.getBoundingClientRect(), S = Math.min(R.width, R.height) - 20, ox = (R.width - S) / 2; c = [-Math.PI + (ev.clientX - R.left - ox) / S * TAU, Math.PI - (ev.clientY - R.top - 10) / S * TAU]; redraw(); });
+  slider(ctr, "gait radius r", 0.05, 0.8, 0.01, r, v => { r = v; redraw(); });
+};
+
+/* ======================= quiz ======================= */
+const QUIZ = [
+ ["What is the geometric phase of a gait?", ["The time a cycle takes", "The net change of position after a closed loop of shapes", "The curvature at the starting shape", "The work done by the actuators"], 1, "It is the holonomy: the group element reached by lifting a closed loop of shapes."],
+ ["For a small loop of area ε², the phase is approximately…", ["exp(−ε² 𝒟𝒜)", "exp(−ε 𝒜)", "ε² 𝒜", "1 + ε"], 0, "Curvature is the phase per unit area: the small-loop law."],
+ ["Why does a car parallel park in a figure eight?", ["The steering is periodic", "Its constraint brackets point sideways", "Friction is zero", "The wheels slip"], 1, "The bracket of driving and steering, and brackets of brackets, reach the sideways direction (Chow)."],
+ ["On 𝔰𝔬(3) the Lie bracket ξ ⨯ η is…", ["the dot product", "the cross product", "zero", "the wedge of two forms"], 1, "On 𝔰𝔬(3), the bracket is the cross product of the two vectors."],
+ ["Gauss–Bonnet on the torus gives total curvature…", ["4π", "2π", "0", "−4π"], 2, "The positive outside and the negative inside cancel: the Euler characteristic is 0."],
+ ["The Berry phase of a spin-½ round a cone of solid angle Ω is…", ["Ω", "−Ω/2", "2Ω", "0"], 1, "The spin-½ Berry connection is half the sphere's: −Ω/2."],
+ ["Purcell's scallop theorem says that without interaction the three spheres…", ["swim faster", "cannot swim: the connection is exact", "swim backwards", "rotate"], 1, "With 𝒟𝒜 = 0 every loop has zero phase."],
+ ["Which is the same identity as Green's theorem?", ["ⅆⅆ = 0", "Stokes: ∮ w = ∬ ⅆw", "Ad is a homomorphism", "BCH"], 1, "Green's theorem is Stokes' theorem in the plane: the area rule."]
+];
+
+/* ======================= modules ======================= */
+const main = $("#main"), nav = $("#nav"), MODS = [];
+PARTS.forEach(([grp, items]) => { const g = document.createElement("div"); g.className = "grp"; g.textContent = grp; nav.appendChild(g);
+  items.forEach(([id, n, t]) => { MODS.push(id); const a = document.createElement("a"); a.href = "#" + id; a.dataset.m = id; a.innerHTML = `<span class="n">${esc(n)}</span><span>${esc(t)}</span>`; nav.appendChild(a); }); });
+const titleOf = id => PARTS.flatMap(p => p[1]).find(x => x[0] === id)[2];
+const built = {}, threeOf = {};
+function build(id) {
+  const m = document.createElement("section"); m.className = "module"; m.id = "m-" + id; m.hidden = true;
+  const it = PARTS.flatMap(p => p[1]).find(x => x[0] === id);
+  m.innerHTML = `<div class="eyebrow">${esc(/^s/.test(id) ? "Section " + it[1] : it[2])}</div><h2>${esc(it[2])}</h2><p class="lede">${esc(LEDE[id] || "")}</p>`;
+  if (DEMOS[id]) { const cell = document.createElement("div"); cell.className = "cell"; cell.innerHTML = `<div class="cell-label"><b>Demonstration</b></div><div class="fig"><span class="hint">${["s01", "s03", "s08", "s11"].includes(id) ? "drag to turn, scroll to zoom" : ""}</span></div><div class="controls"></div><div class="readout"></div>`;
+    m.appendChild(cell); main.appendChild(m); m.hidden = false; const T = DEMOS[id]($(".fig", cell), $(".controls", cell), $(".readout", cell)); m.hidden = true; if (T && T.r) threeOf[id] = T; }
+  if (SNIPS[id]) m.appendChild(wlCell("The section in the language: " + titleOf(id), SNIPS[id]));
+  if (id === "start") { m.appendChild(wlCell("The paper in its own language", SNIPS.paper)); const t = document.createElement("div"); t.className = "cell scroll-x"; t.innerHTML = `<div class="cell-label"><b>Glossary</b></div>` + GLOSSARY; m.appendChild(t); }
+  if (id === "wolfram") m.appendChild(wlCell("Scratch cell", "chart[{p1, p2}];\n𝒜 = lie[gSE[2]][-1, 0, 0] ⅆp1 + lie[gSE[2]][0, 0, -1] ⅆp2;\n𝒟[𝒜]"));
+  if (id === "quiz") { const q = document.createElement("div"); q.className = "cell"; q.innerHTML = QUIZ.map((x, i) => `<div class="q"><b>${i + 1}. ${esc(x[0])}</b><div class="opts">${x[1].map((o, j) => `<button class="opt" type="button" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join("")}</div><div class="fb muted" id="fb${i}"></div></div>`).join("");
+    q.addEventListener("click", e => { const b = e.target.closest(".opt"); if (!b) return; const i = +b.dataset.q, j = +b.dataset.o, ok = j === QUIZ[i][2]; b.classList.add(ok ? "right" : "wrong"); $("#fb" + i).textContent = (ok ? "Right. " : "Not quite. ") + QUIZ[i][3]; }); m.appendChild(q); }
+  if (id === "connect") { const c = document.createElement("div"); c.className = "cell";
+    c.innerHTML = `<div class="cell-label"><b>CCN-KEY</b></div><p id="mcpline" class="muted">Checking for your Wolfram connector…</p><div class="controls"><div class="ctl"><label for="key">CCN-KEY</label><input id="key" type="password" autocomplete="off" style="min-width:16em"></div><label class="muted" style="font-size:.85rem"><input id="keyRem" type="checkbox"> remember on this device</label><button class="btn primary" id="keyGo" type="button">Connect</button></div><p class="wl-status" id="keyStatus"></p><p class="muted" style="font-size:.85rem">Kernel: <code>${esc(WL_URL || "not set")}</code>. The key is sent only to the kernel, never stored in this file.</p>`;
+    m.appendChild(c); }
+  const p = document.createElement("div"); p.className = "pager"; const i = MODS.indexOf(id), prev = MODS[i - 1], next = MODS[i + 1];
+  p.innerHTML = (prev ? `<a class="btn" href="#${prev}">← ${esc(titleOf(prev))}</a>` : "<span></span>") + (next ? `<a class="btn" href="#${next}">${esc(titleOf(next))} →</a>` : "");
+  m.appendChild(p); const foot = document.createElement("p"); foot.className = "copyline"; foot.textContent = `Hikari Noor Hoshino (星野ヌール) and Dara O Shayda, AI System Programming Laboratory, Computational Classnotes · updated ${UPDATED} UTC · © Computational Classnotes · CC BY-NC-SA 4.0`; m.appendChild(foot);
+  if (!m.parentNode) main.appendChild(m); built[id] = m;
+  if (id === "connect") wireConnect();
+}
+function show(id) {
+  if (!MODS.includes(id)) id = "start";
+  if (!built[id]) build(id);
+  MODS.forEach(k => { if (built[k]) built[k].hidden = k !== id; if (threeOf[k]) threeOf[k].visible = k === id; });
+  $$("nav.index a").forEach(a => a.setAttribute("aria-current", a.dataset.m === id ? "true" : "false")); window.scrollTo({ top: 0 });
+}
+function wireConnect() {
+  const st = $("#keyStatus"), inp = $("#key"), rem = $("#keyRem");
+  $("#mcpline").textContent = mcp ? "Your Wolfram connector is available: cells run there, and no key is needed." : "No Wolfram connector in this view: enter CCN-KEY to run cells on the CCN Cloud kernel.";
+  try { const k = localStorage.getItem("gp-ccn-key"); if (k) { inp.value = k; rem.checked = true; } } catch (e) {}
+  $("#keyGo").addEventListener("click", async () => { WL_KEY = inp.value.trim(); if (!WL_KEY) { st.className = "wl-status err"; st.textContent = "Enter CCN-KEY first."; return; }
+    try { if (rem.checked) localStorage.setItem("gp-ccn-key", WL_KEY); else localStorage.removeItem("gp-ccn-key"); } catch (e) {}
+    st.className = "wl-status"; st.textContent = "Connecting…";
+    try { const j = await kernelPost({ code: "1+1", code_b64: b64e("1+1") }); const t = j.text_b64 ? b64d(j.text_b64) : String(j.text ?? j.raw ?? ""); st.textContent = /2/.test(t) ? "Connected: the kernel answered." : "The kernel answered, but not as expected: " + t.slice(0, 120); }
+    catch (e) { st.className = "wl-status err"; st.textContent = WL_ERR[e && e.code] || "Couldn’t connect."; } });
+}
+const GLOSSARY = __GLOSSARY__;
+try { const k = localStorage.getItem("gp-ccn-key"); if (k) WL_KEY = k; } catch (e) {}
+if (window.claude && claude.use) claude.use("mcp").then(m => { mcp = m; if (built.connect) wireConnect(); }).catch(() => {});
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

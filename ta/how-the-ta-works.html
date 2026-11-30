@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="ccn-build" content="2026.11.30-0543">
+<meta name="ccn-build" content="2026.11.30-0608">
 <title>How the Lab's TA answers · Geometric Phase Lab</title>
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono&display=swap">
@@ -68,11 +68,11 @@ failed; the last lines are the values the code asked for.</li>
 </ol>
 <p>The boxes are the TA’s working, shown so that you need not take its
 numbers on trust. This document reads five such computations line by
-line. The first three are real answers of the TA, recorded on 30
-November 2026, with the code it wrote. The other two are the
-computations behind two of the Lab’s sections, run in the same kernel,
-of the kind the TA runs for those questions. Every output is quoted
-exactly as the kernel returned it.</p>
+line. The first four are real answers of the TA, recorded on 30 November
+2026, with the code it wrote. The fifth is the computation behind one of
+the Lab’s sections, run in the same kernel, of the kind the TA runs for
+those questions. Every output is quoted exactly as the kernel returned
+it.</p>
 <hr />
 <h2 id="the-language-in-five-pieces">The language in five pieces</h2>
 <p>Every example uses the same few pieces of the Lab’s language. They
@@ -625,51 +625,114 @@ separately and gave the same values to every digit shown; the paper’s
 notebook (§3.2) confirms that the parameters are illustrative and that
 (23) needs m ρ l.</p>
 <hr />
-<h2 id="example-4-foucaults-pendulum-in-dublin-lab-11">Example 4 ·
-Foucault’s pendulum in Dublin (Lab §11)</h2>
-<p><strong>A question of this kind:</strong> <em>“At what rate does a
-Foucault pendulum turn in Dublin?”</em></p>
+<h2
+id="example-4-foucaults-pendulum-in-dublin-lab-11-a-recorded-answer-of-the-ta">Example
+4 · Foucault’s pendulum in Dublin (Lab §11) · a recorded answer of the
+TA</h2>
+<p><strong>The question:</strong> <em>“At what rate does a Foucault
+pendulum turn in Dublin?”</em></p>
+<p><strong>The TA’s answer, in brief.</strong> In Dublin a Foucault
+pendulum’s swing plane turns about <strong>12.0° an hour</strong>,
+clockwise as seen from above: about 289° per sidereal day, so one full
+turn takes roughly 29.8 hours.</p>
+<ul>
+<li><strong>From the Lab:</strong> §11 treats the pendulum as parallel
+transport on the sphere. The connection is 𝒜 = −cos θ ⅆφ, with θ the
+colatitude. Carrying the pendulum once round its circle of latitude,
+which takes one sidereal day, turns the swing plane by 360° × sin λ,
+where λ is the latitude.</li>
+<li><strong>From general knowledge, said so:</strong> Dublin’s latitude,
+which it took as λ ≈ 53.35° N, and the clockwise direction in the
+northern hemisphere. The pack works only Paris (about 11.3° an hour),
+the North Pole and the Equator. The house rules ask the TA to say when
+it goes beyond the pack, and it did.</li>
+<li><strong>The hours:</strong> 12.03° if the sidereal day is divided
+into 24 sidereal hours, as the Lab does; 12.07° per ordinary clock hour,
+the pack’s 15.04° × sin λ.</li>
+<li><strong>One full turn</strong> takes 1/sin λ ≈ 1.246 sidereal days,
+about 29.8 hours. The rate is high because Dublin is far north, where
+sin λ is large.</li>
+</ul>
+<h3 id="what-the-ta-computed-3">What the TA computed</h3>
+<p>It used the Lab’s §11 cell unchanged, with the latitude set to
+Dublin’s:</p>
 <pre><code>chart[{th, ph}];
-AS = lie[gR[1]][-Cos[th]] ⅆph;
+𝒜S = lie[gR[1]][-Cos[th]] ⅆph;
 latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}];
-coords[geometricPhase[AS, latitudeLoop[t0]]]
-d = (90 - 53.35) Degree;  ph4 = coords[geometricPhase[AS, latitudeLoop[d]]][[1]];
-{N[ph4], N[(2 Pi - Mod[-ph4, 2 Pi])/Degree], N[(2 Pi - Mod[-ph4, 2 Pi])/Degree/24]}</code></pre>
-<p><strong>Line by line.</strong></p>
-<p><strong>1. <code>chart[{th, ph}]</code>:</strong> points of the
-sphere by colatitude θ (the angle from the North Pole) and longitude
-φ.</p>
-<p><strong>2. <code>AS = lie[gR[1]][-Cos[th]] ⅆph</code>: the sphere’s
-connection.</strong> A pendulum’s swing plane is carried by the Earth
-without being twisted: it is <strong>parallel transported</strong>.
-Measured against the local north–east frame, a direction carried east
-along a circle of latitude turns at −cos θ per unit of longitude. That
-is the sphere’s own (Levi-Civita) connection, with the circle of
-directions as its group.</p>
+foucault[latitudeDeg_] := With[{turn = Mod[-coords[geometricPhase[𝒜S, latitudeLoop[(90 - latitudeDeg) Degree]]][[1]], 2 Pi]},
+   &lt;|&quot;latitude&quot; -&gt; latitudeDeg, &quot;turn per day (deg)&quot; -&gt; N[(2 Pi - turn)/Degree], &quot;degrees per hour&quot; -&gt; N[(2 Pi - turn)/Degree/24]|&gt;];
+d = foucault[53.35]
+check[&quot;Dublin: 360 sin(53.35 deg) per sidereal day&quot;, Abs[d[&quot;turn per day (deg)&quot;] - 360 Sin[53.35 Degree]] &lt; 10^-6]</code></pre>
+<h3 id="line-by-line-3">Line by line</h3>
+<p><strong>1. <code>chart[{th, ph}]</code>: the sphere.</strong> A point
+of the Earth’s surface is given by its colatitude θ, the angle from the
+North Pole, and its longitude φ.</p>
+<p><strong>2. <code>𝒜S = lie[gR[1]][-Cos[th]] ⅆph</code>: the sphere’s
+connection.</strong></p>
+<ul>
+<li><strong>Parallel transport.</strong> A pendulum’s swing plane is
+carried round by the Earth, but nothing twists it about the vertical: it
+is <em>parallel transported</em> along the circle of latitude.</li>
+<li><strong>Measured against the local frame.</strong> Against the local
+north and east, a direction carried east turns at −cos θ per unit of
+longitude. That is the sphere’s own (Levi-Civita) connection.</li>
+<li><strong><code>lie[gR[1]][…]</code>:</strong> the group is the circle
+of directions, a single angle, and commutative.</li>
+</ul>
 <p><strong>3.
 <code>latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}]</code>:
-one day.</strong> The circle of colatitude t₀, traced once in longitude
-as the Earth turns.</p>
-<p><strong>4. <code>coords[geometricPhase[AS, latitudeLoop[t0]]]</code>:
-the general law.</strong> The kernel answers <strong>2π cos t₀</strong>.
-Modulo a full turn, this is the solid angle 2π(1 − cos t₀) enclosed by
-the circle: the curvature of the sphere (1 per unit area) times the area
-of the cap.</p>
-<p><strong>5. The last two lines: Dublin.</strong></p>
+one day.</strong> The circle of colatitude t₀, traced once in longitude,
+from 0 to 2π, as the Earth turns once.</p>
+<p><strong>4.
+<code>foucault[latitudeDeg_] := With[{turn = …}, &lt;|…|&gt;]</code>:
+the turn, for any latitude.</strong> Read from the inside out:</p>
+<ol type="1">
+<li><strong><code>(90 - latitudeDeg) Degree</code>:</strong> latitude to
+colatitude, in radians.</li>
+<li><strong><code>geometricPhase[𝒜S, latitudeLoop[…]]</code>:</strong>
+the holonomy round that circle, the angle by which a direction carried
+once round comes back turned against the local frame. For colatitude t₀
+it is 2π cos t₀.</li>
+<li><strong><code>Mod[-…, 2 Pi]</code>:</strong> minus that angle, taken
+modulo a full turn. Angles that differ by full turns describe the same
+direction.</li>
+<li><strong><code>2 Pi - turn</code>:</strong> the swing plane’s turn
+relative to the ground. In the course of the day the local frame itself
+turns once with the Earth, and the pendulum’s plane falls behind it by
+this much.</li>
+<li><strong><code>/Degree</code>, and <code>/Degree/24</code>:</strong>
+that turn in degrees per day, and per hour.</li>
+<li><strong><code>&lt;|"latitude" -&gt; …, … |&gt;</code>:</strong> an
+association, a small labelled table of the three numbers.</li>
+</ol>
+<p><strong>5. <code>d = foucault[53.35]</code>:</strong> Dublin, at
+latitude 53.35° N (from general knowledge, as the TA said).</p>
+<p><strong>6. The <code>check</code>:</strong> the turn per day must
+equal 360° × sin 53.35°, the classical Foucault law, to within 10⁻⁶ of a
+degree.</p>
+<h3 id="what-the-ccn-cloud-answered-3">What the CCN Cloud answered</h3>
+<pre><code>&lt;|&quot;latitude&quot; -&gt; 53.35, &quot;turn per day (deg)&quot; -&gt; 288.82687147539013, &quot;degrees per hour&quot; -&gt; 12.034452978141255|&gt;
+✓ Dublin: 360 sin(53.35 deg) per sidereal day</code></pre>
+<h3 id="reading-it-2">Reading it</h3>
 <ul>
-<li><strong>The colatitude</strong> is 90° − 53.35° = 36.65°.</li>
-<li><strong><code>ph4</code>:</strong> the phase round that circle,
-<strong>5.041 rad</strong>.</li>
-<li><strong>The swing plane</strong> therefore turns, relative to the
-ground, by 360° − (that phase in degrees, modulo 360°) = <strong>288.83°
-a day</strong>, which is 360° × sin 53.35°.</li>
-<li><strong>Divided by 24:</strong> <strong>12.03° an
-hour</strong>.</li>
+<li><strong>Per day:</strong> the swing plane turns
+<strong>288.83°</strong> relative to the ground in one turn of the
+Earth, which is 360° × sin 53.35°. The check passed.</li>
+<li><strong>Per hour:</strong> 288.83° / 24 = <strong>12.03°</strong>
+per sidereal hour. The Earth turns once in a sidereal day of 23.93
+ordinary hours, so per clock hour it is 288.83° / 23.93 =
+<strong>12.07°</strong>.</li>
+<li><strong>One full turn of the plane:</strong> 360° / 288.83° = 1.246
+sidereal days, about <strong>29.8 hours</strong>.</li>
+<li><strong>The general law</strong> behind the cell is the phase 2π cos
+t₀ round the circle of colatitude t₀. Modulo a full turn, that is minus
+the solid angle the circle encloses: the curvature of the sphere times
+the area of the cap. Foucault’s pendulum is the area rule on the
+sphere.</li>
 </ul>
-<p><strong>Reading it.</strong> At the North Pole the plane turns once a
-day; at the Equator not at all; in Dublin about 12° an hour. Strictly,
-the Earth turns once a <em>sidereal</em> day (23.93 hours), which gives
-12.07° an hour; the Lab’s cell divides by 24.</p>
+<p><strong>Checked independently.</strong> The same code was run again
+separately and gave the same values to every digit shown, together with
+12.07° per clock hour, 1.246 days and 29.8 hours.</p>
 <hr />
 <h2 id="example-5-berrys-phase-lab-12">Example 5 · Berry’s phase (Lab
 §12)</h2>
@@ -715,10 +778,10 @@ of a magnetic monopole of strength ½ at the centre of the sphere.</p>
 <hr />
 <h2 id="notes">Notes</h2>
 <ul>
-<li><strong>Where the code comes from.</strong> Examples 1 to 3 are the
-TA’s own, as it wrote them on 30 November 2026. Examples 4 and 5 are the
-Lab’s own cells (§11, §12), shortened. Every output above is quoted as
-the kernel returned it.</li>
+<li><strong>Where the code comes from.</strong> Examples 1 to 4 are the
+TA’s own, as it wrote them on 30 November 2026. Example 5 is the Lab’s
+own cell (§12), shortened. Every output above is quoted as the kernel
+returned it.</li>
 <li><strong>What the TA can be trusted for.</strong> Its explanations
 are its own words, and can be wrong; its computations are what the
 kernel returned. Where the two disagree, believe the kernel, and ask

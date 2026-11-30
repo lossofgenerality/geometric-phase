@@ -16,7 +16,7 @@ When a question needs a number or a formula, the TA **writes Wolfram Language co
 1. **What the TA computed:** the code it sent to the kernel, exactly as it wrote it.
 2. **What the CCN Cloud answered:** what came back. A line beginning ✓ is a check that came out true; ✗ would be a check that failed; the last lines are the values the code asked for.
 
-The boxes are the TA's working, shown so that you need not take its numbers on trust. This document reads five such computations line by line. The first three are real answers of the TA, recorded on 30 November 2026, with the code it wrote. The other two are the computations behind two of the Lab's sections, run in the same kernel, of the kind the TA runs for those questions. Every output is quoted exactly as the kernel returned it.
+The boxes are the TA's working, shown so that you need not take its numbers on trust. This document reads five such computations line by line. The first four are real answers of the TA, recorded on 30 November 2026, with the code it wrote. The fifth is the computation behind one of the Lab's sections, run in the same kernel, of the kind the TA runs for those questions. Every output is quoted exactly as the kernel returned it.
 
 ---
 
@@ -332,37 +332,69 @@ sym = coords[geometricPhase[cat, polygon[{{-1/2, -1/2}, {1/2, -1/2}, {1/2, 1/2},
 
 ---
 
-## Example 4 · Foucault's pendulum in Dublin (Lab §11)
+## Example 4 · Foucault's pendulum in Dublin (Lab §11) · a recorded answer of the TA
 
-**A question of this kind:** *"At what rate does a Foucault pendulum turn in Dublin?"*
+**The question:** *"At what rate does a Foucault pendulum turn in Dublin?"*
+
+**The TA's answer, in brief.** In Dublin a Foucault pendulum's swing plane turns about **12.0° an hour**, clockwise as seen from above: about 289° per sidereal day, so one full turn takes roughly 29.8 hours.
+
+- **From the Lab:** §11 treats the pendulum as parallel transport on the sphere. The connection is 𝒜 = −cos θ ⅆφ, with θ the colatitude. Carrying the pendulum once round its circle of latitude, which takes one sidereal day, turns the swing plane by 360° × sin λ, where λ is the latitude.
+- **From general knowledge, said so:** Dublin's latitude, which it took as λ ≈ 53.35° N, and the clockwise direction in the northern hemisphere. The pack works only Paris (about 11.3° an hour), the North Pole and the Equator. The house rules ask the TA to say when it goes beyond the pack, and it did.
+- **The hours:** 12.03° if the sidereal day is divided into 24 sidereal hours, as the Lab does; 12.07° per ordinary clock hour, the pack's 15.04° × sin λ.
+- **One full turn** takes 1/sin λ ≈ 1.246 sidereal days, about 29.8 hours. The rate is high because Dublin is far north, where sin λ is large.
+
+### What the TA computed
+
+It used the Lab's §11 cell unchanged, with the latitude set to Dublin's:
 
 ```
 chart[{th, ph}];
-AS = lie[gR[1]][-Cos[th]] ⅆph;
+𝒜S = lie[gR[1]][-Cos[th]] ⅆph;
 latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}];
-coords[geometricPhase[AS, latitudeLoop[t0]]]
-d = (90 - 53.35) Degree;  ph4 = coords[geometricPhase[AS, latitudeLoop[d]]][[1]];
-{N[ph4], N[(2 Pi - Mod[-ph4, 2 Pi])/Degree], N[(2 Pi - Mod[-ph4, 2 Pi])/Degree/24]}
+foucault[latitudeDeg_] := With[{turn = Mod[-coords[geometricPhase[𝒜S, latitudeLoop[(90 - latitudeDeg) Degree]]][[1]], 2 Pi]},
+   <|"latitude" -> latitudeDeg, "turn per day (deg)" -> N[(2 Pi - turn)/Degree], "degrees per hour" -> N[(2 Pi - turn)/Degree/24]|>];
+d = foucault[53.35]
+check["Dublin: 360 sin(53.35 deg) per sidereal day", Abs[d["turn per day (deg)"] - 360 Sin[53.35 Degree]] < 10^-6]
 ```
 
-**Line by line.**
+### Line by line
 
-**1. `chart[{th, ph}]`:** points of the sphere by colatitude θ (the angle from the North Pole) and longitude φ.
+**1. `chart[{th, ph}]`: the sphere.** A point of the Earth's surface is given by its colatitude θ, the angle from the North Pole, and its longitude φ.
 
-**2. `AS = lie[gR[1]][-Cos[th]] ⅆph`: the sphere's connection.** A pendulum's swing plane is carried by the Earth without being twisted: it is **parallel transported**. Measured against the local north–east frame, a direction carried east along a circle of latitude turns at −cos θ per unit of longitude. That is the sphere's own (Levi-Civita) connection, with the circle of directions as its group.
+**2. `𝒜S = lie[gR[1]][-Cos[th]] ⅆph`: the sphere's connection.**
 
-**3. `latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}]`: one day.** The circle of colatitude t₀, traced once in longitude as the Earth turns.
+- **Parallel transport.** A pendulum's swing plane is carried round by the Earth, but nothing twists it about the vertical: it is *parallel transported* along the circle of latitude.
+- **Measured against the local frame.** Against the local north and east, a direction carried east turns at −cos θ per unit of longitude. That is the sphere's own (Levi-Civita) connection.
+- **`lie[gR[1]][…]`:** the group is the circle of directions, a single angle, and commutative.
 
-**4. `coords[geometricPhase[AS, latitudeLoop[t0]]]`: the general law.** The kernel answers **2π cos t₀**. Modulo a full turn, this is the solid angle 2π(1 − cos t₀) enclosed by the circle: the curvature of the sphere (1 per unit area) times the area of the cap.
+**3. `latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}]`: one day.** The circle of colatitude t₀, traced once in longitude, from 0 to 2π, as the Earth turns once.
 
-**5. The last two lines: Dublin.**
+**4. `foucault[latitudeDeg_] := With[{turn = …}, <|…|>]`: the turn, for any latitude.** Read from the inside out:
 
-- **The colatitude** is 90° − 53.35° = 36.65°.
-- **`ph4`:** the phase round that circle, **5.041 rad**.
-- **The swing plane** therefore turns, relative to the ground, by 360° − (that phase in degrees, modulo 360°) = **288.83° a day**, which is 360° × sin 53.35°.
-- **Divided by 24:** **12.03° an hour**.
+1. **`(90 - latitudeDeg) Degree`:** latitude to colatitude, in radians.
+2. **`geometricPhase[𝒜S, latitudeLoop[…]]`:** the holonomy round that circle, the angle by which a direction carried once round comes back turned against the local frame. For colatitude t₀ it is 2π cos t₀.
+3. **`Mod[-…, 2 Pi]`:** minus that angle, taken modulo a full turn. Angles that differ by full turns describe the same direction.
+4. **`2 Pi - turn`:** the swing plane's turn relative to the ground. In the course of the day the local frame itself turns once with the Earth, and the pendulum's plane falls behind it by this much.
+5. **`/Degree`, and `/Degree/24`:** that turn in degrees per day, and per hour.
+6. **`<|"latitude" -> …, … |>`:** an association, a small labelled table of the three numbers.
 
-**Reading it.** At the North Pole the plane turns once a day; at the Equator not at all; in Dublin about 12° an hour. Strictly, the Earth turns once a *sidereal* day (23.93 hours), which gives 12.07° an hour; the Lab's cell divides by 24.
+**5. `d = foucault[53.35]`:** Dublin, at latitude 53.35° N (from general knowledge, as the TA said).
+
+**6. The `check`:** the turn per day must equal 360° × sin 53.35°, the classical Foucault law, to within 10⁻⁶ of a degree.
+
+### What the CCN Cloud answered
+
+    <|"latitude" -> 53.35, "turn per day (deg)" -> 288.82687147539013, "degrees per hour" -> 12.034452978141255|>
+    ✓ Dublin: 360 sin(53.35 deg) per sidereal day
+
+### Reading it
+
+- **Per day:** the swing plane turns **288.83°** relative to the ground in one turn of the Earth, which is 360° × sin 53.35°. The check passed.
+- **Per hour:** 288.83° / 24 = **12.03°** per sidereal hour. The Earth turns once in a sidereal day of 23.93 ordinary hours, so per clock hour it is 288.83° / 23.93 = **12.07°**.
+- **One full turn of the plane:** 360° / 288.83° = 1.246 sidereal days, about **29.8 hours**.
+- **The general law** behind the cell is the phase 2π cos t₀ round the circle of colatitude t₀. Modulo a full turn, that is minus the solid angle the circle encloses: the curvature of the sphere times the area of the cap. Foucault's pendulum is the area rule on the sphere.
+
+**Checked independently.** The same code was run again separately and gave the same values to every digit shown, together with 12.07° per clock hour, 1.246 days and 29.8 hours.
 
 ---
 
@@ -402,7 +434,7 @@ The kernel writes it as `(-Sin[th/2]^2)ℝ ⅆph`.
 
 ## Notes
 
-- **Where the code comes from.** Examples 1 to 3 are the TA's own, as it wrote them on 30 November 2026. Examples 4 and 5 are the Lab's own cells (§11, §12), shortened. Every output above is quoted as the kernel returned it.
+- **Where the code comes from.** Examples 1 to 4 are the TA's own, as it wrote them on 30 November 2026. Example 5 is the Lab's own cell (§12), shortened. Every output above is quoted as the kernel returned it.
 - **What the TA can be trusted for.** Its explanations are its own words, and can be wrong; its computations are what the kernel returned. Where the two disagree, believe the kernel, and ask again. The TA is examined on fifteen questions, with a reference answer beside each (`ta/exam.json`), and its record will be published here.
 - **The paper.** S. D. Kelly and R. M. Murray, "Geometric phases and robotic locomotion", Caltech CDS Technical Report 94-014 (1994); *J. Robotic Systems* 12(6), 417–431 (1995).
 - **The swimmer.** A. Najafi and R. Golestanian, *Phys. Rev. E* 69, 062901 (2004); D. J. Earl, C. M. Pooley, J. F. Ryder, I. Bredberg and J. M. Yeomans, *J. Chem. Phys.* 126, 064703 (2007).

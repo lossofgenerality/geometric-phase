@@ -144,8 +144,9 @@ const prosoma = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), bodyMat), ab
 prosoma.scale.set(0.2, 0.07, 0.14); abdomen.scale.set(0.3, 0.14, 0.2);
 const spider = new THREE.Group(); prosoma.position.set(0, 0.1, 0); abdomen.position.set(-0.48, 0.14, 0); spider.add(prosoma, abdomen); scene.add(spider);
 const matDown = new THREE.MeshLambertMaterial({ color: 0x5a3416 }), matUp = new THREE.MeshLambertMaterial({ color: 0xd9b37a });
+const cDown = new THREE.Color(0x5a3416), cUp = new THREE.Color(0xd9b37a), legMat = Array.from({ length: 8 }, () => new THREE.MeshLambertMaterial({ color: 0x5a3416 }));   // one material per leg: dark on the ground, lightening as the foot rises
 const segGeo = new THREE.CylinderGeometry(0.014, 0.014, 1, 8);
-const segs = Array.from({ length: 16 }, () => { const m = new THREE.Mesh(segGeo, matDown); scene.add(m); return m; });
+const segs = Array.from({ length: 16 }, (_, j) => { const m = new THREE.Mesh(segGeo, legMat[j >> 1]); scene.add(m); return m; });
 const upV = new THREE.Vector3(0, 1, 0);
 function placeSeg(m, a, b) { const d = b.clone().sub(a), L = d.length(); m.position.copy(a).add(b).multiplyScalar(0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(upV, d.normalize()); }
 const MAXMARK = 24000, marks = new THREE.InstancedMesh(new THREE.CircleGeometry(0.016, 8), new THREE.MeshBasicMaterial({ color: dark ? 0x2b2014 : 0x7a5a32, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), MAXMARK);
@@ -160,7 +161,8 @@ function drawSpider() {
   for (let i = 0; i < 8; i++) { const lost = (p.lost || []).includes(LEGS[i]); segs[2 * i].visible = segs[2 * i + 1].visible = !lost; if (lost) continue;
     const h = HIPS[i], f = foot(tau, i, p), down = stanceQ(tau, i, p), hw = toWorld(h), fw = toWorld(f), kw = toWorld([h[0] + 0.45 * (f[0] - h[0]), h[1] + 0.45 * (f[1] - h[1])]);
     const A = W(hw[0], hw[1], 0.08), K = W(kw[0], kw[1], 0.3), F = W(fw[0], fw[1], 0.012 + footHeight(tau, i, p));
-    placeSeg(segs[2 * i], A, K); placeSeg(segs[2 * i + 1], K, F); segs[2 * i].material = segs[2 * i + 1].material = down ? matDown : matUp; }
+    placeSeg(segs[2 * i], A, K); placeSeg(segs[2 * i + 1], K, F);
+    legMat[i].color.copy(cDown).lerp(cUp, down ? 0 : Math.min(1, 0.25 + footHeight(tau, i, p) / 0.06)); }   // the colour follows the foot's height, so a set of feet lifts and lands gradually, not in a flash
 }
 function stampPrints() {
   for (let i = 0; i < 8; i++) if (stanceQ(tau, i, p)) { const fw = toWorld(foot(tau, i, p));

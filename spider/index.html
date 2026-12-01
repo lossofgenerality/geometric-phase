@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spider walking</title>
-<meta name="ccn-build" content="2026.12.01-2247">
+<meta name="ccn-build" content="2026.12.01-2253">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -100,7 +100,7 @@ select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radi
 </aside>
 </section>
 <footer>
-By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The gaits are from D. M. Wilson, Stepping patterns in tarantula spiders, J. Exp. Biol. 47 (1967); walking as principally kinematic from B. Zhao et al., PNAS 119 (2022); motion from contact switching from H. K. Hari Prasad, R. L. Hatton and K. Jayaram (2023); the leg-loss experiment from S. Wilshin et al., J. Exp. Biol. 221 (2018). The spider's layout and the force law (least slip of the feet on the ground) are ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/spider">github.com/lossofgenerality/geometric-phase/spider</a>. Build 2026.12.01-2247. © Computational Classnotes · CC BY-NC-SA 4.0
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The gaits are from D. M. Wilson, Stepping patterns in tarantula spiders, J. Exp. Biol. 47 (1967); walking as principally kinematic from B. Zhao et al., PNAS 119 (2022); motion from contact switching from H. K. Hari Prasad, R. L. Hatton and K. Jayaram (2023); the leg-loss experiment from S. Wilshin et al., J. Exp. Biol. 221 (2018). The spider's layout and the force law (least slip of the feet on the ground) are ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/spider">github.com/lossofgenerality/geometric-phase/spider</a>. Build 2026.12.01-2253. © Computational Classnotes · CC BY-NC-SA 4.0
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -338,7 +338,7 @@ function legAmp(i, p) { return p.A * (1 - Math.max(0, -SIDES[i] * p.k)); }   // 
 function swingAngle(tau, i, p) { const s = legPhase(tau, i, p), D = p.duty;
   return legAmp(i, p) * (s < TWO_PI * D ? Math.cos(s / (2 * D)) : -Math.cos((s - TWO_PI * D) / (2 * (1 - D)))); }
 function footHeight(tau, i, p) { const s = legPhase(tau, i, p), D = p.duty;
-  return stanceQ(tau, i, p) ? 0 : 0.12 * Math.sin(Math.PI * (s - TWO_PI * D) / (TWO_PI * (1 - D))); }
+  return stanceQ(tau, i, p) ? 0 : 0.16 * Math.sin(Math.PI * (s - TWO_PI * D) / (TWO_PI * (1 - D))); }
 function foot(tau, i, p) { const j = i % 4, a = BETA[j] - swingAngle(tau, i, p);
   return [HIPS[i][0] + REACH[j] * Math.cos(a), HIPS[i][1] + SIDES[i] * REACH[j] * Math.sin(a)]; }
 function solve3(K, F) {   // Gaussian elimination with partial pivoting
@@ -397,8 +397,9 @@ const prosoma = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), bodyMat), ab
 prosoma.scale.set(0.2, 0.07, 0.14); abdomen.scale.set(0.3, 0.14, 0.2);
 const spider = new THREE.Group(); prosoma.position.set(0, 0.1, 0); abdomen.position.set(-0.48, 0.14, 0); spider.add(prosoma, abdomen); scene.add(spider);
 const matDown = new THREE.MeshLambertMaterial({ color: 0x5a3416 }), matUp = new THREE.MeshLambertMaterial({ color: 0xd9b37a });
+const cDown = new THREE.Color(0x5a3416), cUp = new THREE.Color(0xd9b37a), legMat = Array.from({ length: 8 }, () => new THREE.MeshLambertMaterial({ color: 0x5a3416 }));   // one material per leg: dark on the ground, lightening as the foot rises
 const segGeo = new THREE.CylinderGeometry(0.014, 0.014, 1, 8);
-const segs = Array.from({ length: 16 }, () => { const m = new THREE.Mesh(segGeo, matDown); scene.add(m); return m; });
+const segs = Array.from({ length: 16 }, (_, j) => { const m = new THREE.Mesh(segGeo, legMat[j >> 1]); scene.add(m); return m; });
 const upV = new THREE.Vector3(0, 1, 0);
 function placeSeg(m, a, b) { const d = b.clone().sub(a), L = d.length(); m.position.copy(a).add(b).multiplyScalar(0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(upV, d.normalize()); }
 const MAXMARK = 24000, marks = new THREE.InstancedMesh(new THREE.CircleGeometry(0.016, 8), new THREE.MeshBasicMaterial({ color: dark ? 0x2b2014 : 0x7a5a32, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), MAXMARK);
@@ -413,7 +414,8 @@ function drawSpider() {
   for (let i = 0; i < 8; i++) { const lost = (p.lost || []).includes(LEGS[i]); segs[2 * i].visible = segs[2 * i + 1].visible = !lost; if (lost) continue;
     const h = HIPS[i], f = foot(tau, i, p), down = stanceQ(tau, i, p), hw = toWorld(h), fw = toWorld(f), kw = toWorld([h[0] + 0.45 * (f[0] - h[0]), h[1] + 0.45 * (f[1] - h[1])]);
     const A = W(hw[0], hw[1], 0.08), K = W(kw[0], kw[1], 0.3), F = W(fw[0], fw[1], 0.012 + footHeight(tau, i, p));
-    placeSeg(segs[2 * i], A, K); placeSeg(segs[2 * i + 1], K, F); segs[2 * i].material = segs[2 * i + 1].material = down ? matDown : matUp; }
+    placeSeg(segs[2 * i], A, K); placeSeg(segs[2 * i + 1], K, F);
+    legMat[i].color.copy(cDown).lerp(cUp, down ? 0 : Math.min(1, 0.25 + footHeight(tau, i, p) / 0.06)); }   // the colour follows the foot's height, so a set of feet lifts and lands gradually, not in a flash
 }
 function stampPrints() {
   for (let i = 0; i < 8; i++) if (stanceQ(tau, i, p)) { const fw = toWorld(foot(tau, i, p));
@@ -500,8 +502,8 @@ function setBundle() { clearTimeout(bundleT); bundleT = setTimeout(() => {
 }, 120); }
 resize(); select(GAITS[location.hash.slice(1)] ? location.hash.slice(1) : "tetrapod"); setTimeout(runChecks, 50); requestAnimationFrame(frame);
 { const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
-  document.getElementById('ccn-build').textContent = 'build 2026.12.01-2247';
-  ccnApp({ cachePrefix: 'gp-spider-', build: '2026.12.01-2247', what: 'this page', What: 'This page', title: 'Spider walking', say, sw: false }); }
+  document.getElementById('ccn-build').textContent = 'build 2026.12.01-2253';
+  ccnApp({ cachePrefix: 'gp-spider-', build: '2026.12.01-2253', what: 'this page', What: 'This page', title: 'Spider walking', say, sw: false }); }
 </script>
 </body>
 </html>

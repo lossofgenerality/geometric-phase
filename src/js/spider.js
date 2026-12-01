@@ -14,7 +14,7 @@ function legAmp(i, p) { return p.A * (1 - Math.max(0, -SIDES[i] * p.k)); }   // 
 function swingAngle(tau, i, p) { const s = legPhase(tau, i, p), D = p.duty;
   return legAmp(i, p) * (s < TWO_PI * D ? Math.cos(s / (2 * D)) : -Math.cos((s - TWO_PI * D) / (2 * (1 - D)))); }
 function footHeight(tau, i, p) { const s = legPhase(tau, i, p), D = p.duty;
-  return stanceQ(tau, i, p) ? 0 : 0.12 * Math.sin(Math.PI * (s - TWO_PI * D) / (TWO_PI * (1 - D))); }
+  return stanceQ(tau, i, p) ? 0 : 0.16 * Math.sin(Math.PI * (s - TWO_PI * D) / (TWO_PI * (1 - D))); }
 function foot(tau, i, p) { const j = i % 4, a = BETA[j] - swingAngle(tau, i, p);
   return [HIPS[i][0] + REACH[j] * Math.cos(a), HIPS[i][1] + SIDES[i] * REACH[j] * Math.sin(a)]; }
 function solve3(K, F) {   // Gaussian elimination with partial pivoting

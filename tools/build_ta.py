@@ -1,6 +1,7 @@
 """Build the TA's knowledge pack, ta/knowledge.json, from the Lab's own files (one source each):
    the sixteen sections (their ledes and Wolfram cells), the language and its glossary, the paper written in the
-   language, the paper's notebook section by section with its summary of results, and the Lab's results and references.
+   language, the paper's notebook section by section with its summary of results, the tutorial on the language (Part II names the
+   language's blocks instead of repeating them), and the Lab's results and references.
    The rules (ta/rules.md) and the tool (ta/tool.json) are carried in the pack, so pages and the examination send the same."""
 import json, re, pathlib, datetime
 R = pathlib.Path(__file__).resolve().parents[1]
@@ -32,6 +33,18 @@ docs.append({"name": "The language: its definitions", "source": "src/language/gp
 docs.append({"name": "The paper written in the language", "source": "src/language/gp_paper.txt", "text": uni((R/"src/language/gp_paper.txt").read_text())})
 for f in sorted((R/"src/cells").glob("c*.txt")):
     docs.append({"name": "The paper's notebook, " + f.stem.split("_", 1)[1], "source": f"src/cells/{f.name}", "text": uni(f.read_text())})
+tut = json.loads((R/"src/tutorial/tutorial_cells.json").read_text()); lang = (R/"src/language/gp_language.txt").read_text()
+def plain(cells):  # the tutorial as plain text; Part II's code cells are the language's own blocks, already in the pack, so they are named, not repeated
+    out = []
+    for st, s in cells:
+        if st == "Input" and s.strip() in lang: out.append("[the code of this block of src/language/gp_language.txt]")
+        elif st == "Input": out.append("```\n" + s + "\n```")
+        elif st == "Item": out.append("- " + s)
+        elif st in ("Section", "Subsection"): out.append(("## " if st == "Section" else "### ") + s)
+        else: out.append(s)
+    return uni("\n\n".join(out))
+docs.append({"name": "Tutorial, Part I: the tools (= and :=, patterns, /: up-values, attributes, display rules) on simpler algebras", "source": "Geometric-Phase-Language-Tutorial.nb (src/tutorial/tutorial_cells.json)", "text": plain(tut["P1"])})
+docs.append({"name": "Tutorial, Part II: the Lab's language block by block, call by call", "source": "Geometric-Phase-Language-Tutorial.nb (src/tutorial/tutorial_cells.json)", "text": plain(tut["P2"])})
 docs.append({"name": "Results and references from the Lab", "source": "the Lab's sections, checked in its notebooks", "text": (R/"ta/results.md").read_text()})
 pack = {"title": "the Geometric Phase Lab", "built": datetime.datetime.now(datetime.timezone.utc).strftime("%d %B %Y, %H:%M UTC"),
         "rules": (R/"ta/rules.md").read_text(), "tool": json.loads((R/"ta/tool.json").read_text()), "documents": docs}

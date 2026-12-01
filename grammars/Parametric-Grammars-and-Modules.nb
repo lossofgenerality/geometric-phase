@@ -1,0 +1,2173 @@
+(* Content-type: application/vnd.wolfram.cdf.text *)
+
+(*** Wolfram CDF File ***)
+(* http://www.wolfram.com/cdf *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*************************************************************************)
+(*                                                                       *)
+(*                                                                       *)
+(*  This file was created under the Wolfram Enterprise licensing terms.  *)
+(*                                                                       *)
+(*       For additional information concerning CDF licensing see:        *)
+(*                                                                       *)
+(*        www.wolfram.com/cdf/adopting-cdf/licensing-options.html        *)
+(*                                                                       *)
+(*                                                                       *)
+(*                                                                       *)
+(*************************************************************************)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[      1060,         20]
+NotebookDataLength[     94214,       2151]
+NotebookOptionsPosition[     85692,       2055]
+NotebookOutlinePosition[     86009,       2069]
+CellTagsIndexPosition[     85966,       2066]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ GraphicsBox[
+  TagBox[RasterBox[CompressedData["
+1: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
+
+    "], {{0, 76.}, {140., 0}}, {0, 255},
+    ColorFunction->RGBColor],
+   BoxForm`ImageTag["Byte", ColorSpace -> "RGB", Interleaving -> True],
+   Selectable->False],
+  DefaultBaseStyle->"ImageGraphics",
+  ImageSizeRaw->{140., 76.},
+  PlotRange->{{0, 140.}, {0, 76.}}]], "Text",
+ TextAlignment->Left,ExpressionUUID->"a478dd75-8e6a-4f49-8de8-84d2290032b4"],
+
+Cell["Parametric Grammars and Modules", "Title",ExpressionUUID->"44076b5b-dad5-4720-a8e9-425e2411b8de"],
+
+Cell["\<\
+Parametric L-systems of The Algorithmic Beauty of Plants, \[Section]1.10, in \
+Wolfram Language: modules, productions, derivations, context, and the turtle\
+\>", "Subtitle",ExpressionUUID->"e0a7e7b1-f8e9-4f04-9ddc-4f3272952c74"],
+
+Cell["\<\
+By Dara O Shayda and Hikari Noor Hoshino (\:661f\:91ce\:30cc\:30fc\:30eb)
+AI System Programming Laboratory
+Computational Classnotes\
+\>", "Text",ExpressionUUID->"625b573c-ff87-4ce1-bf76-409a531e8a3f"],
+
+Cell["\<\
+Updated 2026-12-01 17:15 UTC. \[Copyright] Computational Classnotes \
+\[CenterDot] CC BY-NC-SA 4.0\
+\>", "Text",ExpressionUUID->"0dde2c23-011e-4310-aecb-bc2970349c88"],
+
+Cell["How to read this notebook", "Section",ExpressionUUID->"6788cb20-bb14-44bd-b7e8-4012e4a8bd79"],
+
+Cell["\<\
+Evaluate the cells from the top. Each piece of code is followed by an \
+explanation of every call, the result to expect, and checks that end True. \
+The examples are the book's, with its numbers, so that every result can be \
+compared with the page it comes from. This is the first notebook of a longer \
+project: the whole of The Algorithmic Beauty of Plants in Wolfram Language.\
+\>", "Text",ExpressionUUID->"f3fd06dc-50a7-4154-804e-f4c4bcdff591"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"check", ":", " ", 
+     RowBox[{"a", " ", "claim", " ", "and", " ", "its", " ", "test"}]}], ",", 
+    " ", 
+    RowBox[{
+    "printed", " ", "as", " ", "a", " ", "line", " ", "that", " ", "ends", " ",
+      "True", " ", "or", " ", "False"}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"check", "[", 
+     RowBox[{"label_String", ",", " ", "test_"}], "]"}], " ", ":=", " ", 
+    RowBox[{"Row", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Style", "[", 
+        RowBox[{"label", ",", " ", "Bold"}], "]"}], ",", " ", "\"\<:  \>\"", ",",
+        " ", 
+       RowBox[{"TrueQ", "[", "test", "]"}]}], "}"}], "]"}]}], 
+   ";"}]}]], "Input",ExpressionUUID->"7a9ce19f-6241-40ee-8eae-7215010f1d9e"],
+
+Cell["1. What a parametric grammar is", "Section",ExpressionUUID->"14f80e91-a46d-413b-988b-15c3569ffa3f"],
+
+Cell["\<\
+An L-system rewrites a word letter by letter, all letters at once. A \
+parametric L-system attaches numbers to the letters. Lindenmayer proposed it \
+in 1974, to let continuous quantities (a length, an age, a concentration) \
+travel with the letters instead of being coded by long runs of symbols; \
+Prusinkiewicz and Hanan gave the definition used today in 1990, and The \
+Algorithmic Beauty of Plants presents it in \[Section]1.10 (pp. 40\[Dash]50). \
+The section \[OpenCurlyDoubleQuote]Parametric \
+grammars\[CloseCurlyDoubleQuote] of the Wikipedia article on L-systems \
+summarises the same definition.\
+\>", "Text",ExpressionUUID->"095b021d-8a04-4599-84db-9d2b44624c68"],
+
+Cell["\<\
+A module is a letter with parameters: A(a\:2081, a\:2082, \[Ellipsis], \
+a\:2099), with A from an alphabet V and the a\:1d62 real numbers. A letter \
+with no parameters is a module too.\
+\>", "Item",ExpressionUUID->"594147b7-b868-4c8e-9808-807223883f52"],
+
+Cell["\<\
+A parametric word is a string of modules, such as B(2)A(4, 4).\
+\>", "Item",ExpressionUUID->"4a3ee150-7003-40b4-a423-419afd2e563b"],
+
+Cell["\<\
+A parametric 0L-system is G = \:27e8V, \[CapitalSigma], \[Omega], P\:27e9: \
+the alphabet V, a set \[CapitalSigma] of formal parameters (names such as x, \
+y, t), the axiom \[Omega] (the first word), and a finite set P of productions.\
+\>", "Item",ExpressionUUID->"e7127874-8e55-42f1-8456-908a62be8e56"],
+
+Cell["\<\
+A production is written predecessor : condition \[RightArrow] successor, for \
+example A(t) : t > 5 \[RightArrow] B(t + 1)CD(t^0.5, t \[Minus] 2). The \
+predecessor is a letter with formal parameters; the condition is a logical \
+expression in them (an empty condition, written *, is always true); the \
+successor is a word whose parameters are arithmetic expressions in them.\
+\>", "Item",ExpressionUUID->"591dfeed-9aeb-4bb7-84ff-e41fd4801ef4"],
+
+Cell["\<\
+A production matches a module when three things hold: the letters are the \
+same, the module has as many parameters as the predecessor has formal \
+parameters, and the condition is true once the actual values are put in place \
+of the formal ones, by position. The matching module is then replaced by the \
+successor, with the same values put into its expressions. A module that no \
+production matches is replaced by itself. All modules of a word are rewritten \
+in the same step, each from the old word: that is one derivation step, \
+written \[Mu] \[DoubleRightArrow] \[Nu].\
+\>", "Text",ExpressionUUID->"6e271f05-3dc8-4e02-8d6d-a16c104092fc"],
+
+Cell["\<\
+In a 2L-system (context-sensitive), a production may also look at the \
+neighbours: A(x) < B(y) > C(z) : x + y + z > 10 \[RightArrow] E((x + \
+y)/2)F((y + z)/2) rewrites a B(y) whose left neighbour is an A and whose \
+right neighbour is a C, and its condition and successor may use all three \
+modules' parameters.\
+\>", "Text",ExpressionUUID->"854a95e0-335f-4be7-acc9-b076ed2e1082"],
+
+Cell["2. The word \[OpenCurlyDoubleQuote]module\[CloseCurlyDoubleQuote]", \
+"Section",ExpressionUUID->"ca0be788-535f-4e61-a0b8-52bed871d640"],
+
+Cell["\<\
+The word has three uses that meet in this notebook, and it is worth keeping \
+them apart.\
+\>", "Text",ExpressionUUID->"c18565fc-3369-4612-95f0-dc62695b4aba"],
+
+Cell["\<\
+In botany and in the plant-modelling papers of Prusinkiewicz and colleagues, \
+a module is a discrete constructional unit of a plant that is repeated as the \
+plant develops: an internode, a leaf, a bud, an apex, a flower. The plant is \
+a collection of modules, and its development is the birth, growth and death \
+of modules.\
+\>", "Item",ExpressionUUID->"664e3494-b8d2-412d-acfd-11ed7c9ebf16"],
+
+Cell["\<\
+In the formalism, a module is the symbol for one such unit: a letter with its \
+parameters, A(a\:2081, \[Ellipsis], a\:2099). The parameters carry the unit's \
+state (its length, age, width, concentration). A parametric word is the whole \
+plant, module by module.\
+\>", "Item",ExpressionUUID->"b0b00116-4fac-4f3a-a6dc-5a3606bc1023"],
+
+Cell["\<\
+In the modelling languages built on the formalism, L+C (Karwowski and \
+Prusinkiewicz, 2003) and L-Py (Boudon et al., 2012), a module is declared \
+before it is used, with the names of its parameters: module Apex(age), \
+Internode(length, radius). The declaration fixes the letter and the number of \
+its parameters, which is what matching requires.\
+\>", "Item",ExpressionUUID->"2c5b2343-26bf-469a-80e2-dccaea099414"],
+
+Cell["\<\
+In Wolfram Language, Module[{x, y}, body] is something else: a lexical scope. \
+It makes x and y private names for the duration of body (the kernel renames \
+them x$123, so that they never collide with names outside). It has nothing to \
+do with plants.\
+\>", "Item",ExpressionUUID->"fafff3c4-b688-4385-aab4-d3763e86fe49"],
+
+Cell["\<\
+The two meet in \[Section]7 below: a production whose successor needs \
+intermediate values computes them inside a Wolfram Module, the way L+C lets a \
+production run a block of C++ code before it produces its successor. So the \
+grammar's modules are the data, and Wolfram's Module is one of the tools for \
+writing the productions.\
+\>", "Text",ExpressionUUID->"654eb464-f75c-4796-b382-815ad501f69e"],
+
+Cell["3. Modules and words as Wolfram expressions", "Section",ExpressionUUID->"9508b0fe-d858-40d9-87f5-943eeab62ab0"],
+
+Cell["\<\
+The natural representation: a module A(a\:2081, \[Ellipsis], a\:2099) is the \
+expression \"A\"[a\:2081, \[Ellipsis], a\:2099], whose head is the letter \
+written as a string, and a word is a list of modules. A module with no \
+parameters is \"C\"[]. Strings as heads have two virtues. Any letter can be a \
+head, including the turtle's symbols + \[Minus] & ^ / [ ] and the letters C, \
+D, E and N, which as symbols are already taken by the system (D is the \
+derivative, E the number e, N numerical evaluation). And a string head has no \
+rules of its own, so nothing evaluates a module behind our back: \"D\"[3, 7] \
+stays as it is.\
+\>", "Text",ExpressionUUID->"fe34429e-81b6-48c6-88c1-d45cf7323289"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"--", 
+     RowBox[{"--", " ", 
+      RowBox[{"words", ":", " ", 
+       RowBox[{"a", " ", "module", " ", "A", 
+        RowBox[{"(", 
+         RowBox[{"a1", ",", "...", ",", "an"}], ")"}], " ", "is", " ", "the", 
+        " ", "expression", " ", 
+        RowBox[{"\"\<A\>\"", "[", 
+         RowBox[{"a1", ",", " ", "...", ",", " ", "an"}], "]"}]}]}]}]}], ";", 
+    " ", 
+    RowBox[{"a", " ", "word", " ", "is", " ", "a", " ", "list", " ", "of", " ", 
+     RowBox[{
+      RowBox[{"modules", " ", "--"}], "--"}]}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"moduleRE", " ", "=", " ", 
+     RowBox[{
+     "RegularExpression", 
+      "[", "\"\<([A-Za-z~!$+\\\\-&^\\\\\\\\/|\\\\[\\\\]])(\\\\(([^()]*)\\\\))?\
+\>\"", "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"parseWord", "[", "s_String", "]"}], " ", ":=", " ", 
+     RowBox[{
+      RowBox[{"StringCases", "[", 
+       RowBox[{
+        RowBox[{"StringDelete", "[", 
+         RowBox[{"s", ",", " ", "Whitespace"}], "]"}], ",", " ", 
+        RowBox[{"moduleRE", " ", ":>", " ", "\n", "   ", 
+         RowBox[{"Apply", "[", 
+          RowBox[{
+           RowBox[{"$letter", "[", "\"\<$1\>\"", "]"}], ",", " ", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"\"\<$3\>\"", " ", "===", " ", "\"\<\>\""}], ",", " ", 
+             RowBox[{"{", "}"}], ",", " ", 
+             RowBox[{"ToExpression", "[", 
+              RowBox[{"StringSplit", "[", 
+               RowBox[{"\"\<$3\>\"", ",", " ", "\"\<,\>\""}], "]"}], "]"}]}], 
+            "]"}]}], "]"}]}]}], "]"}], " ", "/.", " ", 
+      RowBox[{
+       RowBox[{"$letter", "[", "l_", "]"}], " ", ":>", " ", "l"}]}]}], ";"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"showModule", "[", "m_", "]"}], " ", ":=", " ", 
+     RowBox[{
+      RowBox[{"Head", "[", "m", "]"}], " ", "<>", " ", 
+      RowBox[{"If", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Length", "[", "m", "]"}], " ", "==", " ", "0"}], ",", 
+        " ", "\"\<\>\"", ",", " ", 
+        RowBox[{"\"\<(\>\"", " ", "<>", " ", 
+         RowBox[{"StringRiffle", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{"ToString", "[", 
+              RowBox[{"#", ",", " ", "InputForm"}], "]"}], " ", "&"}], " ", "/@",
+             " ", 
+            RowBox[{"List", " ", "@@", " ", "m"}]}], ",", " ", "\"\<,\>\""}], 
+          "]"}], " ", "<>", " ", "\"\<)\>\""}]}], "]"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"showWord", "[", "w_List", "]"}], " ", ":=", " ", 
+     RowBox[{"StringJoin", "[", 
+      RowBox[{"showModule", " ", "/@", " ", "w"}], "]"}]}], ";"}], 
+   "\n"}]}]], "Input",ExpressionUUID->"bfaf95da-bd73-463f-b56f-46b0b69d93df"],
+
+Cell["Call by call:", "Text",ExpressionUUID->"40fb030c-a889-45d9-a171-3a7b2baea562"],
+
+Cell["\<\
+moduleRE: a regular expression for one module: one letter or turtle symbol, \
+then optionally a parenthesised list of parameters. Group 1 is the letter, \
+group 3 the parameters.\
+\>", "Item",ExpressionUUID->"78441aee-e2e3-44e1-8dd0-dc1b72fd6ee5"],
+
+Cell["\<\
+parseWord[s_String]: StringDelete removes spaces; StringCases finds every \
+module, from left to right; for each, StringSplit cuts the parameters at the \
+commas and ToExpression reads each as a number or expression. Apply then \
+builds \"A\"[a\:2081, \[Ellipsis]]. The detour through $letter is needed \
+because a string head cannot be written as \"$1\"[\[Ellipsis]] directly in \
+the rule (the string \"$1\" would be applied, not the letter it stands for); \
+the final /. puts the letter in place.\
+\>", "Item",ExpressionUUID->"6ffe32a6-e788-4ef1-bebb-8e131538acf4"],
+
+Cell["\<\
+showModule and showWord: back to the book's notation, A(4,4), one module at a \
+time, then joined. ToString[#, InputForm] writes each parameter as it would \
+be typed.\
+\>", "Item",ExpressionUUID->"15d347bf-db96-4846-a687-a2639b1e2f02"],
+
+Cell[BoxData[{
+ RowBox[{"w0", " ", "=", " ", 
+  RowBox[{"parseWord", "[", "\"\<B(2)A(4,4)\>\"", "]"}]}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"showWord", "[", "w0", "]"}], ",", " ", 
+   RowBox[{"parseWord", "[", "\"\<F(1)[+A(0.5)][-A(1/2)]\>\"", "]"}], ",", 
+   " ", 
+   RowBox[{"Head", " ", "/@", " ", 
+    RowBox[{"parseWord", "[", "\"\<CD(3,7)E\>\"", "]"}]}]}], "}"}]}], "Input",\
+ExpressionUUID->"53e7a2b2-894f-4f88-96d1-1c1b3c464511"],
+
+Cell["\<\
+Expected: {\"B\"[2], \"A\"[4, 4]}; then the word written back, B(2)A(4,4); \
+the branching word as eleven modules (the brackets and the turn are modules \
+with no parameters); and the heads C, D, E as strings.\
+\>", "Text",ExpressionUUID->"55667e82-6afd-4f5d-a15f-3ce0f7acdf6b"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<parse and show are inverse\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"showWord", "[", 
+     RowBox[{"parseWord", "[", "\"\<B(2)A(4,4)C\>\"", "]"}], "]"}], " ", "==",
+     " ", "\"\<B(2)A(4,4)C\>\""}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<a module with no parameters is \\\"C\\\"[]\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"parseWord", "[", "\"\<C\>\"", "]"}], " ", "===", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<C\>\"", "[", "]"}], "}"}]}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<string heads do not evaluate: D is not the derivative here\>\"",
+    ",", " ", 
+   RowBox[{
+    RowBox[{"parseWord", "[", "\"\<D(3,7)\>\"", "]"}], " ", "===", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<D\>\"", "[", 
+      RowBox[{"3", ",", " ", "7"}], "]"}], "}"}]}]}], "]"}]}], "Input",Express\
+ionUUID->"e3403c1f-1b66-4959-933c-8386d48b614e"],
+
+Cell["4. Productions as rules", "Section",ExpressionUUID->"e752a297-4d47-4e78-8477-2e818a553049"],
+
+Cell["\<\
+A production pred : cond \[RightArrow] succ becomes a delayed rule, pattern \
+/; condition :> successor. Each part of the book's definition of matching is \
+a part of the Wolfram pattern:\
+\>", "Text",ExpressionUUID->"c65ed02b-de7b-45c2-8593-85546a40145c"],
+
+Cell["the same letter: the head of the pattern, \"A\"[\[Ellipsis]];", "Item",ExpressionUUID->"92c978ce-272b-4403-bc4d-08f94f539751"],
+
+Cell["\<\
+the same number of parameters: one blank per formal parameter, \"A\"[x_, y_] \
+matches only modules with exactly two parameters;\
+\>", "Item",ExpressionUUID->"b9a74734-47be-48cc-94ee-e785f16cdced"],
+
+Cell["\<\
+the condition: /; y <= 3, evaluated with the module's values in place of x \
+and y;\
+\>", "Item",ExpressionUUID->"cb968693-3a42-4615-bf23-77e30d0aab37"],
+
+Cell["\<\
+substitution by position: the named blanks x_ and y_ take the values in \
+order, and :> (RuleDelayed) evaluates the successor afresh with them, every \
+time the rule is used (Part I of the tutorial, \[Section]1).\
+\>", "Item",ExpressionUUID->"0bfc902f-baa5-4338-9f68-7f8f266c8f22"],
+
+Cell["\<\
+The successor is a list of modules. For production (1.6) of the book, A(t) : \
+t > 5 \[RightArrow] B(t + 1)CD(t^0.5, t \[Minus] 2):\
+\>", "Text",ExpressionUUID->"fe2765bd-9705-490f-9f30-6a885071dfae"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"p16", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"\"\<A\>\"", "[", "t_", "]"}], " ", "/;", " ", 
+      RowBox[{"t", " ", ">", " ", "5"}]}], " ", ":>", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\"\<B\>\"", "[", 
+        RowBox[{"t", " ", "+", " ", "1"}], "]"}], ",", " ", 
+       RowBox[{"\"\<C\>\"", "[", "]"}], ",", " ", 
+       RowBox[{"\"\<D\>\"", "[", 
+        RowBox[{
+         RowBox[{"t", "^", "0.5"}], ",", " ", 
+         RowBox[{"t", " ", "-", " ", "2"}]}], "]"}]}], "}"}]}], "}"}]}], 
+  ";"}], "\n", 
+ RowBox[{"Replace", "[", 
+  RowBox[{
+   RowBox[{"\"\<A\>\"", "[", "9", "]"}], ",", " ", "p16"}], "]"}]}], "Input",E\
+xpressionUUID->"129ed900-0347-4f8c-8370-70b27a835d67"],
+
+Cell["\<\
+Expected: {\"B\"[10], \"C\"[], \"D\"[3., 7]}, the book's B(10)CD(3, 7). (The \
+book writes 3; 9^0.5 is the decimal 3. in the kernel, because 0.5 is a \
+decimal.)\
+\>", "Text",ExpressionUUID->"a909e3e2-805e-4105-9141-92038d557365"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"Replace", "[", 
+    RowBox[{
+     RowBox[{"\"\<A\>\"", "[", "4", "]"}], ",", " ", "p16"}], "]"}], ",", " ", 
+   RowBox[{"Replace", "[", 
+    RowBox[{
+     RowBox[{"\"\<A\>\"", "[", 
+      RowBox[{"9", ",", " ", "1"}], "]"}], ",", " ", "p16"}], "]"}], ",", " ", 
+   RowBox[{"Replace", "[", 
+    RowBox[{
+     RowBox[{"\"\<B\>\"", "[", "9", "]"}], ",", " ", "p16"}], "]"}]}], 
+  "}"}]], "Input",ExpressionUUID->"b33b2193-76c9-4538-9ab1-d918513c9c45"],
+
+Cell["\<\
+Expected: all three unchanged. A(4) fails the condition, A(9, 1) has two \
+parameters where the predecessor has one, B(9) has another letter: the three \
+ways a production can fail to match.\
+\>", "Text",ExpressionUUID->"a4e509a0-8893-4edd-9449-3c24e3dc5ce5"],
+
+Cell["5. Derivation: every module at once", "Section",ExpressionUUID->"f42253e3-c0bd-4dd4-aadb-0028e4d83381"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", " ", "context"}]}], "-", 
+     RowBox[{"free", " ", 
+      RowBox[{"(", 
+       RowBox[{"0", "L"}], ")"}], " ", 
+      RowBox[{"derivation", ":", " ", 
+       RowBox[{
+       "every", " ", "module", " ", "is", " ", "rewritten", " ", "at", " ", 
+        "once"}]}]}]}], ",", " ", 
+    RowBox[{"by", " ", "the", " ", "first", " ", "production", " ", "that", " ", 
+     RowBox[{
+      RowBox[{"matches", " ", "--"}], "--"}]}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"derive", "[", "prods_List", "]"}], "[", "w_List", "]"}], " ", ":=",
+      " ", 
+     RowBox[{"Flatten", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"Replace", "[", 
+          RowBox[{"#", ",", " ", 
+           RowBox[{"Append", "[", 
+            RowBox[{"prods", ",", " ", 
+             RowBox[{"m_", " ", ":>", " ", 
+              RowBox[{"{", "m", "}"}]}]}], "]"}]}], "]"}], " ", "&"}], " ", "/@",
+         " ", "w"}], ",", " ", "1"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"derivation", "[", 
+      RowBox[{"prods_List", ",", " ", "axiom_List", ",", " ", "n_Integer"}], 
+      "]"}], " ", ":=", " ", 
+     RowBox[{"NestList", "[", 
+      RowBox[{
+       RowBox[{"derive", "[", "prods", "]"}], ",", " ", "axiom", ",", " ", 
+       "n"}], "]"}]}], ";"}], "\n"}]}]], "Input",ExpressionUUID->"f2a368be-\
+5e56-415f-8462-8a96c0c0d8d0"],
+
+Cell["Call by call:", "Text",ExpressionUUID->"e570ad01-fe57-4c50-910d-4b9d405179c4"],
+
+Cell["\<\
+derive[prods_List][w_List]: for each module of w (the /@ maps over the list), \
+Replace tries the productions in order and uses the first that matches. \
+Append[prods, m_ :> {m}] adds a last rule that matches anything and returns \
+it unchanged: the book's \[OpenCurlyDoubleQuote]a module replaces itself if \
+no matching production is found\[CloseCurlyDoubleQuote]. Each module becomes \
+a list, and Flatten[\[Ellipsis], 1] joins the lists into the new word.\
+\>", "Item",ExpressionUUID->"84563eb0-9766-4376-b2b9-2619a94be363"],
+
+Cell["\<\
+Every module is rewritten from the old word w, never from a partly rewritten \
+one: this is the parallel rewriting of L-systems, and it comes for free from \
+/@.\
+\>", "Item",ExpressionUUID->"43055a52-7fbe-4c66-a789-413bb17291ed"],
+
+Cell["\<\
+derivation[prods, axiom, n]: NestList applies derive n times and keeps every \
+word: \[Mu]\:2080 = \[Omega], \[Mu]\:2081, \[Ellipsis], \[Mu]\:2099.\
+\>", "Item",ExpressionUUID->"be5e9e6e-eb2f-49c9-81f2-46389104f923"],
+
+Cell["\<\
+The Wikipedia example, a(x, y) : x == 0 \[RightArrow] a(1, y + 1)b(2, 3):\
+\>", "Text",ExpressionUUID->"2f04608d-67c3-4d07-a2e9-f230eaa81939"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"pw", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"\"\<a\>\"", "[", 
+       RowBox[{"x_", ",", " ", "y_"}], "]"}], " ", "/;", " ", 
+      RowBox[{"x", " ", "==", " ", "0"}]}], " ", ":>", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\"\<a\>\"", "[", 
+        RowBox[{"1", ",", " ", 
+         RowBox[{"y", " ", "+", " ", "1"}]}], "]"}], ",", " ", 
+       RowBox[{"\"\<b\>\"", "[", 
+        RowBox[{"2", ",", " ", "3"}], "]"}]}], "}"}]}], "}"}]}], 
+  ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"showWord", "[", 
+    RowBox[{
+     RowBox[{"derive", "[", "pw", "]"}], "[", 
+     RowBox[{"parseWord", "[", "\"\<a(0,2)\>\"", "]"}], "]"}], "]"}], ",", 
+   " ", 
+   RowBox[{"showWord", "[", 
+    RowBox[{
+     RowBox[{"derive", "[", "pw", "]"}], "[", 
+     RowBox[{"parseWord", "[", "\"\<a(1,2)\>\"", "]"}], "]"}], "]"}]}], 
+  "}"}]}], "Input",ExpressionUUID->"7980215e-f450-4869-87b2-ab0d0b35d93f"],
+
+Cell["\<\
+Expected: a(1,3)b(2,3), and a(1,2) unchanged, because its first parameter is \
+not 0.\
+\>", "Text",ExpressionUUID->"d3b96116-25ef-4291-a592-8782a235bf64"],
+
+Cell["\<\
+The book's example (1.7), with four productions and the axiom B(2)A(4,4):\
+\>", "Text",ExpressionUUID->"24a4f3fe-c06c-41f0-bdf3-ed01feb08ab8"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"p17", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"\"\<A\>\"", "[", 
+        RowBox[{"x_", ",", " ", "y_"}], "]"}], " ", "/;", " ", 
+       RowBox[{"y", " ", "<=", " ", "3"}]}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<A\>\"", "[", 
+        RowBox[{
+         RowBox[{"x", "*", "2"}], ",", " ", 
+         RowBox[{"x", " ", "+", " ", "y"}]}], "]"}], "}"}]}], ",", "\n", 
+     "   ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"\"\<A\>\"", "[", 
+        RowBox[{"x_", ",", " ", "y_"}], "]"}], " ", "/;", " ", 
+       RowBox[{"y", " ", ">", " ", "3"}]}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\"\<B\>\"", "[", "x", "]"}], ",", " ", 
+        RowBox[{"\"\<A\>\"", "[", 
+         RowBox[{
+          RowBox[{"x", "/", "y"}], ",", " ", "0"}], "]"}]}], "}"}]}], ",", 
+     "\n", "   ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"\"\<B\>\"", "[", "x_", "]"}], " ", "/;", " ", 
+       RowBox[{"x", " ", "<", " ", "1"}]}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<C\>\"", "[", "]"}], "}"}]}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"\"\<B\>\"", "[", "x_", "]"}], " ", "/;", " ", 
+       RowBox[{"x", " ", ">=", " ", "1"}]}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<B\>\"", "[", 
+        RowBox[{"x", " ", "-", " ", "1"}], "]"}], "}"}]}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{"Column", "[", 
+  RowBox[{"showWord", " ", "/@", " ", 
+   RowBox[{"derivation", "[", 
+    RowBox[{"p17", ",", " ", 
+     RowBox[{"parseWord", "[", "\"\<B(2)A(4,4)\>\"", "]"}], ",", " ", "5"}], 
+    "]"}]}], "]"}]}], "Input",ExpressionUUID->"a0ba825f-c707-4d4a-ad26-\
+a822be4793de"],
+
+Cell["\<\
+Expected, the strings of the book's Figure 1.34 and two more: B(2)A(4,4); \
+B(1)B(4)A(1,0); B(0)B(3)A(2,1); CB(2)A(4,3); CB(1)A(8,7); CB(0)B(8)A(8/7,0). \
+In the first step A(4, 4) has y = 4 > 3, so p2 applies and the word grows by \
+one module; B(2) has x \[GreaterEqual] 1, so p4 counts it down. C has no \
+production and stays.\
+\>", "Text",ExpressionUUID->"2170c2a0-3588-4380-b2e8-c6e024fcdd5a"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<(1.6): A(9) gives B(10)CD(3,7)\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"showWord", "[", 
+     RowBox[{
+      RowBox[{"derive", "[", "p16", "]"}], "[", 
+      RowBox[{"{", 
+       RowBox[{"\"\<A\>\"", "[", "9", "]"}], "}"}], "]"}], "]"}], " ", "==", 
+    " ", "\"\<B(10)CD(3.,7)\>\""}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<(1.7), step 2\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"showWord", "[", 
+     RowBox[{
+      RowBox[{"derivation", "[", 
+       RowBox[{"p17", ",", " ", 
+        RowBox[{"parseWord", "[", "\"\<B(2)A(4,4)\>\"", "]"}], ",", " ", 
+        "2"}], "]"}], "[", 
+      RowBox[{"[", "3", "]"}], "]"}], "]"}], " ", "==", 
+    " ", "\"\<B(0)B(3)A(2,1)\>\""}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<Wikipedia: a(0,2) gives a(1,3)b(2,3)\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"derive", "[", "pw", "]"}], "[", 
+     RowBox[{"parseWord", "[", "\"\<a(0,2)\>\"", "]"}], "]"}], " ", "===", 
+    " ", 
+    RowBox[{"parseWord", "[", "\"\<a(1,3)b(2,3)\>\"", "]"}]}]}], 
+  "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<a module with no matching production replaces itself\>\"", ",",
+    " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"derive", "[", "p17", "]"}], "[", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\"\<C\>\"", "[", "]"}], ",", " ", 
+       RowBox[{"\"\<Q\>\"", "[", 
+        RowBox[{"1", ",", " ", "2"}], "]"}]}], "}"}], "]"}], " ", "===", " ", 
+    
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"\"\<C\>\"", "[", "]"}], ",", " ", 
+      RowBox[{"\"\<Q\>\"", "[", 
+       RowBox[{"1", ",", " ", "2"}], "]"}]}], "}"}]}]}], "]"}]}], "Input",Expr\
+essionUUID->"fe3df20c-6fc8-47e3-81d7-aab326a4ca0f"],
+
+Cell["6. Context: parametric 2L-systems", "Section",ExpressionUUID->"c8cc4e3e-fe5e-4825-a457-39e39aa6e444"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"--", 
+     RowBox[{"--", " ", "context"}]}], "-", 
+    RowBox[{"sensitive", " ", 
+     RowBox[{"(", 
+      RowBox[{"2", "L"}], ")"}], " ", 
+     RowBox[{"derivation", ":", " ", 
+      RowBox[{"a", " ", "production", " ", "sees", " ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"left", " ", "neighbour"}], ",", " ", "module", ",", " ", 
+           RowBox[{"right", " ", "neighbour"}]}], "}"}], " ", "--"}], 
+        "--"}]}]}]}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"neighbours", "[", 
+      RowBox[{"w_List", ",", " ", "i_Integer", ",", " ", "ignore_List"}], 
+      "]"}], " ", ":=", " ", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"l", " ", "=", " ", 
+          RowBox[{"i", " ", "-", " ", "1"}]}], ",", " ", 
+         RowBox[{"r", " ", "=", " ", 
+          RowBox[{"i", " ", "+", " ", "1"}]}]}], "}"}], ",", "\n", "   ", 
+       RowBox[{
+        RowBox[{"While", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"l", " ", ">=", " ", "1"}], " ", "&&", " ", 
+           RowBox[{"MemberQ", "[", 
+            RowBox[{"ignore", ",", " ", 
+             RowBox[{"Head", "[", 
+              RowBox[{"w", "[", 
+               RowBox[{"[", "l", "]"}], "]"}], "]"}]}], "]"}]}], ",", " ", 
+          RowBox[{"l", "--"}]}], "]"}], ";", "\n", "   ", 
+        RowBox[{"While", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"r", " ", "<=", " ", 
+            RowBox[{"Length", "[", "w", "]"}]}], " ", "&&", " ", 
+           RowBox[{"MemberQ", "[", 
+            RowBox[{"ignore", ",", " ", 
+             RowBox[{"Head", "[", 
+              RowBox[{"w", "[", 
+               RowBox[{"[", "r", "]"}], "]"}], "]"}]}], "]"}]}], ",", " ", 
+          RowBox[{"r", "++"}]}], "]"}], ";", "\n", "   ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"l", " ", ">=", " ", "1"}], ",", " ", 
+            RowBox[{"w", "[", 
+             RowBox[{"[", "l", "]"}], "]"}], ",", " ", "None"}], "]"}], ",", 
+          " ", 
+          RowBox[{"w", "[", 
+           RowBox[{"[", "i", "]"}], "]"}], ",", " ", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"r", " ", "<=", " ", 
+             RowBox[{"Length", "[", "w", "]"}]}], ",", " ", 
+            RowBox[{"w", "[", 
+             RowBox[{"[", "r", "]"}], "]"}], ",", " ", "None"}], "]"}]}], 
+         "}"}]}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"derive2L", "[", 
+       RowBox[{"prods_List", ",", " ", 
+        RowBox[{"ignore_List", " ", ":", " ", 
+         RowBox[{"{", "}"}]}]}], "]"}], "[", "w_List", "]"}], " ", ":=", " ", 
+     
+     RowBox[{"Flatten", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", "\n", "    ", 
+        RowBox[{
+         RowBox[{"Replace", "[", 
+          RowBox[{
+           RowBox[{"neighbours", "[", 
+            RowBox[{"w", ",", " ", "i", ",", " ", "ignore"}], "]"}], ",", " ", 
+           RowBox[{"Append", "[", 
+            RowBox[{"prods", ",", " ", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{"_", ",", " ", "m_", ",", " ", "_"}], "}"}], " ", ":>",
+               " ", 
+              RowBox[{"{", "m", "}"}]}]}], "]"}]}], "]"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"i", ",", " ", 
+           RowBox[{"Length", "[", "w", "]"}]}], "}"}]}], "]"}], ",", " ", 
+       "1"}], "]"}]}], ";"}], "\n"}]}]], "Input",ExpressionUUID->"13748452-\
+95dc-49b1-81af-49c534c1d387"],
+
+Cell["Call by call:", "Text",ExpressionUUID->"15682070-df50-466d-9665-3ee795bbf1a8"],
+
+Cell["\<\
+neighbours[w, i, ignore]: the triple {left neighbour, module i, right \
+neighbour}. The two While loops step over modules whose letters are in the \
+ignore list (the book's #ignore statement: modules that do not count as \
+context, such as turtle commands or shapes attached to a cell). At either end \
+of the word the missing neighbour is None.\
+\>", "Item",ExpressionUUID->"2a0e1d87-9f8b-4be2-ad5a-8c0cf8d71c1d"],
+
+Cell["\<\
+derive2L[prods, ignore][w]: the same as derive, but each production is a rule \
+for a triple: {left, pred, right} /; cond :> succ. A context-free production \
+is written with blanks for the context, {_, \"A\"[t_], _}. The last rule {_, \
+m_, _} :> {m} keeps an unmatched module. ignore_List : {} is optional, with \
+the empty list as default.\
+\>", "Item",ExpressionUUID->"ed890524-5175-42a7-874d-092882bfe417"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"pctx", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\"\<A\>\"", "[", "x_", "]"}], ",", " ", 
+        RowBox[{"\"\<B\>\"", "[", "y_", "]"}], ",", " ", 
+        RowBox[{"\"\<C\>\"", "[", "z_", "]"}]}], "}"}], " ", "/;", " ", 
+      RowBox[{
+       RowBox[{"x", " ", "+", " ", "y", " ", "+", " ", "z"}], " ", ">", " ", 
+       "10"}]}], " ", ":>", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\"\<E\>\"", "[", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"x", " ", "+", " ", "y"}], ")"}], "/", "2"}], "]"}], ",", 
+       " ", 
+       RowBox[{"\"\<F\>\"", "[", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"y", " ", "+", " ", "z"}], ")"}], "/", "2"}], "]"}]}], 
+      "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{"showWord", "[", 
+  RowBox[{
+   RowBox[{"derive2L", "[", "pctx", "]"}], "[", 
+   RowBox[{"parseWord", "[", "\"\<A(4)B(5)C(6)\>\"", "]"}], "]"}], 
+  "]"}]}], "Input",ExpressionUUID->"f2f420a9-4bf9-43b1-901c-2cc5e9995eaf"],
+
+Cell["\<\
+Expected: A(4)E(9/2)F(11/2)C(6): B(5) has an A on its left and a C on its \
+right, and 4 + 5 + 6 > 10, so it becomes E(4.5)F(5.5) as in the book (written \
+here as exact fractions, because the parameters are integers). A(4) and C(6) \
+have no production and stay.\
+\>", "Text",ExpressionUUID->"b476709a-3ed4-416b-89f5-dc60197694c0"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the context is required: B(5) between A(4) and D(6) is not \
+rewritten\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"derive2L", "[", "pctx", "]"}], "[", 
+     RowBox[{"parseWord", "[", "\"\<A(4)B(5)D(6)\>\"", "]"}], "]"}], " ", "===",
+     " ", 
+    RowBox[{"parseWord", "[", "\"\<A(4)B(5)D(6)\>\"", "]"}]}]}], 
+  "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the condition is required: A(1)B(1)C(1) is not rewritten\>\"", 
+   ",", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"derive2L", "[", "pctx", "]"}], "[", 
+     RowBox[{"parseWord", "[", "\"\<A(1)B(1)C(1)\>\"", "]"}], "]"}], " ", "===",
+     " ", 
+    RowBox[{"parseWord", "[", "\"\<A(1)B(1)C(1)\>\"", "]"}]}]}], 
+  "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<ignored letters are skipped when looking for context\>\"", ",",
+    " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"derive2L", "[", 
+      RowBox[{"pctx", ",", " ", 
+       RowBox[{"{", "\"\<f\>\"", "}"}]}], "]"}], "[", 
+     RowBox[{"parseWord", "[", "\"\<A(4)fB(5)fC(6)\>\"", "]"}], "]"}], " ", "===",
+     " ", 
+    RowBox[{"parseWord", "[", "\"\<A(4)fE(9/2)F(11/2)fC(6)\>\"", "]"}]}]}], 
+  "]"}]}], "Input",ExpressionUUID->"fc702aa0-47a9-485e-898e-df956c16fb2f"],
+
+Cell["Anabaena catenula with heterocysts (L-system 1.1)", "Subsection",ExpressionUUID->"795e7b4b-220b-49fd-a61c-1213b853869f"],
+
+Cell["\<\
+The book's example of a 2L-system with parameters: a filament of cells F(s, \
+t, c), with s the cell's length, t its type (0 a heterocyst, 1 and 2 two \
+kinds of vegetative cell) and c the concentration of a nitrogen compound. \
+Vegetative cells grow and divide unequally (p1, p2); the compound diffuses \
+between neighbours and decays (p3); a young cell whose concentration falls \
+below CT becomes a heterocyst (p4), drawn as a disk H that grows (p5). The \
+constants are the book's: CH = 900, CT = 0.4, ST = 3.9. The productions, as \
+written in the book:\
+\>", "Text",ExpressionUUID->"ed4638c5-c793-4f59-a043-97952cace003"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"CH", ",", " ", "CT", ",", " ", "ST"}], "}"}], " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{"900", ",", " ", "0.4", ",", " ", "3.9"}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"anabaena", " ", "=", " ", 
+   RowBox[{"{", "\n", "   ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"_", ",", " ", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"s_", ",", " ", "t_", ",", " ", "c_"}], "]"}], ",", " ", 
+         "_"}], "}"}], " ", "/;", " ", 
+       RowBox[{
+        RowBox[{"t", " ", "==", " ", "1"}], " ", "&&", " ", 
+        RowBox[{"s", " ", ">=", " ", "6"}]}]}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\"\<F\>\"", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"s", "/", "3"}], "*", "2"}], ",", " ", "2", ",", " ", 
+          "c"}], "]"}], ",", " ", 
+        RowBox[{"\"\<f\>\"", "[", "1", "]"}], ",", " ", 
+        RowBox[{"\"\<F\>\"", "[", 
+         RowBox[{
+          RowBox[{"s", "/", "3"}], ",", " ", "1", ",", " ", "c"}], "]"}]}], 
+       "}"}]}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"_", ",", " ", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"s_", ",", " ", "t_", ",", " ", "c_"}], "]"}], ",", " ", 
+         "_"}], "}"}], " ", "/;", " ", 
+       RowBox[{
+        RowBox[{"t", " ", "==", " ", "2"}], " ", "&&", " ", 
+        RowBox[{"s", " ", ">=", " ", "6"}]}]}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\"\<F\>\"", "[", 
+         RowBox[{
+          RowBox[{"s", "/", "3"}], ",", " ", "2", ",", " ", "c"}], "]"}], ",",
+         " ", 
+        RowBox[{"\"\<f\>\"", "[", "1", "]"}], ",", " ", 
+        RowBox[{"\"\<F\>\"", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"s", "/", "3"}], "*", "2"}], ",", " ", "1", ",", " ", 
+          "c"}], "]"}]}], "}"}]}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"h_", ",", " ", "i_", ",", " ", "k_"}], "]"}], ",", " ", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"s_", ",", " ", "t_", ",", " ", "c_"}], "]"}], ",", " ", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"o_", ",", " ", "p_", ",", " ", "r_"}], "]"}]}], "}"}], " ",
+        "/;", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"s", " ", ">", " ", "ST"}], " ", "||", " ", 
+         RowBox[{"c", " ", ">", " ", "CT"}]}], ")"}]}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<F\>\"", "[", 
+        RowBox[{
+         RowBox[{"s", " ", "+", " ", ".1"}], ",", " ", "t", ",", " ", 
+         RowBox[{"c", " ", "+", " ", 
+          RowBox[{"0.25", "*", 
+           RowBox[{"(", 
+            RowBox[{"k", " ", "+", " ", "r", " ", "-", " ", 
+             RowBox[{"3", "*", "c"}]}], ")"}]}]}]}], "]"}], "}"}]}], ",", 
+     "\n", "   ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"h_", ",", " ", "i_", ",", " ", "k_"}], "]"}], ",", " ", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"s_", ",", " ", "t_", ",", " ", "c_"}], "]"}], ",", " ", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"o_", ",", " ", "p_", ",", " ", "r_"}], "]"}]}], "}"}], " ",
+        "/;", " ", 
+       RowBox[{"!", " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"s", " ", ">", " ", "ST"}], " ", "||", " ", 
+          RowBox[{"c", " ", ">", " ", "CT"}]}], ")"}]}]}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\"\<F\>\"", "[", 
+         RowBox[{"0", ",", " ", "0", ",", " ", "CH"}], "]"}], ",", " ", 
+        RowBox[{"\"\<~\>\"", "[", "]"}], ",", " ", 
+        RowBox[{"\"\<H\>\"", "[", "1", "]"}]}], "}"}]}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"_", ",", " ", 
+         RowBox[{"\"\<H\>\"", "[", "s_", "]"}], ",", " ", "_"}], "}"}], " ", "/;",
+        " ", 
+       RowBox[{"s", " ", "<", " ", "3"}]}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<H\>\"", "[", 
+        RowBox[{"s", "*", "1.1"}], "]"}], "}"}]}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"axiomA", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"\"\<-\>\"", "[", "90", "]"}], ",", " ", 
+     RowBox[{"\"\<F\>\"", "[", 
+      RowBox[{"0", ",", " ", "0", ",", " ", "CH"}], "]"}], ",", " ", 
+     RowBox[{"\"\<F\>\"", "[", 
+      RowBox[{"4", ",", " ", "1", ",", " ", "CH"}], "]"}], ",", " ", 
+     RowBox[{"\"\<F\>\"", "[", 
+      RowBox[{"0", ",", " ", "0", ",", " ", "CH"}], "]"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"runBook", " ", "=", " ", 
+   RowBox[{"NestList", "[", 
+    RowBox[{
+     RowBox[{"derive2L", "[", 
+      RowBox[{"anabaena", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"\"\<f\>\"", ",", " ", "\"\<~\>\"", ",", " ", "\"\<H\>\""}], 
+        "}"}]}], "]"}], ",", " ", "axiomA", ",", " ", "250"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"heterocysts", "[", "w_", "]"}], " ", ":=", " ", 
+   RowBox[{"Count", "[", 
+    RowBox[{"w", ",", " ", 
+     RowBox[{"\"\<F\>\"", "[", 
+      RowBox[{"_", ",", " ", "0", ",", " ", "_"}], "]"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"heterocysts", " ", "/@", " ", 
+    RowBox[{"runBook", "[", 
+     RowBox[{"[", 
+      RowBox[{"{", 
+       RowBox[{"101", ",", " ", "151", ",", " ", "201", ",", " ", "251"}], 
+       "}"}], "]"}], "]"}]}], ",", " ", 
+   RowBox[{"Count", "[", 
+    RowBox[{
+     RowBox[{"runBook", "[", 
+      RowBox[{"[", "251", "]"}], "]"}], ",", " ", 
+     RowBox[{"\"\<F\>\"", "[", 
+      RowBox[{"_", ",", " ", 
+       RowBox[{"1", " ", "|", " ", "2"}], ",", " ", "_"}], "]"}]}], "]"}]}], 
+  "}"}]}], "Input",ExpressionUUID->"c530d10a-37dd-4f03-a1d5-8e5954f9699e"],
+
+Cell["\<\
+p1 and p2 match any F of type 1 or 2 regardless of context, so they are \
+written with blanks on both sides; p3 and p4 need two F neighbours, and the \
+cells at the ends, whose outer neighbour is the turtle command \[Minus](90) \
+or nothing, keep their values. The book's #ignore f \[Tilde] H becomes the \
+ignore list {\"f\", \"~\", \"H\"}: gaps and disks are not context.\
+\>", "Text",ExpressionUUID->"aca85d65-59d8-48d3-87df-fd43342bfe92"],
+
+Cell["\<\
+Read literally, this system lets a heterocyst decay too. A heterocyst F(0, 0, \
+CH) is matched by p3 (its concentration is above CT), so its concentration \
+falls like any cell's; when it drops below CT, p4 turns it into a heterocyst \
+again and puts a second disk on the first. Meanwhile its neighbours receive \
+less of the compound, so young cells near it differentiate as well: after 250 \
+steps more than a third of the cells are heterocysts (the first number list \
+above), not the sparse, regular pattern of the book's Figure 1.35. The \
+model's own hypothesis, stated in the book, is that heterocysts produce the \
+compound. Restricting p3 and p4 to vegetative cells (t > 0), so that a \
+heterocyst keeps the concentration CH, gives the regular pattern:\
+\>", "Text",ExpressionUUID->"209acbad-3cdf-4e3f-b6f1-7ef9cddc0a22"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"anabaenaV", " ", "=", " ", "anabaena"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"anabaenaV", "[", 
+    RowBox[{"[", "3", "]"}], "]"}], " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\"\<F\>\"", "[", 
+        RowBox[{"h_", ",", " ", "i_", ",", " ", "k_"}], "]"}], ",", " ", 
+       RowBox[{"\"\<F\>\"", "[", 
+        RowBox[{"s_", ",", " ", "t_", ",", " ", "c_"}], "]"}], ",", " ", 
+       RowBox[{"\"\<F\>\"", "[", 
+        RowBox[{"o_", ",", " ", "p_", ",", " ", "r_"}], "]"}]}], "}"}], " ", "/;",
+      " ", 
+     RowBox[{
+      RowBox[{"t", " ", ">", " ", "0"}], " ", "&&", " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"s", " ", ">", " ", "ST"}], " ", "||", " ", 
+        RowBox[{"c", " ", ">", " ", "CT"}]}], ")"}]}]}], " ", ":>", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<F\>\"", "[", 
+      RowBox[{
+       RowBox[{"s", " ", "+", " ", ".1"}], ",", " ", "t", ",", " ", 
+       RowBox[{"c", " ", "+", " ", 
+        RowBox[{"0.25", "*", 
+         RowBox[{"(", 
+          RowBox[{"k", " ", "+", " ", "r", " ", "-", " ", 
+           RowBox[{"3", "*", "c"}]}], ")"}]}]}]}], "]"}], "}"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"anabaenaV", "[", 
+    RowBox[{"[", "4", "]"}], "]"}], " ", "=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\"\<F\>\"", "[", 
+        RowBox[{"h_", ",", " ", "i_", ",", " ", "k_"}], "]"}], ",", " ", 
+       RowBox[{"\"\<F\>\"", "[", 
+        RowBox[{"s_", ",", " ", "t_", ",", " ", "c_"}], "]"}], ",", " ", 
+       RowBox[{"\"\<F\>\"", "[", 
+        RowBox[{"o_", ",", " ", "p_", ",", " ", "r_"}], "]"}]}], "}"}], " ", "/;",
+      " ", 
+     RowBox[{
+      RowBox[{"t", " ", ">", " ", "0"}], " ", "&&", " ", 
+      RowBox[{"!", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"s", " ", ">", " ", "ST"}], " ", "||", " ", 
+         RowBox[{"c", " ", ">", " ", "CT"}]}], ")"}]}]}]}], " ", ":>", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"\"\<F\>\"", "[", 
+       RowBox[{"0", ",", " ", "0", ",", " ", "CH"}], "]"}], ",", " ", 
+      RowBox[{"\"\<~\>\"", "[", "]"}], ",", " ", 
+      RowBox[{"\"\<H\>\"", "[", "1", "]"}]}], "}"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"run", " ", "=", " ", 
+   RowBox[{"NestList", "[", 
+    RowBox[{
+     RowBox[{"derive2L", "[", 
+      RowBox[{"anabaenaV", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"\"\<f\>\"", ",", " ", "\"\<~\>\"", ",", " ", "\"\<H\>\""}], 
+        "}"}]}], "]"}], ",", " ", "axiomA", ",", " ", "220"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"spacing", "[", "w_", "]"}], " ", ":=", " ", 
+   RowBox[{"Length", " ", "/@", " ", 
+    RowBox[{"Select", "[", 
+     RowBox[{
+      RowBox[{"Split", "[", 
+       RowBox[{
+        RowBox[{"Cases", "[", 
+         RowBox[{"w", ",", " ", 
+          RowBox[{
+           RowBox[{"\"\<F\>\"", "[", 
+            RowBox[{"_", ",", " ", "t_", ",", " ", "_"}], "]"}], " ", ":>", 
+           " ", "t"}]}], "]"}], ",", " ", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"#1", " ", "!=", " ", "0"}], " ", "&&", " ", 
+          RowBox[{"#2", " ", "!=", " ", "0"}]}], " ", "&"}]}], "]"}], ",", 
+      " ", 
+      RowBox[{
+       RowBox[{"FreeQ", "[", 
+        RowBox[{"#", ",", " ", "0"}], "]"}], " ", "&"}]}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"heterocysts", " ", "/@", " ", 
+    RowBox[{"run", "[", 
+     RowBox[{"[", 
+      RowBox[{"{", 
+       RowBox[{"101", ",", " ", "151", ",", " ", "201", ",", " ", "221"}], 
+       "}"}], "]"}], "]"}]}], ",", " ", 
+   RowBox[{"Median", "[", 
+    RowBox[{"spacing", "[", 
+     RowBox[{"run", "[", 
+      RowBox[{"[", "221", "]"}], "]"}], "]"}], "]"}]}], "}"}]}], "Input",Expre\
+ssionUUID->"eae53f7d-413d-455a-aa9b-d7e25a71fa52"],
+
+Cell["\<\
+Expected: two heterocysts (the ends) for a long time, then new ones in \
+between as the filament grows: 2, 3, 8 and 10 at steps 100, 150, 200 and 220. \
+The median number of vegetative cells between two heterocysts is between 10 \
+and 20 and stays there as the filament grows. Whether the book's program \
+treated heterocysts this way (for instance through the shape H attached to \
+them) is not stated in the text; the restriction t > 0 is ours, and the cell \
+above shows why it is needed.\
+\>", "Text",ExpressionUUID->"763fd992-1e5b-4095-a7bc-5f2d430b1b11"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", " ", "the"}]}], " ", "filament", " ", "of", " ", 
+     RowBox[{"Anabaena", ":", " ", 
+      RowBox[{"cells", " ", "F", 
+       RowBox[{"(", 
+        RowBox[{"s", ",", "t", ",", "c"}], ")"}], " ", "as", " ", "boxes", " ",
+        "of", " ", "length", " ", "s"}]}]}], ",", " ", 
+    RowBox[{
+     RowBox[{"shaded", " ", "by", " ", "concentration", " ", "c"}], ";", " ", 
+     
+     RowBox[{"heterocysts", " ", "H", 
+      RowBox[{"(", "s", ")"}], " ", "as", " ", "red", " ", "disks"}], ";", 
+     " ", 
+     RowBox[{"f", 
+      RowBox[{"(", "a", ")"}], " ", "a", " ", 
+      RowBox[{
+       RowBox[{"gap", " ", "--"}], "--"}]}]}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"anabaenaPicture", "[", 
+     RowBox[{"w_List", ",", " ", 
+      RowBox[{"cmax_", " ", ":", " ", "2"}]}], "]"}], " ", ":=", " ", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"x", " ", "=", " ", "0"}], ",", " ", 
+        RowBox[{"g", " ", "=", " ", 
+         RowBox[{"{", "}"}]}]}], "}"}], ",", "\n", "   ", 
+      RowBox[{
+       RowBox[{"Do", "[", 
+        RowBox[{
+         RowBox[{"Switch", "[", 
+          RowBox[{
+           RowBox[{"Head", "[", "m", "]"}], ",", "\n", "      ", "\"\<F\>\"", 
+           ",", " ", 
+           RowBox[{
+            RowBox[{"If", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"m", "[", 
+                RowBox[{"[", "1", "]"}], "]"}], " ", ">", " ", "0"}], ",", 
+              " ", 
+              RowBox[{"AppendTo", "[", 
+               RowBox[{"g", ",", " ", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"EdgeForm", "[", 
+                   RowBox[{"GrayLevel", "[", "0.3", "]"}], "]"}], ",", " ", 
+                  RowBox[{"Blend", "[", 
+                   RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"White", ",", " ", 
+                    RowBox[{"RGBColor", "[", 
+                    RowBox[{"0.1", ",", " ", "0.45", ",", " ", "0.25"}], 
+                    "]"}]}], "}"}], ",", " ", 
+                    RowBox[{"Clip", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"m", "[", 
+                    RowBox[{"[", "3", "]"}], "]"}], "/", "cmax"}], ",", " ", 
+                    RowBox[{"{", 
+                    RowBox[{"0", ",", " ", "1"}], "}"}]}], "]"}]}], "]"}], ",",
+                   " ", 
+                  RowBox[{"Rectangle", "[", 
+                   RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"x", ",", " ", 
+                    RowBox[{"-", "0.6"}]}], "}"}], ",", " ", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"x", " ", "+", " ", 
+                    RowBox[{"m", "[", 
+                    RowBox[{"[", "1", "]"}], "]"}]}], ",", " ", "0.6"}], 
+                    "}"}]}], "]"}]}], "}"}]}], "]"}]}], "]"}], ";", " ", 
+            RowBox[{"x", " ", "+=", " ", 
+             RowBox[{"m", "[", 
+              RowBox[{"[", "1", "]"}], "]"}]}]}], ",", "\n", 
+           "      ", "\"\<f\>\"", ",", " ", 
+           RowBox[{"x", " ", "+=", " ", 
+            RowBox[{"If", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"Length", "[", "m", "]"}], " ", ">", " ", "0"}], ",", 
+              " ", 
+              RowBox[{"First", "[", "m", "]"}], ",", " ", "1"}], "]"}]}], ",",
+            "\n", "      ", "\"\<H\>\"", ",", " ", 
+           RowBox[{"AppendTo", "[", 
+            RowBox[{"g", ",", " ", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"RGBColor", "[", 
+                RowBox[{"0.85", ",", " ", "0.15", ",", " ", "0.1"}], "]"}], ",",
+                " ", 
+               RowBox[{"Disk", "[", 
+                RowBox[{
+                 RowBox[{"{", 
+                  RowBox[{"x", ",", " ", "0"}], "}"}], ",", " ", 
+                 RowBox[{"0.35", " ", 
+                  RowBox[{"m", "[", 
+                   RowBox[{"[", "1", "]"}], "]"}]}]}], "]"}]}], "}"}]}], 
+            "]"}], ",", "\n", "      ", "_", ",", " ", "Null"}], "]"}], ",", 
+         " ", 
+         RowBox[{"{", 
+          RowBox[{"m", ",", " ", "w"}], "}"}]}], "]"}], ";", "\n", "   ", 
+       RowBox[{"Graphics", "[", 
+        RowBox[{"g", ",", " ", 
+         RowBox[{"PlotRange", " ", "->", " ", "All"}]}], "]"}]}]}], "]"}]}], 
+   ";"}]}]], "Input",ExpressionUUID->"fcde1228-0053-4cc3-bd79-0075734eadd9"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"filamentLength", "[", "w_", "]"}], " ", ":=", " ", 
+   RowBox[{"Total", "[", 
+    RowBox[{"Cases", "[", 
+     RowBox[{"w", ",", " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"\"\<F\>\"", "[", 
+         RowBox[{"s_", ",", " ", "__"}], "]"}], " ", "|", " ", 
+        RowBox[{"\"\<f\>\"", "[", "s_", "]"}]}], " ", ":>", " ", "s"}]}], 
+     "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"inRows", "[", 
+    RowBox[{"w_", ",", " ", 
+     RowBox[{"width_", " ", ":", " ", "60"}]}], "]"}], " ", ":=", " ", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"pic", " ", "=", " ", 
+       RowBox[{"anabaenaPicture", "[", 
+        RowBox[{"w", ",", " ", "20"}], "]"}]}], "}"}], ",", "\n", "   ", 
+     RowBox[{"Column", "[", 
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"Show", "[", 
+         RowBox[{"pic", ",", " ", 
+          RowBox[{"PlotRange", " ", "->", " ", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"k", " ", "width"}], ",", " ", 
+               RowBox[{
+                RowBox[{"(", 
+                 RowBox[{"k", " ", "+", " ", "1"}], ")"}], " ", "width"}]}], 
+              "}"}], ",", " ", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1.3"}], ",", " ", "1.3"}], "}"}]}], "}"}]}], ",",
+           " ", 
+          RowBox[{"ImageSize", " ", "->", " ", "520"}]}], "]"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", " ", "0", ",", " ", 
+          RowBox[{"Floor", "[", 
+           RowBox[{
+            RowBox[{"filamentLength", "[", "w", "]"}], "/", "width"}], 
+           "]"}]}], "}"}]}], "]"}], "]"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"Show", "[", 
+    RowBox[{
+     RowBox[{"anabaenaPicture", "[", 
+      RowBox[{
+       RowBox[{"run", "[", 
+        RowBox[{"[", "120", "]"}], "]"}], ",", " ", "20"}], "]"}], ",", " ", 
+     RowBox[{"ImageSize", " ", "->", " ", "520"}]}], "]"}], ",", " ", 
+   RowBox[{"inRows", "[", 
+    RowBox[{"run", "[", 
+     RowBox[{"[", "180", "]"}], "]"}], "]"}]}], "}"}]}], "Input",ExpressionUUI\
+D->"038917b2-31f8-4ceb-8f52-93c043c7770c"],
+
+Cell["\<\
+The filament at step 120 (about 75 units long; its two end cells are the \
+axiom's heterocysts, of length 0 and without a disk), and at step 180 (about \
+290 units, cut into rows of 60 like lines of text). Vegetative cells are \
+boxes, darker for more of the compound (white is low); heterocysts are red \
+disks. anabaenaPicture walks along the word, adding each cell's length s to \
+the position x; f(1) leaves a gap of 1; H(s) draws a disk where the walk \
+stands. inRows shows windows of the same picture with PlotRange, so all rows \
+have the same scale.\
+\>", "Text",ExpressionUUID->"15f19d8a-05fb-4fb4-8525-d770e0649425"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the book's productions, read literally, make heterocysts \
+multiply\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"heterocysts", "[", 
+     RowBox[{"runBook", "[", 
+      RowBox[{"[", "251", "]"}], "]"}], "]"}], " ", ">", " ", "50"}]}], 
+  "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<with heterocysts kept at CH, they are spaced 10 to 20 cells \
+apart\>\"", ",", " ", 
+   RowBox[{"10", " ", "<=", " ", 
+    RowBox[{"Median", "[", 
+     RowBox[{"spacing", "[", 
+      RowBox[{"run", "[", 
+       RowBox[{"[", "221", "]"}], "]"}], "]"}], "]"}], " ", "<=", " ", 
+    "20"}]}], "]"}]}], "Input",ExpressionUUID->"3841088a-993a-4802-9298-\
+7bffa0745e22"],
+
+Cell["7. Turtle interpretation, and Module inside a production", "Section",ExpressionUUID->"c66efe4d-7add-4faf-a812-a9cbbbad3b0c"],
+
+Cell["\<\
+A word can be drawn by a turtle: F(a) moves forward a step of length a and \
+draws, f(a) moves without drawing, +(a) turns left by a degrees and \
+\[Minus](a) right, [ pushes the turtle's state and ] pops it. A symbol \
+without a parameter uses the default step and angle (\[Section]1.10.3 of the \
+book). The three-dimensional symbols &, ^, / and \\ are left for the \
+companion work on the whole book; here the turtle is in the plane.\
+\>", "Text",ExpressionUUID->"edeadb8f-e065-4f61-950f-ca3d7d6c66f5"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", " ", "turtle"}]}], " ", "interpretation", " ", "in", " ", 
+     "the", " ", 
+     RowBox[{"plane", ":", " ", 
+      RowBox[{
+      "the", " ", "first", " ", "parameter", " ", "sets", " ", "the", " ", 
+       "step", " ", "or", " ", "the", " ", "angle"}]}]}], ";", " ", 
+    RowBox[{"no", " ", "parameter", " ", "means", " ", "the", " ", 
+     RowBox[{
+      RowBox[{"default", " ", "--"}], "--"}]}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"turtle2D", "[", 
+      RowBox[{"w_List", ",", " ", 
+       RowBox[{"delta_", " ", ":", " ", "90"}], ",", " ", 
+       RowBox[{"step_", " ", ":", " ", "1"}], ",", " ", 
+       RowBox[{"start_", " ", ":", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"0", ",", " ", "0"}], "}"}], ",", " ", "90"}], "}"}]}]}], 
+      "]"}], " ", ":=", " ", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"p", " ", "=", " ", 
+          RowBox[{"start", "[", 
+           RowBox[{"[", "1", "]"}], "]"}]}], ",", " ", 
+         RowBox[{"a", " ", "=", " ", 
+          RowBox[{"start", "[", 
+           RowBox[{"[", "2", "]"}], "]"}]}], ",", " ", 
+         RowBox[{"st", " ", "=", " ", 
+          RowBox[{"{", "}"}]}], ",", " ", 
+         RowBox[{"lines", " ", "=", " ", 
+          RowBox[{"{", "}"}]}], ",", " ", "q"}], "}"}], ",", "\n", "   ", 
+       RowBox[{
+        RowBox[{"Do", "[", 
+         RowBox[{
+          RowBox[{"Switch", "[", 
+           RowBox[{
+            RowBox[{"Head", "[", "m", "]"}], ",", "\n", "      ", "\"\<F\>\"",
+             ",", " ", 
+            RowBox[{
+             RowBox[{"q", " ", "=", " ", 
+              RowBox[{"p", " ", "+", " ", 
+               RowBox[{
+                RowBox[{"If", "[", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"Length", "[", "m", "]"}], " ", ">", " ", "0"}], ",",
+                   " ", 
+                  RowBox[{"First", "[", "m", "]"}], ",", " ", "step"}], "]"}],
+                 " ", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"Cos", "[", 
+                   RowBox[{"a", " ", "Degree"}], "]"}], ",", " ", 
+                  RowBox[{"Sin", "[", 
+                   RowBox[{"a", " ", "Degree"}], "]"}]}], "}"}]}]}]}], ";", 
+             " ", 
+             RowBox[{"AppendTo", "[", 
+              RowBox[{"lines", ",", " ", 
+               RowBox[{"{", 
+                RowBox[{"p", ",", " ", "q"}], "}"}]}], "]"}], ";", " ", 
+             RowBox[{"p", " ", "=", " ", "q"}]}], ",", "\n", 
+            "      ", "\"\<f\>\"", ",", " ", 
+            RowBox[{"p", " ", "=", " ", 
+             RowBox[{"p", " ", "+", " ", 
+              RowBox[{
+               RowBox[{"If", "[", 
+                RowBox[{
+                 RowBox[{
+                  RowBox[{"Length", "[", "m", "]"}], " ", ">", " ", "0"}], ",",
+                  " ", 
+                 RowBox[{"First", "[", "m", "]"}], ",", " ", "step"}], "]"}], 
+               " ", 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Cos", "[", 
+                  RowBox[{"a", " ", "Degree"}], "]"}], ",", " ", 
+                 RowBox[{"Sin", "[", 
+                  RowBox[{"a", " ", "Degree"}], "]"}]}], "}"}]}]}]}], ",", 
+            "\n", "      ", "\"\<+\>\"", ",", " ", 
+            RowBox[{"a", " ", "+=", " ", 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"Length", "[", "m", "]"}], " ", ">", " ", "0"}], ",", 
+               " ", 
+               RowBox[{"First", "[", "m", "]"}], ",", " ", "delta"}], "]"}]}],
+             ",", "\n", "      ", "\"\<-\>\"", ",", " ", 
+            RowBox[{"a", " ", "-=", " ", 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"Length", "[", "m", "]"}], " ", ">", " ", "0"}], ",", 
+               " ", 
+               RowBox[{"First", "[", "m", "]"}], ",", " ", "delta"}], "]"}]}],
+             ",", "\n", "      ", "\"\<[\>\"", ",", " ", 
+            RowBox[{"AppendTo", "[", 
+             RowBox[{"st", ",", " ", 
+              RowBox[{"{", 
+               RowBox[{"p", ",", " ", "a"}], "}"}]}], "]"}], ",", "\n", 
+            "      ", "\"\<]\>\"", ",", " ", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{"p", ",", " ", "a"}], "}"}], " ", "=", " ", 
+              RowBox[{"Last", "[", "st", "]"}]}], ";", " ", 
+             RowBox[{"st", " ", "=", " ", 
+              RowBox[{"Most", "[", "st", "]"}]}]}], ",", "\n", "      ", "_", 
+            ",", " ", "Null"}], "]"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"m", ",", " ", "w"}], "}"}]}], "]"}], ";", "\n", "   ", 
+        RowBox[{"Graphics", "[", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"CapForm", "[", "\"\<Round\>\"", "]"}], ",", " ", 
+           RowBox[{"Line", "[", "lines", "]"}]}], "}"}], "]"}]}]}], "]"}]}], 
+    ";"}], "\n"}]}]], "Input",ExpressionUUID->"dd2178ed-e674-4d5a-94bd-\
+d5ec822015c5"],
+
+Cell["\<\
+turtle2D[w, delta, step, start]: the state is the position p, the heading a \
+in degrees and a stack st. Do walks through the word; Switch acts on the \
+module's letter. If[Length[m] > 0, First[m], step] takes the first parameter \
+if there is one, the default otherwise. Every F adds a segment {p, q} to \
+lines. The result is Graphics of the lines.\
+\>", "Item",ExpressionUUID->"06eaf76c-11dc-4cf7-a9e3-f6cf847f29c6"],
+
+Cell["\<\
+The book's \[OpenCurlyDoubleQuote]row of trees\[CloseCurlyDoubleQuote] (\
+\[Section]1.10.3, Figure 1.37): a Koch-like construction on the hypotenuse of \
+a right triangle, with p = 0.3, q = c \[Minus] p and h = (pq)^0.5, and the \
+angle 86\[Degree] instead of 90\[Degree] to make the structure visible. Here \
+is where Wolfram's Module meets the grammar's modules: the successor needs \
+the derived constants q and h, and a Module computes them as private \
+intermediates, as an L+C production would in a block of C++ before produce:\
+\>", "Text",ExpressionUUID->"865df56b-20d4-43e8-b3a1-59b15eae6213"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"rowOfTrees", "[", 
+    RowBox[{"c_", ",", " ", "p_"}], "]"}], " ", ":=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"\"\<F\>\"", "[", "x_", "]"}], " ", ":>", " ", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"q", " ", "=", " ", 
+          RowBox[{"c", " ", "-", " ", "p"}]}], ",", " ", 
+         RowBox[{"h", " ", "=", " ", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"p", " ", 
+             RowBox[{"(", 
+              RowBox[{"c", " ", "-", " ", "p"}], ")"}]}], ")"}], "^", 
+           "0.5"}]}]}], "}"}], ",", "\n", "     ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"x", " ", "p"}], "]"}], ",", " ", 
+         RowBox[{"\"\<+\>\"", "[", "]"}], ",", " ", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"x", " ", "h"}], "]"}], ",", " ", 
+         RowBox[{"\"\<-\>\"", "[", "]"}], ",", " ", 
+         RowBox[{"\"\<-\>\"", "[", "]"}], ",", " ", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"x", " ", "h"}], "]"}], ",", " ", 
+         RowBox[{"\"\<+\>\"", "[", "]"}], ",", " ", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"x", " ", "q"}], "]"}]}], "}"}]}], "]"}]}], "}"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"rowDelayed", "[", 
+    RowBox[{"c_", ",", " ", "p_"}], "]"}], " ", ":=", " ", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"q", " ", "=", " ", 
+        RowBox[{"c", " ", "-", " ", "p"}]}], ",", " ", 
+       RowBox[{"h", " ", "=", " ", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"p", " ", 
+           RowBox[{"(", 
+            RowBox[{"c", " ", "-", " ", "p"}], ")"}]}], ")"}], "^", 
+         "0.5"}]}]}], "}"}], ",", " ", 
+     RowBox[{"{", "\n", "    ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"x_", ",", " ", "t_"}], "]"}], " ", "/;", " ", 
+         RowBox[{"t", " ", "==", " ", "0"}]}], " ", ":>", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"\"\<F\>\"", "[", 
+           RowBox[{
+            RowBox[{"x", " ", "p"}], ",", " ", "2"}], "]"}], ",", " ", 
+          RowBox[{"\"\<+\>\"", "[", "]"}], ",", " ", 
+          RowBox[{"\"\<F\>\"", "[", 
+           RowBox[{
+            RowBox[{"x", " ", "h"}], ",", " ", "1"}], "]"}], ",", " ", 
+          RowBox[{"\"\<-\>\"", "[", "]"}], ",", " ", 
+          RowBox[{"\"\<-\>\"", "[", "]"}], ",", " ", 
+          RowBox[{"\"\<F\>\"", "[", 
+           RowBox[{
+            RowBox[{"x", " ", "h"}], ",", " ", "1"}], "]"}], ",", " ", 
+          RowBox[{"\"\<+\>\"", "[", "]"}], ",", " ", 
+          RowBox[{"\"\<F\>\"", "[", 
+           RowBox[{
+            RowBox[{"x", " ", "q"}], ",", " ", "0"}], "]"}]}], "}"}]}], ",", 
+       "\n", "    ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"x_", ",", " ", "t_"}], "]"}], " ", "/;", " ", 
+         RowBox[{"t", " ", ">", " ", "0"}]}], " ", ":>", " ", 
+        RowBox[{"{", 
+         RowBox[{"\"\<F\>\"", "[", 
+          RowBox[{"x", ",", " ", 
+           RowBox[{"t", " ", "-", " ", "1"}]}], "]"}], "}"}]}]}], "}"}]}], 
+    "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"Show", "[", 
+    RowBox[{
+     RowBox[{"turtle2D", "[", 
+      RowBox[{
+       RowBox[{"Nest", "[", 
+        RowBox[{
+         RowBox[{"derive", "[", 
+          RowBox[{"rowOfTrees", "[", 
+           RowBox[{"1", ",", " ", "0.3"}], "]"}], "]"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"\"\<F\>\"", "[", "1", "]"}], "}"}], ",", " ", "5"}], "]"}],
+        ",", " ", "86", ",", " ", "1", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", " ", "0"}], "}"}], ",", " ", "0"}], "}"}]}], 
+      "]"}], ",", " ", 
+     RowBox[{"ImageSize", " ", "->", " ", "240"}]}], "]"}], ",", "\n", " ", 
+   RowBox[{"Show", "[", 
+    RowBox[{
+     RowBox[{"turtle2D", "[", 
+      RowBox[{
+       RowBox[{"Nest", "[", 
+        RowBox[{
+         RowBox[{"derive", "[", 
+          RowBox[{"rowDelayed", "[", 
+           RowBox[{"1", ",", " ", "0.3"}], "]"}], "]"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"\"\<F\>\"", "[", 
+           RowBox[{"1", ",", " ", "0"}], "]"}], "}"}], ",", " ", "10"}], 
+        "]"}], ",", " ", "86", ",", " ", "1", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", " ", "0"}], "}"}], ",", " ", "0"}], "}"}]}], 
+      "]"}], ",", " ", 
+     RowBox[{"ImageSize", " ", "->", " ", "240"}]}], "]"}]}], "}"}]}], "Input",\
+ExpressionUUID->"7cc44b86-08a2-413f-b4b1-fb9e220700ba"],
+
+Cell["\<\
+Two ways of using Module, both legitimate. In rowOfTrees the Module is inside \
+the successor, so q and h are computed each time the production is applied \
+(cheap here, but in a real model the intermediate might depend on x). In \
+rowDelayed the Module surrounds the productions and computes q and h once; \
+Wolfram puts their values into the rules before they are stored. The second \
+curve delays the rewriting of short segments with a second parameter t, a \
+counter that p2 decreases, so that every edge is replaced only when its turn \
+comes: it fills the triangle evenly (the book's Figure 1.37b).\
+\>", "Text",ExpressionUUID->"6656bcaa-f375-47bb-8f27-d4928f2ecfee"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<after one step the row of trees has four segments, of lengths \
+p, h, h, q\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Cases", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"derive", "[", 
+        RowBox[{"rowOfTrees", "[", 
+         RowBox[{"1", ",", " ", "0.3"}], "]"}], "]"}], "[", 
+       RowBox[{"{", 
+        RowBox[{"\"\<F\>\"", "[", "1", "]"}], "}"}], "]"}], ",", " ", 
+      RowBox[{
+       RowBox[{"\"\<F\>\"", "[", "a_", "]"}], " ", ":>", " ", "a"}]}], "]"}], 
+    " ", "==", " ", 
+    RowBox[{"{", 
+     RowBox[{"0.3", ",", " ", 
+      RowBox[{"Sqrt", "[", "0.21", "]"}], ",", " ", 
+      RowBox[{"Sqrt", "[", "0.21", "]"}], ",", " ", "0.7"}], "}"}]}]}], 
+  "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the segment lengths satisfy p + q = c and h^2 = p q\>\"", ",", 
+   " ", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"p", " ", "=", " ", "0.3"}], ",", " ", 
+       RowBox[{"q", " ", "=", " ", "0.7"}], ",", " ", 
+       RowBox[{"h", " ", "=", " ", 
+        RowBox[{"Sqrt", "[", "0.21", "]"}]}]}], "}"}], ",", " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"p", " ", "+", " ", "q"}], " ", "==", " ", "1"}], " ", "&&", 
+      " ", 
+      RowBox[{
+       RowBox[{"Abs", "[", 
+        RowBox[{
+         RowBox[{"h", "^", "2"}], " ", "-", " ", 
+         RowBox[{"p", " ", "q"}]}], "]"}], " ", "<", " ", 
+       RowBox[{"10", "^", 
+        RowBox[{"-", "12"}]}]}]}]}], "]"}]}], "]"}]}], "Input",ExpressionUUID->\
+"ece8ab06-619a-4ca1-998f-18ddbd71d3fa"],
+
+Cell["\<\
+The branching pattern (1.9), A(s) \[RightArrow] F(s)[+A(s/R)][\[Minus]A(s/R)] \
+with R = 1.456 and \[Delta] = 85\[Degree], and its developmental twin (1.10), \
+A \[RightArrow] F(1)[+A][\[Minus]A], F(s) \[RightArrow] F(s R), side by side \
+for steps 1 to 6. In (1.9) each new segment is shorter; in (1.10) each new \
+segment has length 1 and every old one grows by the factor R: the same \
+shapes, at growing scales, which is how a tree grows.\
+\>", "Text",ExpressionUUID->"9af41b17-ca73-4b37-aa1e-a844e51a75e1"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"R", " ", "=", " ", "1.456"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"p19", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"\"\<A\>\"", "[", "s_", "]"}], " ", ":>", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"\"\<F\>\"", "[", "s", "]"}], ",", " ", 
+       RowBox[{"\"\<[\>\"", "[", "]"}], ",", " ", 
+       RowBox[{"\"\<+\>\"", "[", "]"}], ",", " ", 
+       RowBox[{"\"\<A\>\"", "[", 
+        RowBox[{"s", "/", "R"}], "]"}], ",", " ", 
+       RowBox[{"\"\<]\>\"", "[", "]"}], ",", " ", 
+       RowBox[{"\"\<[\>\"", "[", "]"}], ",", " ", 
+       RowBox[{"\"\<-\>\"", "[", "]"}], ",", " ", 
+       RowBox[{"\"\<A\>\"", "[", 
+        RowBox[{"s", "/", "R"}], "]"}], ",", " ", 
+       RowBox[{"\"\<]\>\"", "[", "]"}]}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"p110", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"\"\<A\>\"", "[", "]"}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\"\<F\>\"", "[", "1", "]"}], ",", " ", 
+        RowBox[{"\"\<[\>\"", "[", "]"}], ",", " ", 
+        RowBox[{"\"\<+\>\"", "[", "]"}], ",", " ", 
+        RowBox[{"\"\<A\>\"", "[", "]"}], ",", " ", 
+        RowBox[{"\"\<]\>\"", "[", "]"}], ",", " ", 
+        RowBox[{"\"\<[\>\"", "[", "]"}], ",", " ", 
+        RowBox[{"\"\<-\>\"", "[", "]"}], ",", " ", 
+        RowBox[{"\"\<A\>\"", "[", "]"}], ",", " ", 
+        RowBox[{"\"\<]\>\"", "[", "]"}]}], "}"}]}], ",", " ", 
+     RowBox[{
+      RowBox[{"\"\<F\>\"", "[", "s_", "]"}], " ", ":>", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<F\>\"", "[", 
+        RowBox[{"s", " ", "R"}], "]"}], "}"}]}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{"Grid", "[", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"Show", "[", 
+       RowBox[{
+        RowBox[{"turtle2D", "[", 
+         RowBox[{
+          RowBox[{"Nest", "[", 
+           RowBox[{
+            RowBox[{"derive", "[", "p19", "]"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"\"\<A\>\"", "[", "1", "]"}], "}"}], ",", " ", "n"}], 
+           "]"}], ",", " ", "85"}], "]"}], ",", " ", 
+        RowBox[{"ImageSize", " ", "->", " ", "60"}]}], "]"}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"n", ",", " ", "6"}], "}"}]}], "]"}], ",", "\n", "      ", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"Show", "[", 
+       RowBox[{
+        RowBox[{"turtle2D", "[", 
+         RowBox[{
+          RowBox[{"Nest", "[", 
+           RowBox[{
+            RowBox[{"derive", "[", "p110", "]"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"\"\<A\>\"", "[", "]"}], "}"}], ",", " ", "n"}], "]"}], ",",
+           " ", "85"}], "]"}], ",", " ", 
+        RowBox[{"ImageSize", " ", "->", " ", 
+         RowBox[{"60", " ", 
+          RowBox[{"1.2", "^", "n"}]}]}]}], "]"}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"n", ",", " ", "6"}], "}"}]}], "]"}]}], "}"}], "]"}]}], "Input",\
+ExpressionUUID->"ccb642f5-06c1-47d7-ade1-054d94c5bd16"],
+
+Cell[BoxData[
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<(1.9) and (1.10) give the same shape up to scale\>\"", ",", 
+   " ", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"n", " ", "=", " ", "6"}], "}"}], ",", "\n", "   ", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"a", " ", "=", " ", 
+          RowBox[{"Cases", "[", 
+           RowBox[{
+            RowBox[{"Nest", "[", 
+             RowBox[{
+              RowBox[{"derive", "[", "p19", "]"}], ",", " ", 
+              RowBox[{"{", 
+               RowBox[{"\"\<A\>\"", "[", "1", "]"}], "}"}], ",", " ", "n"}], 
+             "]"}], ",", " ", 
+            RowBox[{
+             RowBox[{"\"\<F\>\"", "[", "s_", "]"}], " ", ":>", " ", "s"}]}], 
+           "]"}]}], ",", " ", 
+         RowBox[{"b", " ", "=", " ", 
+          RowBox[{"Cases", "[", 
+           RowBox[{
+            RowBox[{"Nest", "[", 
+             RowBox[{
+              RowBox[{"derive", "[", "p110", "]"}], ",", " ", 
+              RowBox[{"{", 
+               RowBox[{"\"\<A\>\"", "[", "]"}], "}"}], ",", " ", "n"}], "]"}],
+             ",", " ", 
+            RowBox[{
+             RowBox[{"\"\<F\>\"", "[", "s_", "]"}], " ", ":>", " ", "s"}]}], 
+           "]"}]}]}], "}"}], ",", "\n", "    ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Length", "[", "a", "]"}], " ", "==", " ", 
+         RowBox[{"Length", "[", "b", "]"}]}], " ", "&&", " ", 
+        RowBox[{
+         RowBox[{"Max", "[", 
+          RowBox[{"Abs", "[", 
+           RowBox[{
+            RowBox[{"b", "/", 
+             RowBox[{"Max", "[", "b", "]"}]}], " ", "-", " ", 
+            RowBox[{"a", "/", 
+             RowBox[{"Max", "[", "a", "]"}]}]}], "]"}], "]"}], " ", "<", " ", 
+         
+         RowBox[{"10", "^", 
+          RowBox[{"-", "9"}]}]}]}]}], "]"}]}], "]"}]}], "]"}]], "Input",Expres\
+sionUUID->"282199af-0d83-409e-8534-049f45bc05ec"],
+
+Cell["\<\
+The test compares the lists of segment lengths, which come in the same order \
+in both words: scaled to the longest, they agree. The words differ only in \
+the way the lengths are carried, as parameters fixed at birth or grown in \
+place.\
+\>", "Text",ExpressionUUID->"fe9d49ca-703b-40a2-9ec7-74b54b852f4d"],
+
+Cell["8. Sources", "Section",ExpressionUUID->"8001f58d-1a7b-482d-8ab7-1867b047abc2"],
+
+Cell["\<\
+P. Prusinkiewicz and A. Lindenmayer, The Algorithmic Beauty of Plants, \
+Springer-Verlag, 1990: \[Section]1.10, Parametric L-systems, pp. 40\[Dash]50 \
+(definitions, examples (1.6) to (1.10), L-system 1.1, Figures 1.34 to 1.40). \
+Electronic edition: algorithmicbotany.org.\
+\>", "Item",ExpressionUUID->"63a524f0-514e-49d2-993a-a030efd35676"],
+
+Cell["\<\
+A. Lindenmayer, Adding continuous components to L-systems, in G. Rozenberg \
+and A. Salomaa (eds.), L Systems, Lecture Notes in Computer Science 15, \
+Springer, 1974, pp. 53\[Dash]68.\
+\>", "Item",ExpressionUUID->"fe65019b-5985-422e-beb5-301a1157a24a"],
+
+Cell["\<\
+P. Prusinkiewicz and J. Hanan, Visualization of botanical structures and \
+processes using parametric L-systems, in D. Thalmann (ed.), Scientific \
+Visualization and Graphics Simulation, Wiley, 1990, pp. 183\[Dash]201.\
+\>", "Item",ExpressionUUID->"28515583-c71e-4abf-92cd-196ebd1b6146"],
+
+Cell["\<\
+J. Hanan, Parametric L-systems and their application to the modelling and \
+visualization of plants, PhD thesis, University of Regina, 1992.\
+\>", "Item",ExpressionUUID->"46fe6136-7b28-473b-b487-8e48b6188785"],
+
+Cell["\<\
+C. G. de Koster and A. Lindenmayer, Discrete and continuous models for \
+heterocyst differentiation in growing filaments of blue-green bacteria, Acta \
+Biotheoretica 36 (1987), pp. 249\[Dash]273.\
+\>", "Item",ExpressionUUID->"b23b65c0-489c-454c-bf01-7beed4d44e94"],
+
+Cell["\<\
+P. Prusinkiewicz, M. Hammel, J. Hanan and R. M\[EHacek]ch, L-systems: from \
+the theory to visual models of plants, Proceedings of the 2nd CSIRO Symposium \
+on Computational Challenges in Life Sciences, 1996.\
+\>", "Item",ExpressionUUID->"f9774445-885a-42c2-86f8-9884c2b3b1a5"],
+
+Cell["\<\
+R. Karwowski and P. Prusinkiewicz, Design and implementation of the L+C \
+modeling language, Electronic Notes in Theoretical Computer Science 86(2), \
+2003.\
+\>", "Item",ExpressionUUID->"3c61c8ec-1d97-45e3-aa50-ccc7a5d853db"],
+
+Cell["\<\
+F. Boudon, C. Pradal, T. Cokelaer, P. Prusinkiewicz and C. Godin, L-Py: an \
+L-system simulation framework for modeling plant architecture development \
+based on a dynamic language, Frontiers in Plant Science 3:76, 2012.\
+\>", "Item",ExpressionUUID->"c50a6767-bec6-4558-9922-b8b3681d7b80"],
+
+Cell["Wikipedia, L-system, section \[OpenCurlyDoubleQuote]Parametric grammars\
+\[CloseCurlyDoubleQuote].", "Item",ExpressionUUID->"6354b77e-da5d-4685-8886-\
+aae7bc13fd82"]
+},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"4e9756c9-0949-4beb-856a-45b3374f4ede"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[1460, 33, 9266, 156, 70, "Text",ExpressionUUID->"a478dd75-8e6a-4f49-8de8-84d2290032b4"],
+Cell[10729, 191, 103, 0, 70, "Title",ExpressionUUID->"44076b5b-dad5-4720-a8e9-425e2411b8de"],
+Cell[10835, 193, 238, 3, 70, "Subtitle",ExpressionUUID->"e0a7e7b1-f8e9-4f04-9ddc-4f3272952c74"],
+Cell[11076, 198, 210, 4, 70, "Text",ExpressionUUID->"625b573c-ff87-4ce1-bf76-409a531e8a3f"],
+Cell[11289, 204, 177, 3, 70, "Text",ExpressionUUID->"0dde2c23-011e-4310-aecb-bc2970349c88"],
+Cell[11469, 209, 99, 0, 70, "Section",ExpressionUUID->"6788cb20-bb14-44bd-b7e8-4012e4a8bd79"],
+Cell[11571, 211, 459, 6, 70, "Text",ExpressionUUID->"f3fd06dc-50a7-4154-804e-f4c4bcdff591"],
+Cell[12033, 219, 783, 21, 70, "Input",ExpressionUUID->"7a9ce19f-6241-40ee-8eae-7215010f1d9e"],
+Cell[12819, 242, 105, 0, 70, "Section",ExpressionUUID->"14f80e91-a46d-413b-988b-15c3569ffa3f"],
+Cell[12927, 244, 685, 10, 70, "Text",ExpressionUUID->"095b021d-8a04-4599-84db-9d2b44624c68"],
+Cell[13615, 256, 264, 4, 70, "Item",ExpressionUUID->"594147b7-b868-4c8e-9808-807223883f52"],
+Cell[13882, 262, 141, 2, 70, "Item",ExpressionUUID->"4a3ee150-7003-40b4-a423-419afd2e563b"],
+Cell[14026, 266, 313, 4, 70, "Item",ExpressionUUID->"e7127874-8e55-42f1-8456-908a62be8e56"],
+Cell[14342, 272, 455, 6, 70, "Item",ExpressionUUID->"591dfeed-9aeb-4bb7-84ff-e41fd4801ef4"],
+Cell[14800, 280, 656, 9, 70, "Text",ExpressionUUID->"6e271f05-3dc8-4e02-8d6d-a16c104092fc"],
+Cell[15459, 291, 393, 6, 70, "Text",ExpressionUUID->"854a95e0-335f-4be7-acc9-b076ed2e1082"],
+Cell[15855, 299, 141, 1, 70, "Section",ExpressionUUID->"ca0be788-535f-4e61-a0b8-52bed871d640"],
+Cell[15999, 302, 168, 3, 70, "Text",ExpressionUUID->"c18565fc-3369-4612-95f0-dc62695b4aba"],
+Cell[16170, 307, 406, 6, 70, "Item",ExpressionUUID->"664e3494-b8d2-412d-acfd-11ed7c9ebf16"],
+Cell[16579, 315, 343, 5, 70, "Item",ExpressionUUID->"b0b00116-4fac-4f3a-a6dc-5a3606bc1023"],
+Cell[16925, 322, 428, 6, 70, "Item",ExpressionUUID->"2c5b2343-26bf-469a-80e2-dccaea099414"],
+Cell[17356, 330, 332, 5, 70, "Item",ExpressionUUID->"fafff3c4-b688-4385-aab4-d3763e86fe49"],
+Cell[17691, 337, 412, 6, 70, "Text",ExpressionUUID->"654eb464-f75c-4796-b382-815ad501f69e"],
+Cell[18106, 345, 117, 0, 70, "Section",ExpressionUUID->"9508b0fe-d858-40d9-87f5-943eeab62ab0"],
+Cell[18226, 347, 713, 10, 70, "Text",ExpressionUUID->"fe34429e-81b6-48c6-88c1-d45cf7323289"],
+Cell[18942, 359, 2785, 72, 70, "Input",ExpressionUUID->"bfaf95da-bd73-463f-b56f-46b0b69d93df"],
+Cell[21730, 433, 84, 0, 70, "Text",ExpressionUUID->"40fb030c-a889-45d9-a171-3a7b2baea562"],
+Cell[21817, 435, 257, 4, 70, "Item",ExpressionUUID->"78441aee-e2e3-44e1-8dd0-dc1b72fd6ee5"],
+Cell[22077, 441, 578, 8, 70, "Item",ExpressionUUID->"6ffe32a6-e788-4ef1-bebb-8e131538acf4"],
+Cell[22658, 451, 246, 4, 70, "Item",ExpressionUUID->"15d347bf-db96-4846-a687-a2639b1e2f02"],
+Cell[22907, 457, 446, 10, 70, "Input",ExpressionUUID->"53e7a2b2-894f-4f88-96d1-1c1b3c464511"],
+Cell[23356, 469, 288, 4, 70, "Text",ExpressionUUID->"55667e82-6afd-4f5d-a15f-3ce0f7acdf6b"],
+Cell[23647, 475, 912, 21, 70, "Input",ExpressionUUID->"e3403c1f-1b66-4959-933c-8386d48b614e"],
+Cell[24562, 498, 97, 0, 70, "Section",ExpressionUUID->"e752a297-4d47-4e78-8477-2e818a553049"],
+Cell[24662, 500, 266, 4, 70, "Text",ExpressionUUID->"c65ed02b-de7b-45c2-8593-85546a40145c"],
+Cell[24931, 506, 132, 0, 70, "Item",ExpressionUUID->"92c978ce-272b-4403-bc4d-08f94f539751"],
+Cell[25066, 508, 207, 3, 70, "Item",ExpressionUUID->"b9a74734-47be-48cc-94ee-e785f16cdced"],
+Cell[25276, 513, 162, 3, 70, "Item",ExpressionUUID->"cb968693-3a42-4615-bf23-77e30d0aab37"],
+Cell[25441, 518, 291, 4, 70, "Item",ExpressionUUID->"0bfc902f-baa5-4338-9f68-7f8f266c8f22"],
+Cell[25735, 524, 210, 3, 70, "Text",ExpressionUUID->"fe2765bd-9705-490f-9f30-6a885071dfae"],
+Cell[25948, 529, 763, 21, 70, "Input",ExpressionUUID->"129ed900-0347-4f8c-8370-70b27a835d67"],
+Cell[26714, 552, 240, 4, 70, "Text",ExpressionUUID->"a909e3e2-805e-4105-9141-92038d557365"],
+Cell[26957, 558, 500, 13, 70, "Input",ExpressionUUID->"b33b2193-76c9-4538-9ab1-d918513c9c45"],
+Cell[27460, 573, 269, 4, 70, "Text",ExpressionUUID->"a4e509a0-8893-4edd-9449-3c24e3dc5ce5"],
+Cell[27732, 579, 109, 0, 70, "Section",ExpressionUUID->"f42253e3-c0bd-4dd4-aadb-0028e4d83381"],
+Cell[27844, 581, 1504, 43, 70, "Input",ExpressionUUID->"f2a368be-5e56-415f-8462-8a96c0c0d8d0"],
+Cell[29351, 626, 84, 0, 70, "Text",ExpressionUUID->"e570ad01-fe57-4c50-910d-4b9d405179c4"],
+Cell[29438, 628, 538, 7, 70, "Item",ExpressionUUID->"84563eb0-9766-4376-b2b9-2619a94be363"],
+Cell[29979, 637, 240, 4, 70, "Item",ExpressionUUID->"43055a52-7fbe-4c66-a789-413bb17291ed"],
+Cell[30222, 643, 226, 3, 70, "Item",ExpressionUUID->"be5e9e6e-eb2f-49c9-81f2-46389104f923"],
+Cell[30451, 648, 152, 2, 70, "Text",ExpressionUUID->"2f04608d-67c3-4d07-a2e9-f230eaa81939"],
+Cell[30606, 652, 974, 28, 70, "Input",ExpressionUUID->"7980215e-f450-4869-87b2-ab0d0b35d93f"],
+Cell[31583, 682, 164, 3, 70, "Text",ExpressionUUID->"d3b96116-25ef-4291-a592-8782a235bf64"],
+Cell[31750, 687, 152, 2, 70, "Text",ExpressionUUID->"24a4f3fe-c06c-41f0-bdf3-ed01feb08ab8"],
+Cell[31905, 691, 1732, 47, 70, "Input",ExpressionUUID->"a0ba825f-c707-4d4a-ad26-a822be4793de"],
+Cell[33640, 740, 409, 6, 70, "Text",ExpressionUUID->"2170c2a0-3588-4380-b2e8-c6e024fcdd5a"],
+Cell[34052, 748, 1730, 47, 70, "Input",ExpressionUUID->"fe3df20c-6fc8-47e3-81d7-aab326a4ca0f"],
+Cell[35785, 797, 107, 0, 70, "Section",ExpressionUUID->"c8cc4e3e-fe5e-4825-a457-39e39aa6e444"],
+Cell[35895, 799, 3635, 98, 70, "Input",ExpressionUUID->"13748452-95dc-49b1-81af-49c534c1d387"],
+Cell[39533, 899, 84, 0, 70, "Text",ExpressionUUID->"15682070-df50-466d-9665-3ee795bbf1a8"],
+Cell[39620, 901, 424, 6, 70, "Item",ExpressionUUID->"2a0e1d87-9f8b-4be2-ad5a-8c0cf8d71c1d"],
+Cell[40047, 909, 421, 6, 70, "Item",ExpressionUUID->"ed890524-5175-42a7-874d-092882bfe417"],
+Cell[40471, 917, 1068, 30, 70, "Input",ExpressionUUID->"f2f420a9-4bf9-43b1-901c-2cc5e9995eaf"],
+Cell[41542, 949, 342, 5, 70, "Text",ExpressionUUID->"b476709a-3ed4-416b-89f5-dc60197694c0"],
+Cell[41887, 956, 1261, 32, 70, "Input",ExpressionUUID->"fc702aa0-47a9-485e-898e-df956c16fb2f"],
+Cell[43151, 990, 126, 0, 70, "Subsection",ExpressionUUID->"795e7b4b-220b-49fd-a61c-1213b853869f"],
+Cell[43280, 992, 637, 9, 70, "Text",ExpressionUUID->"ed4638c5-c793-4f59-a043-97952cace003"],
+Cell[43920, 1003, 5844, 155, 70, "Input",ExpressionUUID->"c530d10a-37dd-4f03-a1d5-8e5954f9699e"],
+Cell[49767, 1160, 452, 6, 70, "Text",ExpressionUUID->"aca85d65-59d8-48d3-87df-fd43342bfe92"],
+Cell[50222, 1168, 840, 11, 70, "Text",ExpressionUUID->"209acbad-3cdf-4e3f-b6f1-7ef9cddc0a22"],
+Cell[51065, 1181, 3808, 105, 70, "Input",ExpressionUUID->"eae53f7d-413d-455a-aa9b-d7e25a71fa52"],
+Cell[54876, 1288, 570, 8, 70, "Text",ExpressionUUID->"763fd992-1e5b-4095-a7bc-5f2d430b1b11"],
+Cell[55449, 1298, 4550, 113, 70, "Input",ExpressionUUID->"fcde1228-0053-4cc3-bd79-0075734eadd9"],
+Cell[60002, 1413, 2234, 62, 70, "Input",ExpressionUUID->"038917b2-31f8-4ceb-8f52-93c043c7770c"],
+Cell[62239, 1477, 637, 9, 70, "Text",ExpressionUUID->"15f19d8a-05fb-4fb4-8525-d770e0649425"],
+Cell[62879, 1488, 706, 18, 70, "Input",ExpressionUUID->"3841088a-993a-4802-9298-7bffa0745e22"],
+Cell[63588, 1508, 130, 0, 70, "Section",ExpressionUUID->"c66efe4d-7add-4faf-a812-a9cbbbad3b0c"],
+Cell[63721, 1510, 515, 7, 70, "Text",ExpressionUUID->"edeadb8f-e065-4f61-950f-ca3d7d6c66f5"],
+Cell[64239, 1519, 5177, 127, 70, "Input",ExpressionUUID->"dd2178ed-e674-4d5a-94bd-d5ec822015c5"],
+Cell[69419, 1648, 429, 6, 70, "Item",ExpressionUUID->"06eaf76c-11dc-4cf7-a9e3-f6cf847f29c6"],
+Cell[69851, 1656, 612, 8, 70, "Text",ExpressionUUID->"865df56b-20d4-43e8-b3a1-59b15eae6213"],
+Cell[70466, 1666, 4695, 128, 70, "Input",ExpressionUUID->"7cc44b86-08a2-413f-b4b1-fb9e220700ba"],
+Cell[75164, 1796, 683, 9, 70, "Text",ExpressionUUID->"6656bcaa-f375-47bb-8f27-d4928f2ecfee"],
+Cell[75850, 1807, 1570, 43, 70, "Input",ExpressionUUID->"ece8ab06-619a-4ca1-998f-18ddbd71d3fa"],
+Cell[77423, 1852, 521, 7, 70, "Text",ExpressionUUID->"9af41b17-ca73-4b37-aa1e-a844e51a75e1"],
+Cell[77947, 1861, 2987, 78, 70, "Input",ExpressionUUID->"ccb642f5-06c1-47d7-ade1-054d94c5bd16"],
+Cell[80937, 1941, 1921, 51, 70, "Input",ExpressionUUID->"282199af-0d83-409e-8534-049f45bc05ec"],
+Cell[82861, 1994, 317, 5, 70, "Text",ExpressionUUID->"fe9d49ca-703b-40a2-9ec7-74b54b852f4d"],
+Cell[83181, 2001, 84, 0, 70, "Section",ExpressionUUID->"8001f58d-1a7b-482d-8ab7-1867b047abc2"],
+Cell[83268, 2003, 352, 5, 70, "Item",ExpressionUUID->"63a524f0-514e-49d2-993a-a030efd35676"],
+Cell[83623, 2010, 262, 4, 70, "Item",ExpressionUUID->"fe65019b-5985-422e-beb5-301a1157a24a"],
+Cell[83888, 2016, 297, 4, 70, "Item",ExpressionUUID->"28515583-c71e-4abf-92cd-196ebd1b6146"],
+Cell[84188, 2022, 219, 3, 70, "Item",ExpressionUUID->"46fe6136-7b28-473b-b487-8e48b6188785"],
+Cell[84410, 2027, 274, 4, 70, "Item",ExpressionUUID->"b23b65c0-489c-454c-bf01-7beed4d44e94"],
+Cell[84687, 2033, 287, 4, 70, "Item",ExpressionUUID->"f9774445-885a-42c2-86f8-9884c2b3b1a5"],
+Cell[84977, 2039, 235, 4, 70, "Item",ExpressionUUID->"3c61c8ec-1d97-45e3-aa50-ccc7a5d853db"],
+Cell[85215, 2045, 299, 4, 70, "Item",ExpressionUUID->"c50a6767-bec6-4558-9922-b8b3681d7b80"],
+Cell[85517, 2051, 171, 2, 70, "Item",ExpressionUUID->"6354b77e-da5d-4685-8886-aae7bc13fd82"]
+}
+]
+*)
+
+(* End of internal cache information *)

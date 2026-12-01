@@ -23,10 +23,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[      1060,         20]
-NotebookDataLength[    225643,       5457]
-NotebookOptionsPosition[    206023,       5246]
-NotebookOutlinePosition[    206340,       5260]
-CellTagsIndexPosition[    206297,       5257]
+NotebookDataLength[    236350,       5689]
+NotebookOptionsPosition[    215021,       5460]
+NotebookOutlinePosition[    215338,       5474]
+CellTagsIndexPosition[    215295,       5471]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -187,27 +187,27 @@ dpastS2+cNjs509MVhnKOG4dM2M8JqNdeqDMGzfzuen394p+nH4Wc6kJJOMS
   DefaultBaseStyle->"ImageGraphics",
   ImageSizeRaw->{140., 76.},
   PlotRange->{{0, 140.}, {0, 76.}}]], "Text",
- TextAlignment->Left,ExpressionUUID->"82d65075-73e1-4388-a7c8-3fbd8cbba7e2"],
+ TextAlignment->Left,ExpressionUUID->"d5b6d1aa-f7ab-4971-a6fb-975b843bb758"],
 
-Cell["The Language of the Geometric Phase Lab, Call by Call", "Title",ExpressionUUID->"b0d1e44e-77d5-49e2-8b73-2f3a50f8fd23"],
+Cell["The Language of the Geometric Phase Lab, Call by Call", "Title",ExpressionUUID->"21068b21-a6fb-43da-ab10-420c904bacec"],
 
 Cell["\<\
 A tutorial for readers and for the Lab's TA: = and :=, patterns, /: and the \
 other tools, first on simpler algebras, then the Lab's language block by block\
-\>", "Subtitle",ExpressionUUID->"9d024f27-5814-473c-b8c1-2e2d8b3d1a6a"],
+\>", "Subtitle",ExpressionUUID->"6ab4e392-9aff-44af-a35c-fd801960b6c4"],
 
 Cell["\<\
 By Dara O Shayda and Hikari Noor Hoshino (\:661f\:91ce\:30cc\:30fc\:30eb)
 AI System Programming Laboratory
 Computational Classnotes\
-\>", "Text",ExpressionUUID->"afa8492e-9de1-469b-8545-cdfe58e26276"],
+\>", "Text",ExpressionUUID->"223c60c1-65c4-4756-9eed-c4b1186ffe8b"],
 
 Cell["\<\
-Updated 2026-12-01 17:15 UTC. \[Copyright] Computational Classnotes \
+Updated 2026-12-01 17:55 UTC. \[Copyright] Computational Classnotes \
 \[CenterDot] CC BY-NC-SA 4.0\
-\>", "Text",ExpressionUUID->"ec530ba7-06f3-4fff-a308-2537d854bcb7"],
+\>", "Text",ExpressionUUID->"b76f046b-4dd2-42e1-a93c-1a90884356f3"],
 
-Cell["How to read this notebook", "Section",ExpressionUUID->"1dfde1bc-26cc-4e30-9c75-57cc91c63e9d"],
+Cell["How to read this notebook", "Section",ExpressionUUID->"cfac8a8b-9c86-4d3f-bf19-c93a6ab1960a"],
 
 Cell["\<\
 Evaluate the cells from the top (Evaluation \[RightPointer] Evaluate \
@@ -217,9 +217,9 @@ its own; Part II defines the whole language of the Lab, so after it any cell \
 of the Lab's notebooks can be evaluated here. The same text is part of what \
 the Lab's TA (an AI-model) reads before it answers, so that its explanations \
 of code use the words used here.\
-\>", "Text",ExpressionUUID->"edc39711-d1ef-4fd3-be20-f720df3c5cd3"],
+\>", "Text",ExpressionUUID->"771c4ad5-9c33-42af-a130-946410a2fb87"],
 
-Cell["Part I \[CenterDot] The tools, on simpler algebras", "Section",ExpressionUUID->"71af0ea2-844a-4bf4-b0b8-6c777a0b95c2"],
+Cell["Part I \[CenterDot] The tools, on simpler algebras", "Section",ExpressionUUID->"1263bac9-8568-4f84-9695-1536e4079e90"],
 
 Cell["\<\
 The Lab's language is nothing but definitions: each line tells the Wolfram \
@@ -230,7 +230,7 @@ treats arguments) and display rules (say how a result looks). Part I teaches \
 each of them on an algebra far simpler than the paper's, so that the tool can \
 be seen on its own. Part II then reads the language itself, block by block, \
 with the same tools.\
-\>", "Text",ExpressionUUID->"d1e48b96-56d5-4a43-bcbf-a7da7f3800b5"],
+\>", "Text",ExpressionUUID->"3efd9e2b-76b2-4179-9f65-af43f2354775"],
 
 Cell[BoxData[
  RowBox[{
@@ -253,29 +253,243 @@ Cell[BoxData[
         RowBox[{"label", ",", " ", "Bold"}], "]"}], ",", " ", "\"\<:  \>\"", ",",
         " ", 
        RowBox[{"TrueQ", "[", "test", "]"}]}], "}"}], "]"}]}], 
-   ";"}]}]], "Input",ExpressionUUID->"f8d0ce21-8609-4a49-adc5-4e4e428b2f62"],
+   ";"}]}]], "Input",ExpressionUUID->"8e8f6e9d-b7b3-4d03-ad8b-cb774e88d4b8"],
 
-Cell["1. Set (=) and SetDelayed (:=): now, or every time", "Subsection",ExpressionUUID->"fe6977d2-ee4f-4e9b-9353-1a4556a36d3b"],
+Cell["0. The kernel's vocabulary, defined", "Subsection",ExpressionUUID->"663ac2c4-0f79-4931-9560-47daca462bed"],
+
+Cell["\<\
+Short definitions of the Wolfram terms this notebook uses, for reference. \
+Each is shown at work in the section named after it.\
+\>", "Text",ExpressionUUID->"0785d673-151c-4959-9e6f-f778bedd2409"],
+
+Cell["\<\
+Where rules are stored. Every definition is a rule lhs :> rhs (or lhs -> rhs) \
+that the kernel files under one symbol. Which list it goes into depends only \
+on where that symbol stands in lhs:\
+\>", "Text",ExpressionUUID->"1d3d3295-0f0e-4f51-9319-8178cb31e0a7"],
+
+Cell["\<\
+OwnValues[s]: rules whose left side is the symbol s itself. k = 3 stores \
+HoldPattern[k] :> 3. (\[Section]1)\
+\>", "Item",ExpressionUUID->"2f293ace-f1ef-44ec-9578-cc0db463b235"],
+
+Cell["\<\
+DownValues[f]: rules whose left side has head f: f[x_] := x^2 stores \
+HoldPattern[f[x_]] :> x^2. (\[Section]1, \[Section]3)\
+\>", "Item",ExpressionUUID->"94d57c54-9875-4930-ad29-656e7710f6c0"],
+
+Cell["\<\
+UpValues[g]: rules filed under a symbol g that appears inside the left side, \
+as an argument or as the head of an argument: g /: h[g[x_]] := \[Ellipsis] is \
+stored with g, not with h. This is how a rule for a protected function such \
+as Plus is given to one's own symbol. (\[Section]4)\
+\>", "Item",ExpressionUUID->"d570005a-98bd-41c9-ada6-b8c04271dd6b"],
+
+Cell["\<\
+SubValues[f]: rules whose left side has a compound head f[\[Ellipsis]]: \
+w[a_][b_] := a + b. The language's constructors gSE[2][x_, y_, t_] := \
+\[Ellipsis] and lie[G_][c__] := \[Ellipsis] are sub-values. (Part II, \
+\[Section]2)\
+\>", "Item",ExpressionUUID->"9b48245e-466c-4850-b659-18da17656660"],
+
+Cell["\<\
+FormatValues[s]: display rules made by Format[\[Ellipsis]] := \[Ellipsis]; \
+MakeBoxes rules are stored as up-values or down-values of MakeBoxes. (\
+\[Section]10)\
+\>", "Item",ExpressionUUID->"3a412850-1640-4f4f-94e3-4daaeaccbb02"],
+
+Cell["\<\
+Order of use: to evaluate h[a\:2081, \[Ellipsis], a\:2099], the kernel first \
+tries the up-values of the symbols at the head of each argument, then the \
+down-values (or sub-values) of the head h. Within one list, more specific \
+rules come before more general ones. If no rule applies, the expression stays \
+as it is.\
+\>", "Item",ExpressionUUID->"98e9b4e2-c7fc-4e33-8d23-5e4250c05d5b"],
+
+Cell["\<\
+How rules are made. lhs = rhs (Set) evaluates rhs now and stores the result; \
+lhs := rhs (SetDelayed) stores rhs unevaluated, to be evaluated at each use. \
+g /: lhs = rhs and g /: lhs := rhs (TagSet, TagSetDelayed) do the same, \
+filing the rule under g. lhs ^= rhs and lhs ^:= rhs (UpSet, UpSetDelayed) \
+file it as an up-value of every symbol at the head of an argument of lhs. \
+Clear[s] removes the rules of s; ClearAll[s] removes its rules and its \
+attributes as well.\
+\>", "Text",ExpressionUUID->"b69ee051-9823-4509-ac81-b17a240fd6a8"],
+
+Cell["\<\
+Rules as data. a -> b (Rule) and a :> b (RuleDelayed) are expressions that \
+store nothing until they are used: Replace[expr, rules] applies them to the \
+whole of expr (or at a level given as a third argument), expr /. rules \
+(ReplaceAll) to every part of expr. With :> the right side is evaluated only \
+after the pattern has matched.\
+\>", "Text",ExpressionUUID->"5e5e543a-6ee9-4c4e-a4ce-2e4c55a32005"],
+
+Cell["\<\
+Patterns. _ (Blank) matches one expression, __ (BlankSequence) one or more, \
+___ (BlankNullSequence) zero or more; _h matches an expression with head h. \
+x_ names what it matches. p /; test (Condition) matches only if test is True; \
+p?f (PatternTest) only if f[the match] is True; x_ : d (Optional) uses d when \
+the argument is missing; p\:2081 | p\:2082 (Alternatives) matches either; \
+name : p gives the whole match the name. HoldPattern[p] stops p from being \
+evaluated before it is used. (\[Section]2)\
+\>", "Text",ExpressionUUID->"8ecf6500-ce7a-4e90-99ba-071a0b1e56af"],
+
+Cell["\<\
+Attributes, set with SetAttributes[s, \[Ellipsis]] and read with \
+Attributes[s], change how the kernel treats s. Protected: no new rules may be \
+given to s (Plus, Times, D are protected). NHoldFirst: N does not touch the \
+first argument (\[Section]7). HoldAll, HoldFirst, HoldRest: the arguments are \
+passed unevaluated. Flat and Orderless: s is associative and commutative \
+(Plus and Times are both), so the kernel regroups and sorts its arguments \
+before matching. Listable: s acts element by element on lists.\
+\>", "Text",ExpressionUUID->"3bd28e91-17ce-4e0d-897d-19af09ac3955"],
+
+Cell["\<\
+Looking inside. FullForm[e] shows e without any display rules (a + b is \
+Plus[a, b]); Head[e] is its head; Definition[s] prints every rule stored for \
+s; Precedence[op] is how tightly an operator binds (the larger, the tighter).\
+\
+\>", "Text",ExpressionUUID->"d501f34d-7a37-4cda-948d-0bb1bfafab50"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", 
+   RowBox[{"k", ",", " ", "f", ",", " ", "g", ",", " ", "h", ",", " ", "w"}], 
+   "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"k", " ", "=", " ", "3"}], ";"}], "                          ", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"an", " ", "own"}], "-", 
+    RowBox[{"value", " ", "of", " ", "k"}]}], " ", "*)"}]}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"f", "[", "x_", "]"}], " ", ":=", " ", 
+    RowBox[{"x", "^", "2"}]}], ";"}], "                   ", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"a", " ", "down"}], "-", 
+    RowBox[{"value", " ", "of", " ", "f"}]}], " ", "*)"}]}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"g", " ", "/:", " ", 
+    RowBox[{"f", "[", 
+     RowBox[{"g", "[", "x_", "]"}], "]"}], " ", ":=", 
+    " ", "\"\<up-value\>\""}], ";"}], "    ", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"an", " ", "up"}], "-", 
+     RowBox[{"value", " ", "of", " ", "g"}]}], ",", " ", 
+    RowBox[{"used", " ", "when", " ", "f", " ", "meets", " ", 
+     RowBox[{"g", "[", "...", "]"}]}]}], " ", "*)"}]}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"w", "[", "a_", "]"}], "[", "b_", "]"}], " ", ":=", " ", 
+    RowBox[{"a", " ", "+", " ", "b"}]}], ";"}], "             ", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"a", " ", "sub"}], "-", 
+    RowBox[{"value", " ", "of", " ", "w"}]}], " ", "*)"}]}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"OwnValues", "[", "k", "]"}], ",", " ", 
+   RowBox[{"DownValues", "[", "f", "]"}], ",", " ", 
+   RowBox[{"UpValues", "[", "g", "]"}], ",", " ", 
+   RowBox[{"SubValues", "[", "w", "]"}]}], "}"}]}], "Input",ExpressionUUID->\
+"605093f1-4224-41be-a0e2-5f3da1569f29"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"f", "[", "2", "]"}], ",", " ", 
+   RowBox[{"f", "[", 
+    RowBox[{"g", "[", "1", "]"}], "]"}], ",", " ", 
+   RowBox[{
+    RowBox[{"w", "[", "1", "]"}], "[", "2", "]"}], ",", " ", 
+   RowBox[{"h", "[", 
+    RowBox[{"g", "[", "1", "]"}], "]"}], ",", " ", 
+   RowBox[{"FullForm", "[", 
+    RowBox[{"x", " ", "+", " ", 
+     RowBox[{"2", " ", "y"}]}], "]"}]}], "}"}]], "Input",ExpressionUUID->\
+"1be72540-e7b3-4bb8-abc4-5ced41885f35"],
+
+Cell["\<\
+Expected: 4; \[OpenCurlyDoubleQuote]up-value\[CloseCurlyDoubleQuote] (the \
+up-value of g is tried before the down-value of f, so f[g[1]] is not g[1]^2); \
+3; h[g[1]] left as it is (g's rule is for f only, and h has none); and \
+Plus[x, Times[2, y]].\
+\>", "Text",ExpressionUUID->"0b1703bc-5a45-4aa0-b6af-e280b591c12b"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<each kind of rule is stored in its own list\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Length", " ", "/@", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"OwnValues", "[", "k", "]"}], ",", " ", 
+       RowBox[{"DownValues", "[", "f", "]"}], ",", " ", 
+       RowBox[{"UpValues", "[", "g", "]"}], ",", " ", 
+       RowBox[{"SubValues", "[", "w", "]"}]}], "}"}]}], " ", "==", " ", 
+    RowBox[{"{", 
+     RowBox[{"1", ",", " ", "1", ",", " ", "1", ",", " ", "1"}], "}"}]}]}], 
+  "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<up-values are tried before down-values\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"f", "[", 
+     RowBox[{"g", "[", "1", "]"}], "]"}], " ", "===", 
+    " ", "\"\<up-value\>\""}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<an up-value applies only where it was written: h[g[1]] is left \
+alone\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"h", "[", 
+      RowBox[{"g", "[", "1", "]"}], "]"}], " ", "===", " ", 
+     RowBox[{"Unevaluated", "[", 
+      RowBox[{"h", "[", 
+       RowBox[{"g", "[", "1", "]"}], "]"}], "]"}]}], " ", "||", " ", 
+    RowBox[{"MatchQ", "[", 
+     RowBox[{
+      RowBox[{"h", "[", 
+       RowBox[{"g", "[", "1", "]"}], "]"}], ",", " ", 
+      RowBox[{"HoldPattern", "[", 
+       RowBox[{"h", "[", 
+        RowBox[{"g", "[", "_", "]"}], "]"}], "]"}]}], "]"}]}]}], 
+  "]"}], "\n", 
+ RowBox[{
+  RowBox[{"ClearAll", "[", 
+   RowBox[{"k", ",", " ", "f", ",", " ", "g", ",", " ", "h", ",", " ", "w"}], 
+   "]"}], ";"}]}], "Input",ExpressionUUID->"9d575712-6276-432f-b6de-\
+9b1ccb7ca4fa"],
+
+Cell["1. Set (=) and SetDelayed (:=): now, or every time", "Subsection",ExpressionUUID->"faa5561e-981f-4aa0-8646-0cb89f824fe2"],
 
 Cell["\<\
 Both store a rule of the form \[OpenCurlyDoubleQuote]when you see the left \
 side, replace it by the right side\[CloseCurlyDoubleQuote]. The difference is \
 when the right side is evaluated.\
-\>", "Text",ExpressionUUID->"c136ae81-6a85-4ae3-a5e0-d73efaf748cf"],
+\>", "Text",ExpressionUUID->"01b8802a-3727-4ae5-ad9d-6f14f0b83bd5"],
 
 Cell["\<\
 lhs = rhs (Set) evaluates rhs once, now, and stores the result.\
-\>", "Item",ExpressionUUID->"1f8541a3-a53c-4e88-9171-f762c8ec9a1b"],
+\>", "Item",ExpressionUUID->"ef356d4b-1d2a-40b5-af7c-5e6f2b4adaf7"],
 
 Cell["\<\
 lhs := rhs (SetDelayed) stores rhs unevaluated, and evaluates it afresh every \
 time lhs is used.\
-\>", "Item",ExpressionUUID->"30855db4-b258-4fac-89db-cd7b8298da94"],
+\>", "Item",ExpressionUUID->"a9cc45b2-f08b-40da-b43f-e75879053fef"],
 
 Cell["\<\
 A counter makes the difference visible. Each evaluation of tick adds one to \
 count:\
-\>", "Text",ExpressionUUID->"d68d9ae1-bd53-46ac-9a8b-fcaa09da6772"],
+\>", "Text",ExpressionUUID->"77cf9450-9e8e-4ffd-80ed-81cecfda1b97"],
 
 Cell[BoxData[{
  RowBox[{
@@ -294,11 +508,11 @@ Cell[BoxData[{
        "use"}]}]}], " ", "*)"}]}], "\n", 
  RowBox[{"{", 
   RowBox[{"tick", ",", " ", "tick", ",", " ", "tick"}], "}"}]}], "Input",Expre\
-ssionUUID->"77a10dd7-96de-49bc-bdcc-e69411cbe2ec"],
+ssionUUID->"0079da20-2000-4e56-b82b-2e44cdcd756e"],
 
 Cell["\<\
 Expected: {1, 2, 3}. The right side ran three times. Now the same with =:\
-\>", "Text",ExpressionUUID->"6cdebcab-0e88-42b3-aa26-e50dfc5b882b"],
+\>", "Text",ExpressionUUID->"f060f277-f8ad-4ce8-9bac-e56770dc2adc"],
 
 Cell[BoxData[{
  RowBox[{
@@ -320,20 +534,20 @@ Cell[BoxData[{
    " ", "*)"}]}], "\n", 
  RowBox[{"{", 
   RowBox[{"once", ",", " ", "once", ",", " ", "once"}], "}"}]}], "Input",Expre\
-ssionUUID->"f05a6129-4133-427f-8cf3-0d0a5e53bb20"],
+ssionUUID->"63da67d1-0f12-44a1-9ef6-b0d7eaf8ae52"],
 
 Cell["\<\
 Expected: {1, 1, 1}. The rules themselves can be inspected: OwnValues shows \
 what is stored for a symbol. For tick it is the unevaluated expression \
 (marked :>, RuleDelayed); for once it is the number 1 (marked ->, Rule).\
-\>", "Text",ExpressionUUID->"53ab97c1-53c9-44d8-86b7-d28358a472f1"],
+\>", "Text",ExpressionUUID->"769f55b3-b519-4926-bb65-795edc3a3999"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{
    RowBox[{"OwnValues", "[", "tick", "]"}], ",", " ", 
    RowBox[{"OwnValues", "[", "once", "]"}]}], "}"}]], "Input",ExpressionUUID->\
-"04310475-24d9-469d-b679-b5384dce3448"],
+"71510d95-2906-446a-8d49-ff8c95dd2946"],
 
 Cell["\<\
 For functions the same holds. f[x_] := Expand[(x + 1)^2] expands for each \
@@ -342,7 +556,7 @@ defined, with the symbol x, and stores the expanded polynomial. The results \
 agree here, but the work is done at different times; when the right side \
 depends on something that changes (a random number, the time, a global \
 variable), they differ.\
-\>", "Text",ExpressionUUID->"79abdfe4-c62a-4ac8-ac66-781ec97e2ebf"],
+\>", "Text",ExpressionUUID->"b0ccb41c-66a5-406d-94cb-51ba6690c376"],
 
 Cell[BoxData[{
  RowBox[{
@@ -363,7 +577,7 @@ Cell[BoxData[{
   RowBox[{
    RowBox[{"DownValues", "[", "f", "]"}], ",", " ", 
    RowBox[{"DownValues", "[", "g", "]"}]}], "}"}]}], "Input",ExpressionUUID->\
-"5c1d8f09-d52b-4fff-abad-56e24f7bd40b"],
+"f099e627-28ab-469a-8250-f0879f540c5d"],
 
 Cell[BoxData[
  RowBox[{"check", "[", 
@@ -371,46 +585,46 @@ Cell[BoxData[
    RowBox[{
     RowBox[{"f", "[", "3", "]"}], " ", "==", " ", 
     RowBox[{"g", "[", "3", "]"}], " ", "==", " ", "16"}]}], "]"}]], "Input",Ex\
-pressionUUID->"55ac9493-acd3-4ad5-9c17-9d2ef5d32a02"],
+pressionUUID->"c93b3157-c7c7-4880-9a30-6d6cb12baff2"],
 
 Cell["\<\
 Rule of thumb, followed throughout the language: definitions of functions use \
 :=, so that each use computes with its own arguments; = is used only for data \
 computed once, such as the table of groups.\
-\>", "Text",ExpressionUUID->"0e6b15fe-a7f9-4c41-8de6-62df8e640352"],
+\>", "Text",ExpressionUUID->"ef95675e-87be-4950-9485-610156f49a4f"],
 
-Cell["2. Patterns: which shapes a rule applies to", "Subsection",ExpressionUUID->"8a9c98c4-2df2-47f4-8651-35602878b9c5"],
+Cell["2. Patterns: which shapes a rule applies to", "Subsection",ExpressionUUID->"7a8dbce4-1edd-4bd5-a558-9fe7dc639be8"],
 
 Cell["\<\
 The left side of a definition is a pattern. A name followed by underscores \
 matches a piece of an expression and gives it that name on the right side.\
-\>", "Text",ExpressionUUID->"bd4d62cf-0277-4ae6-9458-7e41dfb74310"],
+\>", "Text",ExpressionUUID->"b24396f4-2c66-412d-800b-4d15df070dab"],
 
 Cell["\<\
 x_ matches exactly one argument; x__ one or more; x___ zero or more.\
-\>", "Item",ExpressionUUID->"ec515e1a-377f-4cb0-a049-c72c4bdfa441"],
+\>", "Item",ExpressionUUID->"2fd3ca3b-bbd2-4235-8a73-5c5a5eb985a8"],
 
 Cell["\<\
 x_Integer matches only an integer (any head can follow the underscore: \
 x_List, x_lieAlg).\
-\>", "Item",ExpressionUUID->"71a65353-8d4c-4c31-a7d4-a81c6b03f2ec"],
+\>", "Item",ExpressionUUID->"65498050-12c8-48be-8857-19eb8d4b1826"],
 
 Cell["\<\
 x_?Positive matches only if Positive[x] is True (a test, after ?).\
-\>", "Item",ExpressionUUID->"91b90b96-3a3c-44eb-9c10-400f66dd3c76"],
+\>", "Item",ExpressionUUID->"8e919736-6895-42f5-8a08-da32d9241e20"],
 
 Cell["\<\
 lhs /; condition matches only if the condition is True for the values found.\
-\>", "Item",ExpressionUUID->"dd01f170-4e1b-4ce4-912e-11e4c57b4637"],
+\>", "Item",ExpressionUUID->"f0a68f7b-7be9-4125-b5a7-be232156366a"],
 
 Cell["\<\
 x_ : 3 gives x the default value 3 when the argument is missing.\
-\>", "Item",ExpressionUUID->"56d5467c-d9f9-4ddb-be20-8fa0b4df17cc"],
+\>", "Item",ExpressionUUID->"ad0fac08-5574-48d2-a70d-102113e7efdf"],
 
 Cell["\<\
 A name used twice, as in same[x_, x_], matches only when both places hold the \
 same expression.\
-\>", "Item",ExpressionUUID->"d08d0c6a-b9a7-4648-850b-622f8cb6888e"],
+\>", "Item",ExpressionUUID->"b6b7b391-f94f-44f7-a697-f45ca6c58be6"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -442,7 +656,7 @@ Cell[BoxData[
       RowBox[{"{", 
        RowBox[{"a_", ",", " ", "b_"}], "}"}], " ", "/;", " ", 
       RowBox[{"a", " ", "<", " ", "b"}]}]}], "]"}]}], "}"}]], "Input",Expressi\
-onUUID->"c55a3e54-9bfd-4946-a371-872f9de930cb"],
+onUUID->"818d4e01-2113-4b2c-8aa5-0155b902a091"],
 
 Cell["\<\
 Expected: {True, False, True, True, False, True}. The head here is h, a \
@@ -452,7 +666,7 @@ before it is used, and f[x__] matches the rule f[x_] := \[Ellipsis] of \
 Expand[(x__ + 1)^2] and the first answer would be False. HoldPattern[f[x__]] \
 keeps a pattern from being evaluated (the check in \[Section]5 uses it, for \
 the same reason). The repeated name and the default:\
-\>", "Text",ExpressionUUID->"abecb1b0-1082-4a9f-832c-069c95027b63"],
+\>", "Text",ExpressionUUID->"685d05e4-e86a-4e67-9f26-d1ee79ee9c5e"],
 
 Cell[BoxData[{
  RowBox[{
@@ -481,23 +695,23 @@ Cell[BoxData[{
    RowBox[{"area", "[", "1", "]"}], ",", " ", 
    RowBox[{"area", "[", 
     RowBox[{"1", ",", " ", "2"}], "]"}]}], "}"}]}], "Input",ExpressionUUID->\
-"81b18322-58c8-4961-9a0a-4befb5d5a07a"],
+"7160ec35-8076-4169-855a-5609b573c712"],
 
 Cell["\<\
 Expected: {the same, different, \[Pi], 2\[Pi]}. When several rules could \
 apply, the kernel tries the more specific one first: same[x_, x_] is more \
 specific than same[x_, y_], so it is tried first. The language relies on this \
 ordering, and on conditions (/;), to choose between rules.\
-\>", "Text",ExpressionUUID->"b861be5b-8193-4a8a-a9c1-5488621371c5"],
+\>", "Text",ExpressionUUID->"a7432c59-7583-4af6-bbf6-9bcd827fd955"],
 
-Cell["3. Down-values: rules stored with the head", "Subsection",ExpressionUUID->"2938f9a0-24ec-490e-88d6-7d3fe175b2cf"],
+Cell["3. Down-values: rules stored with the head", "Subsection",ExpressionUUID->"a013fd3a-93a9-4750-a0c2-dec63092560b"],
 
 Cell["\<\
 A definition f[x_] := \[Ellipsis] is stored as a down-value of f: a rule kept \
 with the symbol at the head of the left side. DownValues[f] lists them. To \
 evaluate f[3], the kernel looks among the down-values of f for a rule whose \
 pattern matches.\
-\>", "Text",ExpressionUUID->"b53bef0b-d50a-4c5e-8fbe-d74c5f101d1d"],
+\>", "Text",ExpressionUUID->"2c8f774f-55b3-4aae-8aed-09ad6a72f3b1"],
 
 Cell[BoxData[{
  RowBox[{
@@ -534,15 +748,15 @@ Cell[BoxData[{
    RowBox[{"fact", "[", 
     RowBox[{"-", "1"}], "]"}], ",", " ", 
    RowBox[{"DownValues", "[", "fact", "]"}]}], "}"}]}], "Input",ExpressionUUID\
-->"3140d00b-6387-4b1e-a00b-b5ac2c3afc81"],
+->"7b12397e-b7e3-4706-9f4c-ea0d03c6564b"],
 
 Cell["\<\
 Expected: 120, then fact[-1] left as it is (no rule matches a negative \
 number, so nothing is rewritten), then the two stored rules, the specific one \
 fact[0] first.\
-\>", "Text",ExpressionUUID->"00f0d747-e743-43e5-a31b-48dcbed7f5c0"],
+\>", "Text",ExpressionUUID->"3201019c-8ee1-4898-a1a3-59a649be8efb"],
 
-Cell["4. Up-values (/:): rules stored with the argument", "Subsection",ExpressionUUID->"c98ba8b0-d1ee-443b-97f3-cb296c87a71f"],
+Cell["4. Up-values (/:): rules stored with the argument", "Subsection",ExpressionUUID->"86997bfe-3b0d-4b56-a805-84232ae1ce8b"],
 
 Cell["\<\
 Now the tool this tutorial was written for. We want a small type of \
@@ -550,7 +764,7 @@ Now the tool this tutorial was written for. We want a small type of \
 vec[4, 6]. The left side of that rule is a sum, whose head is Plus. A \
 down-value would be stored with Plus, and Plus belongs to the system: it is \
 Protected, so the kernel refuses.\
-\>", "Text",ExpressionUUID->"387ee3db-ee8f-4129-9cdd-c2acdb865a1d"],
+\>", "Text",ExpressionUUID->"1799fc83-6ad8-4346-8d86-aaa069e8d104"],
 
 Cell[BoxData[
  RowBox[{"Quiet", "@", 
@@ -567,14 +781,14 @@ Cell[BoxData[
        RowBox[{"a", " ", "+", " ", "c"}], ",", " ", 
        RowBox[{"b", " ", "+", " ", "d"}]}], "]"}]}], ",", 
     " ", "\"\<refused: Plus is Protected\>\""}], "]"}]}]], "Input",ExpressionU\
-UID->"eae1cfd6-d717-4173-b461-7dab0664dc42"],
+UID->"2eeb239a-c853-4745-83c1-8fa0b5396a96"],
 
 Cell["\<\
 Expected: refused: Plus is Protected (the kernel's message is \
 SetDelayed::write). The way out is to store the rule with vec instead, the \
 symbol that appears one level down in the left side. That is an up-value, and \
 it is written with /: (TagSetDelayed):\
-\>", "Text",ExpressionUUID->"3e4ccaa6-2641-48dc-a389-3331ddefe584"],
+\>", "Text",ExpressionUUID->"1ab276bf-42c4-47a8-abc1-d1b41d0fe4e2"],
 
 Cell[BoxData[{
  RowBox[{
@@ -598,7 +812,7 @@ Cell[BoxData[{
     RowBox[{"vec", "[", 
      RowBox[{"3", ",", " ", "4"}], "]"}]}], ",", " ", 
    RowBox[{"UpValues", "[", "vec", "]"}]}], "}"}]}], "Input",ExpressionUUID->\
-"afab2cd2-cdd0-4087-92db-749bd6790315"],
+"dc4e490b-ef22-4b2a-aaaf-37bb88fb62c4"],
 
 Cell["\<\
 Read vec /: lhs := rhs as \[OpenCurlyDoubleQuote]for vec, define lhs := rhs\
@@ -609,27 +823,27 @@ vec, and the sum becomes vec[4, 6]. Plus is never changed, and the rule is \
 active only where a vec appears. This is how every operation of the language \
 is defined: sums of Lie algebra elements, the bracket \:2a2f, the \
 exponential, the wedge of forms, the group product \[SmallCircle].\
-\>", "Text",ExpressionUUID->"c19ff3e6-1ece-4beb-b537-aa2b0802cab9"],
+\>", "Text",ExpressionUUID->"a627f4e9-c356-42ee-bcd5-5c70e291a9d9"],
 
 Cell["\<\
 Three further facts about up-values, each used by the language:\
-\>", "Text",ExpressionUUID->"bf6eb290-5f80-44a2-8f56-3d0e33ff0243"],
+\>", "Text",ExpressionUUID->"370e8c7e-e077-49ec-9bee-b13835f2e41d"],
 
 Cell["\<\
 Plus is Flat and Orderless: a sum of three vectors is regrouped into pairs \
 and sorted, so one rule for two summands adds any number of them.\
-\>", "Item",ExpressionUUID->"32838fed-71d5-42d2-89f5-c078a1610791"],
+\>", "Item",ExpressionUUID->"f0bd5167-3470-41e0-b71a-9516227aab2a"],
 
 Cell["\<\
 lhs ^:= rhs (UpSetDelayed) is a shorter form that stores the rule with every \
 head one level down; /: names the tag explicitly, which is clearer when \
 several heads appear.\
-\>", "Item",ExpressionUUID->"db36e817-0c01-40c5-8f0e-d90d04e61025"],
+\>", "Item",ExpressionUUID->"a189c802-204d-4edd-982d-1dbce8f534d7"],
 
 Cell["\<\
 An up-value can be attached to any system function: D, Simplify, Exp, Cross, \
 Equal. The language does exactly that.\
-\>", "Item",ExpressionUUID->"941e14ee-d70a-455f-9d3d-3a74772a7576"],
+\>", "Item",ExpressionUUID->"520e5857-bff7-419e-a003-838199249b88"],
 
 Cell[BoxData[
  RowBox[{"check", "[", 
@@ -644,11 +858,11 @@ Cell[BoxData[
       RowBox[{"5", ",", " ", "6"}], "]"}]}], " ", "==", " ", 
     RowBox[{"vec", "[", 
      RowBox[{"9", ",", " ", "12"}], "]"}]}]}], "]"}]], "Input",ExpressionUUID->\
-"10e946f7-6ef1-43b0-8c68-97bdc364001a"],
+"1bb20146-ed6a-4ff6-9843-f0f09201a0d7"],
 
-Cell["5. Scalar multiplication, and why it needs a condition", "Subsection",ExpressionUUID->"9fa01d02-5ed1-4d73-995a-2e1e868e2653"],
+Cell["5. Scalar multiplication, and why it needs a condition", "Subsection",ExpressionUUID->"e49135ba-4e1c-4383-9827-cc622d3411be"],
 
-Cell["We want 2 vec[1, 3] to become vec[2, 6]. A first attempt:", "Text",ExpressionUUID->"8e31ea29-0694-4e85-9b27-67193751214f"],
+Cell["We want 2 vec[1, 3] to become vec[2, 6]. A first attempt:", "Text",ExpressionUUID->"28c817a2-7f11-4cf0-bd28-4c7ac88274a2"],
 
 Cell[BoxData[{
  RowBox[{
@@ -689,7 +903,7 @@ Cell[BoxData[{
      RowBox[{"1", ",", " ", "2"}], "]"}], " ", 
     RowBox[{"vecB", "[", 
      RowBox[{"3", ",", " ", "4"}], "]"}]}]}], "}"}]}], "Input",ExpressionUUID->\
-"69202a19-ae14-4c9a-9471-e110413a54ab"],
+"3727166b-ad4d-4827-9683-64a55c6c00ef"],
 
 Cell["\<\
 The first result is right. The second is wrong: a product of two vectors is \
@@ -697,7 +911,7 @@ not a scalar multiple, but the pattern c_ matched the first vector, and the \
 kernel produced vecB[vecB[3, 4], 2 vecB[3, 4]], which the same rule then \
 turned into vecB[vecB[3, 4], vecB[6, 8]]: nonsense. The cure is a condition \
 saying that c must be free of vectors:\
-\>", "Text",ExpressionUUID->"23d59ecc-5297-4c1f-b733-29b9fa8b31c1"],
+\>", "Text",ExpressionUUID->"5bf423b3-9dfd-4e3d-8e6e-d05b2905285b"],
 
 Cell[BoxData[{
  RowBox[{
@@ -738,7 +952,7 @@ Cell[BoxData[{
      RowBox[{"1", ",", " ", "2"}], "]"}], " ", 
     RowBox[{"vec2", "[", 
      RowBox[{"3", ",", " ", "4"}], "]"}]}]}], "}"}]}], "Input",ExpressionUUID->\
-"6720ec16-e05f-4217-bd12-47fc13616d74"],
+"e1945f8d-67aa-4e08-9636-547bea39c79c"],
 
 Cell["\<\
 Expected: vec2[2, 6], vec2[x, 3 x], and the product of two vectors left \
@@ -746,7 +960,7 @@ alone. This is precisely the language's rule lieAlg /: c_ * lieAlg[G_, a_] /; \
 FreeQ[c, lieAlg | gpForm | grpElem | Ad] := \[Ellipsis]; its condition also \
 excludes forms, group elements and Ad, because a product with those means \
 something else (a coefficient times \:2146p1, or Ad applied to a twist).\
-\>", "Text",ExpressionUUID->"68ad64ac-deb0-4d02-b726-db2c74161dc6"],
+\>", "Text",ExpressionUUID->"74e3594a-200d-4fb0-8655-c1811fe34cea"],
 
 Cell[BoxData[
  RowBox[{"check", "[", 
@@ -768,14 +982,14 @@ Cell[BoxData[
       RowBox[{"HoldPattern", "[", 
        RowBox[{"Times", "[", 
         RowBox[{"_vec2", ",", " ", "_vec2"}], "]"}], "]"}]}], "]"}]}]}], 
-  "]"}]], "Input",ExpressionUUID->"9e9ed6f4-aae0-4649-9cce-a804bef77639"],
+  "]"}]], "Input",ExpressionUUID->"158d1174-dcd0-4a8f-bf74-12a1e8cb4016"],
 
-Cell["6. More up-values: equality, derivatives, simplification", "Subsection",ExpressionUUID->"7bda2095-c514-4618-95a1-daad763e2a1d"],
+Cell["6. More up-values: equality, derivatives, simplification", "Subsection",ExpressionUUID->"0823e2bc-f9d3-4e84-bdf6-3cbe597cd7dc"],
 
 Cell["\<\
 The same pattern of definition makes the vectors behave everywhere. Each line \
 attaches one system function to vec2:\
-\>", "Text",ExpressionUUID->"69ae7ed1-5568-431b-9c51-640f344e279c"],
+\>", "Text",ExpressionUUID->"1a3d0847-b431-448b-91a5-75f406b7df69"],
 
 Cell[BoxData[{
  RowBox[{
@@ -844,24 +1058,24 @@ Cell[BoxData[{
          RowBox[{"x", "^", "2"}], " ", "-", " ", "1"}], ")"}], "/", 
        RowBox[{"(", 
         RowBox[{"x", " ", "-", " ", "1"}], ")"}]}], ",", " ", "0"}], "]"}], 
-    "]"}]}], "}"}]}], "Input",ExpressionUUID->"eba10ebb-aae8-4e6b-86b2-\
-cb7290441b9a"],
+    "]"}]}], "}"}]}], "Input",ExpressionUUID->"0abdb95e-9e9c-4382-abea-\
+91840ae433d3"],
 
 Cell["\<\
 Expected: True; vec2[2 t, Cos[t]]; vec2[1 + x, 0]. The equality is \
 mathematical, not literal: sin\.b2t + cos\.b2t equals 1. x__ in the \
 derivative passes on any number of variables (D[v, t, t] is the second \
 derivative), and o___ passes on options such as assumptions to Simplify.\
-\>", "Text",ExpressionUUID->"111f19ce-c38c-4eb9-aab6-b72af80072a1"],
+\>", "Text",ExpressionUUID->"1b151b58-c09a-4f4a-847b-102f91452aa0"],
 
-Cell["7. Attributes: NHoldFirst", "Subsection",ExpressionUUID->"b7da17c2-5993-454c-8221-ecaf58fe6a07"],
+Cell["7. Attributes: NHoldFirst", "Subsection",ExpressionUUID->"e1861c0d-4cc8-40f0-8767-2b43e4eacc49"],
 
 Cell["\<\
 N[\[Ellipsis]] turns exact numbers into decimals, everywhere in an \
 expression, including in places where that does damage. Here a point carries \
 the name of its group, grp[2] (a new name: g already has a rule from \
 \[Section]1, and g[2] would evaluate to 9), and a list of coordinates:\
-\>", "Text",ExpressionUUID->"59d9e28d-2a33-4ae8-8c45-6d370e13dd7f"],
+\>", "Text",ExpressionUUID->"e5b7d17b-c933-46c5-8170-9d46459fd148"],
 
 Cell[BoxData[
  RowBox[{
@@ -876,14 +1090,14 @@ Cell[BoxData[
        RowBox[{
         RowBox[{"1", "/", "3"}], ",", " ", 
         RowBox[{"2", "/", "3"}]}], "}"}]}], "]"}], "]"}], "}"}]}]], "Input",Ex\
-pressionUUID->"bfeb1b59-9152-408d-9795-f74b2b0ca1bc"],
+pressionUUID->"79697834-d0a1-4299-8124-7161d24ed67a"],
 
 Cell["\<\
 Expected: pt[grp[2.], {0.333333, 0.666667}]. The name grp[2] has become \
 grp[2.], a different expression: every rule written for grp[2] stops \
 matching. The attribute NHoldFirst tells N to leave the first argument alone:\
 \
-\>", "Text",ExpressionUUID->"358b8366-f9e2-4724-a45f-5c0191a2fe70"],
+\>", "Text",ExpressionUUID->"ed4280eb-84d4-4d00-8264-f3faafe942ad"],
 
 Cell[BoxData[{
  RowBox[{
@@ -900,17 +1114,17 @@ Cell[BoxData[{
         RowBox[{"1", "/", "3"}], ",", " ", 
         RowBox[{"2", "/", "3"}]}], "}"}]}], "]"}], "]"}], ",", " ", 
    RowBox[{"Attributes", "[", "pt", "]"}]}], "}"}]}], "Input",ExpressionUUID->\
-"b7a892cb-2e61-434e-afb1-47b0f771bd91"],
+"61a76e44-4a7e-42c9-9240-a8b15b265005"],
 
 Cell["\<\
 Expected: pt[grp[2], {0.333333, 0.666667}]. The language sets NHoldFirst on \
 lieAlg, grpElem and gpForm for this reason: their first argument is a group's \
 name (gSE[2]) or a form's degree (2), and must never become a decimal.\
-\>", "Text",ExpressionUUID->"25219ee2-92a1-41ce-a24b-568352fd25a5"],
+\>", "Text",ExpressionUUID->"5dcfebcb-d276-42eb-a1ca-4e490edb40fa"],
 
 Cell["\<\
 8. A toy Lie algebra, built the way the language builds \|01d530\|01d522(2)\
-\>", "Subsection",ExpressionUUID->"9d94577e-3f47-4b2d-8554-f67a40101fef"],
+\>", "Subsection",ExpressionUUID->"cd1f3f93-f96d-407e-af2c-66a50ca9dc3c"],
 
 Cell["\<\
 aff(1), the Lie algebra of the affine maps of the line x \[RightTeeArrow] e^a \
@@ -921,7 +1135,7 @@ b\:2082 \[Minus] a\:2082 b\:2081). The language builds \|01d530\|01d522(2) in \
 exactly these steps: a head for elements, a hat (to the matrix), a vee \
 (back), up-values for the vector space, the bracket as \:2a2f through the \
 commutator, and the exponential through the matrix exponential.\
-\>", "Text",ExpressionUUID->"bd73629a-42c7-4b9a-bd9b-2199e68dccbb"],
+\>", "Text",ExpressionUUID->"379c2d4e-efa5-491e-bef1-4124f643df53"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1031,13 +1245,13 @@ Cell[BoxData[{
     RowBox[{"t", " ", "X"}], "]"}], ",", " ", 
    RowBox[{"Exp", "[", 
     RowBox[{"s", " ", "Y"}], "]"}]}], "}"}]}], "Input",ExpressionUUID->\
-"8f26336e-9706-4407-866a-b2b57a7bde09"],
+"45311a18-e9fb-494b-9525-cc80a10bf231"],
 
 Cell["\<\
 Expected: aff[0, 1] (that is, [X, Y] = Y), aff[0, \[Minus]1], then the group \
 elements: Exp[t X] is the scaling {{e^t, 0}, {0, 1}}, Exp[s Y] the \
 translation {{1, s}, {0, 1}}. The checks are the laws every Lie bracket obeys:\
-\>", "Text",ExpressionUUID->"87e6877c-0592-4fb5-968c-445869d983c9"],
+\>", "Text",ExpressionUUID->"eec8a447-e980-43bf-9e86-f85d46063b59"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1097,7 +1311,7 @@ scale\>\"", ",", "\n", "  ",
      RowBox[{
       RowBox[{"Exp", "[", "X", "]"}], "[", 
       RowBox[{"[", "1", "]"}], "]"}]}]}]}], "]"}]}], "Input",ExpressionUUID->\
-"488160d2-e099-4b8e-a450-659988d842c6"],
+"cc09f8f8-7e50-4db7-a07f-5ec94ef27c79"],
 
 Cell["\<\
 Two notes on the code. Cross is the system function behind the operator \
@@ -1106,29 +1320,29 @@ these elements, as the language does for lieAlg. And the Jacobi check needs \
 Simplify[\[Ellipsis]] before ==, because the bracket of symbolic elements \
 returns unsimplified sums; the language's own Equal rule simplifies for this \
 reason.\
-\>", "Text",ExpressionUUID->"1d153b6b-95ca-45d9-901c-83d6286c238d"],
+\>", "Text",ExpressionUUID->"d603627b-691f-4d80-b39f-5d9b2a5569d5"],
 
 Cell["\<\
 9. Pure functions, associations, and local names: Module, With, Block\
-\>", "Subsection",ExpressionUUID->"34178665-c123-4fbe-a460-45e408b6fb40"],
+\>", "Subsection",ExpressionUUID->"ddd3108c-e27c-4a93-8230-ab2dd91bcddd"],
 
 Cell["\<\
 Three more constructions appear on almost every line of the language.\
-\>", "Text",ExpressionUUID->"825e8928-6356-400b-ad0f-52e96bd776b0"],
+\>", "Text",ExpressionUUID->"57df5208-9bef-4050-ac01-9b96108784c1"],
 
 Cell["\<\
 Pure functions. Function[{i, c}, body] is a function of two arguments without \
 a name; #, #2 and & are its short form: (# + 1) & is the function that adds \
 one. The language writes the table of each group with them, for example \"hat\
 \" -> Function[c, {{0, -c[[3]], c[[1]]}, \[Ellipsis]}].\
-\>", "Item",ExpressionUUID->"ee2727be-2eaf-4334-b4c7-be877068c101"],
+\>", "Item",ExpressionUUID->"3958c33d-28b5-4d4f-ae0d-bf7cdaa20a67"],
 
 Cell["\<\
 Associations. <|key -> value, \[Ellipsis]|> is a table looked up by key. A \
 differential form is stored as one: \:2146x\[And]\:2146y is gpForm[2, <|{x, \
 y} -> 1|>]. KeyValueMap[f, assoc] applies f to each key and value; Merge \
 combines tables.\
-\>", "Item",ExpressionUUID->"ced0125d-937f-4986-90ba-936377e322c9"],
+\>", "Item",ExpressionUUID->"05da42e8-1eb0-49a9-904f-8994a368486a"],
 
 Cell["\<\
 Local names. Module[{x, y}, body] makes x and y new, private names for the \
@@ -1136,7 +1350,7 @@ duration of body (the kernel renames them x$123, so that they can never \
 collide with a name outside). With[{x = value}, body] puts a value in place \
 of x before body is evaluated. Block[{x = value}, body] lends x a temporary \
 value, and gives the old one back afterwards.\
-\>", "Item",ExpressionUUID->"3109aaae-fd83-44e3-929a-ca2227111fef"],
+\>", "Item",ExpressionUUID->"2e3cc2a0-a2d5-4a5a-957c-3f1fbdefceae"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1172,8 +1386,8 @@ Cell[BoxData[{
         RowBox[{"k", ",", " ", "v"}], "}"}], ",", " ", 
        RowBox[{
         RowBox[{"Length", "[", "k", "]"}], " ", "v"}]}], "]"}], ",", " ", 
-     "table"}], "]"}]}], "}"}]}], "Input",ExpressionUUID->"add134d7-2fc5-4bce-\
-aec0-e3c2a95cc4f2"],
+     "table"}], "]"}]}], "}"}]}], "Input",ExpressionUUID->"ee783174-3926-480f-\
+9f58-1c884c31fd71"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1195,7 +1409,7 @@ Cell[BoxData[{
      RowBox[{"{", 
       RowBox[{"x", " ", "=", " ", "3"}], "}"}], ",", " ", 
      RowBox[{"ToString", "[", "x", "]"}]}], "]"}], ",", " ", "x"}], 
-  "}"}]}], "Input",ExpressionUUID->"64713692-c91c-4caa-9655-25f5fe0af20d"],
+  "}"}]}], "Input",ExpressionUUID->"13607bc5-7aa2-4925-8ef1-b0cad04b88ee"],
 
 Cell["\<\
 Expected: {16, 7, 1, {2, 3}} and {2, outside, 4, \[OpenCurlyDoubleQuote]3\
@@ -1206,13 +1420,13 @@ scope of private names. In parametric L-systems (the companion notebook, \
 Parametric grammars and modules) the same word means something different: a \
 letter with its parameters, a(0, 1). The two meet when a production computes \
 its successor with private intermediate values, inside a Module.\
-\>", "Text",ExpressionUUID->"a4a5009f-866e-4f3e-9066-1313b05674f1"],
+\>", "Text",ExpressionUUID->"77267d2b-c20c-458a-8f7a-a98b378922d8"],
 
 Cell[BoxData[
  RowBox[{
-  RowBox[{"Clear", "[", "x", "]"}], ";"}]], "Input",ExpressionUUID->"58a489a1-b6d9-4ff6-9bd1-6a1944f61bc4"],
+  RowBox[{"Clear", "[", "x", "]"}], ";"}]], "Input",ExpressionUUID->"2b374652-180e-4aeb-ab88-d08777bda315"],
 
-Cell["10. How results look: Format and MakeBoxes", "Subsection",ExpressionUUID->"98ed050e-084d-49c1-85a2-1c9c10cc4ce2"],
+Cell["10. How results look: Format and MakeBoxes", "Subsection",ExpressionUUID->"9d1c8cb3-b9f9-4116-819a-03a6b8c98693"],
 
 Cell["\<\
 A result is an expression such as vec2[1, 2]; how it is shown on the screen \
@@ -1220,7 +1434,7 @@ is a separate rule. MakeBoxes says how to typeset it in a notebook; Format[\
 \[Ellipsis], InputForm] says how to write it as text, which is what a kernel \
 answering in text (the Lab's kernel in the CCN Cloud) sends back. Both are \
 up-values, and neither changes the expression itself.\
-\>", "Text",ExpressionUUID->"98bb2c8a-cc48-4d30-ae35-621ac3bc964a"],
+\>", "Text",ExpressionUUID->"9f4a1a74-f756-43e9-ade7-78bfbe771f1f"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1268,16 +1482,16 @@ Cell[BoxData[{
    RowBox[{"FullForm", "[", 
     RowBox[{"vec2", "[", 
      RowBox[{"1", ",", " ", "2"}], "]"}], "]"}]}], "}"}]}], "Input",Expression\
-UUID->"73baa94f-dc55-45f6-bd7f-8feef3807e0a"],
+UUID->"31fa77b7-99c3-486e-9018-6573c6872741"],
 
 Cell["\<\
 In a notebook the first result shows as \:27e84, 6\:27e9; as text it is <1, \
 2>; and FullForm shows what it really is, vec2[1, 2]. The language prints Lie \
 algebra elements as (vx, vy, \[Omega]) with the algebra's name as a \
 subscript, and forms as the paper writes them, in the same way.\
-\>", "Text",ExpressionUUID->"285d427f-89b4-4ca3-a453-464c8ed732a9"],
+\>", "Text",ExpressionUUID->"e3f37b1a-7831-44c6-935d-27264930f570"],
 
-Cell["Part II \[CenterDot] The Lab's language, block by block", "Section",ExpressionUUID->"dcaa9d23-0b46-4c21-9c93-de8e2c068d3a"],
+Cell["Part II \[CenterDot] The Lab's language, block by block", "Section",ExpressionUUID->"a8ad4c5b-8bae-446e-8088-b3056d707e7b"],
 
 Cell["\<\
 The language is one file, src/language/gp_language.txt: an opening comment \
@@ -1287,9 +1501,9 @@ Evaluated in order, these cells define the whole language: at the end of Part \
 II it is the same language the Lab's kernel holds in the CCN Cloud. Its \
 opening comment, a table of what to type for each of the paper's symbols, is \
 the glossary of the Lab's start page.\
-\>", "Text",ExpressionUUID->"fb07d3a3-41af-4e1b-9d54-e3b1dfa194d4"],
+\>", "Text",ExpressionUUID->"afde32c9-5944-49e1-83cc-de49bd68801c"],
 
-Cell["1. Groups: one table per group", "Subsection",ExpressionUUID->"56b9d4e0-7a96-437f-9d18-e4f78970fe9f"],
+Cell["1. Groups: one table per group", "Subsection",ExpressionUUID->"2d735c89-e649-4108-8b20-f63a48678f8f"],
 
 Cell[BoxData[
  RowBox[{
@@ -1627,10 +1841,10 @@ Cell[BoxData[
             RowBox[{
              RowBox[{"groupData", "[", "G", "]"}], "[", "\"\<dim\>\"", 
              "]"}]}], "]"}], "]"}], "]"}], "]"}]}], "]"}]}], 
-    ";"}]}]}]], "Input",ExpressionUUID->"a2c48077-e9e0-47ff-afb7-\
-1018e2b316db"],
+    ";"}]}]}]], "Input",ExpressionUUID->"6c2b291b-f33e-4723-bcb6-\
+0e18d505252b"],
 
-Cell["Call by call:", "Text",ExpressionUUID->"df0e99e7-e02f-44be-ad7a-3e87e5a57dd7"],
+Cell["Call by call:", "Text",ExpressionUUID->"1f211241-dc2a-4d0c-af4e-07a03aa27b9e"],
 
 Cell["\<\
 groupData[gSE[2]] = <|\[Ellipsis]|>: with =, because the table is data, \
@@ -1638,40 +1852,40 @@ computed once. It is a down-value of groupData for the argument gSE[2], and \
 is an association of the group's facts: its dimension (3), its name SE(2), \
 its Lie algebra's name \|01d530\|01d522(2) (the \\[GothicS] characters), \
 whether it is abelian (commutative), and four functions.\
-\>", "Item",ExpressionUUID->"5ab792ad-5b7e-4c82-9cf7-19f6f6b3cfe4"],
+\>", "Item",ExpressionUUID->"ecb67211-2f7d-4fef-a38b-5cb7fb24e42b"],
 
 Cell["\<\
 \"hat\" -> Function[c, {{0, -c[[3]], c[[1]]}, {c[[3]], 0, c[[2]]}, {0, 0, \
 0}}]: the hat, eq. (4) of the paper: a twist c = (vx, vy, \[Omega]) becomes \
 the 3 \[Times] 3 matrix with \[Minus]\[Omega] and \[Omega] in the rotation \
 block and (vx, vy) in the last column. c[[3]] is the third entry of c.\
-\>", "Item",ExpressionUUID->"2c4fa45b-1e61-41d8-a6f2-fd4db71010d7"],
+\>", "Item",ExpressionUUID->"a4e9e5bf-c531-4437-b722-57f21f90106e"],
 
 Cell["\<\
 \"vee\": the inverse, reading (vx, vy, \[Omega]) back from such a matrix \
 (m[[1, 3]] is row 1, column 3).\
-\>", "Item",ExpressionUUID->"4fd2a4c8-4078-44f3-9735-f19f58d7223c"],
+\>", "Item",ExpressionUUID->"96f3c601-6790-4fbf-b4a8-ecd72d74acae"],
 
 Cell["\<\
 \"fromCoords\" and \"toCoords\": between the coordinates (x, y, \[Theta]) of \
 a planar motion and its homogeneous matrix, eq. (7) as corrected: {{cos \
 \[Theta], \[Minus]sin \[Theta], x}, {sin \[Theta], cos \[Theta], y}, {0, 0, \
 1}}. toCoords reads the angle with angleOf.\
-\>", "Item",ExpressionUUID->"0b297caf-aa2d-42d6-84fd-fa69024a9069"],
+\>", "Item",ExpressionUUID->"2bd1bc67-2d32-419c-8e9c-8f3b71f3e8d6"],
 
 Cell["\<\
 gSO[3] and gSE[3]: the same pattern for rotations and rigid motions of space. \
 Their hats are the cross-product matrix (so that the hat of \[Omega] times a \
 vector is \[Omega] \[Times] that vector) and the 4 \[Times] 4 twist matrix; \
 gSE[3]'s hat reuses gSO[3]'s for its rotation block.\
-\>", "Item",ExpressionUUID->"bbbdd681-288c-444a-9adb-c05d566090a0"],
+\>", "Item",ExpressionUUID->"5305b53b-fb66-4c83-943a-e847eaac4d24"],
 
 Cell["\<\
 groupData[gR[k_Integer]] := \[Ellipsis]: here with :=, because there is one \
 table for every k, built when asked for; the pattern k_Integer accepts only \
 whole numbers. \:211d^k is the group of translations, abelian, and its \
 matrices are the identity with the translation in the last column.\
-\>", "Item",ExpressionUUID->"d7f87ec9-62f5-4eb9-975c-6cfeef57dd64"],
+\>", "Item",ExpressionUUID->"cc3f70de-aa62-4760-bfd4-2bddecd4a43b"],
 
 Cell["\<\
 angleOf[c_, s_] := Module[{cc = \[Ellipsis], ss = \[Ellipsis]}, Replace[\
@@ -1680,13 +1894,13 @@ Module makes cc and ss private names. Replace tries the rule {Cos[a_], \
 Sin[a_]} :> a first: if the entries are literally Cos[a] and Sin[a], the \
 angle is a, exactly and symbolically; otherwise (_ :> \[Ellipsis]) it falls \
 back to ArcTan[cc, ss], the angle of the point (cc, ss).\
-\>", "Item",ExpressionUUID->"a3442969-bcf4-4ff9-b82f-82014ef8b276"],
+\>", "Item",ExpressionUUID->"6bb28680-39b0-4409-85a0-3a2de4e2c158"],
 
 Cell["\<\
 identityElem[G_] := grpElem[G, IdentityMatrix[\[Ellipsis]]]: the identity \
 element of any group, as the identity matrix of the right size (the size is \
 read off the hat of the zero twist).\
-\>", "Item",ExpressionUUID->"900d1930-1275-436a-b206-c7e3d3a3c7b2"],
+\>", "Item",ExpressionUUID->"22d99603-3e70-423a-9ef8-54717bdf859d"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -1730,10 +1944,10 @@ Cell[BoxData[{
      RowBox[{
       RowBox[{"Cos", "[", "th", "]"}], ",", " ", 
       RowBox[{"Sin", "[", "th", "]"}]}], "]"}], " ", "===", " ", "th"}]}], 
-  "]"}]}], "Input",ExpressionUUID->"1138b709-d9f9-4688-be06-a49e3f557ae9"],
+  "]"}]}], "Input",ExpressionUUID->"474b7a24-2fbb-4860-aff3-3a93f82be33d"],
 
 Cell["2. Elements: how the paper's notation becomes an expression", \
-"Subsection",ExpressionUUID->"2d8c0c7a-c137-46cd-94f4-a3dfbe14bfd4"],
+"Subsection",ExpressionUUID->"9f898830-def9-4e06-9e8f-8a97fad344d7"],
 
 Cell[BoxData[
  RowBox[{
@@ -1858,8 +2072,8 @@ Cell[BoxData[
      RowBox[{"components", "[", 
       RowBox[{"lieAlg", "[", 
        RowBox[{"_", ",", " ", "c_"}], "]"}], "]"}], " ", ":=", " ", "c"}], 
-    ";"}]}]}]], "Input",ExpressionUUID->"e4c66e44-c8eb-4c62-b649-\
-e9e9d2682778"],
+    ";"}]}]}]], "Input",ExpressionUUID->"96e6ecee-0e65-4bff-814d-\
+7e18abf3027a"],
 
 Cell["\<\
 gSE[2][x_, y_, t_] := grpElem[gSE[2], \[Ellipsis]]: the constructor. The \
@@ -1867,31 +2081,31 @@ paper writes g = (x, y, \[Theta]); the language writes gSE[2][x, y, th], and \
 this rule turns it into the internal form grpElem[group, matrix]. The head \
 gSE[2] is itself an expression, so gSE[2][\[Ellipsis]] is a down-value of gSE \
 with two levels of brackets (a sub-value).\
-\>", "Item",ExpressionUUID->"9cfc2ca3-4bb8-40ab-8831-575a2497c435"],
+\>", "Item",ExpressionUUID->"e0126ac1-b1aa-430d-a62b-3a6d4de7ba2f"],
 
 Cell["\<\
 gSE[3][p_List, r_?MatrixQ]: a rigid motion of space from a position vector p \
 (p_List: a list) and a rotation matrix r (r_?MatrixQ: anything that passes \
 the test MatrixQ).\
-\>", "Item",ExpressionUUID->"474002c2-1bbf-4e89-9d11-c75e63f14f9f"],
+\>", "Item",ExpressionUUID->"e5896748-93c8-4f99-bbcb-542781f0e7d7"],
 
 Cell["\<\
 gR[k_Integer][c__] /; Length[{c}] == k: a translation by k numbers. c__ takes \
 one or more arguments, and the condition requires exactly k of them.\
-\>", "Item",ExpressionUUID->"5b08c2bc-d11e-420d-b0a7-ccbe42c9f69b"],
+\>", "Item",ExpressionUUID->"b4632330-4efa-4687-8724-546cfb231057"],
 
 Cell["\<\
 lie[G_][c__] /; Length[{c}] == groupData[G][\"dim\"] := lieAlg[G, {c}]: the \
 constructor of Lie algebra elements. lie[gSE[2]][vx, vy, w] becomes \
 lieAlg[gSE[2], {vx, vy, w}], but only with the right number of components; \
 the second rule accepts the components as one list.\
-\>", "Item",ExpressionUUID->"0b8e5873-ba49-4869-b7cf-35468fa98593"],
+\>", "Item",ExpressionUUID->"4b4610c5-7e3e-416b-bbd9-c44e0c81b30e"],
 
 Cell["\<\
 coords, matrixOf, components: the three ways back out: the coordinates of a \
 group element (only for groups with a \"toCoords\" entry: KeyExistsQ tests \
 that), its matrix, and the components of a Lie algebra element.\
-\>", "Item",ExpressionUUID->"67e9b6ab-f7c0-4c75-a726-31676006e3e7"],
+\>", "Item",ExpressionUUID->"07eaa8df-f8d4-4709-b7f2-b6f91179dd77"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1913,15 +2127,15 @@ Cell[BoxData[{
     RowBox[{"lie", "[", 
      RowBox[{"gSE", "[", "2", "]"}], "]"}], "[", 
     RowBox[{"a", ",", " ", "b"}], "]"}]}], "}"}]}], "Input",ExpressionUUID->\
-"da849e59-1f40-47f5-b33d-2afcf9ce9906"],
+"e79d4ab8-0698-4f55-a038-a021d498788b"],
 
 Cell["\<\
 Expected: {1, 2, \[Pi]/2}; the matrix {{0, \[Minus]1, 1}, {1, 0, 2}, {0, 0, \
 1}}; {a, b, c}; and lie[gSE[2]][a, b] left unevaluated, because two \
 components are not enough for \|01d530\|01d522(2) and neither rule applies.\
-\>", "Text",ExpressionUUID->"7e14948e-c3c0-4db9-bbf8-7b257ab69614"],
+\>", "Text",ExpressionUUID->"4ba4ad57-995d-4736-8386-579a198c4649"],
 
-Cell["3. The Lie algebra as a vector space", "Subsection",ExpressionUUID->"c2d8bdc4-99e7-4fee-bdd2-c7226796afb7"],
+Cell["3. The Lie algebra as a vector space", "Subsection",ExpressionUUID->"b3f56c4a-905e-4295-99f8-b0f925faf65a"],
 
 Cell[BoxData[
  RowBox[{
@@ -2024,18 +2238,18 @@ Cell[BoxData[
     RowBox[{
      RowBox[{"zeroQ", "[", "x_", "]"}], " ", ":=", " ", 
      RowBox[{"PossibleZeroQ", "[", "x", "]"}]}], ";"}]}]}]], "Input",Expressio\
-nUUID->"e831c36f-0206-40b5-a694-54023b67ae6b"],
+nUUID->"b7f9e247-e5f0-433d-bb7f-198284ba0bec"],
 
 Cell["\<\
 These are the tools of Part I, \[Section]4 to \[Section]7, applied to lieAlg. \
 Call by call:\
-\>", "Text",ExpressionUUID->"83102b50-eae3-4935-8720-8c46fa5fd1d4"],
+\>", "Text",ExpressionUUID->"c5903252-684b-408c-ad91-1066ccc5e9e7"],
 
 Cell["\<\
 SetAttributes[{lieAlg, grpElem, gpForm}, NHoldFirst]: N acts on the entries, \
 never on the first argument: a group's name (gSE[2]) or a form's degree (Part \
 I, \[Section]7).\
-\>", "Item",ExpressionUUID->"fe12e78e-2107-4133-befb-ea30d594dc8f"],
+\>", "Item",ExpressionUUID->"3a154d9e-c283-49da-b607-cdb40aef8c24"],
 
 Cell["\<\
 lieAlg /: lieAlg[G_, a_] + lieAlg[G_, b_] := lieAlg[G, a + b]: addition, as \
@@ -2043,7 +2257,7 @@ an up-value of lieAlg (Part I, \[Section]4). G_ appears twice, so the rule \
 applies only to two elements of the same algebra: an element of \|01d530\
 \|01d522(2) plus one of \|01d530\|01d52c(3) is left unevaluated, as it should \
 be. a + b adds the two component lists entry by entry.\
-\>", "Item",ExpressionUUID->"f4b1218f-c60b-4c78-8534-d16466ffff40"],
+\>", "Item",ExpressionUUID->"50b1531f-5ad5-4e49-b59e-19b2f04f4c66"],
 
 Cell["\<\
 lieAlg /: c_ * lieAlg[G_, a_] /; FreeQ[c, lieAlg | gpForm | grpElem | Ad] := \
@@ -2052,31 +2266,31 @@ lieAlg[G, c a]: multiplication by a scalar, with the condition of Part I, \
 that is not a scalar: a coefficient times a Lie algebra element is a scalar \
 multiple, but a Lie algebra element times \:2146p1 is a Lie-algebra-valued \
 form, handled by the forms' own rules.\
-\>", "Item",ExpressionUUID->"81610a5f-7b3e-4770-9def-d94893199727"],
+\>", "Item",ExpressionUUID->"89af798e-9db5-42ff-9edf-fa117ceb7906"],
 
 Cell["\<\
 lieAlg /: D[lieAlg[G_, a_], x__] := lieAlg[G, D[a, x]]: derivatives act on \
 the components, and the result stays in the algebra. The connection's \
 curvature needs this: \[PartialD]A\:2082/\[PartialD]\[CurlyPhi]\:2081.\
-\>", "Item",ExpressionUUID->"47a51622-2982-4867-b59a-d123de177a67"],
+\>", "Item",ExpressionUUID->"450e0caa-588c-471a-af55-3956e36c876b"],
 
 Cell["\<\
 lieAlg /: Simplify[lieAlg[G_, a_], o___] := \[Ellipsis] and FullSimplify: \
 simplification acts on the components; o___ passes on options and assumptions.\
-\>", "Item",ExpressionUUID->"623665ad-caed-48c6-b0ee-e4a7fa990f91"],
+\>", "Item",ExpressionUUID->"749209bb-b348-453c-a037-6bacf6ebb133"],
 
 Cell["\<\
 lieAlg /: (lieAlg[G_, a_] == lieAlg[G_, b_]) := Simplify[a == b]: equality is \
 mathematical, decided by simplification. The parentheses around the left side \
 make the whole equation the pattern.\
-\>", "Item",ExpressionUUID->"8beb3d9f-a4dd-4c50-b281-48833b558e09"],
+\>", "Item",ExpressionUUID->"7a4d9bf0-a2a5-48a7-b192-ef48d6a26b4a"],
 
 Cell["\<\
 zeroQ[lieAlg[_, a_]] := AllTrue[a, PossibleZeroQ]; zeroQ[x_] := \
 PossibleZeroQ[x]: is it zero? For an element, every component must be; for \
 anything else, the kernel's PossibleZeroQ decides. The first rule is the more \
 specific, so it is tried first (Part I, \[Section]2).\
-\>", "Item",ExpressionUUID->"367af9fa-dda8-45a1-a941-fd2c6b2829cf"],
+\>", "Item",ExpressionUUID->"76ac1c72-bd42-4c44-897a-6ef62ae3fb74"],
 
 Cell[BoxData[{
  RowBox[{
@@ -2112,7 +2326,7 @@ Cell[BoxData[{
      RowBox[{"lie", "[", 
       RowBox[{"gSO", "[", "3", "]"}], "]"}], "[", 
      RowBox[{"1", ",", " ", "2", ",", " ", "3"}], "]"}]}]}], "}"}]}], "Input",\
-ExpressionUUID->"4b2e8493-2ec9-4430-9307-0b87899b854a"],
+ExpressionUUID->"b373c17b-1937-48d6-834d-2be9f3999629"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -2186,9 +2400,9 @@ Cell[BoxData[{
         " ", "0"}], "]"}], "]"}], " ", "&&", " ", 
     RowBox[{"!", " ", 
      RowBox[{"zeroQ", "[", "xi", "]"}]}]}]}], "]"}]}], "Input",ExpressionUUID->\
-"ad2fc9ab-8023-4542-9bda-0530841474e9"],
+"48794cae-52e2-4c9a-b38c-d9f4c21a6f02"],
 
-Cell["4. Hat, vee, exponential, bracket, adjoint, pairing", "Subsection",ExpressionUUID->"78a18186-dc3d-414e-b6d9-81c5701aa468"],
+Cell["4. Hat, vee, exponential, bracket, adjoint, pairing", "Subsection",ExpressionUUID->"cfb93233-804a-4b14-af86-34540832e9df"],
 
 Cell[BoxData[
  RowBox[{
@@ -2296,7 +2510,7 @@ Cell[BoxData[
        RowBox[{"lieAlg", "[", 
         RowBox[{"_", ",", " ", "c_"}], "]"}]}], "]"}], " ", ":=", " ", 
      RowBox[{"mu", " ", ".", " ", "c"}]}], ";"}]}]}]], "Input",ExpressionUUID->\
-"03198680-33b0-4f3f-8fba-f472f9d41c39"],
+"773cdd24-dd1d-4ee7-b2e6-066324bce94e"],
 
 Cell["\<\
 lieAlg /: OverHat[lieAlg[G_, c_]] := groupData[G][\"hat\"][c]: \[Xi]\:0302, \
@@ -2304,19 +2518,19 @@ the paper's hat, typed as \[Xi] with a hat over it (Ctrl+7 then ^). OverHat \
 is the system's name for that typeset form, so the up-value gives the paper's \
 notation its meaning: the group's own hat function from \[Section]1, applied \
 to the components.\
-\>", "Item",ExpressionUUID->"22a86d68-f0b2-4460-819a-9f0faac75c41"],
+\>", "Item",ExpressionUUID->"ea510574-5666-4179-89a0-5b734a1bbc8b"],
 
 Cell["\<\
 vee[G_][m_?MatrixQ] := lieAlg[G, groupData[G][\"vee\"][m]]: \[Xi]\[Or], back \
 from a matrix to an element.\
-\>", "Item",ExpressionUUID->"a60e2332-45ef-4d78-87b3-8f53723d8eca"],
+\>", "Item",ExpressionUUID->"2b71dac2-5d7c-4e6c-b072-65da76fdd3c5"],
 
 Cell["\<\
 lieAlg /: Exp[lieAlg[G_, c_]] := grpElem[G, \
 Simplify[MatrixExp[\[Ellipsis]]]]: the exponential map, eq. (11) as \
 corrected: the matrix exponential of the hat. For \|01d530\|01d522(2) \
 MatrixExp finds the closed form with sines and cosines.\
-\>", "Item",ExpressionUUID->"e73ba1ca-b8c2-4619-8cd3-2581ecaf8fbb"],
+\>", "Item",ExpressionUUID->"6627991d-9963-4faf-9dce-f8ac508e3a09"],
 
 Cell["\<\
 lieAlg /: Cross[a : lieAlg[G_, _], b : lieAlg[G_, _]] := \
@@ -2326,12 +2540,12 @@ definition (6), not as its printed formula (10), which has the opposite sign. \
 The pattern a : lieAlg[G_, _] gives the whole argument the name a while \
 checking its shape; the shared G_ requires the same algebra. On \|01d530\
 \|01d52c(3) this is exactly the cross product of vectors.\
-\>", "Item",ExpressionUUID->"76c5ff2e-ea11-4912-ade7-2cf83a1ed25e"],
+\>", "Item",ExpressionUUID->"2cd0fb01-cdf2-48cc-805d-8208011fa099"],
 
 Cell["\<\
 ad[a_lieAlg][b_lieAlg] := a \:2a2f b: the adjoint of the algebra on itself, \
 ad_\[Xi] \[Eta] = [\[Xi], \[Eta]].\
-\>", "Item",ExpressionUUID->"f40ac238-a43a-4b84-af9f-e145f41dc03e"],
+\>", "Item",ExpressionUUID->"d3502cc2-b8a2-4d4c-8284-6d5582677e2e"],
 
 Cell["\<\
 Ad[g : grpElem[G_, m_]][x : lieAlg[G_, _]] := vee[G][Simplify[m . OverHat[x] \
@@ -2339,13 +2553,13 @@ Ad[g : grpElem[G_, m_]][x : lieAlg[G_, _]] := vee[G][Simplify[m . OverHat[x] \
 \.b9)\[Or], eq. (5). The two up-values that follow let it be written as the \
 paper writes it: Subscript[Ad, g] is the typeset Ad_g, and Ad[g] x, with a \
 space (a product), means Ad[g][x].\
-\>", "Item",ExpressionUUID->"e8da0eda-58b6-4557-980b-03dbd2affa8b"],
+\>", "Item",ExpressionUUID->"6538a944-f91e-4264-8b5a-8a9a92bfc751"],
 
 Cell["\<\
 lieAlg /: AngleBracket[mu_List, lieAlg[_, c_]] := mu . c: the pairing \:27e8\
 \[Mu], \[Xi]\:27e9 of a momentum (a list) with a velocity: the dot product of \
 components.\
-\>", "Item",ExpressionUUID->"2357197b-7c0c-4af0-b1ab-1a479826584d"],
+\>", "Item",ExpressionUUID->"ad58b19b-685c-4296-9cb3-cc9db8256582"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -2387,8 +2601,8 @@ Cell[BoxData[
       RowBox[{"lie", "[", 
        RowBox[{"gSE", "[", "2", "]"}], "]"}], "[", 
       RowBox[{"a", ",", " ", "b", ",", " ", "c"}], "]"}]}], 
-    "\[RightAngleBracket]"}]}], "}"}]], "Input",ExpressionUUID->"2a82f1a6-\
-7d86-4365-917d-5d161396f8b2"],
+    "\[RightAngleBracket]"}]}], "}"}]], "Input",ExpressionUUID->"0cc099da-\
+7df2-40b5-bf12-3bfd29b7991e"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -2451,12 +2665,12 @@ Cell[BoxData[{
        RowBox[{
         RowBox[{"gSE", "[", "2", "]"}], "[", 
         RowBox[{"1", ",", " ", "2", ",", " ", "th"}], "]"}], "]"}], " ", 
-      "xi"}], ")"}]}]}], "]"}]}], "Input",ExpressionUUID->"37e18360-83f6-4db3-\
-9843-8ffad9cda9ca"],
+      "xi"}], ")"}]}]}], "]"}]}], "Input",ExpressionUUID->"2247532f-15bb-4951-\
+8ef9-07a16ac7ad03"],
 
 Cell["\<\
 5. The group: product, inverse, action, generator, body velocity\
-\>", "Subsection",ExpressionUUID->"b4b88dcf-b26a-429b-b2f0-f63fa7250150"],
+\>", "Subsection",ExpressionUUID->"0146f2ed-b493-49e2-9508-2a8b7c3dc773"],
 
 Cell[BoxData[
  RowBox[{
@@ -2559,14 +2773,14 @@ Cell[BoxData[
         RowBox[{"Inverse", "[", "m", "]"}], " ", ".", " ", 
         RowBox[{"D", "[", 
          RowBox[{"m", ",", " ", "t"}], "]"}]}], "]"}], "]"}]}], 
-    ";"}]}]}]], "Input",ExpressionUUID->"7c8b377f-814e-4439-ad02-\
-3863468f4f29"],
+    ";"}]}]}]], "Input",ExpressionUUID->"7eae79e2-ebae-4dfa-8f0c-\
+66ece4f3031d"],
 
 Cell["\<\
 grpElem /: SmallCircle[grpElem[G_, a_], grpElem[G_, b_]] := grpElem[G, \
 Simplify[a . b]]: g\:2081 \[SmallCircle] g\:2082, typed Esc sc Esc: the group \
 product, the matrix product of the two elements of the same group.\
-\>", "Item",ExpressionUUID->"640c587a-a718-46c8-8338-e3fcb412b224"],
+\>", "Item",ExpressionUUID->"4b4236f8-0921-443e-9b5d-eeb120602618"],
 
 Cell["\<\
 grpElem /: Power[grpElem[G_, a_], -1] := \[Ellipsis]: g^-1, the inverse. The \
@@ -2576,12 +2790,12 @@ product, write the inverse in parentheses, (g^-1) \[SmallCircle] h: \
 \[SmallCircle] h would be read as g^(\[Minus](1 \[SmallCircle] h)). \
 Precedence[SmallCircle] is 830 and Precedence[Power] 590: the larger number \
 binds more tightly.\
-\>", "Item",ExpressionUUID->"8bf1cc74-6d8c-487f-90bc-4675f297d8e5"],
+\>", "Item",ExpressionUUID->"f6d5eac2-8ab9-4f5a-bf3c-3404b352a59e"],
 
 Cell["\<\
 grpElem /: (\[Ellipsis] == \[Ellipsis]) := Simplify[a == b]: equality of \
 group elements, through their matrices.\
-\>", "Item",ExpressionUUID->"02e269df-fccb-4a94-a137-de10be112076"],
+\>", "Item",ExpressionUUID->"485a330d-d8c8-48bb-80bf-cfc63068791b"],
 
 Cell["\<\
 qPoint /: CircleDot[h_grpElem, qPoint[x_, g_grpElem]] := qPoint[x, h \
@@ -2589,7 +2803,7 @@ qPoint /: CircleDot[h_grpElem, qPoint[x_, g_grpElem]] := qPoint[x, h \
 configuration space Q = M \[Times] G, written h \[CircleDot] qPoint[x, g] \
 (Esc c. Esc): the group acts on the position part g and leaves the shape x \
 alone.\
-\>", "Item",ExpressionUUID->"328f58bc-ec9a-429d-8bc3-870b612f41cc"],
+\>", "Item",ExpressionUUID->"520004f6-8fe5-4f08-8d8e-cad4365b23ef"],
 
 Cell["\<\
 generator[x : lieAlg[G_, _]][qPoint[base_List, g_grpElem]] /; \[Ellipsis] := \
@@ -2597,13 +2811,13 @@ Module[{s}, \[Ellipsis]]: the infinitesimal generator \[Xi]_Q, eq. (12): the \
 velocity of the curve s \[RightTeeArrow] exp(s\[Xi]) \[SmallCircle] g at s = \
 0, in coordinates. Module makes s a private name; 0 base gives zeros for the \
 shape part, which the generator does not move.\
-\>", "Item",ExpressionUUID->"52fa8973-fa57-46a2-a4bd-b775f8ce07b2"],
+\>", "Item",ExpressionUUID->"ea217a4a-a269-4d27-8e18-65ee75ff4b0a"],
 
 Cell["\<\
 bodyVelocity[grpElem[G_, m_], t_] := vee[G][Simplify[Inverse[m] . D[m, t]]]: \
 g\:207b\.b9\:0121, the body velocity, eqs. (4) and (9): for a group element \
 that depends on time t.\
-\>", "Item",ExpressionUUID->"f1dd1ca8-f931-445c-9dc4-af320983fa6b"],
+\>", "Item",ExpressionUUID->"f05f98c1-500d-49cb-b65d-61b1ab7a9cbb"],
 
 Cell[BoxData[{
  RowBox[{
@@ -2633,8 +2847,8 @@ Cell[BoxData[{
      RowBox[{
       RowBox[{"gSE", "[", "2", "]"}], "[", 
       RowBox[{"t", ",", " ", "0", ",", " ", "t"}], "]"}], ",", " ", "t"}], 
-    "]"}]}], "}"}]}], "Input",ExpressionUUID->"0dfc5718-9a60-4a02-a894-\
-4765a2377a1b"],
+    "]"}]}], "}"}]}], "Input",ExpressionUUID->"575a79b6-aa6d-4f26-9066-\
+ee22e5785627"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -2671,10 +2885,10 @@ Cell[BoxData[{
       RowBox[{"Cos", "[", "t", "]"}], ",", " ", 
       RowBox[{"-", 
        RowBox[{"Sin", "[", "t", "]"}]}], ",", " ", "1"}], "]"}]}]}], 
-  "]"}]}], "Input",ExpressionUUID->"b8d3d30b-00ae-4485-b4ff-2da3dcd1b59d"],
+  "]"}]}], "Input",ExpressionUUID->"2afe1f41-23df-4c2d-bebf-ee962d0df452"],
 
 Cell["6. Differential forms: \:2146, \[And], and evaluation on vectors", \
-"Subsection",ExpressionUUID->"cde50175-2668-40c6-8810-6feb9ff48073"],
+"Subsection",ExpressionUUID->"8d6d078f-a5a2-444b-b0a3-36bd21dcc582"],
 
 Cell[BoxData[
  RowBox[{
@@ -3057,7 +3271,7 @@ Cell[BoxData[
                     RowBox[{"vs", ",", " ", "#"}], "]"}], " ", "&"}], " ", "/@",
                     " ", "ii"}], "]"}], "]"}], "]"}], "]"}]}]}], "]"}], ",", 
            " ", "a"}], "]"}], "]"}], "]"}]}], "]"}]}], ";"}]}]}]], "Input",Exp\
-ressionUUID->"4811ff85-2f80-4065-9f83-23c17541da00"],
+ressionUUID->"7ae8de02-de49-4d65-8cc7-787476477395"],
 
 Cell["\<\
 A k-form is stored as gpForm[k, table]: the table maps each list of k \
@@ -3065,45 +3279,45 @@ coordinates to its coefficient. So 3 \:2146x + y \:2146y is gpForm[1, <|{x} \
 -> 3, {y} -> y|>], and \:2146x\[And]\:2146y is gpForm[2, <|{x, y} -> 1|>]. \
 Coefficients may be numbers, functions or Lie algebra elements; a connection \
 is a form with Lie algebra coefficients.\
-\>", "Text",ExpressionUUID->"56522f8d-1735-4a62-8530-ac04213dc1c3"],
+\>", "Text",ExpressionUUID->"b003bb33-4fc9-4366-974c-ee87fee495da"],
 
 Cell["\<\
 $gpCoordinates and chart[vars_List] := ($gpCoordinates = vars): the \
 coordinates of M, set by chart[{p1, p2}]. Every form afterwards is written in \
 them, in this order.\
-\>", "Item",ExpressionUUID->"d6f4a0b6-2905-4aa5-9eaf-8c44992da401"],
+\>", "Item",ExpressionUUID->"9038c8ea-20e0-43a1-acec-11bcb576a20c"],
 
 Cell["\<\
 orderKey, canon: put a list of coordinates in the chart's order, and record \
 the sign of the permutation (Signature): \:2146y\[And]\:2146x is stored as \
 \[Minus]\:2146x\[And]\:2146y.\
-\>", "Item",ExpressionUUID->"73d68e87-ff73-4f68-84e9-69859e9a1aea"],
+\>", "Item",ExpressionUUID->"b6bc7b80-d27d-4c91-90b7-910c8a3cae2f"],
 
 Cell["\<\
 tidy: simplify every coefficient, drop the zeros, and return 0 if nothing is \
 left; anything that is not a form passes through unchanged (tidy[x_] /; ! \
 MatchQ[x, _gpForm] := x).\
-\>", "Item",ExpressionUUID->"83d009ce-d3df-4324-8ff2-37edcf599a3c"],
+\>", "Item",ExpressionUUID->"5b7dae5e-b9fb-4345-a461-23ccef0e037e"],
 
 Cell["\<\
 DifferentialD[x_Symbol] /; \[Ellipsis] := gpForm[1, <|{x} -> 1|>]: \:2146x \
 (typed Esc dd Esc) for a coordinate x. The condition requires x to be one of \
 the chart's coordinates (or no chart to be set).\
-\>", "Item",ExpressionUUID->"d22901cb-c3bf-475e-a8bb-500f9ceec90c"],
+\>", "Item",ExpressionUUID->"e36ad6ef-4d59-4d49-965e-87aa430ae8f0"],
 
 Cell["\<\
 gpForm /: \[Ellipsis] + \[Ellipsis], c_ * gpForm[\[Ellipsis]]: forms of the \
 same degree add (Merge adds coefficients of the same key) and are scaled by \
 anything that is not a form: this is how lie[gSE[2]][\[Ellipsis]] \:2146p1 \
 becomes a Lie-algebra-valued form.\
-\>", "Item",ExpressionUUID->"430c9cb3-afdc-434b-bea0-06eb24fdb046"],
+\>", "Item",ExpressionUUID->"6ca715f9-633e-4383-b855-84aee8811f1a"],
 
 Cell["\<\
 gpForm /: Wedge[\[Ellipsis]]: the wedge product \[And] (Esc ^ Esc). Three or \
 more factors are grouped two at a time. For two forms, every pair of terms is \
 multiplied: terms sharing a coordinate give zero (Intersection[i, j] === {} \
 is required), and the joined coordinates are put in order with their sign.\
-\>", "Item",ExpressionUUID->"1c245283-bf60-4b69-bd71-dfd0e03550e5"],
+\>", "Item",ExpressionUUID->"cbd5dc51-a109-462e-840a-3497138421b9"],
 
 Cell["\<\
 gpForm /: DifferentialD[w : gpForm[k_, a_]] := \[Ellipsis]: the exterior \
@@ -3111,24 +3325,24 @@ derivative of a form: each coefficient is differentiated in each coordinate \
 vv that its term does not already contain, and \:2146vv is put in front. The \
 iterator vv is made private with Module, so that it can never capture a \
 coordinate named vv.\
-\>", "Item",ExpressionUUID->"641379a2-80fb-4737-8b5e-df1e9c509347"],
+\>", "Item",ExpressionUUID->"87d3f6bc-c761-4c50-ae64-5297ac4efa8b"],
 
 Cell["\<\
 DifferentialD[f_] /; \[Ellipsis]: the exterior derivative of a function, \
 \:2146f = \[Sum] \[PartialD]f/\[PartialD]x\:1d62 \:2146x\:1d62.\
-\>", "Item",ExpressionUUID->"547365a2-de0a-4a5d-bb56-5774d34507b3"],
+\>", "Item",ExpressionUUID->"c05e0d3d-ccc3-4bca-9ce5-9e2c4e42af88"],
 
 Cell["\<\
 gpForm /: (f_gpForm == g_gpForm) := (tidy[f + (-1) g] === 0): two forms are \
 equal when their difference tidies to zero.\
-\>", "Item",ExpressionUUID->"87b537dc-ebb6-40b7-919d-68b7703d951c"],
+\>", "Item",ExpressionUUID->"9fe623f5-bcf8-4b1b-a85e-1e6f8b02b948"],
 
 Cell["\<\
 gpForm[k_, a_][vecs__List] /; Length[{vecs}] == k := \[Ellipsis]: a k-form \
 applied to k vectors. Each term multiplies its coefficient by the determinant \
 of the vectors' components in its coordinates; for \:2146x\[And]\:2146y this \
 is the signed area of the parallelogram the two vectors span.\
-\>", "Item",ExpressionUUID->"77971094-73d1-47ee-8982-b6adc15d7c6c"],
+\>", "Item",ExpressionUUID->"053454ad-1105-4fc2-91e0-c66b09a026d5"],
 
 Cell[BoxData[{
  RowBox[{
@@ -3165,7 +3379,7 @@ Cell[BoxData[{
     RowBox[{"(", 
      RowBox[{
       RowBox[{"x", "^", "2"}], " ", "y"}], ")"}]}]}], "}"}]}], "Input",Express\
-ionUUID->"1eecb190-011d-4125-86ec-ddc37b541f72"],
+ionUUID->"5104626d-eae4-4149-b257-70b5ae589a03"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -3221,9 +3435,9 @@ Cell[BoxData[{
         RowBox[{"2", ",", " ", "1"}], "}"}], ",", " ", 
        RowBox[{"{", 
         RowBox[{"1", ",", " ", "3"}], "}"}]}], "}"}], "]"}]}]}], 
-  "]"}]}], "Input",ExpressionUUID->"b5c17987-89ad-4062-9479-de631b291307"],
+  "]"}]}], "Input",ExpressionUUID->"53dcf94b-40cf-4f67-a482-dac289572966"],
 
-Cell["7. Connections and their curvature", "Subsection",ExpressionUUID->"6f2666fb-191b-47ac-8762-2399de231cc1"],
+Cell["7. Connections and their curvature", "Subsection",ExpressionUUID->"368622bd-dc26-48d8-a67e-1eccca20806c"],
 
 Cell[BoxData[
  RowBox[{
@@ -3368,19 +3582,19 @@ Cell[BoxData[
           "]"}], "]"}]}]}], "]"}]}], ";"}], "\n", 
    RowBox[{
     RowBox[{"curvature", " ", "=", " ", "\[ScriptCapitalD]"}], 
-    ";"}]}]}]], "Input",ExpressionUUID->"71251ad0-7b6d-4061-bc05-\
-95ed93e041d5"],
+    ";"}]}]}]], "Input",ExpressionUUID->"6daab980-369d-4c0b-969b-\
+448ac5f6982d"],
 
 Cell["\<\
 connectionMatrix[A : gpForm[1, a_]]: the matrix of the connection: one column \
 per coordinate, holding the components of that coordinate's coefficient. \
 Missing coordinates get the zero element.\
-\>", "Item",ExpressionUUID->"a319b342-8d73-43b7-9094-442868e0629a"],
+\>", "Item",ExpressionUUID->"87c3b393-50a2-42b5-bafc-91d3e1001dba"],
 
 Cell["\<\
 groupOf[gpForm[_, a_]]: reads the group from the first Lie algebra element \
 among the coefficients (Cases at any depth, the first one only).\
-\>", "Item",ExpressionUUID->"347c16cb-6ec3-4633-8828-cf597e5b1f5f"],
+\>", "Item",ExpressionUUID->"93727602-4ab4-4e0e-904b-8e0f68e17e65"],
 
 Cell["\<\
 \\[ScriptCapitalD][A : gpForm[1, a_]] := Module[{\[Ellipsis]}, \[Ellipsis]]: \
@@ -3391,12 +3605,12 @@ x\:2c7c), i < j, its coefficient is \[PartialD]A\:2c7c/\[PartialD]x\:1d62 \
 Ai[v] is a private helper that looks up the coefficient of \:2146v. The (-1) \
 factors are written as products so that the up-values of lieAlg (scalar \
 multiplication) apply.\
-\>", "Item",ExpressionUUID->"24172ce7-f7a1-4055-a392-8c4cc106b662"],
+\>", "Item",ExpressionUUID->"eecfbb57-1a2b-4ae6-ba78-f135f76394d0"],
 
 Cell["\<\
 curvature = \\[ScriptCapitalD]: the same function under a plain name, with =: \
 the symbol curvature now stands for \|01d49f.\
-\>", "Item",ExpressionUUID->"865da47e-e6a5-4af2-9c06-d4b91f1827a9"],
+\>", "Item",ExpressionUUID->"8f13794d-7511-44c3-85d3-25c420d756c3"],
 
 Cell[BoxData[{
  RowBox[{
@@ -3425,7 +3639,7 @@ Cell[BoxData[{
    RowBox[{"\[ScriptCapitalD]", "[", "A", "]"}], ",", " ", 
    RowBox[{"connectionMatrix", "[", "A", "]"}], ",", " ", 
    RowBox[{"groupOf", "[", "A", "]"}]}], "}"}]}], "Input",ExpressionUUID->\
-"aadcafa2-ebd0-45c6-9cb4-2250c26c580c"],
+"9015fece-8864-457d-bc8c-fa27bb0c1b76"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -3457,9 +3671,9 @@ Cell[BoxData[{
      RowBox[{
       RowBox[{"\[ScriptCapitalD]", "[", "Ab", "]"}], " ", "==", " ", 
       RowBox[{"\[DifferentialD]", "Ab"}]}]}], "]"}]}], "]"}]}], "Input",Expres\
-sionUUID->"c4dc4d2e-69d6-4a06-b833-9c3923ee87e1"],
+sionUUID->"514b5d3d-eee6-4d26-ac9d-4dd72c1ce5c5"],
 
-Cell["8. Loops, integrals and the geometric phase", "Subsection",ExpressionUUID->"b12420f6-8bc1-4bce-9d4d-383cf3ac4f6a"],
+Cell["8. Loops, integrals and the geometric phase", "Subsection",ExpressionUUID->"b8db34fb-ec2b-4b1b-b940-7f17de3f5c2b"],
 
 Cell[BoxData[
  RowBox[{
@@ -3854,20 +4068,20 @@ Cell[BoxData[
           RowBox[{"grpElem", "[", 
            RowBox[{"G", ",", " ", 
             RowBox[{"sol", "[", "t", "]"}]}], "]"}]}], "]"}]}]}], "]"}]}], 
-    ";"}]}]}]], "Input",ExpressionUUID->"fdc7de0d-8ceb-49d2-a551-\
-11c9d7e3dfc4"],
+    ";"}]}]}]], "Input",ExpressionUUID->"091647dc-93b4-439f-adc1-\
+b3747d213643"],
 
 Cell["\<\
 legsOf[polygon[v_List]]: a polygon is cut into straight legs, each a function \
 s \[RightTeeArrow] p + s(q \[Minus] p) on [0, 1]; Append[v, First[v]] closes \
 it. legsOf[curve[f_, {t0_, t1_}]] is one leg: the curve itself.\
-\>", "Item",ExpressionUUID->"51cdb528-1847-4361-8264-fa676a62607a"],
+\>", "Item",ExpressionUUID->"e709d943-f868-4085-8c95-d6cb3326982c"],
 
 Cell["\<\
 atPoint[gpForm[k_, a_], x_List]: the form at a point: the point's coordinates \
 are substituted into the coefficients only, never into the basis \
 \:2146x\:1d62 (the keys of the table are left alone).\
-\>", "Item",ExpressionUUID->"6220ed71-f8a1-4cd8-b7e0-bfdfa914f15c"],
+\>", "Item",ExpressionUUID->"62086ab8-7e66-44c7-a3e2-3eb1215b0c6a"],
 
 Cell["\<\
 lineIntegral[A, loop] := Module[{s, total = 0, exact = FreeQ[loop, _Real]}, \
@@ -3877,20 +4091,20 @@ applied to one vector), and integrated over s. exact decides how: a loop \
 given with exact numbers is integrated exactly (Integrate), one with decimals \
 numerically (NIntegrate); Lie algebra values are integrated component by \
 component.\
-\>", "Item",ExpressionUUID->"bcf7f34e-0ce1-4619-95f9-250fca7b8127"],
+\>", "Item",ExpressionUUID->"6f50d09c-0f9c-496f-9779-e2de9e777c43"],
 
 Cell["\<\
 areaIntegral[w, {u, u0, u1}, {v, v0, v1}, fixed]: \:222c w over a rectangle \
 in the (u, v) plane: the two-form is evaluated on the two coordinate \
 directions (UnitVector) and integrated, with the other coordinates held at \
 the values in fixed.\
-\>", "Item",ExpressionUUID->"b97b6ff1-b42a-4edd-9d06-07d8866ae249"],
+\>", "Item",ExpressionUUID->"fd6bf861-9f3f-473c-a136-ecd38a9568da"],
 
 Cell["\<\
 legGroup[\[Ellipsis]]: the motion along one leg, by solving g\[Prime] = g \
 \[Xi]\:0302 with \[Xi] = \[Minus]\|01d49c(x\[Prime]), eq. (29), from g(t0) = \
 g0 (NDSolveValue, to eleven digits).\
-\>", "Item",ExpressionUUID->"a5770dee-eced-40fb-8659-dc87d3dce8f2"],
+\>", "Item",ExpressionUUID->"bc6809da-8051-4e66-95e1-f0bbcd7090e5"],
 
 Cell["\<\
 geometricPhase[A, loop, g0_: Automatic]: the holonomy, the group element \
@@ -3899,12 +4113,12 @@ exact: Exp[-lineIntegral[A, loop]], eq. (30); otherwise the legs are \
 integrated one after another, each starting where the last ended. Chop \
 removes round-off below 10\:207b\:2079. g0_: Automatic is an optional \
 argument with the default Automatic, the identity.\
-\>", "Item",ExpressionUUID->"a7aedba1-5d81-4efd-a4f8-f7339787606c"],
+\>", "Item",ExpressionUUID->"0199cd37-0773-47da-95c6-b02ff8cbdcd8"],
 
 Cell["\<\
 liftedPath[A, f, {t0, t1}, g0]: the whole horizontal lift c*(t), as a \
 function of t, for drawing it.\
-\>", "Item",ExpressionUUID->"56dfba27-ac30-411e-b6ea-457d29e99f19"],
+\>", "Item",ExpressionUUID->"0b14f303-4cb9-4d33-bd50-6a5869e2b72f"],
 
 Cell[BoxData[{
  RowBox[{
@@ -3963,7 +4177,7 @@ Cell[BoxData[{
       RowBox[{"p1", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", 
      RowBox[{"{", 
       RowBox[{"p2", ",", " ", "0", ",", " ", "1"}], "}"}]}], "]"}]}], 
-  "}"}]}], "Input",ExpressionUUID->"06cd4035-26bf-4e07-b26d-226e54b1556c"],
+  "}"}]}], "Input",ExpressionUUID->"9da49dce-0240-4d19-9448-717030679850"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -4026,10 +4240,10 @@ Cell[BoxData[{
             "]"}], "[", 
           RowBox[{"[", "2", "]"}], "]"}], "/", 
          RowBox[{"e", "^", "2"}]}], " ", "+", " ", "1"}], "]"}], " ", "<", 
-      " ", "0.01"}]}], "]"}]}], "]"}]}], "Input",ExpressionUUID->"65b456e2-\
-2480-444e-9a14-bd1afee8324d"],
+      " ", "0.01"}]}], "]"}]}], "]"}]}], "Input",ExpressionUUID->"23dae75c-\
+56ef-4203-b360-29105737915f"],
 
-Cell["9. Vector fields and their bracket", "Subsection",ExpressionUUID->"9abd044f-76c8-4beb-b4e1-00ae586269fc"],
+Cell["9. Vector fields and their bracket", "Subsection",ExpressionUUID->"ace8cb53-4532-41bf-b2b6-f04bcaa17f3e"],
 
 Cell[BoxData[
  RowBox[{
@@ -4077,20 +4291,20 @@ Cell[BoxData[
        RowBox[{"D", "[", 
         RowBox[{"f", ",", " ", 
          RowBox[{"{", "vs", "}"}]}], "]"}], " ", ".", " ", "a"}], "]"}]}], 
-    ";"}]}]}]], "Input",ExpressionUUID->"6b130b2a-e5dd-4e0e-8ca0-\
-dcb2cc831214"],
+    ";"}]}]}]], "Input",ExpressionUUID->"61c77980-ec77-4c61-8f76-\
+833c97ec1c93"],
 
 Cell["\<\
 vectorField /: Cross[vectorField[vs_, a_], vectorField[vs_, b_]] := \
 \[Ellipsis]: the Lie bracket of two vector fields in the same coordinates vs, \
 [X, Y] = (DY) X \[Minus] (DX) Y, with D[b, {vs}] the Jacobian matrix of the \
 components b.\
-\>", "Item",ExpressionUUID->"a5b61141-02f8-4da8-86bd-9eac63da21ff"],
+\>", "Item",ExpressionUUID->"69c94a6d-6c74-4517-b990-a15dbccc1933"],
 
 Cell["\<\
 vectorField[vs_, a_][f_] := Simplify[D[f, {vs}] . a]: a vector field acting \
 on a function, X(f) = \[Del]f \[CenterDot] X, the derivative of f along X.\
-\>", "Item",ExpressionUUID->"b6dd43ac-8820-4efc-a2af-690982752495"],
+\>", "Item",ExpressionUUID->"8efbe14c-1273-4a63-bf71-0dbccb40b55d"],
 
 Cell[BoxData[{
  RowBox[{
@@ -4114,7 +4328,7 @@ Cell[BoxData[{
    RowBox[{"Y", "[", 
     RowBox[{
      RowBox[{"x", "^", "2"}], " ", "y"}], "]"}]}], "}"}]}], "Input",Expression\
-UUID->"ebc5dc6f-08ab-4175-95f3-430b1f47c544"],
+UUID->"abf072e9-5672-4347-8aeb-51d4b32e786f"],
 
 Cell[BoxData[
  RowBox[{"check", "[", 
@@ -4128,10 +4342,10 @@ Cell[BoxData[
        RowBox[{"x", ",", " ", "y"}], "}"}], ",", " ", 
       RowBox[{"{", 
        RowBox[{"0", ",", " ", "1"}], "}"}]}], "]"}]}]}], "]"}]], "Input",Expre\
-ssionUUID->"627c0e83-2a18-4d9b-b185-651135ef2827"],
+ssionUUID->"0aa74eb7-9aeb-4b9f-8188-b5fd38ad00e7"],
 
 Cell["10. Controllability: h\:2081, h\:2082, \[Ellipsis] and Proposition 5", \
-"Subsection",ExpressionUUID->"18433c22-24c1-42d1-9e24-7704026505e4"],
+"Subsection",ExpressionUUID->"712db320-cee7-4090-a2a1-a76b074283d9"],
 
 Cell[BoxData[
  RowBox[{
@@ -4361,7 +4575,7 @@ Cell[BoxData[
               RowBox[{"Join", " ", "@@", " ", 
                RowBox[{"Rest", "[", "hs", "]"}]}], "]"}], " ", "==", " ", 
              "d"}], ")"}]}]}], "|>"}]}]}], "]"}]}], ";"}]}]}]], "Input",Expres\
-sionUUID->"f09a0b91-70da-414d-b0ef-5f5038508c7a"],
+sionUUID->"d98bab6a-c647-42c3-9d86-5716257c162d"],
 
 Cell["\<\
 hSpaces[A, kmax]: the subspaces of eq. (41). h\:2081 holds the connection's \
@@ -4371,7 +4585,7 @@ derivatives \[PartialD]h/\[PartialD]x\:1d62 \[Minus] [A\:1d62, h] of the \
 previous one, together with brackets of earlier ones. nz removes zeros and \
 duplicates. All the iterators (i, j, k, xx, yy) are private names of the \
 Module.\
-\>", "Item",ExpressionUUID->"42c3cc94-f69f-4aa0-af3a-c86645c327c7"],
+\>", "Item",ExpressionUUID->"19ec20f6-d3c4-41cb-a6b8-d90a0fa4f5d3"],
 
 Cell["\<\
 controllability[A, kmax, x0]: Proposition 5 at the shape x0: the rank of h\
@@ -4380,7 +4594,7 @@ group's dimension) and of h\:2082 + \[Ellipsis] + h\:2096 (strong \
 controllability, the loops alone). MatrixRank of the numerical components \
 decides, with a tolerance of 10\:207b\:2079. The result is an association of \
 four entries.\
-\>", "Item",ExpressionUUID->"a275630b-7257-449b-83d7-c0b83a750652"],
+\>", "Item",ExpressionUUID->"a948843c-b242-4fef-8166-a7ac79a5e30f"],
 
 Cell[BoxData[
  RowBox[{"controllability", "[", 
@@ -4393,7 +4607,7 @@ Cell[BoxData[
    
    RowBox[{"{", 
     RowBox[{"0", ",", " ", "0"}], "}"}]}], "]"}]], "Input",ExpressionUUID->\
-"7cd82ba1-1acb-42ac-b55a-4567b62045e6"],
+"adaf29e9-f9bd-4b7c-87c5-b6964492e4b8"],
 
 Cell[BoxData[
  RowBox[{"check", "[", 
@@ -4418,10 +4632,10 @@ controllable\>\"", ",", " ",
        " ", 
       RowBox[{"!", " ", 
        RowBox[{"c", "[", "\"\<locally strongly controllable\>\"", "]"}]}]}]}],
-     "]"}]}], "]"}]], "Input",ExpressionUUID->"a3c4f34e-e899-46a0-b153-\
-6eec4cf15752"],
+     "]"}]}], "]"}]], "Input",ExpressionUUID->"ad5dca67-3bf4-45a1-a549-\
+f9bd46a88e27"],
 
-Cell["11. How the symbols print in a notebook", "Subsection",ExpressionUUID->"4b7ea259-ac8b-4c3d-b71b-7510839eb3e9"],
+Cell["11. How the symbols print in a notebook", "Subsection",ExpressionUUID->"989e4646-9d1e-4d72-b6e2-2a60f6e6a5ce"],
 
 Cell[BoxData[
  RowBox[{
@@ -4579,35 +4793,35 @@ Cell[BoxData[
         " ", 
         RowBox[{"MakeBoxes", "[", 
          RowBox[{"g", ",", " ", "fmt"}], "]"}], ",", " ", "\"\<)\>\""}], 
-       "}"}], "]"}]}], ";"}]}]}]], "Input",ExpressionUUID->"f323b9e2-28fb-\
-45cd-94d9-40320021ab4c"],
+       "}"}], "]"}]}], ";"}]}]}]], "Input",ExpressionUUID->"e8335a3a-77f3-\
+4f17-b643-e1f0cfa4a7ef"],
 
 Cell["\<\
 lieAlg /: MakeBoxes[\[Ellipsis]]: a Lie algebra element is typeset as \
 (c\:2081, c\:2082, c\:2083) with the algebra's name as a small subscript: \
 SubscriptBox, RowBox and StyleBox are the box language of the notebook (Part \
 I, \[Section]10).\
-\>", "Item",ExpressionUUID->"7cd28586-d18e-4198-8697-7bf308f4ff9f"],
+\>", "Item",ExpressionUUID->"84ff0cf0-a912-4713-9ac1-bb1330ebe5e9"],
 
 Cell["\<\
 grpElem /: MakeBoxes[\[Ellipsis]]: a group element is shown by its \
 coordinates, with the group's name as subscript, or by its matrix for groups \
 without coordinates.\
-\>", "Item",ExpressionUUID->"e696449e-872a-4e6f-aecb-9ff78a47348a"],
+\>", "Item",ExpressionUUID->"0c07fdaa-450a-4f7d-8964-c402efbeee3f"],
 
 Cell["\<\
 gpForm /: MakeBoxes[\[Ellipsis]]: a form is shown as the paper writes it, \
 coefficient then \:2146x\[And]\:2146y, terms in the chart's order (KeySortBy \
 with orderKey). \\[InvisibleSpace] separates a coefficient from its basis \
 without a visible gap.\
-\>", "Item",ExpressionUUID->"dff81087-6c12-442c-82d7-7ebc22025ad7"],
+\>", "Item",ExpressionUUID->"8bb256d1-4568-4589-9cd5-0daa4638ac8c"],
 
 Cell["\<\
 Ad and qPoint: Ad_g as a subscript, and a point of Q = M \[Times] G as the \
 pair (x, g).\
-\>", "Item",ExpressionUUID->"664bdd52-56e3-4d9d-af44-23d235ec99a8"],
+\>", "Item",ExpressionUUID->"a75946b8-f500-42c0-8cc1-41ab37f8cc93"],
 
-Cell["12. Vector calculus and manifolds", "Subsection",ExpressionUUID->"cf5d12bf-6670-44e8-9768-161b709e6836"],
+Cell["12. Vector calculus and manifolds", "Subsection",ExpressionUUID->"d189eee0-3046-440a-bfa2-1a9ed9ea3d83"],
 
 Cell[BoxData[
  RowBox[{
@@ -4938,48 +5152,48 @@ Cell[BoxData[
             RowBox[{"{", 
              RowBox[{"a", ",", " ", "vs"}], "}"}]}], "]"}], ",", " ", 
           "Nothing"}], "]"}], ",", " ", "\"\<+\>\""}], "]"}], "]"}]}], 
-    ";"}]}]}]], "Input",ExpressionUUID->"09af0bf0-b038-44f8-8c73-\
-4b2e1bbfe05c"],
+    ";"}]}]}]], "Input",ExpressionUUID->"754891b3-04f5-4ca1-af0c-\
+8881bd72af4c"],
 
 Cell["volumeForm[]: \:2146x\:2081\[And]\[Ellipsis]\[And]\:2146x\:2099 for the \
-chart's coordinates.", "Item",ExpressionUUID->"728bea7c-9078-4819-bf99-\
-03ebb6acb299"],
+chart's coordinates.", "Item",ExpressionUUID->"bf116d23-6444-4ad3-9e5e-\
+f0f80bd198bb"],
 
 Cell["\<\
 hodge: the Euclidean Hodge star \[Star]: a term in coordinates i goes to the \
 term in the complementary coordinates j, with the sign of the permutation (i, \
 j). On functions, \[Star]f = f times the volume form.\
-\>", "Item",ExpressionUUID->"32795c15-e4fb-4f4c-b6ff-a78a557606f7"],
+\>", "Item",ExpressionUUID->"6d7634f1-af39-48eb-a7a6-7571bd238365"],
 
 Cell["\<\
 flat and sharp: vectors to one-forms (v \[RightTeeArrow] \[Sum] v\:1d62 \
 \:2146x\:1d62) and back, in the Euclidean metric.\
-\>", "Item",ExpressionUUID->"10ed354c-a074-4f52-96da-9adfcad30d8f"],
+\>", "Item",ExpressionUUID->"1557297f-94a8-4179-a8ae-0c332acd4ff5"],
 
 Cell["\<\
 grad, curl, div: written once, through forms: grad f = (\:2146f)\[Sharp], \
 curl v = (\[Star]\:2146v\[Flat])\[Sharp], div v = \
 \[Star]\:2146\[Star]v\[Flat]. So the three operators of vector calculus are \
 one operator, \:2146 (Lab \[Section]2).\
-\>", "Item",ExpressionUUID->"1b17beca-83ad-4d26-ba64-1ae61dfbe137"],
+\>", "Item",ExpressionUUID->"e7a89101-9d8b-4c79-bbbd-b21f4ceccf63"],
 
 Cell["\<\
 pullback[w, map, newChart]: the pullback of a form along a map: each \
 coefficient is composed with the map, and each \:2146x is replaced by the \
 \:2146 of its expression in the new chart. Block lends $gpCoordinates the new \
 chart for the duration, and gives the old one back.\
-\>", "Item",ExpressionUUID->"6703f006-013f-4d73-b033-c8e4068ed2e4"],
+\>", "Item",ExpressionUUID->"93865715-6bce-4020-a211-bb99cec871d3"],
 
 Cell["\<\
 flow[vectorField[vs_, a_], p_List, t_?NumericQ]: the point reached by flowing \
 along a vector field for time t from p (NDSolveValue); t_?NumericQ accepts \
 only numbers.\
-\>", "Item",ExpressionUUID->"e27045fa-f356-4e35-b2b2-f70504531256"],
+\>", "Item",ExpressionUUID->"ced44ebd-996b-44c7-a98b-e456cd65ed29"],
 
 Cell["\<\
 vectorField /: c_ * vectorField[\[Ellipsis]] and MakeBoxes: scaling a vector \
 field, and showing it as a\:2081 \[PartialD]_x + a\:2082 \[PartialD]_y.\
-\>", "Item",ExpressionUUID->"c771eda0-cf91-420d-ac0b-7f3db4bea608"],
+\>", "Item",ExpressionUUID->"a3810ee7-0b3a-4a94-b907-0f84fdb9f10a"],
 
 Cell[BoxData[{
  RowBox[{
@@ -5004,7 +5218,7 @@ Cell[BoxData[{
       RowBox[{
        RowBox[{"x", "^", "2"}], " ", "y"}], " ", "+", " ", 
       RowBox[{"Sin", "[", "z", "]"}]}], "]"}], "]"}]}], "}"}]}], "Input",Expre\
-ssionUUID->"4d761cff-593c-4684-a76b-e44545889674"],
+ssionUUID->"d82ba1ee-d2b9-44a4-8e9e-a0c87c69012b"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -5024,10 +5238,10 @@ Cell[BoxData[{
     RowBox[{"div", "[", 
      RowBox[{"{", 
       RowBox[{"x", ",", " ", "y", ",", " ", "z"}], "}"}], "]"}], " ", "==", 
-    " ", "3"}]}], "]"}]}], "Input",ExpressionUUID->"4fc1387c-142a-4411-82df-\
-9468aec8ba16"],
+    " ", "3"}]}], "]"}]}], "Input",ExpressionUUID->"60d7a7c7-f400-4097-9d42-\
+9aff75cbf2db"],
 
-Cell["13. How the symbols print as text", "Subsection",ExpressionUUID->"9f976d24-800d-4a5b-bae2-4b456d096f7f"],
+Cell["13. How the symbols print as text", "Subsection",ExpressionUUID->"912959d8-e42b-4c56-ba92-8f72c30bd53c"],
 
 Cell[BoxData[
  RowBox[{
@@ -5187,20 +5401,20 @@ Cell[BoxData[
       RowBox[{"x_Ad", ",", " ", "OutputForm"}], "]"}], " ", ":=", " ", 
      RowBox[{"Format", "[", 
       RowBox[{"x", ",", " ", "InputForm"}], "]"}]}], ";"}]}]}]], "Input",Expre\
-ssionUUID->"fa0dbffb-a20c-4939-aa8e-dc8396fc5dda"],
+ssionUUID->"6b7b2f3e-3d42-428e-9437-48f8ff09fa44"],
 
 Cell["\<\
 Format[lieAlg[G_, c_], InputForm] := OutputForm[\[Ellipsis]]: how an element \
 is written as text, (0, a*b, 0)\|01d530\|01d522(2): this is what the Lab's \
 kernel in the CCN Cloud returns. OutputForm[string] makes the string appear \
 without quotation marks.\
-\>", "Item",ExpressionUUID->"0f8d7ca1-360f-4527-b596-baf4f6c41d0b"],
+\>", "Item",ExpressionUUID->"196dc64c-bae0-49d2-9885-212a4c8c1cdc"],
 
 Cell["\<\
 Format[x_lieAlg, OutputForm] := Format[x, InputForm], and the same for the \
 other heads: the same text in OutputForm, which is what Print uses. Added on \
 30 November 2026, when the TA's Print lines came back in the internal form.\
-\>", "Item",ExpressionUUID->"229cd4e6-2584-417b-9536-8dceca1adc3c"],
+\>", "Item",ExpressionUUID->"6c021095-0e85-4e25-8b09-8fe84fe2d0e3"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -5218,8 +5432,8 @@ Cell[BoxData[
      RowBox[{
       RowBox[{"gSE", "[", "2", "]"}], "[", 
       RowBox[{"1", ",", " ", "2", ",", " ", "th"}], "]"}], ",", " ", 
-     "InputForm"}], "]"}]}], "}"}]], "Input",ExpressionUUID->"93199ab0-73ae-\
-4324-baca-2b3fc86d2818"],
+     "InputForm"}], "]"}]}], "}"}]], "Input",ExpressionUUID->"d12ccbb5-9b09-\
+410b-bfe1-c50c072d4491"],
 
 Cell[BoxData[
  RowBox[{"check", "[", 
@@ -5233,7 +5447,7 @@ Cell[BoxData[
        RowBox[{"1", ",", " ", "2", ",", " ", "3"}], "]"}], ",", " ", 
       "InputForm"}], "]"}], " ", "==", 
     " ", "\"\<(1, 2, 3)\[GothicS]\[GothicE](2)\>\""}]}], "]"}]], "Input",Expre\
-ssionUUID->"7044a5ad-924d-4f1a-bd16-a0dffced72e9"],
+ssionUUID->"47f4c294-4ddb-4a5c-bde7-5fa017ba8266"],
 
 Cell["\<\
 That is the whole language. Every symbol of the paper's formulas is now an \
@@ -5242,7 +5456,7 @@ one of the language's own heads, never a change to the system's functions. \
 The Lab's sections, the paper written in the language \
 (Geometric-Phase-Language.nb) and the TA's computations all rest on these \
 thirteen blocks.\
-\>", "Text",ExpressionUUID->"3882f526-2820-40d5-9b52-de2b7e9f2e4a"]
+\>", "Text",ExpressionUUID->"3fa6c7be-289f-43a8-a94e-6ba9fd034652"]
 },
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
 StyleDefinitions->"Default.nb",
@@ -5259,219 +5473,237 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[1460, 33, 9266, 156, 70, "Text",ExpressionUUID->"82d65075-73e1-4388-a7c8-3fbd8cbba7e2"],
-Cell[10729, 191, 125, 0, 70, "Title",ExpressionUUID->"b0d1e44e-77d5-49e2-8b73-2f3a50f8fd23"],
-Cell[10857, 193, 239, 3, 70, "Subtitle",ExpressionUUID->"9d024f27-5814-473c-b8c1-2e2d8b3d1a6a"],
-Cell[11099, 198, 210, 4, 70, "Text",ExpressionUUID->"afa8492e-9de1-469b-8545-cdfe58e26276"],
-Cell[11312, 204, 177, 3, 70, "Text",ExpressionUUID->"ec530ba7-06f3-4fff-a308-2537d854bcb7"],
-Cell[11492, 209, 99, 0, 70, "Section",ExpressionUUID->"1dfde1bc-26cc-4e30-9c75-57cc91c63e9d"],
-Cell[11594, 211, 576, 8, 70, "Text",ExpressionUUID->"edc39711-d1ef-4fd3-be20-f720df3c5cd3"],
-Cell[12173, 221, 124, 0, 70, "Section",ExpressionUUID->"71af0ea2-844a-4bf4-b0b8-6c777a0b95c2"],
-Cell[12300, 223, 649, 9, 70, "Text",ExpressionUUID->"d1e48b96-56d5-4a43-bcbf-a7da7f3800b5"],
-Cell[12952, 234, 783, 21, 70, "Input",ExpressionUUID->"f8d0ce21-8609-4a49-adc5-4e4e428b2f62"],
-Cell[13738, 257, 127, 0, 70, "Subsection",ExpressionUUID->"fe6977d2-ee4f-4e9b-9353-1a4556a36d3b"],
-Cell[13868, 259, 269, 4, 70, "Text",ExpressionUUID->"c136ae81-6a85-4ae3-a5e0-d73efaf748cf"],
-Cell[14140, 265, 142, 2, 70, "Item",ExpressionUUID->"1f8541a3-a53c-4e88-9171-f762c8ec9a1b"],
-Cell[14285, 269, 176, 3, 70, "Item",ExpressionUUID->"30855db4-b258-4fac-89db-cd7b8298da94"],
-Cell[14464, 274, 163, 3, 70, "Text",ExpressionUUID->"d68d9ae1-bd53-46ac-9a8b-fcaa09da6772"],
-Cell[14630, 279, 618, 17, 70, "Input",ExpressionUUID->"77a10dd7-96de-49bc-bdcc-e69411cbe2ec"],
-Cell[15251, 298, 152, 2, 70, "Text",ExpressionUUID->"6cdebcab-0e88-42b3-aa26-e50dfc5b882b"],
-Cell[15406, 302, 723, 20, 70, "Input",ExpressionUUID->"f05a6129-4133-427f-8cf3-0d0a5e53bb20"],
-Cell[16132, 324, 302, 4, 70, "Text",ExpressionUUID->"53ab97c1-53c9-44d8-86b7-d28358a472f1"],
-Cell[16437, 330, 214, 5, 70, "Input",ExpressionUUID->"04310475-24d9-469d-b679-b5384dce3448"],
-Cell[16654, 337, 479, 7, 70, "Text",ExpressionUUID->"79abdfe4-c62a-4ac8-ac66-781ec97e2ebf"],
-Cell[17136, 346, 639, 19, 70, "Input",ExpressionUUID->"5c1d8f09-d52b-4fff-abad-56e24f7bd40b"],
-Cell[17778, 367, 289, 6, 70, "Input",ExpressionUUID->"55ac9493-acd3-4ad5-9c17-9d2ef5d32a02"],
-Cell[18070, 375, 282, 4, 70, "Text",ExpressionUUID->"0e6b15fe-a7f9-4c41-8de6-62df8e640352"],
-Cell[18355, 381, 120, 0, 70, "Subsection",ExpressionUUID->"8a9c98c4-2df2-47f4-8651-35602878b9c5"],
-Cell[18478, 383, 230, 3, 70, "Text",ExpressionUUID->"bd4d62cf-0277-4ae6-9458-7e41dfb74310"],
-Cell[18711, 388, 147, 2, 70, "Item",ExpressionUUID->"ec515e1a-377f-4cb0-a049-c72c4bdfa441"],
-Cell[18861, 392, 170, 3, 70, "Item",ExpressionUUID->"71a65353-8d4c-4c31-a7d4-a81c6b03f2ec"],
-Cell[19034, 397, 145, 2, 70, "Item",ExpressionUUID->"91b90b96-3a3c-44eb-9c10-400f66dd3c76"],
-Cell[19182, 401, 155, 2, 70, "Item",ExpressionUUID->"dd01f170-4e1b-4ce4-912e-11e4c57b4637"],
-Cell[19340, 405, 143, 2, 70, "Item",ExpressionUUID->"56d5467c-d9f9-4ddb-be20-8fa0b4df17cc"],
-Cell[19486, 409, 175, 3, 70, "Item",ExpressionUUID->"d08d0c6a-b9a7-4648-850b-622f8cb6888e"],
-Cell[19664, 414, 1069, 30, 70, "Input",ExpressionUUID->"c55a3e54-9bfd-4946-a371-872f9de930cb"],
-Cell[20736, 446, 590, 8, 70, "Text",ExpressionUUID->"abecb1b0-1082-4a9f-832c-069c95027b63"],
-Cell[21329, 456, 905, 27, 70, "Input",ExpressionUUID->"81b18322-58c8-4961-9a0a-4befb5d5a07a"],
-Cell[22237, 485, 368, 5, 70, "Text",ExpressionUUID->"b861be5b-8193-4a8a-a9c1-5488621371c5"],
-Cell[22608, 492, 119, 0, 70, "Subsection",ExpressionUUID->"2938f9a0-24ec-490e-88d6-7d3fe175b2cf"],
-Cell[22730, 494, 330, 5, 70, "Text",ExpressionUUID->"b53bef0b-d50a-4c5e-8fbe-d74c5f101d1d"],
-Cell[23063, 501, 1200, 35, 70, "Input",ExpressionUUID->"3140d00b-6387-4b1e-a00b-b5ac2c3afc81"],
-Cell[24266, 538, 246, 4, 70, "Text",ExpressionUUID->"00f0d747-e743-43e5-a31b-48dcbed7f5c0"],
-Cell[24515, 544, 126, 0, 70, "Subsection",ExpressionUUID->"c98ba8b0-d1ee-443b-97f3-cb296c87a71f"],
-Cell[24644, 546, 411, 6, 70, "Text",ExpressionUUID->"387ee3db-ee8f-4129-9cdd-c2acdb865a1d"],
-Cell[25058, 554, 563, 15, 70, "Input",ExpressionUUID->"eae1cfd6-d717-4173-b461-7dab0664dc42"],
-Cell[25624, 571, 338, 5, 70, "Text",ExpressionUUID->"3e4ccaa6-2641-48dc-a389-3331ddefe584"],
-Cell[25965, 578, 781, 22, 70, "Input",ExpressionUUID->"afab2cd2-cdd0-4087-92db-749bd6790315"],
-Cell[26749, 602, 681, 9, 70, "Text",ExpressionUUID->"c19ff3e6-1ece-4beb-b537-aa2b0802cab9"],
-Cell[27433, 613, 142, 2, 70, "Text",ExpressionUUID->"bf6eb290-5f80-44a2-8f56-3d0e33ff0243"],
-Cell[27578, 617, 221, 3, 70, "Item",ExpressionUUID->"32838fed-71d5-42d2-89f5-c078a1610791"],
-Cell[27802, 622, 253, 4, 70, "Item",ExpressionUUID->"db36e817-0c01-40c5-8f0e-d90d04e61025"],
-Cell[28058, 628, 196, 3, 70, "Item",ExpressionUUID->"941e14ee-d70a-455f-9d3d-3a74772a7576"],
-Cell[28257, 633, 516, 13, 70, "Input",ExpressionUUID->"10e946f7-6ef1-43b0-8c68-97bdc364001a"],
-Cell[28776, 648, 131, 0, 70, "Subsection",ExpressionUUID->"9fa01d02-5ed1-4d73-995a-2e1e868e2653"],
-Cell[28910, 650, 128, 0, 70, "Text",ExpressionUUID->"8e31ea29-0694-4e85-9b27-67193751214f"],
-Cell[29041, 652, 1324, 39, 70, "Input",ExpressionUUID->"69202a19-ae14-4c9a-9471-e110413a54ab"],
-Cell[30368, 693, 426, 6, 70, "Text",ExpressionUUID->"23d59ecc-5297-4c1f-b733-29b9fa8b31c1"],
-Cell[30797, 701, 1338, 39, 70, "Input",ExpressionUUID->"6720ec16-e05f-4217-bd12-47fc13616d74"],
-Cell[32138, 742, 459, 6, 70, "Text",ExpressionUUID->"68ad64ac-deb0-4d02-b726-db2c74161dc6"],
-Cell[32600, 750, 774, 20, 70, "Input",ExpressionUUID->"9e9ed6f4-aae0-4649-9cce-a804bef77639"],
-Cell[33377, 772, 133, 0, 70, "Subsection",ExpressionUUID->"7bda2095-c514-4618-95a1-daad763e2a1d"],
-Cell[33513, 774, 196, 3, 70, "Text",ExpressionUUID->"69ae7ed1-5568-431b-9c51-640f344e279c"],
-Cell[33712, 779, 2207, 68, 70, "Input",ExpressionUUID->"eba10ebb-aae8-4e6b-86b2-cb7290441b9a"],
-Cell[35922, 849, 363, 5, 70, "Text",ExpressionUUID->"111f19ce-c38c-4eb9-aab6-b72af80072a1"],
-Cell[36288, 856, 102, 0, 70, "Subsection",ExpressionUUID->"b7da17c2-5993-454c-8221-ecaf58fe6a07"],
-Cell[36393, 858, 368, 5, 70, "Text",ExpressionUUID->"59d9e28d-2a33-4ae8-8c45-6d370e13dd7f"],
-Cell[36764, 865, 444, 13, 70, "Input",ExpressionUUID->"bfeb1b59-9152-408d-9795-f74b2b0ca1bc"],
-Cell[37211, 880, 303, 5, 70, "Text",ExpressionUUID->"358b8366-f9e2-4724-a45f-5c0191a2fe70"],
-Cell[37517, 887, 525, 15, 70, "Input",ExpressionUUID->"b7a892cb-2e61-434e-afb1-47b0f771bd91"],
-Cell[38045, 904, 307, 4, 70, "Text",ExpressionUUID->"25219ee2-92a1-41ce-a24b-568352fd25a5"],
-Cell[38355, 910, 160, 2, 70, "Subsection",ExpressionUUID->"9d94577e-3f47-4b2d-8554-f67a40101fef"],
-Cell[38518, 914, 685, 9, 70, "Text",ExpressionUUID->"bd73629a-42c7-4b9a-bd9b-2199e68dccbb"],
-Cell[39206, 925, 3664, 108, 70, "Input",ExpressionUUID->"8f26336e-9706-4407-866a-b2b57a7bde09"],
-Cell[42873, 1035, 305, 4, 70, "Text",ExpressionUUID->"87e6877c-0592-4fb5-968c-445869d983c9"],
-Cell[43181, 1041, 2038, 58, 70, "Input",ExpressionUUID->"488160d2-e099-4b8e-a450-659988d842c6"],
-Cell[45222, 1101, 470, 7, 70, "Text",ExpressionUUID->"1d153b6b-95ca-45d9-901c-83d6286c238d"],
-Cell[45695, 1110, 154, 2, 70, "Subsection",ExpressionUUID->"34178665-c123-4fbe-a460-45e408b6fb40"],
-Cell[45852, 1114, 148, 2, 70, "Text",ExpressionUUID->"825e8928-6356-400b-ad0f-52e96bd776b0"],
-Cell[46003, 1118, 371, 5, 70, "Item",ExpressionUUID->"ee2727be-2eaf-4334-b4c7-be877068c101"],
-Cell[46377, 1125, 325, 5, 70, "Item",ExpressionUUID->"ced0125d-937f-4986-90ba-936377e322c9"],
-Cell[46705, 1132, 431, 6, 70, "Item",ExpressionUUID->"3109aaae-fd83-44e3-929a-ca2227111fef"],
-Cell[47139, 1140, 1171, 35, 70, "Input",ExpressionUUID->"add134d7-2fc5-4bce-aec0-e3c2a95cc4f2"],
-Cell[48313, 1177, 735, 20, 70, "Input",ExpressionUUID->"64713692-c91c-4caa-9655-25f5fe0af20d"],
-Cell[49051, 1199, 671, 9, 70, "Text",ExpressionUUID->"a4a5009f-866e-4f3e-9066-1313b05674f1"],
-Cell[49725, 1210, 131, 2, 70, "Input",ExpressionUUID->"58a489a1-b6d9-4ff6-9bd1-6a1944f61bc4"],
-Cell[49859, 1214, 119, 0, 70, "Subsection",ExpressionUUID->"98ed050e-084d-49c1-85a2-1c9c10cc4ce2"],
-Cell[49981, 1216, 443, 6, 70, "Text",ExpressionUUID->"98bb2c8a-cc48-4d30-ae35-621ac3bc964a"],
-Cell[50427, 1224, 1674, 46, 70, "Input",ExpressionUUID->"73baa94f-dc55-45f6-bd7f-8feef3807e0a"],
-Cell[52104, 1272, 370, 5, 70, "Text",ExpressionUUID->"285d427f-89b4-4ca3-a453-464c8ed732a9"],
-Cell[52477, 1279, 129, 0, 70, "Section",ExpressionUUID->"dcaa9d23-0b46-4c21-9c93-de8e2c068d3a"],
-Cell[52609, 1281, 583, 8, 70, "Text",ExpressionUUID->"fb07d3a3-41af-4e1b-9d54-e3b1dfa194d4"],
-Cell[53195, 1291, 107, 0, 70, "Subsection",ExpressionUUID->"56b9d4e0-7a96-437f-9d18-e4f78970fe9f"],
-Cell[53305, 1293, 13387, 337, 70, "Input",ExpressionUUID->"a2c48077-e9e0-47ff-afb7-1018e2b316db"],
-Cell[66695, 1632, 84, 0, 70, "Text",ExpressionUUID->"df0e99e7-e02f-44be-ad7a-3e87e5a57dd7"],
-Cell[66782, 1634, 439, 6, 70, "Item",ExpressionUUID->"5ab792ad-5b7e-4c82-9cf7-19f6f6b3cfe4"],
-Cell[67224, 1642, 380, 5, 70, "Item",ExpressionUUID->"2c4fa45b-1e61-41d8-a6f2-fd4db71010d7"],
-Cell[67607, 1649, 185, 3, 70, "Item",ExpressionUUID->"4fd2a4c8-4078-44f3-9735-f19f58d7223c"],
-Cell[67795, 1654, 353, 5, 70, "Item",ExpressionUUID->"0b297caf-aa2d-42d6-84fd-fa69024a9069"],
-Cell[68151, 1661, 368, 5, 70, "Item",ExpressionUUID->"bbbdd681-288c-444a-9adb-c05d566090a0"],
-Cell[68522, 1668, 374, 5, 70, "Item",ExpressionUUID->"d7f87ec9-62f5-4eb9-975c-6cfeef57dd64"],
-Cell[68899, 1675, 510, 7, 70, "Item",ExpressionUUID->"a3442969-bcf4-4ff9-b82f-82014ef8b276"],
-Cell[69412, 1684, 269, 4, 70, "Item",ExpressionUUID->"900d1930-1275-436a-b206-c7e3d3a3c7b2"],
-Cell[69684, 1690, 1563, 42, 70, "Input",ExpressionUUID->"1138b709-d9f9-4688-be06-a49e3f557ae9"],
-Cell[71250, 1734, 138, 1, 70, "Subsection",ExpressionUUID->"2d8c0c7a-c137-46cd-94f4-a3dfbe14bfd4"],
-Cell[71391, 1737, 4061, 124, 70, "Input",ExpressionUUID->"e4c66e44-c8eb-4c62-b649-e9e9d2682778"],
-Cell[75455, 1863, 432, 6, 70, "Item",ExpressionUUID->"9cfc2ca3-4bb8-40ab-8831-575a2497c435"],
-Cell[75890, 1871, 253, 4, 70, "Item",ExpressionUUID->"474002c2-1bbf-4e89-9d11-c75e63f14f9f"],
-Cell[76146, 1877, 227, 3, 70, "Item",ExpressionUUID->"5b08c2bc-d11e-420d-b0a7-ccbe42c9f69b"],
-Cell[76376, 1882, 355, 5, 70, "Item",ExpressionUUID->"0b8e5873-ba49-4869-b7cf-35468fa98593"],
-Cell[76734, 1889, 297, 4, 70, "Item",ExpressionUUID->"67e9b6ab-f7c0-4c75-a726-31676006e3e7"],
-Cell[77034, 1895, 738, 20, 70, "Input",ExpressionUUID->"da849e59-1f40-47f5-b33d-2afcf9ce9906"],
-Cell[77775, 1917, 302, 4, 70, "Text",ExpressionUUID->"7e14948e-c3c0-4db9-bbf8-7b257ab69614"],
-Cell[78080, 1923, 113, 0, 70, "Subsection",ExpressionUUID->"c2d8bdc4-99e7-4fee-bdd2-c7226796afb7"],
-Cell[78196, 1925, 3675, 101, 70, "Input",ExpressionUUID->"e831c36f-0206-40b5-a694-54023b67ae6b"],
-Cell[81874, 2028, 172, 3, 70, "Text",ExpressionUUID->"83102b50-eae3-4935-8720-8c46fa5fd1d4"],
-Cell[82049, 2033, 254, 4, 70, "Item",ExpressionUUID->"fe12e78e-2107-4133-befb-ea30d594dc8f"],
-Cell[82306, 2039, 442, 6, 70, "Item",ExpressionUUID->"f4b1218f-c60b-4c78-8534-d16466ffff40"],
-Cell[82751, 2047, 506, 7, 70, "Item",ExpressionUUID->"81610a5f-7b3e-4770-9def-d94893199727"],
-Cell[83260, 2056, 298, 4, 70, "Item",ExpressionUUID->"47a51622-2982-4867-b59a-d123de177a67"],
-Cell[83561, 2062, 233, 3, 70, "Item",ExpressionUUID->"623665ad-caed-48c6-b0ee-e4a7fa990f91"],
-Cell[83797, 2067, 275, 4, 70, "Item",ExpressionUUID->"8beb3d9f-a4dd-4c50-b281-48833b558e09"],
-Cell[84075, 2073, 355, 5, 70, "Item",ExpressionUUID->"367af9fa-dda8-45a1-a941-fd2c6b2829cf"],
-Cell[84433, 2080, 1166, 34, 70, "Input",ExpressionUUID->"4b2e8493-2ec9-4430-9307-0b87899b854a"],
-Cell[85602, 2116, 2602, 72, 70, "Input",ExpressionUUID->"ad2fc9ab-8023-4542-9bda-0530841474e9"],
-Cell[88207, 2190, 128, 0, 70, "Subsection",ExpressionUUID->"78a18186-dc3d-414e-b6d9-81c5701aa468"],
-Cell[88338, 2192, 3845, 106, 70, "Input",ExpressionUUID->"03198680-33b0-4f3f-8fba-f472f9d41c39"],
-Cell[92186, 2300, 412, 6, 70, "Item",ExpressionUUID->"22a86d68-f0b2-4460-819a-9f0faac75c41"],
-Cell[92601, 2308, 186, 3, 70, "Item",ExpressionUUID->"a60e2332-45ef-4d78-87b3-8f53723d8eca"],
-Cell[92790, 2313, 322, 5, 70, "Item",ExpressionUUID->"e73ba1ca-b8c2-4619-8cd3-2581ecaf8fbb"],
-Cell[93115, 2320, 582, 8, 70, "Item",ExpressionUUID->"76c5ff2e-ea11-4912-ade7-2cf83a1ed25e"],
-Cell[93700, 2330, 191, 3, 70, "Item",ExpressionUUID->"f40ac238-a43a-4b84-af9f-e145f41dc03e"],
-Cell[93894, 2335, 426, 6, 70, "Item",ExpressionUUID->"e8da0eda-58b6-4557-980b-03dbd2affa8b"],
-Cell[94323, 2343, 248, 4, 70, "Item",ExpressionUUID->"2357197b-7c0c-4af0-b1ab-1a479826584d"],
-Cell[94574, 2349, 1466, 41, 70, "Input",ExpressionUUID->"2a82f1a6-7d86-4365-917d-5d161396f8b2"],
-Cell[96043, 2392, 2199, 62, 70, "Input",ExpressionUUID->"37e18360-83f6-4db3-9843-8ffad9cda9ca"],
-Cell[98245, 2456, 149, 2, 70, "Subsection",ExpressionUUID->"b4b88dcf-b26a-429b-b2f0-f63fa7250150"],
-Cell[98397, 2460, 3683, 102, 70, "Input",ExpressionUUID->"7c8b377f-814e-4439-ad02-3863468f4f29"],
-Cell[102083, 2564, 298, 4, 70, "Item",ExpressionUUID->"640c587a-a718-46c8-8338-e3fcb412b224"],
-Cell[102384, 2570, 546, 8, 70, "Item",ExpressionUUID->"8bf1cc74-6d8c-487f-90bc-4675f297d8e5"],
-Cell[102933, 2580, 193, 3, 70, "Item",ExpressionUUID->"02e269df-fccb-4a94-a137-de10be112076"],
-Cell[103129, 2585, 385, 6, 70, "Item",ExpressionUUID->"328f58bc-ec9a-429d-8bc3-870b612f41cc"],
-Cell[103517, 2593, 441, 6, 70, "Item",ExpressionUUID->"52fa8973-fa57-46a2-a4bd-b775f8ce07b2"],
-Cell[103961, 2601, 259, 4, 70, "Item",ExpressionUUID->"f1dd1ca8-f931-445c-9dc4-af320983fa6b"],
-Cell[104223, 2607, 1035, 29, 70, "Input",ExpressionUUID->"0dfc5718-9a60-4a02-a894-4765a2377a1b"],
-Cell[105261, 2638, 1300, 35, 70, "Input",ExpressionUUID->"b8d3d30b-00ae-4485-b4ff-2da3dcd1b59d"],
-Cell[106564, 2675, 143, 1, 70, "Subsection",ExpressionUUID->"cde50175-2668-40c6-8810-6feb9ff48073"],
-Cell[106710, 2678, 14053, 381, 70, "Input",ExpressionUUID->"4811ff85-2f80-4065-9f83-23c17541da00"],
-Cell[120766, 3061, 425, 6, 70, "Text",ExpressionUUID->"56522f8d-1735-4a62-8530-ac04213dc1c3"],
-Cell[121194, 3069, 249, 4, 70, "Item",ExpressionUUID->"d6f4a0b6-2905-4aa5-9eaf-8c44992da401"],
-Cell[121446, 3075, 263, 4, 70, "Item",ExpressionUUID->"73d68e87-ff73-4f68-84e9-69859e9a1aea"],
-Cell[121712, 3081, 259, 4, 70, "Item",ExpressionUUID->"83d009ce-d3df-4324-8ff2-37edcf599a3c"],
-Cell[121974, 3087, 283, 4, 70, "Item",ExpressionUUID->"d22901cb-c3bf-475e-a8bb-500f9ceec90c"],
-Cell[122260, 3093, 346, 5, 70, "Item",ExpressionUUID->"430c9cb3-afdc-434b-bea0-06eb24fdb046"],
-Cell[122609, 3100, 390, 5, 70, "Item",ExpressionUUID->"1c245283-bf60-4b69-bd71-dfd0e03550e5"],
-Cell[123002, 3107, 405, 6, 70, "Item",ExpressionUUID->"641379a2-80fb-4737-8b5e-df1e9c509347"],
-Cell[123410, 3115, 217, 3, 70, "Item",ExpressionUUID->"547365a2-de0a-4a5d-bb56-5774d34507b3"],
-Cell[123630, 3120, 200, 3, 70, "Item",ExpressionUUID->"87b537dc-ebb6-40b7-919d-68b7703d951c"],
-Cell[123833, 3125, 376, 5, 70, "Item",ExpressionUUID->"77971094-73d1-47ee-8982-b6adc15d7c6c"],
-Cell[124212, 3132, 1212, 35, 70, "Input",ExpressionUUID->"1eecb190-011d-4125-86ec-ddc37b541f72"],
-Cell[125427, 3169, 1943, 54, 70, "Input",ExpressionUUID->"b5c17987-89ad-4062-9479-de631b291307"],
-Cell[127373, 3225, 111, 0, 70, "Subsection",ExpressionUUID->"6f2666fb-191b-47ac-8762-2399de231cc1"],
-Cell[127487, 3227, 5702, 144, 70, "Input",ExpressionUUID->"71251ad0-7b6d-4061-bc05-95ed93e041d5"],
-Cell[133192, 3373, 275, 4, 70, "Item",ExpressionUUID->"a319b342-8d73-43b7-9094-442868e0629a"],
-Cell[133470, 3379, 220, 3, 70, "Item",ExpressionUUID->"347c16cb-6ec3-4633-8828-cf597e5b1f5f"],
-Cell[133693, 3384, 638, 9, 70, "Item",ExpressionUUID->"24172ce7-f7a1-4055-a392-8c4cc106b662"],
-Cell[134334, 3395, 204, 3, 70, "Item",ExpressionUUID->"865da47e-e6a5-4af2-9c06-d4b91f1827a9"],
-Cell[134541, 3400, 965, 27, 70, "Input",ExpressionUUID->"aadcafa2-ebd0-45c6-9cb4-2250c26c580c"],
-Cell[135509, 3429, 1175, 30, 70, "Input",ExpressionUUID->"c4dc4d2e-69d6-4a06-b833-9c3923ee87e1"],
-Cell[136687, 3461, 120, 0, 70, "Subsection",ExpressionUUID->"b12420f6-8bc1-4bce-9d4d-383cf3ac4f6a"],
-Cell[136810, 3463, 15634, 394, 70, "Input",ExpressionUUID->"fdc7de0d-8ceb-49d2-a551-11c9d7e3dfc4"],
-Cell[152447, 3859, 301, 4, 70, "Item",ExpressionUUID->"51cdb528-1847-4361-8264-fa676a62607a"],
-Cell[152751, 3865, 279, 4, 70, "Item",ExpressionUUID->"6220ed71-f8a1-4cd8-b7e0-bfdfa914f15c"],
-Cell[153033, 3871, 545, 8, 70, "Item",ExpressionUUID->"bcf7f34e-0ce1-4619-95f9-250fca7b8127"],
-Cell[153581, 3881, 325, 5, 70, "Item",ExpressionUUID->"b97b6ff1-b42a-4edd-9d06-07d8866ae249"],
-Cell[153909, 3888, 270, 4, 70, "Item",ExpressionUUID->"a5770dee-eced-40fb-8659-dc87d3dce8f2"],
-Cell[154182, 3894, 498, 7, 70, "Item",ExpressionUUID->"a7aedba1-5d81-4efd-a4f8-f7339787606c"],
-Cell[154683, 3903, 181, 3, 70, "Item",ExpressionUUID->"56dfba27-ac30-411e-b6ea-457d29e99f19"],
-Cell[154867, 3908, 1961, 57, 70, "Input",ExpressionUUID->"06cd4035-26bf-4e07-b26d-226e54b1556c"],
-Cell[156831, 3967, 2346, 62, 70, "Input",ExpressionUUID->"65b456e2-2480-444e-9a14-bd1afee8324d"],
-Cell[159180, 4031, 111, 0, 70, "Subsection",ExpressionUUID->"9abd044f-76c8-4beb-b4e1-00ae586269fc"],
-Cell[159294, 4033, 1591, 47, 70, "Input",ExpressionUUID->"6b130b2a-e5dd-4e0e-8ca0-dcb2cc831214"],
-Cell[160888, 4082, 320, 5, 70, "Item",ExpressionUUID->"a5b61141-02f8-4da8-86bd-9eac63da21ff"],
-Cell[161211, 4089, 231, 3, 70, "Item",ExpressionUUID->"b6dd43ac-8820-4efc-a2af-690982752495"],
-Cell[161445, 4094, 736, 22, 70, "Input",ExpressionUUID->"ebc5dc6f-08ab-4175-95f3-430b1f47c544"],
-Cell[162184, 4118, 479, 12, 70, "Input",ExpressionUUID->"627c0e83-2a18-4d9b-b185-651135ef2827"],
-Cell[162666, 4132, 147, 1, 70, "Subsection",ExpressionUUID->"18433c22-24c1-42d1-9e24-7704026505e4"],
-Cell[162816, 4135, 9234, 228, 70, "Input",ExpressionUUID->"f09a0b91-70da-414d-b0ef-5f5038508c7a"],
-Cell[172053, 4365, 530, 8, 70, "Item",ExpressionUUID->"42c3cc94-f69f-4aa0-af3a-c86645c327c7"],
-Cell[172586, 4375, 467, 7, 70, "Item",ExpressionUUID->"a275630b-7257-449b-83d7-c0b83a750652"],
-Cell[173056, 4384, 393, 11, 70, "Input",ExpressionUUID->"7cd82ba1-1acb-42ac-b55a-4567b62045e6"],
-Cell[173452, 4397, 918, 24, 70, "Input",ExpressionUUID->"a3c4f34e-e899-46a0-b153-6eec4cf15752"],
-Cell[174373, 4423, 116, 0, 70, "Subsection",ExpressionUUID->"4b7ea259-ac8b-4c3d-b71b-7510839eb3e9"],
-Cell[174492, 4425, 5997, 157, 70, "Input",ExpressionUUID->"f323b9e2-28fb-45cd-94d9-40320021ab4c"],
-Cell[180492, 4584, 323, 5, 70, "Item",ExpressionUUID->"7cd28586-d18e-4198-8697-7bf308f4ff9f"],
-Cell[180818, 4591, 247, 4, 70, "Item",ExpressionUUID->"e696449e-872a-4e6f-aecb-9ff78a47348a"],
-Cell[181068, 4597, 332, 5, 70, "Item",ExpressionUUID->"dff81087-6c12-442c-82d7-7ebc22025ad7"],
-Cell[181403, 4604, 168, 3, 70, "Item",ExpressionUUID->"664bdd52-56e3-4d9d-af44-23d235ec99a8"],
-Cell[181574, 4609, 110, 0, 70, "Subsection",ExpressionUUID->"cf5d12bf-6670-44e8-9768-161b709e6836"],
-Cell[181687, 4611, 12647, 330, 70, "Input",ExpressionUUID->"09af0bf0-b038-44f8-8c73-4b2e1bbfe05c"],
-Cell[194337, 4943, 167, 2, 70, "Item",ExpressionUUID->"728bea7c-9078-4819-bf99-03ebb6acb299"],
-Cell[194507, 4947, 291, 4, 70, "Item",ExpressionUUID->"32795c15-e4fb-4f4c-b6ff-a78a557606f7"],
-Cell[194801, 4953, 202, 3, 70, "Item",ExpressionUUID->"10ed354c-a074-4f52-96da-9adfcad30d8f"],
-Cell[195006, 4958, 324, 5, 70, "Item",ExpressionUUID->"1b17beca-83ad-4d26-ba64-1ae61dfbe137"],
-Cell[195333, 4965, 357, 5, 70, "Item",ExpressionUUID->"6703f006-013f-4d73-b033-c8e4068ed2e4"],
-Cell[195693, 4972, 249, 4, 70, "Item",ExpressionUUID->"e27045fa-f356-4e35-b2b2-f70504531256"],
-Cell[195945, 4978, 229, 3, 70, "Item",ExpressionUUID->"c771eda0-cf91-420d-ac0b-7f3db4bea608"],
-Cell[196177, 4983, 783, 23, 70, "Input",ExpressionUUID->"4d761cff-593c-4684-a76b-e44545889674"],
-Cell[196963, 5008, 719, 19, 70, "Input",ExpressionUUID->"4fc1387c-142a-4411-82df-9468aec8ba16"],
-Cell[197685, 5029, 110, 0, 70, "Subsection",ExpressionUUID->"9f976d24-800d-4a5b-bae2-4b456d096f7f"],
-Cell[197798, 5031, 6019, 158, 70, "Input",ExpressionUUID->"fa0dbffb-a20c-4939-aa8e-dc8396fc5dda"],
-Cell[203820, 5191, 337, 5, 70, "Item",ExpressionUUID->"0f8d7ca1-360f-4527-b596-baf4f6c41d0b"],
-Cell[204160, 5198, 310, 4, 70, "Item",ExpressionUUID->"229cd4e6-2584-417b-9536-8dceca1adc3c"],
-Cell[204473, 5204, 582, 17, 70, "Input",ExpressionUUID->"93199ab0-73ae-4324-baca-2b3fc86d2818"],
-Cell[205058, 5223, 497, 12, 70, "Input",ExpressionUUID->"7044a5ad-924d-4f1a-bd16-a0dffced72e9"],
-Cell[205558, 5237, 461, 7, 70, "Text",ExpressionUUID->"3882f526-2820-40d5-9b52-de2b7e9f2e4a"]
+Cell[1460, 33, 9266, 156, 70, "Text",ExpressionUUID->"d5b6d1aa-f7ab-4971-a6fb-975b843bb758"],
+Cell[10729, 191, 125, 0, 70, "Title",ExpressionUUID->"21068b21-a6fb-43da-ab10-420c904bacec"],
+Cell[10857, 193, 239, 3, 70, "Subtitle",ExpressionUUID->"6ab4e392-9aff-44af-a35c-fd801960b6c4"],
+Cell[11099, 198, 210, 4, 70, "Text",ExpressionUUID->"223c60c1-65c4-4756-9eed-c4b1186ffe8b"],
+Cell[11312, 204, 177, 3, 70, "Text",ExpressionUUID->"b76f046b-4dd2-42e1-a93c-1a90884356f3"],
+Cell[11492, 209, 99, 0, 70, "Section",ExpressionUUID->"cfac8a8b-9c86-4d3f-bf19-c93a6ab1960a"],
+Cell[11594, 211, 576, 8, 70, "Text",ExpressionUUID->"771c4ad5-9c33-42af-a130-946410a2fb87"],
+Cell[12173, 221, 124, 0, 70, "Section",ExpressionUUID->"1263bac9-8568-4f84-9695-1536e4079e90"],
+Cell[12300, 223, 649, 9, 70, "Text",ExpressionUUID->"3efd9e2b-76b2-4179-9f65-af43f2354775"],
+Cell[12952, 234, 783, 21, 70, "Input",ExpressionUUID->"8e8f6e9d-b7b3-4d03-ad8b-cb774e88d4b8"],
+Cell[13738, 257, 112, 0, 70, "Subsection",ExpressionUUID->"663ac2c4-0f79-4931-9560-47daca462bed"],
+Cell[13853, 259, 207, 3, 70, "Text",ExpressionUUID->"0785d673-151c-4959-9e6f-f778bedd2409"],
+Cell[14063, 264, 273, 4, 70, "Text",ExpressionUUID->"1d3d3295-0f0e-4f51-9319-8178cb31e0a7"],
+Cell[14339, 270, 188, 3, 70, "Item",ExpressionUUID->"2f293ace-f1ef-44ec-9578-cc0db463b235"],
+Cell[14530, 275, 203, 3, 70, "Item",ExpressionUUID->"94d57c54-9875-4930-ad29-656e7710f6c0"],
+Cell[14736, 280, 367, 5, 70, "Item",ExpressionUUID->"d570005a-98bd-41c9-ada6-b8c04271dd6b"],
+Cell[15106, 287, 309, 5, 70, "Item",ExpressionUUID->"9b48245e-466c-4850-b659-18da17656660"],
+Cell[15418, 294, 241, 4, 70, "Item",ExpressionUUID->"3a412850-1640-4f4f-94e3-4daaeaccbb02"],
+Cell[15662, 300, 399, 6, 70, "Item",ExpressionUUID->"98e9b4e2-c7fc-4e33-8d23-5e4250c05d5b"],
+Cell[16064, 308, 555, 8, 70, "Text",ExpressionUUID->"b69ee051-9823-4509-ac81-b17a240fd6a8"],
+Cell[16622, 318, 416, 6, 70, "Text",ExpressionUUID->"5e5e543a-6ee9-4c4e-a4ce-2e4c55a32005"],
+Cell[17041, 326, 590, 8, 70, "Text",ExpressionUUID->"8ecf6500-ce7a-4e90-99ba-071a0b1e56af"],
+Cell[17634, 336, 597, 8, 70, "Text",ExpressionUUID->"3bd28e91-17ce-4e0d-897d-19af09ac3955"],
+Cell[18234, 346, 311, 5, 70, "Text",ExpressionUUID->"d501f34d-7a37-4cda-948d-0bb1bfafab50"],
+Cell[18548, 353, 1749, 50, 70, "Input",ExpressionUUID->"605093f1-4224-41be-a0e2-5f3da1569f29"],
+Cell[20300, 405, 482, 13, 70, "Input",ExpressionUUID->"1be72540-e7b3-4bb8-abc4-5ced41885f35"],
+Cell[20785, 420, 329, 5, 70, "Text",ExpressionUUID->"0b1703bc-5a45-4aa0-b6af-e280b591c12b"],
+Cell[21117, 427, 1616, 42, 70, "Input",ExpressionUUID->"9d575712-6276-432f-b6de-9b1ccb7ca4fa"],
+Cell[22736, 471, 127, 0, 70, "Subsection",ExpressionUUID->"faa5561e-981f-4aa0-8646-0cb89f824fe2"],
+Cell[22866, 473, 269, 4, 70, "Text",ExpressionUUID->"01b8802a-3727-4ae5-ad9d-6f14f0b83bd5"],
+Cell[23138, 479, 142, 2, 70, "Item",ExpressionUUID->"ef356d4b-1d2a-40b5-af7c-5e6f2b4adaf7"],
+Cell[23283, 483, 176, 3, 70, "Item",ExpressionUUID->"a9cc45b2-f08b-40da-b43f-e75879053fef"],
+Cell[23462, 488, 163, 3, 70, "Text",ExpressionUUID->"77cf9450-9e8e-4ffd-80ed-81cecfda1b97"],
+Cell[23628, 493, 618, 17, 70, "Input",ExpressionUUID->"0079da20-2000-4e56-b82b-2e44cdcd756e"],
+Cell[24249, 512, 152, 2, 70, "Text",ExpressionUUID->"f060f277-f8ad-4ce8-9bac-e56770dc2adc"],
+Cell[24404, 516, 723, 20, 70, "Input",ExpressionUUID->"63da67d1-0f12-44a1-9ef6-b0d7eaf8ae52"],
+Cell[25130, 538, 302, 4, 70, "Text",ExpressionUUID->"769f55b3-b519-4926-bb65-795edc3a3999"],
+Cell[25435, 544, 214, 5, 70, "Input",ExpressionUUID->"71510d95-2906-446a-8d49-ff8c95dd2946"],
+Cell[25652, 551, 479, 7, 70, "Text",ExpressionUUID->"b0ccb41c-66a5-406d-94cb-51ba6690c376"],
+Cell[26134, 560, 639, 19, 70, "Input",ExpressionUUID->"f099e627-28ab-469a-8250-f0879f540c5d"],
+Cell[26776, 581, 289, 6, 70, "Input",ExpressionUUID->"c93b3157-c7c7-4880-9a30-6d6cb12baff2"],
+Cell[27068, 589, 282, 4, 70, "Text",ExpressionUUID->"ef95675e-87be-4950-9485-610156f49a4f"],
+Cell[27353, 595, 120, 0, 70, "Subsection",ExpressionUUID->"7a8dbce4-1edd-4bd5-a558-9fe7dc639be8"],
+Cell[27476, 597, 230, 3, 70, "Text",ExpressionUUID->"b24396f4-2c66-412d-800b-4d15df070dab"],
+Cell[27709, 602, 147, 2, 70, "Item",ExpressionUUID->"2fd3ca3b-bbd2-4235-8a73-5c5a5eb985a8"],
+Cell[27859, 606, 170, 3, 70, "Item",ExpressionUUID->"65498050-12c8-48be-8857-19eb8d4b1826"],
+Cell[28032, 611, 145, 2, 70, "Item",ExpressionUUID->"8e919736-6895-42f5-8a08-da32d9241e20"],
+Cell[28180, 615, 155, 2, 70, "Item",ExpressionUUID->"f0a68f7b-7be9-4125-b5a7-be232156366a"],
+Cell[28338, 619, 143, 2, 70, "Item",ExpressionUUID->"ad0fac08-5574-48d2-a70d-102113e7efdf"],
+Cell[28484, 623, 175, 3, 70, "Item",ExpressionUUID->"b6b7b391-f94f-44f7-a697-f45ca6c58be6"],
+Cell[28662, 628, 1069, 30, 70, "Input",ExpressionUUID->"818d4e01-2113-4b2c-8aa5-0155b902a091"],
+Cell[29734, 660, 590, 8, 70, "Text",ExpressionUUID->"685d05e4-e86a-4e67-9f26-d1ee79ee9c5e"],
+Cell[30327, 670, 905, 27, 70, "Input",ExpressionUUID->"7160ec35-8076-4169-855a-5609b573c712"],
+Cell[31235, 699, 368, 5, 70, "Text",ExpressionUUID->"a7432c59-7583-4af6-bbf6-9bcd827fd955"],
+Cell[31606, 706, 119, 0, 70, "Subsection",ExpressionUUID->"a013fd3a-93a9-4750-a0c2-dec63092560b"],
+Cell[31728, 708, 330, 5, 70, "Text",ExpressionUUID->"2c8f774f-55b3-4aae-8aed-09ad6a72f3b1"],
+Cell[32061, 715, 1200, 35, 70, "Input",ExpressionUUID->"7b12397e-b7e3-4706-9f4c-ea0d03c6564b"],
+Cell[33264, 752, 246, 4, 70, "Text",ExpressionUUID->"3201019c-8ee1-4898-a1a3-59a649be8efb"],
+Cell[33513, 758, 126, 0, 70, "Subsection",ExpressionUUID->"86997bfe-3b0d-4b56-a805-84232ae1ce8b"],
+Cell[33642, 760, 411, 6, 70, "Text",ExpressionUUID->"1799fc83-6ad8-4346-8d86-aaa069e8d104"],
+Cell[34056, 768, 563, 15, 70, "Input",ExpressionUUID->"2eeb239a-c853-4745-83c1-8fa0b5396a96"],
+Cell[34622, 785, 338, 5, 70, "Text",ExpressionUUID->"1ab276bf-42c4-47a8-abc1-d1b41d0fe4e2"],
+Cell[34963, 792, 781, 22, 70, "Input",ExpressionUUID->"dc4e490b-ef22-4b2a-aaaf-37bb88fb62c4"],
+Cell[35747, 816, 681, 9, 70, "Text",ExpressionUUID->"a627f4e9-c356-42ee-bcd5-5c70e291a9d9"],
+Cell[36431, 827, 142, 2, 70, "Text",ExpressionUUID->"370e8c7e-e077-49ec-9bee-b13835f2e41d"],
+Cell[36576, 831, 221, 3, 70, "Item",ExpressionUUID->"f0bd5167-3470-41e0-b71a-9516227aab2a"],
+Cell[36800, 836, 253, 4, 70, "Item",ExpressionUUID->"a189c802-204d-4edd-982d-1dbce8f534d7"],
+Cell[37056, 842, 196, 3, 70, "Item",ExpressionUUID->"520e5857-bff7-419e-a003-838199249b88"],
+Cell[37255, 847, 516, 13, 70, "Input",ExpressionUUID->"1bb20146-ed6a-4ff6-9843-f0f09201a0d7"],
+Cell[37774, 862, 131, 0, 70, "Subsection",ExpressionUUID->"e49135ba-4e1c-4383-9827-cc622d3411be"],
+Cell[37908, 864, 128, 0, 70, "Text",ExpressionUUID->"28c817a2-7f11-4cf0-bd28-4c7ac88274a2"],
+Cell[38039, 866, 1324, 39, 70, "Input",ExpressionUUID->"3727166b-ad4d-4827-9683-64a55c6c00ef"],
+Cell[39366, 907, 426, 6, 70, "Text",ExpressionUUID->"5bf423b3-9dfd-4e3d-8e6e-d05b2905285b"],
+Cell[39795, 915, 1338, 39, 70, "Input",ExpressionUUID->"e1945f8d-67aa-4e08-9636-547bea39c79c"],
+Cell[41136, 956, 459, 6, 70, "Text",ExpressionUUID->"74e3594a-200d-4fb0-8655-c1811fe34cea"],
+Cell[41598, 964, 774, 20, 70, "Input",ExpressionUUID->"158d1174-dcd0-4a8f-bf74-12a1e8cb4016"],
+Cell[42375, 986, 133, 0, 70, "Subsection",ExpressionUUID->"0823e2bc-f9d3-4e84-bdf6-3cbe597cd7dc"],
+Cell[42511, 988, 196, 3, 70, "Text",ExpressionUUID->"1a3d0847-b431-448b-91a5-75f406b7df69"],
+Cell[42710, 993, 2207, 68, 70, "Input",ExpressionUUID->"0abdb95e-9e9c-4382-abea-91840ae433d3"],
+Cell[44920, 1063, 363, 5, 70, "Text",ExpressionUUID->"1b151b58-c09a-4f4a-847b-102f91452aa0"],
+Cell[45286, 1070, 102, 0, 70, "Subsection",ExpressionUUID->"e1861c0d-4cc8-40f0-8767-2b43e4eacc49"],
+Cell[45391, 1072, 368, 5, 70, "Text",ExpressionUUID->"e5b7d17b-c933-46c5-8170-9d46459fd148"],
+Cell[45762, 1079, 444, 13, 70, "Input",ExpressionUUID->"79697834-d0a1-4299-8124-7161d24ed67a"],
+Cell[46209, 1094, 303, 5, 70, "Text",ExpressionUUID->"ed4280eb-84d4-4d00-8264-f3faafe942ad"],
+Cell[46515, 1101, 525, 15, 70, "Input",ExpressionUUID->"61a76e44-4a7e-42c9-9240-a8b15b265005"],
+Cell[47043, 1118, 307, 4, 70, "Text",ExpressionUUID->"5dcfebcb-d276-42eb-a1ca-4e490edb40fa"],
+Cell[47353, 1124, 160, 2, 70, "Subsection",ExpressionUUID->"cd1f3f93-f96d-407e-af2c-66a50ca9dc3c"],
+Cell[47516, 1128, 685, 9, 70, "Text",ExpressionUUID->"379c2d4e-efa5-491e-bef1-4124f643df53"],
+Cell[48204, 1139, 3664, 108, 70, "Input",ExpressionUUID->"45311a18-e9fb-494b-9525-cc80a10bf231"],
+Cell[51871, 1249, 305, 4, 70, "Text",ExpressionUUID->"eec8a447-e980-43bf-9e86-f85d46063b59"],
+Cell[52179, 1255, 2038, 58, 70, "Input",ExpressionUUID->"cc09f8f8-7e50-4db7-a07f-5ec94ef27c79"],
+Cell[54220, 1315, 470, 7, 70, "Text",ExpressionUUID->"d603627b-691f-4d80-b39f-5d9b2a5569d5"],
+Cell[54693, 1324, 154, 2, 70, "Subsection",ExpressionUUID->"ddd3108c-e27c-4a93-8230-ab2dd91bcddd"],
+Cell[54850, 1328, 148, 2, 70, "Text",ExpressionUUID->"57df5208-9bef-4050-ac01-9b96108784c1"],
+Cell[55001, 1332, 371, 5, 70, "Item",ExpressionUUID->"3958c33d-28b5-4d4f-ae0d-bf7cdaa20a67"],
+Cell[55375, 1339, 325, 5, 70, "Item",ExpressionUUID->"05da42e8-1eb0-49a9-904f-8994a368486a"],
+Cell[55703, 1346, 431, 6, 70, "Item",ExpressionUUID->"2e3cc2a0-a2d5-4a5a-957c-3f1fbdefceae"],
+Cell[56137, 1354, 1171, 35, 70, "Input",ExpressionUUID->"ee783174-3926-480f-9f58-1c884c31fd71"],
+Cell[57311, 1391, 735, 20, 70, "Input",ExpressionUUID->"13607bc5-7aa2-4925-8ef1-b0cad04b88ee"],
+Cell[58049, 1413, 671, 9, 70, "Text",ExpressionUUID->"77267d2b-c20c-458a-8f7a-a98b378922d8"],
+Cell[58723, 1424, 131, 2, 70, "Input",ExpressionUUID->"2b374652-180e-4aeb-ab88-d08777bda315"],
+Cell[58857, 1428, 119, 0, 70, "Subsection",ExpressionUUID->"9d1c8cb3-b9f9-4116-819a-03a6b8c98693"],
+Cell[58979, 1430, 443, 6, 70, "Text",ExpressionUUID->"9f4a1a74-f756-43e9-ade7-78bfbe771f1f"],
+Cell[59425, 1438, 1674, 46, 70, "Input",ExpressionUUID->"31fa77b7-99c3-486e-9018-6573c6872741"],
+Cell[61102, 1486, 370, 5, 70, "Text",ExpressionUUID->"e3f37b1a-7831-44c6-935d-27264930f570"],
+Cell[61475, 1493, 129, 0, 70, "Section",ExpressionUUID->"a8ad4c5b-8bae-446e-8088-b3056d707e7b"],
+Cell[61607, 1495, 583, 8, 70, "Text",ExpressionUUID->"afde32c9-5944-49e1-83cc-de49bd68801c"],
+Cell[62193, 1505, 107, 0, 70, "Subsection",ExpressionUUID->"2d735c89-e649-4108-8b20-f63a48678f8f"],
+Cell[62303, 1507, 13387, 337, 70, "Input",ExpressionUUID->"6c2b291b-f33e-4723-bcb6-0e18d505252b"],
+Cell[75693, 1846, 84, 0, 70, "Text",ExpressionUUID->"1f211241-dc2a-4d0c-af4e-07a03aa27b9e"],
+Cell[75780, 1848, 439, 6, 70, "Item",ExpressionUUID->"ecb67211-2f7d-4fef-a38b-5cb7fb24e42b"],
+Cell[76222, 1856, 380, 5, 70, "Item",ExpressionUUID->"a4e9e5bf-c531-4437-b722-57f21f90106e"],
+Cell[76605, 1863, 185, 3, 70, "Item",ExpressionUUID->"96f3c601-6790-4fbf-b4a8-ecd72d74acae"],
+Cell[76793, 1868, 353, 5, 70, "Item",ExpressionUUID->"2bd1bc67-2d32-419c-8e9c-8f3b71f3e8d6"],
+Cell[77149, 1875, 368, 5, 70, "Item",ExpressionUUID->"5305b53b-fb66-4c83-943a-e847eaac4d24"],
+Cell[77520, 1882, 374, 5, 70, "Item",ExpressionUUID->"cc3f70de-aa62-4760-bfd4-2bddecd4a43b"],
+Cell[77897, 1889, 510, 7, 70, "Item",ExpressionUUID->"6bb28680-39b0-4409-85a0-3a2de4e2c158"],
+Cell[78410, 1898, 269, 4, 70, "Item",ExpressionUUID->"22d99603-3e70-423a-9ef8-54717bdf859d"],
+Cell[78682, 1904, 1563, 42, 70, "Input",ExpressionUUID->"474b7a24-2fbb-4860-aff3-3a93f82be33d"],
+Cell[80248, 1948, 138, 1, 70, "Subsection",ExpressionUUID->"9f898830-def9-4e06-9e8f-8a97fad344d7"],
+Cell[80389, 1951, 4061, 124, 70, "Input",ExpressionUUID->"96e6ecee-0e65-4bff-814d-7e18abf3027a"],
+Cell[84453, 2077, 432, 6, 70, "Item",ExpressionUUID->"e0126ac1-b1aa-430d-a62b-3a6d4de7ba2f"],
+Cell[84888, 2085, 253, 4, 70, "Item",ExpressionUUID->"e5896748-93c8-4f99-bbcb-542781f0e7d7"],
+Cell[85144, 2091, 227, 3, 70, "Item",ExpressionUUID->"b4632330-4efa-4687-8724-546cfb231057"],
+Cell[85374, 2096, 355, 5, 70, "Item",ExpressionUUID->"4b4610c5-7e3e-416b-bbd9-c44e0c81b30e"],
+Cell[85732, 2103, 297, 4, 70, "Item",ExpressionUUID->"07eaa8df-f8d4-4709-b7f2-b6f91179dd77"],
+Cell[86032, 2109, 738, 20, 70, "Input",ExpressionUUID->"e79d4ab8-0698-4f55-a038-a021d498788b"],
+Cell[86773, 2131, 302, 4, 70, "Text",ExpressionUUID->"4ba4ad57-995d-4736-8386-579a198c4649"],
+Cell[87078, 2137, 113, 0, 70, "Subsection",ExpressionUUID->"b3f56c4a-905e-4295-99f8-b0f925faf65a"],
+Cell[87194, 2139, 3675, 101, 70, "Input",ExpressionUUID->"b7f9e247-e5f0-433d-bb7f-198284ba0bec"],
+Cell[90872, 2242, 172, 3, 70, "Text",ExpressionUUID->"c5903252-684b-408c-ad91-1066ccc5e9e7"],
+Cell[91047, 2247, 254, 4, 70, "Item",ExpressionUUID->"3a154d9e-c283-49da-b607-cdb40aef8c24"],
+Cell[91304, 2253, 442, 6, 70, "Item",ExpressionUUID->"50b1531f-5ad5-4e49-b59e-19b2f04f4c66"],
+Cell[91749, 2261, 506, 7, 70, "Item",ExpressionUUID->"89af798e-9db5-42ff-9edf-fa117ceb7906"],
+Cell[92258, 2270, 298, 4, 70, "Item",ExpressionUUID->"450e0caa-588c-471a-af55-3956e36c876b"],
+Cell[92559, 2276, 233, 3, 70, "Item",ExpressionUUID->"749209bb-b348-453c-a037-6bacf6ebb133"],
+Cell[92795, 2281, 275, 4, 70, "Item",ExpressionUUID->"7a4d9bf0-a2a5-48a7-b192-ef48d6a26b4a"],
+Cell[93073, 2287, 355, 5, 70, "Item",ExpressionUUID->"76ac1c72-bd42-4c44-897a-6ef62ae3fb74"],
+Cell[93431, 2294, 1166, 34, 70, "Input",ExpressionUUID->"b373c17b-1937-48d6-834d-2be9f3999629"],
+Cell[94600, 2330, 2602, 72, 70, "Input",ExpressionUUID->"48794cae-52e2-4c9a-b38c-d9f4c21a6f02"],
+Cell[97205, 2404, 128, 0, 70, "Subsection",ExpressionUUID->"cfb93233-804a-4b14-af86-34540832e9df"],
+Cell[97336, 2406, 3845, 106, 70, "Input",ExpressionUUID->"773cdd24-dd1d-4ee7-b2e6-066324bce94e"],
+Cell[101184, 2514, 412, 6, 70, "Item",ExpressionUUID->"ea510574-5666-4179-89a0-5b734a1bbc8b"],
+Cell[101599, 2522, 186, 3, 70, "Item",ExpressionUUID->"2b71dac2-5d7c-4e6c-b072-65da76fdd3c5"],
+Cell[101788, 2527, 322, 5, 70, "Item",ExpressionUUID->"6627991d-9963-4faf-9dce-f8ac508e3a09"],
+Cell[102113, 2534, 582, 8, 70, "Item",ExpressionUUID->"2cd0fb01-cdf2-48cc-805d-8208011fa099"],
+Cell[102698, 2544, 191, 3, 70, "Item",ExpressionUUID->"d3502cc2-b8a2-4d4c-8284-6d5582677e2e"],
+Cell[102892, 2549, 426, 6, 70, "Item",ExpressionUUID->"6538a944-f91e-4264-8b5a-8a9a92bfc751"],
+Cell[103321, 2557, 248, 4, 70, "Item",ExpressionUUID->"ad58b19b-685c-4296-9cb3-cc9db8256582"],
+Cell[103572, 2563, 1466, 41, 70, "Input",ExpressionUUID->"0cc099da-7df2-40b5-bf12-3bfd29b7991e"],
+Cell[105041, 2606, 2199, 62, 70, "Input",ExpressionUUID->"2247532f-15bb-4951-8ef9-07a16ac7ad03"],
+Cell[107243, 2670, 149, 2, 70, "Subsection",ExpressionUUID->"0146f2ed-b493-49e2-9508-2a8b7c3dc773"],
+Cell[107395, 2674, 3683, 102, 70, "Input",ExpressionUUID->"7eae79e2-ebae-4dfa-8f0c-66ece4f3031d"],
+Cell[111081, 2778, 298, 4, 70, "Item",ExpressionUUID->"4b4236f8-0921-443e-9b5d-eeb120602618"],
+Cell[111382, 2784, 546, 8, 70, "Item",ExpressionUUID->"f6d5eac2-8ab9-4f5a-bf3c-3404b352a59e"],
+Cell[111931, 2794, 193, 3, 70, "Item",ExpressionUUID->"485a330d-d8c8-48bb-80bf-cfc63068791b"],
+Cell[112127, 2799, 385, 6, 70, "Item",ExpressionUUID->"520004f6-8fe5-4f08-8d8e-cad4365b23ef"],
+Cell[112515, 2807, 441, 6, 70, "Item",ExpressionUUID->"ea217a4a-a269-4d27-8e18-65ee75ff4b0a"],
+Cell[112959, 2815, 259, 4, 70, "Item",ExpressionUUID->"f05f98c1-500d-49cb-b65d-61b1ab7a9cbb"],
+Cell[113221, 2821, 1035, 29, 70, "Input",ExpressionUUID->"575a79b6-aa6d-4f26-9066-ee22e5785627"],
+Cell[114259, 2852, 1300, 35, 70, "Input",ExpressionUUID->"2afe1f41-23df-4c2d-bebf-ee962d0df452"],
+Cell[115562, 2889, 143, 1, 70, "Subsection",ExpressionUUID->"8d6d078f-a5a2-444b-b0a3-36bd21dcc582"],
+Cell[115708, 2892, 14053, 381, 70, "Input",ExpressionUUID->"7ae8de02-de49-4d65-8cc7-787476477395"],
+Cell[129764, 3275, 425, 6, 70, "Text",ExpressionUUID->"b003bb33-4fc9-4366-974c-ee87fee495da"],
+Cell[130192, 3283, 249, 4, 70, "Item",ExpressionUUID->"9038c8ea-20e0-43a1-acec-11bcb576a20c"],
+Cell[130444, 3289, 263, 4, 70, "Item",ExpressionUUID->"b6bc7b80-d27d-4c91-90b7-910c8a3cae2f"],
+Cell[130710, 3295, 259, 4, 70, "Item",ExpressionUUID->"5b7dae5e-b9fb-4345-a461-23ccef0e037e"],
+Cell[130972, 3301, 283, 4, 70, "Item",ExpressionUUID->"e36ad6ef-4d59-4d49-965e-87aa430ae8f0"],
+Cell[131258, 3307, 346, 5, 70, "Item",ExpressionUUID->"6ca715f9-633e-4383-b855-84aee8811f1a"],
+Cell[131607, 3314, 390, 5, 70, "Item",ExpressionUUID->"cbd5dc51-a109-462e-840a-3497138421b9"],
+Cell[132000, 3321, 405, 6, 70, "Item",ExpressionUUID->"87d3f6bc-c761-4c50-ae64-5297ac4efa8b"],
+Cell[132408, 3329, 217, 3, 70, "Item",ExpressionUUID->"c05e0d3d-ccc3-4bca-9ce5-9e2c4e42af88"],
+Cell[132628, 3334, 200, 3, 70, "Item",ExpressionUUID->"9fe623f5-bcf8-4b1b-a85e-1e6f8b02b948"],
+Cell[132831, 3339, 376, 5, 70, "Item",ExpressionUUID->"053454ad-1105-4fc2-91e0-c66b09a026d5"],
+Cell[133210, 3346, 1212, 35, 70, "Input",ExpressionUUID->"5104626d-eae4-4149-b257-70b5ae589a03"],
+Cell[134425, 3383, 1943, 54, 70, "Input",ExpressionUUID->"53dcf94b-40cf-4f67-a482-dac289572966"],
+Cell[136371, 3439, 111, 0, 70, "Subsection",ExpressionUUID->"368622bd-dc26-48d8-a67e-1eccca20806c"],
+Cell[136485, 3441, 5702, 144, 70, "Input",ExpressionUUID->"6daab980-369d-4c0b-969b-448ac5f6982d"],
+Cell[142190, 3587, 275, 4, 70, "Item",ExpressionUUID->"87c3b393-50a2-42b5-bafc-91d3e1001dba"],
+Cell[142468, 3593, 220, 3, 70, "Item",ExpressionUUID->"93727602-4ab4-4e0e-904b-8e0f68e17e65"],
+Cell[142691, 3598, 638, 9, 70, "Item",ExpressionUUID->"eecfbb57-1a2b-4ae6-ba78-f135f76394d0"],
+Cell[143332, 3609, 204, 3, 70, "Item",ExpressionUUID->"8f13794d-7511-44c3-85d3-25c420d756c3"],
+Cell[143539, 3614, 965, 27, 70, "Input",ExpressionUUID->"9015fece-8864-457d-bc8c-fa27bb0c1b76"],
+Cell[144507, 3643, 1175, 30, 70, "Input",ExpressionUUID->"514b5d3d-eee6-4d26-ac9d-4dd72c1ce5c5"],
+Cell[145685, 3675, 120, 0, 70, "Subsection",ExpressionUUID->"b8db34fb-ec2b-4b1b-b940-7f17de3f5c2b"],
+Cell[145808, 3677, 15634, 394, 70, "Input",ExpressionUUID->"091647dc-93b4-439f-adc1-b3747d213643"],
+Cell[161445, 4073, 301, 4, 70, "Item",ExpressionUUID->"e709d943-f868-4085-8c95-d6cb3326982c"],
+Cell[161749, 4079, 279, 4, 70, "Item",ExpressionUUID->"62086ab8-7e66-44c7-a3e2-3eb1215b0c6a"],
+Cell[162031, 4085, 545, 8, 70, "Item",ExpressionUUID->"6f50d09c-0f9c-496f-9779-e2de9e777c43"],
+Cell[162579, 4095, 325, 5, 70, "Item",ExpressionUUID->"fd6bf861-9f3f-473c-a136-ecd38a9568da"],
+Cell[162907, 4102, 270, 4, 70, "Item",ExpressionUUID->"bc6809da-8051-4e66-95e1-f0bbcd7090e5"],
+Cell[163180, 4108, 498, 7, 70, "Item",ExpressionUUID->"0199cd37-0773-47da-95c6-b02ff8cbdcd8"],
+Cell[163681, 4117, 181, 3, 70, "Item",ExpressionUUID->"0b14f303-4cb9-4d33-bd50-6a5869e2b72f"],
+Cell[163865, 4122, 1961, 57, 70, "Input",ExpressionUUID->"9da49dce-0240-4d19-9448-717030679850"],
+Cell[165829, 4181, 2346, 62, 70, "Input",ExpressionUUID->"23dae75c-56ef-4203-b360-29105737915f"],
+Cell[168178, 4245, 111, 0, 70, "Subsection",ExpressionUUID->"ace8cb53-4532-41bf-b2b6-f04bcaa17f3e"],
+Cell[168292, 4247, 1591, 47, 70, "Input",ExpressionUUID->"61c77980-ec77-4c61-8f76-833c97ec1c93"],
+Cell[169886, 4296, 320, 5, 70, "Item",ExpressionUUID->"69c94a6d-6c74-4517-b990-a15dbccc1933"],
+Cell[170209, 4303, 231, 3, 70, "Item",ExpressionUUID->"8efbe14c-1273-4a63-bf71-0dbccb40b55d"],
+Cell[170443, 4308, 736, 22, 70, "Input",ExpressionUUID->"abf072e9-5672-4347-8aeb-51d4b32e786f"],
+Cell[171182, 4332, 479, 12, 70, "Input",ExpressionUUID->"0aa74eb7-9aeb-4b9f-8188-b5fd38ad00e7"],
+Cell[171664, 4346, 147, 1, 70, "Subsection",ExpressionUUID->"712db320-cee7-4090-a2a1-a76b074283d9"],
+Cell[171814, 4349, 9234, 228, 70, "Input",ExpressionUUID->"d98bab6a-c647-42c3-9d86-5716257c162d"],
+Cell[181051, 4579, 530, 8, 70, "Item",ExpressionUUID->"19ec20f6-d3c4-41cb-a6b8-d90a0fa4f5d3"],
+Cell[181584, 4589, 467, 7, 70, "Item",ExpressionUUID->"a948843c-b242-4fef-8166-a7ac79a5e30f"],
+Cell[182054, 4598, 393, 11, 70, "Input",ExpressionUUID->"adaf29e9-f9bd-4b7c-87c5-b6964492e4b8"],
+Cell[182450, 4611, 918, 24, 70, "Input",ExpressionUUID->"ad5dca67-3bf4-45a1-a549-f9bd46a88e27"],
+Cell[183371, 4637, 116, 0, 70, "Subsection",ExpressionUUID->"989e4646-9d1e-4d72-b6e2-2a60f6e6a5ce"],
+Cell[183490, 4639, 5997, 157, 70, "Input",ExpressionUUID->"e8335a3a-77f3-4f17-b643-e1f0cfa4a7ef"],
+Cell[189490, 4798, 323, 5, 70, "Item",ExpressionUUID->"84ff0cf0-a912-4713-9ac1-bb1330ebe5e9"],
+Cell[189816, 4805, 247, 4, 70, "Item",ExpressionUUID->"0c07fdaa-450a-4f7d-8964-c402efbeee3f"],
+Cell[190066, 4811, 332, 5, 70, "Item",ExpressionUUID->"8bb256d1-4568-4589-9cd5-0daa4638ac8c"],
+Cell[190401, 4818, 168, 3, 70, "Item",ExpressionUUID->"a75946b8-f500-42c0-8cc1-41ab37f8cc93"],
+Cell[190572, 4823, 110, 0, 70, "Subsection",ExpressionUUID->"d189eee0-3046-440a-bfa2-1a9ed9ea3d83"],
+Cell[190685, 4825, 12647, 330, 70, "Input",ExpressionUUID->"754891b3-04f5-4ca1-af0c-8881bd72af4c"],
+Cell[203335, 5157, 167, 2, 70, "Item",ExpressionUUID->"bf116d23-6444-4ad3-9e5e-f0f80bd198bb"],
+Cell[203505, 5161, 291, 4, 70, "Item",ExpressionUUID->"6d7634f1-af39-48eb-a7a6-7571bd238365"],
+Cell[203799, 5167, 202, 3, 70, "Item",ExpressionUUID->"1557297f-94a8-4179-a8ae-0c332acd4ff5"],
+Cell[204004, 5172, 324, 5, 70, "Item",ExpressionUUID->"e7a89101-9d8b-4c79-bbbd-b21f4ceccf63"],
+Cell[204331, 5179, 357, 5, 70, "Item",ExpressionUUID->"93865715-6bce-4020-a211-bb99cec871d3"],
+Cell[204691, 5186, 249, 4, 70, "Item",ExpressionUUID->"ced44ebd-996b-44c7-a98b-e456cd65ed29"],
+Cell[204943, 5192, 229, 3, 70, "Item",ExpressionUUID->"a3810ee7-0b3a-4a94-b907-0f84fdb9f10a"],
+Cell[205175, 5197, 783, 23, 70, "Input",ExpressionUUID->"d82ba1ee-d2b9-44a4-8e9e-a0c87c69012b"],
+Cell[205961, 5222, 719, 19, 70, "Input",ExpressionUUID->"60d7a7c7-f400-4097-9d42-9aff75cbf2db"],
+Cell[206683, 5243, 110, 0, 70, "Subsection",ExpressionUUID->"912959d8-e42b-4c56-ba92-8f72c30bd53c"],
+Cell[206796, 5245, 6019, 158, 70, "Input",ExpressionUUID->"6b7b2f3e-3d42-428e-9437-48f8ff09fa44"],
+Cell[212818, 5405, 337, 5, 70, "Item",ExpressionUUID->"196dc64c-bae0-49d2-9885-212a4c8c1cdc"],
+Cell[213158, 5412, 310, 4, 70, "Item",ExpressionUUID->"6c021095-0e85-4e25-8b09-8fe84fe2d0e3"],
+Cell[213471, 5418, 582, 17, 70, "Input",ExpressionUUID->"d12ccbb5-9b09-410b-bfe1-c50c072d4491"],
+Cell[214056, 5437, 497, 12, 70, "Input",ExpressionUUID->"47f4c294-4ddb-4a5c-bde7-5fa017ba8266"],
+Cell[214556, 5451, 461, 7, 70, "Text",ExpressionUUID->"3fa6c7be-289f-43a8-a94e-6ba9fd034652"]
 }
 ]
 *)

@@ -37,3 +37,28 @@ anabaenaPicture[w_List, cmax_ : 2] := Module[{x = 0, g = {}},
       "H", AppendTo[g, {RGBColor[0.85, 0.15, 0.1], Disk[{x, 0}, 0.35 m[[1]]]}],
       _, Null], {m, w}];
    Graphics[g, PlotRange -> All]];
+
+(* ---- turtle interpretation in space (ABOP 1.5 and 2.2): heading H, left L, up U, with y up as in the book; ! sets the width, $ levels L, tropism bends H toward T ---- *)
+rotU[a_] := {{Cos[a], Sin[a], 0}, {-Sin[a], Cos[a], 0}, {0, 0, 1}};
+rotL[a_] := {{Cos[a], 0, -Sin[a]}, {0, 1, 0}, {Sin[a], 0, Cos[a]}};
+rotH[a_] := {{1, 0, 0}, {0, Cos[a], -Sin[a]}, {0, Sin[a], Cos[a]}};
+turtle3D[w_List, delta_ : 45, opts : OptionsPattern[{"Tropism" -> None, "Elasticity" -> 0}]] :=
+  Module[{p = {0., 0., 0.}, M = Transpose[{{0., 1., 0.}, {-1., 0., 0.}, {0., 0., 1.}}], wd = 1., st = {}, segs = {},
+     T = OptionValue["Tropism"], e = OptionValue["Elasticity"], arg, q, ax, a},
+   arg[m_, d_] := If[Length[m] > 0, First[m], d];
+   Do[Switch[Head[m],
+      "F", q = p + arg[m, 1] M[[All, 1]]; AppendTo[segs, {wd, {p, q}}]; p = q;
+        If[T =!= None, ax = Cross[M[[All, 1]], T]; a = e Norm[ax]; If[a > 0, M = RotationMatrix[a, ax] . M]],
+      "f", p = p + arg[m, 1] M[[All, 1]],
+      "+", M = M . rotU[arg[m, delta] Degree], "-", M = M . rotU[-arg[m, delta] Degree],
+      "&", M = M . rotL[arg[m, delta] Degree], "^", M = M . rotL[-arg[m, delta] Degree],
+      "\\", M = M . rotH[arg[m, delta] Degree], "/", M = M . rotH[-arg[m, delta] Degree],
+      "|", M = M . rotU[Pi],
+      "!", wd = arg[m, wd],
+      "$", With[{h = M[[All, 1]], l = Normalize[Cross[{0., 1., 0.}, M[[All, 1]]]]}, M = Transpose[{h, l, Cross[h, l]}]],
+      "[", AppendTo[st, {p, M, wd}], "]", {p, M, wd} = Last[st]; st = Most[st],
+      _, Null], {m, w}];
+   With[{wmax = Max[segs[[All, 1]]]},
+    Graphics3D[{CapForm["Round"], RGBColor[0.35, 0.25, 0.15],
+      KeyValueMap[{AbsoluteThickness[0.5 + 3.5 #1/wmax], Line[#2]} &, GroupBy[segs, First -> Last]]},
+     Boxed -> False, Lighting -> "Neutral", ViewPoint -> {1.2, 0.6, 3}, ViewVertical -> {0, 1, 0}]]];

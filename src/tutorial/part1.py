@@ -11,6 +11,33 @@ T("The Lab's language is nothing but definitions: each line tells the Wolfram ke
 I('''(* check: a claim and its test, printed as a line that ends True or False *)
 check[label_String, test_] := Row[{Style[label, Bold], ":  ", TrueQ[test]}];''')
 
+SS("0. The kernel's vocabulary, defined")
+T("Short definitions of the Wolfram terms this notebook uses, for reference. Each is shown at work in the section named after it.")
+T("Where rules are stored. Every definition is a rule lhs :> rhs (or lhs -> rhs) that the kernel files under one symbol. Which list it goes into depends only on where that symbol stands in lhs:")
+Item("OwnValues[s]: rules whose left side is the symbol s itself. k = 3 stores HoldPattern[k] :> 3. (\u00a71)")
+Item("DownValues[f]: rules whose left side has head f: f[x_] := x^2 stores HoldPattern[f[x_]] :> x^2. (\u00a71, \u00a73)")
+Item("UpValues[g]: rules filed under a symbol g that appears inside the left side, as an argument or as the head of an argument: g /: h[g[x_]] := \u2026 is stored with g, not with h. This is how a rule for a protected function such as Plus is given to one's own symbol. (\u00a74)")
+Item("SubValues[f]: rules whose left side has a compound head f[\u2026]: w[a_][b_] := a + b. The language's constructors gSE[2][x_, y_, t_] := \u2026 and lie[G_][c__] := \u2026 are sub-values. (Part II, \u00a72)")
+Item("FormatValues[s]: display rules made by Format[\u2026] := \u2026; MakeBoxes rules are stored as up-values or down-values of MakeBoxes. (\u00a710)")
+Item("Order of use: to evaluate h[a\u2081, \u2026, a\u2099], the kernel first tries the up-values of the symbols at the head of each argument, then the down-values (or sub-values) of the head h. Within one list, more specific rules come before more general ones. If no rule applies, the expression stays as it is.")
+T("How rules are made. lhs = rhs (Set) evaluates rhs now and stores the result; lhs := rhs (SetDelayed) stores rhs unevaluated, to be evaluated at each use. g /: lhs = rhs and g /: lhs := rhs (TagSet, TagSetDelayed) do the same, filing the rule under g. lhs ^= rhs and lhs ^:= rhs (UpSet, UpSetDelayed) file it as an up-value of every symbol at the head of an argument of lhs. Clear[s] removes the rules of s; ClearAll[s] removes its rules and its attributes as well.")
+T("Rules as data. a -> b (Rule) and a :> b (RuleDelayed) are expressions that store nothing until they are used: Replace[expr, rules] applies them to the whole of expr (or at a level given as a third argument), expr /. rules (ReplaceAll) to every part of expr. With :> the right side is evaluated only after the pattern has matched.")
+T("Patterns. _ (Blank) matches one expression, __ (BlankSequence) one or more, ___ (BlankNullSequence) zero or more; _h matches an expression with head h. x_ names what it matches. p /; test (Condition) matches only if test is True; p?f (PatternTest) only if f[the match] is True; x_ : d (Optional) uses d when the argument is missing; p\u2081 | p\u2082 (Alternatives) matches either; name : p gives the whole match the name. HoldPattern[p] stops p from being evaluated before it is used. (\u00a72)")
+T("Attributes, set with SetAttributes[s, \u2026] and read with Attributes[s], change how the kernel treats s. Protected: no new rules may be given to s (Plus, Times, D are protected). NHoldFirst: N does not touch the first argument (\u00a77). HoldAll, HoldFirst, HoldRest: the arguments are passed unevaluated. Flat and Orderless: s is associative and commutative (Plus and Times are both), so the kernel regroups and sorts its arguments before matching. Listable: s acts element by element on lists.")
+T("Looking inside. FullForm[e] shows e without any display rules (a + b is Plus[a, b]); Head[e] is its head; Definition[s] prints every rule stored for s; Precedence[op] is how tightly an operator binds (the larger, the tighter).")
+I('''ClearAll[k, f, g, h, w];
+k = 3;                          (* an own-value of k *)
+f[x_] := x^2;                   (* a down-value of f *)
+g /: f[g[x_]] := "up-value";    (* an up-value of g, used when f meets g[...] *)
+w[a_][b_] := a + b;             (* a sub-value of w *)
+{OwnValues[k], DownValues[f], UpValues[g], SubValues[w]}''')
+I('''{f[2], f[g[1]], w[1][2], h[g[1]], FullForm[x + 2 y]}''')
+T("Expected: 4; \u201cup-value\u201d (the up-value of g is tried before the down-value of f, so f[g[1]] is not g[1]^2); 3; h[g[1]] left as it is (g's rule is for f only, and h has none); and Plus[x, Times[2, y]].")
+I('''check["each kind of rule is stored in its own list", Length /@ {OwnValues[k], DownValues[f], UpValues[g], SubValues[w]} == {1, 1, 1, 1}]
+check["up-values are tried before down-values", f[g[1]] === "up-value"]
+check["an up-value applies only where it was written: h[g[1]] is left alone", h[g[1]] === Unevaluated[h[g[1]]] || MatchQ[h[g[1]], HoldPattern[h[g[_]]]]]
+ClearAll[k, f, g, h, w];''')
+
 SS("1. Set (=) and SetDelayed (:=): now, or every time")
 T("Both store a rule of the form “when you see the left side, replace it by the right side”. The difference is when the right side is evaluated.")
 Item("lhs = rhs (Set) evaluates rhs once, now, and stores the result.")

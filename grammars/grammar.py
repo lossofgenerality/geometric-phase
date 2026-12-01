@@ -36,7 +36,7 @@ Item("parseWord[s_String]: StringDelete removes spaces; StringCases finds every 
 Item("showModule and showWord: back to the book's notation, A(4,4), one module at a time, then joined. ToString[#, InputForm] writes each parameter as it would be typed.")
 I('''w0 = parseWord["B(2)A(4,4)"]
 {showWord[w0], parseWord["F(1)[+A(0.5)][-A(1/2)]"], Head /@ parseWord["CD(3,7)E"]}''')
-T("Expected: {\"B\"[2], \"A\"[4, 4]}; then the word written back, B(2)A(4,4); the branching word as eleven modules (the brackets and the turn are modules with no parameters); and the heads C, D, E as strings.")
+T("Expected: {\"B\"[2], \"A\"[4, 4]}; then the word written back, B(2)A(4,4); the branching word as nine modules (the brackets and the two turns are modules with no parameters); and the heads C, D, E as strings.")
 I('''check["parse and show are inverse", showWord[parseWord["B(2)A(4,4)C"]] == "B(2)A(4,4)C"]
 check["a module with no parameters is \\"C\\"[]", parseWord["C"] === {"C"[]}]
 check["string heads do not evaluate: D is not the derivative here", parseWord["D(3,7)"] === {"D"[3, 7]}]''')
@@ -145,8 +145,47 @@ I('''check["(1.9) and (1.10) give the same shape up to scale", With[{n = 6},
     Length[a] == Length[b] && Max[Abs[b/Max[b] - a/Max[a]]] < 10^-9]]]''')
 T("The test compares the lists of segment lengths, which come in the same order in both words: scaled to the longest, they agree. The words differ only in the way the lengths are carried, as parameters fixed at birth or grown in place.")
 
-S("8. Sources")
-Item("P. Prusinkiewicz and A. Lindenmayer, The Algorithmic Beauty of Plants, Springer-Verlag, 1990: §1.10, Parametric L-systems, pp. 40–50 (definitions, examples (1.6) to (1.10), L-system 1.1, Figures 1.34 to 1.40). Electronic edition: algorithmicbotany.org.")
+S("8. Plants: the turtle in space")
+T("The book's Chapter 2 models trees with parametric L-systems drawn by a turtle in three dimensions. The turtle carries a position and three unit vectors: its heading H, left L and up U (columns of the matrix M below), with y pointing up, as in the book. The parametric symbols use their first parameter as an angle in degrees:")
+Item("+(a) and \u2212(a) turn around U; &(a) and ^(a) pitch down and up around L; \\(a) and /(a) roll around H; | turns around (180\u00b0). Each multiplies M on the right by the book's rotation matrix R_U, R_L or R_H (\u00a71.5).")
+Item("!(w) sets the width of the segments that follow; F(l) draws a segment of length l with the current width.")
+Item("$ rolls the turtle around its heading until L is horizontal: L = (V \u00d7 H)/|V \u00d7 H| and U = H \u00d7 L, with V the vertical. This keeps branch planes \u201cclosest to a horizontal plane\u201d, as Honda's model requires.")
+Item("Tropism: after each F, the heading turns toward a vector T (gravity, wind) by the angle \u03b1 = e|H \u00d7 T|, around the axis H \u00d7 T. e is the branch's susceptibility to bending (the option \"Elasticity\").")
+I(blk[5])
+T("Call by call: rotU, rotL and rotH are the book's three rotation matrices. In turtle3D, M = M . rotU[\u2026] turns the frame, because the new heading, left and up vectors are the old ones combined by the rotation's columns. The stack st keeps {p, M, wd}: a branch restores the width too. RotationMatrix[a, ax] . M bends the whole frame for tropism. At the end, the segments are grouped by width (GroupBy) and each group is one Line, drawn thicker for wider branches.")
+SS("Honda's monopodial trees (Figure 2.6)")
+T("A main axis A produces, at each step, a segment F and a lateral apex B, then rolls by the divergence angle d = 137.5\u00b0; laterals B and C alternate left and right. r1 and r2 are the contraction ratios of the main and lateral segments, a0 and a2 the branching angles, and wr = 0.707 the width ratio from Leonardo da Vinci's rule that the daughters' cross-sections add up to the mother's (2 w\u2082\u00b2 = w\u2081\u00b2). The four trees use the four rows of the book's Table 2.1.")
+I('''honda[r1_, r2_, a0_, a2_, d_ : 137.5, wr_ : 0.707] := {
+   "A"[l_, w_] :> {"!"[w], "F"[l], "["[], "&"[a0], "B"[l r2, w wr], "]"[], "/"[d], "A"[l r1, w wr]},
+   "B"[l_, w_] :> {"!"[w], "F"[l], "["[], "-"[a2], "$"[], "C"[l r2, w wr], "]"[], "C"[l r1, w wr]},
+   "C"[l_, w_] :> {"!"[w], "F"[l], "["[], "+"[a2], "$"[], "B"[l r2, w wr], "]"[], "B"[l r1, w wr]}};
+Row[Table[Show[turtle3D[Nest[derive[honda @@ t], {"A"[1, 10]}, 10]], ImageSize -> 150],
+   {t, {{0.9, 0.6, 45, 45}, {0.9, 0.9, 45, 45}, {0.9, 0.8, 45, 45}, {0.9, 0.7, 30, -30}}}]]''')
+SS("Aono and Kunii's sympodial trees (Figure 2.7)")
+T("Here the main apex stops: A makes the trunk and two lateral apices, set 180\u00b0 apart, and every later apex B forks into two, at angles a1 and a2 with contraction ratios r1 and r2 (Table 2.2). A small a1 makes one daughter nearly continue its mother, so the tree looks as if it had a main axis; equal angles give an even crown.")
+I('''aono[r1_, r2_, a1_, a2_, wr_ : 0.707] := {
+   "A"[l_, w_] :> {"!"[w], "F"[l], "["[], "&"[a1], "B"[l r1, w wr], "]"[], "/"[180], "["[], "&"[a2], "B"[l r2, w wr], "]"[]},
+   "B"[l_, w_] :> {"!"[w], "F"[l], "["[], "+"[a1], "$"[], "B"[l r1, w wr], "]"[], "["[], "-"[a2], "$"[], "B"[l r2, w wr], "]"[]}};
+Row[Table[Show[turtle3D[Nest[derive[aono @@ t], {"A"[1, 10]}, 10]], ImageSize -> 150],
+   {t, {{0.9, 0.7, 5, 65}, {0.9, 0.7, 10, 60}, {0.9, 0.8, 20, 50}, {0.9, 0.8, 35, 35}}}]]''')
+SS("Trees with ternary branching and tropism (Figure 2.8)")
+T("The developmental way of (1.10), in space: new segments are born with length 50, and every existing segment grows by the factor lr at each step (p2), every width by vr = 1.732 (p3; da Vinci's rule for three daughters, 3 w\u2082\u00b2 = w\u2081\u00b2). The apex A makes three branches, separated by the divergence angles d1 and d2. Gravity or wind bends them: the four trees use the four rows of Table 2.3, with their tropism vectors T, susceptibilities e and numbers of steps n. Note that a production can rewrite the turtle's own symbols: !(w) :> !(w vr) makes old branches thicken.")
+I('''ternary[d1_, d2_, a_, lr_, vr_ : 1.732] := {
+   "A"[] :> {"!"[vr], "F"[50], "["[], "&"[a], "F"[50], "A"[], "]"[], "/"[d1], "["[], "&"[a], "F"[50], "A"[], "]"[], "/"[d2], "["[], "&"[a], "F"[50], "A"[], "]"[]},
+   "F"[l_] :> {"F"[l lr]},
+   "!"[w_] :> {"!"[w vr]}};
+table23 = {{94.74, 132.63, 18.95, 1.109, {0, -1, 0}, 0.22, 6}, {137.5, 137.5, 18.95, 1.109, {0, -1, 0}, 0.14, 8},
+   {112.5, 157.5, 22.5, 1.790, {-0.02, -1, 0}, 0.27, 8}, {180, 252, 36, 1.070, {-0.61, 0.77, -0.19}, 0.40, 6}};
+Row[Table[Show[turtle3D[Nest[derive[ternary @@ t[[1 ;; 4]]], {"!"[1], "F"[200], "/"[45], "A"[]}, t[[7]]], 45,
+     "Tropism" -> t[[5]], "Elasticity" -> t[[6]]], ImageSize -> 150], {t, table23}]]''')
+T("Expected: four rows of four small trees, as in the book's Figures 2.6, 2.7 and 2.8: Honda's trees with a straight trunk and alternating laterals; the sympodial forks, from one-sided to umbrella-like; and the ternary trees bent by gravity (a to c) and by a wind from one side (d). The drawings are lines, not the book's rendered surfaces. Drag a tree to turn it.")
+I('''check["Honda: one apex per axis doubles each step, so 2^10 - 1 segments after 10 steps", Count[Nest[derive[honda[0.9, 0.6, 45, 45]], {"A"[1, 10]}, 10], "F"[_]] == 2^10 - 1]
+check["ternary: each apex adds four segments and three apices, so 1 + 2 (3^n - 1) segments", Count[Nest[derive[ternary[94.74, 132.63, 18.95, 1.109]], {"!"[1], "F"[200], "/"[45], "A"[]}, 6], "F"[_]] == 1 + 2 (3^6 - 1)]
+check["da Vinci's rule: 2 (0.707)^2 and 3/1.732^2 are 1 to three decimals", Abs[2 0.707^2 - 1] < 0.001 && Abs[3/1.732^2 - 1] < 0.001]
+check["$ leaves the heading alone and makes L horizontal", Module[{h = Normalize[{0.3, 0.8, 0.5}], l}, l = Normalize[Cross[{0, 1, 0}, h]]; Abs[l . {0, 1, 0}] < 10^-12 && Abs[l . h] < 10^-12]]''')
+
+S("9. Sources")
+Item("P. Prusinkiewicz and A. Lindenmayer, The Algorithmic Beauty of Plants, Springer-Verlag, 1990: §1.10, Parametric L-systems, pp. 40–50 (definitions, examples (1.6) to (1.10), L-system 1.1, Figures 1.34 to 1.40), and Chapter 2, Modeling of trees, pp. 51–62 (Figures 2.6 to 2.8, Tables 2.1 to 2.3). Electronic edition: algorithmicbotany.org.")
 Item("A. Lindenmayer, Adding continuous components to L-systems, in G. Rozenberg and A. Salomaa (eds.), L Systems, Lecture Notes in Computer Science 15, Springer, 1974, pp. 53–68.")
 Item("P. Prusinkiewicz and J. Hanan, Visualization of botanical structures and processes using parametric L-systems, in D. Thalmann (ed.), Scientific Visualization and Graphics Simulation, Wiley, 1990, pp. 183–201.")
 Item("J. Hanan, Parametric L-systems and their application to the modelling and visualization of plants, PhD thesis, University of Regina, 1992.")

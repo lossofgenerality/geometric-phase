@@ -52,7 +52,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .85rem
     <a class="card" href="lab/">
       <div class="eyebrow">Interactive lab</div>
       <h2>Geometric Phase Lab</h2>
-      <p class="muted">Sixteen sections, from vectors and frames to swimming at low Reynolds number. Each has a live demonstration and a Wolfram cell written in the paper's symbols.</p>
+      <p class="muted">Seventeen sections, from vectors and frames to swimming at low Reynolds number. Each has a live demonstration and a Wolfram cell written in the paper's symbols.</p>
       <span class="go">Open the Lab →</span>
     </a>
     <a class="card" href="docs/">
@@ -163,7 +163,7 @@ function ccnApp(o) {
 </script>
 <script>
 {
-  const BUILD = "2026.12.01-2024", UPDATED = "2026-12-01 20:24";
+  const BUILD = "2026.12.01-2036", UPDATED = "2026-12-01 20:36";
   const el = document.getElementById("ccn-say"), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); };
   document.getElementById("ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
   ccnApp({ cachePrefix: "gp-home-", build: BUILD, what: "the home page", What: "Geometric phase", title: "Geometric phase", say,

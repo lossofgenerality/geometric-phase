@@ -1,7 +1,7 @@
 {
   "name": "Geometric Phase Lab",
   "short_name": "GP Lab",
-  "description": "Sixteen sections from vectors and frames to the geometric phase of locomotion, each with a live demonstration and a Wolfram Language cell in the paper's symbols. Computational Classnotes.",
+  "description": "Seventeen sections from vectors and frames to the geometric phase of locomotion, each with a live demonstration and a Wolfram Language cell in the paper's symbols. Computational Classnotes.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

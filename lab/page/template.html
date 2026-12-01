@@ -63,6 +63,7 @@ __CSS__
 .ta-ctx { padding: 6px 14px; font-size: .8rem; color: var(--muted); border-bottom: 1px solid var(--rule); }
 .ta-log { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
 .ta-msg { border-radius: 8px; padding: 10px 12px; line-height: 1.5; font-size: .93rem; overflow-wrap: anywhere; }
+.ta-figs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .ta-figs img { max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
 .ta-msg.you { background: var(--accent-soft, #fbe6cf); align-self: flex-end; max-width: 88%; }
 .ta-msg.ta-a { background: var(--sunk); }
 .ta-msg p { margin: 0 0 .6em; } .ta-msg p:last-child { margin-bottom: 0; }
@@ -108,6 +109,7 @@ __CSS__
 <script>
 __BUNDLE__
 __CCNAPP__
+__SIDEWIND__
 </script>
 <script>
 {
@@ -122,11 +124,11 @@ const PARTS = [
  ["Part I · Foundations", [["s01", "1", "Vectors and frames"], ["s02", "2", "Vector calculus as forms"], ["s03", "3", "Curves and surfaces"]]],
  ["Part II · Manifolds", [["s04", "4", "Charts and tangent vectors"], ["s05", "5", "Vector fields and flows"], ["s06", "6", "Differential forms"], ["s07", "7", "Lie groups"]]],
  ["Part III · Bundles", [["s08", "8", "Bundles and connections"], ["s09", "9", "Curvature and holonomy"], ["s10", "10", "Nonholonomic constraints"]]],
- ["Part IV · The geometric phase", [["s11", "11", "Foucault's pendulum"], ["s12", "12", "Berry's phase"], ["s13", "13", "Locomotion"], ["s14", "14", "Turning without pushing"], ["s15", "15", "Swimming slowly"], ["s16", "16", "Choosing a gait"]]],
+ ["Part IV · The geometric phase", [["s11", "11", "Foucault's pendulum"], ["s12", "12", "Berry's phase"], ["s13", "13", "Locomotion"], ["s14", "14", "Turning without pushing"], ["s15", "15", "Swimming slowly"], ["s16", "16", "Choosing a gait"], ["s17", "17", "Sidewinding"]]],
  ["Practice", [["quiz", "✓", "Self-check"], ["wolfram", "WL", "Wolfram Language"], ["connect", "🔑", "Connect"]]]
 ];
 const LEDE = {
- start: "Every section of this Lab is written in one algebraic language: the symbols of Kelly and Murray's Geometric Phases and Robotic Locomotion (1994), given their mathematics in Wolfram Language. One identity runs through all sixteen sections: a connection's curvature is the phase per unit area.",
+ start: "Every section of this Lab is written in one algebraic language: the symbols of Kelly and Murray's Geometric Phases and Robotic Locomotion (1994), given their mathematics in Wolfram Language. One identity runs through all seventeen sections: a connection's curvature is the phase per unit area.",
  s01: "A rotation is the exponential of an element of 𝔰𝔬(3). The hat turns a vector ω into the matrix of ω×, and the Lie bracket of 𝔰𝔬(3) is the cross product. Turn the axis and the angle; the orange frame is exp(ω̂) applied to the grey one.",
  s02: "grad, curl and div are one operator, the exterior derivative ⅆ. Green's theorem is Stokes' theorem in the plane: the circulation of w round a rectangle equals the integral of ⅆw over it. Resize the rectangle: the two numbers move together.",
  s03: "A surface's frame connection has the Gauss curvature times the area as its derivative, so Gauss–Bonnet is an area rule. On the torus the outside curves like a sphere and the inside like a saddle; they cancel exactly.",
@@ -143,6 +145,7 @@ const LEDE = {
  s14: "A body floating with zero angular momentum turns by moving its arms in a loop: Noether's law becomes a connection. This is how a falling cat lands on its feet.",
  s15: "Three spheres in syrup. Without hydrodynamic interaction no stroke moves them (Purcell's scallop theorem). With it, the curvature is −7a/(12L²), and a square stroke of side ε moves the swimmer (7/12) a (ε/L)².",
  s16: "A gait earns its motion where it encloses curvature. Click the map to place a circular gait of the space robot's arms: the turn follows the colour beneath it.",
+ s17: "The sidewinder rattlesnake moves with two waves a quarter-cycle apart: one bends the body, one lifts it (Astley et al., 2015). The links in contact barely slip, and the snake travels at right angles to itself, half a body length a cycle. Shift the vertical wave by 180° and it goes back without turning; grade the bending and it steers; make the vertical wave 0.6 times as dense and it spins almost in place. The full page, with the bundle picture: Sidewinding.",
  quiz: "Eight questions on the ideas of the Lab.",
  wolfram: "A free cell with the whole language loaded. Write in the paper's symbols; the buttons insert them.",
  connect: "In the hosted copy of the Lab, the cells run through your own connector to the CCN Cloud. On the Lab's own site they run on the Lab's kernel in the CCN Cloud: enter the CCN Key."
@@ -508,6 +511,35 @@ DEMOS.s16 = (fig, ctr, read) => {
   slider(ctr, "gait radius r", 0.05, 0.8, 0.01, r, v => { r = v; redraw(); });
 };
 
+DEMOS.s17 = (fig, ctr, read) => {
+  const P0 = { Ah: 0.7, Av: 0.25, xi: 1, ratio: 1, phi: -Math.PI / 2, grad: 0 }, MODES = { "straight": {}, "reversal": { phi: Math.PI / 2 }, "differential": { grad: 0.8 }, "frequency": { ratio: 0.6 } };
+  let p = Object.assign({}, P0), tau = 0, g = [0, 0, 0], run = !reduced, marks = [], path = [], per = null, view = [0, 0];
+  const setMode = m => { p = Object.assign({}, P0, MODES[m]); per = cycle(p, 360); };
+  const { redraw } = canvasFig(fig, (G, W, H) => { G.clearRect(0, 0, W, H); const sc = Math.min(W, H) / 2.6;
+    view[0] += (g[0] - view[0]) * 0.05; view[1] += (g[1] - view[1]) * 0.05;
+    const X = x => W / 2 + (x - view[0]) * sc, Y = y => H / 2 - (y - view[1]) * sc;
+    G.fillStyle = css("--muted"); marks.forEach(([x, y]) => G.fillRect(X(x) - 1, Y(y) - 1, 2, 2));
+    G.strokeStyle = css("--accent"); G.globalAlpha = 0.6; G.beginPath(); path.forEach(([x, y], i) => i ? G.lineTo(X(x), Y(y)) : G.moveTo(X(x), Y(y))); G.stroke(); G.globalAlpha = 1;
+    const [q, a, z] = bodyShape(tau, p), c = Math.cos(g[2]), s = Math.sin(g[2]); G.lineCap = "round";
+    q.forEach((pt, k) => { const wx = g[0] + c * pt[0] - s * pt[1], wy = g[1] + s * pt[0] + c * pt[1], an = a[k] + g[2], dx = Math.cos(an) * ELL / 2, dy = Math.sin(an) * ELL / 2;
+      G.strokeStyle = z[k] < 0 ? css("--ink") : "#c9a46a"; G.lineWidth = z[k] < 0 ? 7 : 4;
+      G.beginPath(); G.moveTo(X(wx - dx), Y(wy - dy)); G.lineTo(X(wx + dx), Y(wy + dy)); G.stroke(); });
+    G.lineWidth = 1; });
+  let k = 0;
+  const step = () => { if (run && fig.offsetParent) { const h = 2 * Math.PI / 240;
+      for (let i = 0; i < 2; i++) { g = compose(g, expSE2(connectionAt(tau + h / 2, p).map(v => v * h))); tau += h; }
+      if (++k % 4 === 0) { const [q, , z] = bodyShape(tau, p), c = Math.cos(g[2]), s = Math.sin(g[2]); q.forEach((pt, j) => { if (z[j] < 0) marks.push([g[0] + c * pt[0] - s * pt[1], g[1] + s * pt[0] + c * pt[1]]); });
+        if (marks.length > 6000) marks.splice(0, marks.length - 6000); path.push([g[0], g[1]]); if (path.length > 2000) path.shift(); }
+      redraw();
+      read.textContent = `one cycle: across ${per[1].toFixed(3)}, along ${per[0].toFixed(3)} body lengths, turn ${(per[2] * 180 / Math.PI).toFixed(1)}° · dark links touch the sand · the full page with the bundle picture: lossofgenerality.github.io/geometric-phase/sidewinding/`; }
+    requestAnimationFrame(step); };
+  const sel = document.createElement("select"); sel.className = "btn"; sel.setAttribute("aria-label", "Gait");
+  Object.keys(MODES).forEach(m => { const o = document.createElement("option"); o.value = m; o.textContent = m === "straight" ? "straight sidewinding" : m + " turn"; sel.appendChild(o); });
+  sel.onchange = () => { setMode(sel.value); marks = []; path = []; }; ctr.appendChild(sel);
+  const pb = document.createElement("button"); pb.className = "btn"; pb.textContent = run ? "Pause" : "Play"; pb.onclick = () => { run = !run; pb.textContent = run ? "Pause" : "Play"; }; ctr.appendChild(pb);
+  setMode("straight"); requestAnimationFrame(step);
+};
+
 /* ======================= quiz ======================= */
 const QUIZ = [
  ["What is the geometric phase of a gait?", ["The time a cycle takes", "The net change of position after a closed loop of shapes", "The curvature at the starting shape", "The work done by the actuators"], 1, "It is the holonomy: the group element reached by lifting a closed loop of shapes."],
@@ -585,7 +617,7 @@ const TA_STARTERS = {
   s08: ["Explain Figure 2 of the paper for the two-wheeled robot."], s09: ["Compute the curvature of the two-wheeled robot and compare it with Example 8."],
   s10: ["Why can a car be parallel parked?"], s11: ["How fast does a Foucault pendulum turn in Dublin?"], s12: ["What is the Berry phase for a cone of half-angle 60°?"],
   s13: ["How far does the inchworm move per caterpillar cycle, and why?"], s14: ["How does a falling cat turn with zero angular momentum?"],
-  s15: ["What is the slow swimmer?"], s16: ["Where should a gait sit on the curvature map to turn the most?"]
+  s15: ["What is the slow swimmer?"], s16: ["Where should a gait sit on the curvature map to turn the most?"], s17: ["Why does a sidewinder move at right angles to its body?", "How does a reversal turn work?"]
 };
 const taEl = document.createElement("aside"); taEl.className = "ta"; taEl.hidden = true; taEl.setAttribute("aria-label", "Ask the TA");
 taEl.innerHTML = `<div class="ta-head"><h3>Ask the TA</h3><button class="btn" type="button" id="ta-new">New</button><button class="btn" type="button" id="ta-close" aria-label="Close">✕</button></div>
@@ -614,10 +646,12 @@ async function taLoadPack() {
 }
 function taSystemText(P) { return P.rules + "\n\nTHE KNOWLEDGE PACK (" + P.title + ", built " + P.built + "):\n\n" + P.documents.map(d => "=== " + d.name + " (" + d.source + ") ===\n" + d.text).join("\n\n"); }
 /* run_wolfram: the same path as the Lab's cells (your connector in the hosted copy, else the Lab's kernel), and its text */
-async function taRun(code, signal) {
-  const parts = partsOf(await runWolfram(code, signal)); const txt = parts.filter(p => p.t === "text").map(p => p.v).join("\n");
-  return (txt.replace(/^\s*Out\[\d+\]=\s*/gm, "").trim() || "(no output)") + (parts.some(p => p.t === "img") ? "\n(a graphic was produced)" : "");
+async function taRun(code, signal) {   /* the text goes back to the TA; any graphic is kept for the reader and shown with the answer */
+  const parts = partsOf(await runWolfram(code, signal)); const txt = parts.filter(p => p.t === "text").map(p => p.v).join("\n"), imgs = parts.filter(p => p.t === "img").map(p => p.v);
+  taImgs.push(...imgs);
+  return (txt.replace(/^\s*Out\[\d+\]=\s*/gm, "").trim() || "(no output)") + (imgs.length ? "\n(" + imgs.length + " graphic" + (imgs.length > 1 ? "s were" : " was") + " produced and is shown to the reader with your answer)" : "");
 }
+let taImgs = [];
 async function taViaKernel(P, question, signal, onRun) {
   const system = [{ type: "text", text: P.rules }, { type: "text", text: taSystemText(P).slice(P.rules.length), cache_control: { type: "ephemeral" } }];
   const msgs = taHistory.concat([{ role: "user", content: question }]); const texts = [];
@@ -649,7 +683,7 @@ async function taAsk(q) {
   q = String(q || "").trim(); if (!q || taBusy) return;
   if (!taSample && !mcp && (!WL_URL || !WL_KEY)) { taSay("Enter the CCN Key under Connect first, then ask again.", true); return; }
   taBusy = true; taCtl = new AbortController(); $("#ta-send").textContent = "Stop"; $("#ta-q").value = "";
-  taBubble("you", taFormat(q)); const a = taBubble("ta-a", "<p class=\"muted\">Thinking…</p>"); const runs = [];
+  taBubble("you", taFormat(q)); const a = taBubble("ta-a", "<p class=\"muted\">Thinking…</p>"); const runs = []; taImgs = [];
   const onRun = (code, out) => { runs.push([code, out]); taSay("Computed in the CCN Cloud (" + runs.length + ")…"); };
   const question = "(The reader is on " + taTitle(taCurrent) + ".)\n\n" + q;
   taSay(taSample ? "Asking…" : "Asking, through the Lab's kernel in the CCN Cloud…");
@@ -657,7 +691,7 @@ async function taAsk(q) {
     const P = await taLoadPack();
     const text = taSample ? await taViaSample(P, question, taCtl.signal, onRun, t => { a.innerHTML = taFormat(t); })
                           : await taViaKernel(P, question, taCtl.signal, onRun);
-    a.innerHTML = taFormat(text || "(no answer)") + runs.map(([c, o], i) => `<details><summary>Code the TA ran (${i + 1})</summary><div class="ta-lbl">What the TA computed</div><pre>${esc(c)}</pre><div class="ta-lbl">What the CCN Cloud answered</div><pre>${esc(o)}</pre></details>`).join("");
+    a.innerHTML = taFormat(text || "(no answer)") + (taImgs.length ? `<div class="ta-figs">${taImgs.map((src, i) => `<img src="${src}" alt="Plot ${i + 1} made by the TA" loading="lazy">`).join("")}</div>` : "") + runs.map(([c, o], i) => `<details><summary>Code the TA ran (${i + 1})</summary><div class="ta-lbl">What the TA computed</div><pre>${esc(c)}</pre><div class="ta-lbl">What the CCN Cloud answered</div><pre>${esc(o)}</pre></details>`).join("");
     taHistory.push({ role: "user", content: question }, { role: "assistant", content: text || "" }); taSay("");
   } catch (e) {
     a.remove(); const code = e && e.code;

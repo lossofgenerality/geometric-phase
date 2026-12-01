@@ -1,5 +1,5 @@
 """Build the TA's knowledge pack, ta/knowledge.json, from the Lab's own files (one source each):
-   the sixteen sections (their ledes and Wolfram cells), the language and its glossary, the paper written in the
+   the seventeen sections (their ledes and Wolfram cells), the language and its glossary, the paper written in the
    language, the paper's notebook section by section with its summary of results, the tutorial on the language (Part II names the
    language's blocks instead of repeating them), and the Lab's results and references.
    The rules (ta/rules.md) and the tool (ta/tool.json) are carried in the pack, so pages and the examination send the same."""
@@ -45,6 +45,19 @@ def plain(cells):  # the tutorial as plain text; Part II's code cells are the la
     return uni("\n\n".join(out))
 docs.append({"name": "Tutorial, Part I: the tools (= and :=, patterns, /: up-values, attributes, display rules) on simpler algebras", "source": "Geometric-Phase-Language-Tutorial.nb (src/tutorial/tutorial_cells.json)", "text": plain(tut["P1"])})
 docs.append({"name": "Tutorial, Part II: the Lab's language block by block, call by call", "source": "Geometric-Phase-Language-Tutorial.nb (src/tutorial/tutorial_cells.json)", "text": plain(tut["P2"])})
+def plainAll(cells):  # a notebook as plain text, its code included
+    out = []
+    for st, s in cells:
+        if st == "Input": out.append("```\n" + s + "\n```")
+        elif st == "Item": out.append("- " + s)
+        elif st in ("Section", "Subsection"): out.append(("## " if st == "Section" else "### ") + s)
+        else: out.append(s)
+    return uni("\n\n".join(out))
+sw = json.loads((R/"sidewinding/sidewinding_cells.json").read_text())
+docs.append({"name": "Sidewinding: the notebook, text and code (the model of Lab §17 in full)", "source": "sidewinding/Sidewinding.nb (sidewinding/sidewinding_cells.json)", "text": plainAll(sw["G"])})
+gr = json.loads((R/"grammars/grammar_cells.json").read_text())
+docs.append({"name": "Parametric grammars and modules: the notebook, text and code", "source": "grammars/Parametric-Grammars-and-Modules.nb (grammars/grammar_cells.json)", "text": plainAll(gr["G"])})
+docs.append({"name": "The Lab's companion pages and their demonstrations", "source": "ta/pages.md", "text": (R/"ta/pages.md").read_text()})
 docs.append({"name": "Results and references from the Lab", "source": "the Lab's sections, checked in its notebooks", "text": (R/"ta/results.md").read_text()})
 pack = {"title": "the Geometric Phase Lab", "built": datetime.datetime.now(datetime.timezone.utc).strftime("%d %B %Y, %H:%M UTC"),
         "rules": (R/"ta/rules.md").read_text(), "tool": json.loads((R/"ta/tool.json").read_text()), "documents": docs}

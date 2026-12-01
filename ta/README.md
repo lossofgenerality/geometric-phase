@@ -6,7 +6,7 @@
 
 | File | Holds |
 |---|---|
-| `knowledge.json` | the knowledge pack, built by `tools/build_ta.py` from the Lab's own files: the sixteen sections (ledes and Wolfram cells), the language and its glossary, the paper written in the language, the paper's notebook section by section with its summary, the tutorial on the language (`src/tutorial/tutorial_cells.json`, the source of `Geometric-Phase-Language-Tutorial.nb`), and `results.md`; it carries `rules.md` and `tool.json` |
+| `knowledge.json` | the knowledge pack, built by `tools/build_ta.py` from the Lab's own files: the seventeen sections (ledes and Wolfram cells), the language and its glossary, the paper written in the language, the paper's notebook section by section with its summary, the tutorial on the language (`src/tutorial/tutorial_cells.json`, the source of `Geometric-Phase-Language-Tutorial.nb`), and `results.md`; it carries `rules.md` and `tool.json` |
 | `rules.md` | the TA's house rules, sent with every question |
 | `tool.json` | the one tool, `run_wolfram`, which runs code in GeometricPhaseLabKernel's `gp` mode (the language loaded) |
 | `results.md` | the Lab's results and references, written for the pack |

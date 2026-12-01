@@ -1,9 +1,16 @@
 {
   "name": "run_wolfram",
-  "description": "Evaluate Wolfram Language in the Geometric Phase Lab's kernel in the CCN Cloud, with the Lab's language for Kelly and Murray's paper already loaded (groups gSE[2], gSE[3], gSO[3], gR[k]; lie[G][...] for Lie algebra elements; ⨯ bracket; Exp; Ad; forms with chart[{vars}], ⅆ, ∧; 𝒟 curvature; polygon, curve, lineIntegral, areaIntegral, geometricPhase, liftedPath; vectorField; hSpaces, controllability; check[label, test] prints ✓ or ✗). Returns the printed lines and check lines, any messages, and the result in InputForm; graphics are not returned as text. 60 second limit. Use exact numbers where possible, and N[...] for decimals.",
+  "description": "Evaluate Wolfram Language in the Geometric Phase Lab's kernel in the CCN Cloud, with the Lab's language for Kelly and Murray's paper already loaded (groups gSE[2], gSE[3], gSO[3], gR[k]; lie[G][...] for Lie algebra elements; ⨯ bracket; Exp; Ad; forms with chart[{vars}], ⅆ, ∧; 𝒟 curvature; polygon, curve, lineIntegral, areaIntegral, geometricPhase, liftedPath; vectorField; hSpaces, controllability; check[label, test] prints ✓ or ✗). Returns the printed lines and check lines, any messages, and the result in InputForm. A graphic (Plot, ParametricPlot, Graphics, Graphics3D, DensityPlot, ListPlot, ...) is not returned to you as text: it is shown to the reader as an image beneath your answer, so to show a plot make it the result of the code (or Print it). Keep plots small (ImageSize -> 360 or less). 60 second limit; define what you need in the same call, since each call starts afresh with only the language loaded. Use exact numbers where possible, and N[...] for decimals.",
   "input_schema": {
     "type": "object",
-    "properties": { "code": { "type": "string", "description": "Wolfram Language code; the paper's symbols may be typed as Unicode (ξ, ⅆ, ∧, ⨯, 𝒜, 𝒟) or as named characters." } },
-    "required": ["code"]
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "Wolfram Language code; the paper's symbols may be typed as Unicode (ξ, ⅆ, ∧, ⨯, 𝒜, 𝒟) or as named characters."
+      }
+    },
+    "required": [
+      "code"
+    ]
   }
 }

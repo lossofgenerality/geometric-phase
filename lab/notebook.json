@@ -1,63 +1,258 @@
 [
- ["Title", "Geometric Phase Lab"],
- ["Subtitle", "From vectors to the geometric phase, written in one algebraic language"],
- ["Text", "By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)\nAI System Programming Laboratory\nComputational Classnotes"],
- ["Text", "Updated {UPDATED} UTC. © Computational Classnotes · CC BY-NC-SA 4.0"],
- ["Text", "{voice} Sixteen sections in four parts: foundations, manifolds, bundles, and the geometric phase. Every section is written in the same symbols, the language of The Algebraic Language of Geometric Phases (first cell): g₁ ∘ g₂, ξ₁ ⨯ ξ₂, Ad_g, Exp, ⅆ, ∧, ⋆ (hodge), 𝒜 = ξ ⅆφ, 𝒟[𝒜], geometricPhase. Every result is checked; a check prints True or False. Evaluate the cells in order in a fresh kernel."],
- ["Text", "{voice} The thread through all four parts is one identity: a connection's curvature is the phase per unit area. It first appears as Green's theorem (§2), becomes Gauss–Bonnet (§3), the commutator of flows (§5) and of group elements (§7), the curvature of a connection (§9), and finally the turn of Foucault's pendulum, Berry's phase, the step of a robot, the turn of a floating body and the stroke of a swimmer (§11–§16)."],
- ["Section", "The language"],
- ["Input", "../src/language/gp_language.txt"],
- ["Input", "cells/s00_check.txt"],
- ["Section", "Part I  Foundations"],
- ["Subsection", "1  Vectors and frames"],
- ["Text", "{voice} A rotation is the exponential of an element of 𝔰𝔬(3); the hat turns a vector into the matrix of its cross product, and the Lie bracket of 𝔰𝔬(3) is the cross product itself."],
- ["Input", "cells/s01_vectors.txt"],
- ["Subsection", "2  Vector calculus as forms"],
- ["Text", "{voice} grad, curl and div are the one exterior derivative ⅆ, read through the Hodge star ⋆ and the flat and sharp maps; curl grad = 0 and div curl = 0 are both ⅆⅆ = 0; Green's theorem is the plane case of Stokes."],
- ["Input", "cells/s02_vectorcalculus.txt"],
- ["Subsection", "3  Curves and surfaces"],
- ["Text", "{voice} The frame connection of a surface: its exterior derivative is the Gauss curvature times the area, which makes Gauss–Bonnet a case of the area rule. The sphere and the torus."],
- ["Input", "cells/s03_surfaces.txt"],
- ["Section", "Part II  Manifolds"],
- ["Subsection", "4  Charts and tangent vectors"],
- ["Text", "{voice} Two stereographic charts of the sphere, their transition map, tangent vectors carried by the Jacobian, and forms carried by pullback. The north chart reverses orientation, which the pullback shows by its sign."],
- ["Input", "cells/s04_charts.txt"],
- ["Subsection", "5  Vector fields, flows and the Lie bracket"],
- ["Text", "{voice} Following X, then Y, then back along X and Y misses the start by ε²[X, Y]: the bracket measures how flows fail to commute. Brackets of the rotation fields reverse the sign of 𝔰𝔬(3)'s bracket."],
- ["Input", "cells/s05_fields.txt"],
- ["Subsection", "6  Differential forms"],
- ["Text", "{voice} The wedge product, the graded Leibniz rule for ⅆ, and ⅆ commuting with pullback: the rules that make Stokes' theorem chart-free."],
- ["Input", "cells/s06_forms.txt"],
- ["Subsection", "7  Lie groups"],
- ["Text", "{voice} Ad is a homomorphism; the Baker–Campbell–Hausdorff formula exp(εξ) exp(εη) = exp(ε(ξ + η) + ε²/2 [ξ, η]) + O(ε³) is the group form of the flow square of §5; the Jacobi identity on 𝔰𝔢(3)."],
- ["Input", "cells/s07_liegroups.txt"],
- ["Section", "Part III  Bundles"],
- ["Subsection", "8  Principal bundles and connections"],
- ["Text", "{eye} Kelly and Murray's Example 1 on Q = ℝ² × SE(2). {voice} The two axioms of a connection, checked in the language: Γ(ξ_Q) = ξ and Γ(TΦ_h v) = Ad_h Γ(v)."],
- ["Input", "cells/s08_bundles.txt"],
- ["Subsection", "9  Curvature and holonomy"],
- ["Text", "{voice} The small-loop law, phase ≈ Exp[−ε² 𝒟𝒜], seen converging; Ambrose–Singer: the holonomy algebra of the two-wheeled robot is the two translations, so its loops never turn it."],
- ["Input", "cells/s09_curvature.txt"],
- ["Subsection", "10  Nonholonomic constraints"],
- ["Text", "{voice} The car: its constraints are not integrable (Frobenius fails), and its two lifted fields with their brackets span all five directions (Chow succeeds), the same answer Proposition 5 gives from the connection."],
- ["Input", "cells/s10_constraints.txt"],
- ["Section", "Part IV  The geometric phase"],
- ["Subsection", "11  Parallel transport and Foucault's pendulum"],
- ["Text", "{voice} Carried once round its circle of latitude in a sidereal day, the swing plane turns by 360° sin(latitude): about 11.3° an hour at the Panthéon in Paris, where Foucault showed it in 1851."],
- ["Input", "cells/s11_foucault.txt"],
- ["Subsection", "12  Berry's phase"],
- ["Text", "{voice} A spin-½ turned slowly round a cone picks up minus half the solid angle: the same connection as §11, at half the strength, checked against Pancharatnam's discrete product."],
- ["Input", "cells/s12_berry.txt"],
- ["Subsection", "13  Locomotion"],
- ["Text", "{eye} Kelly and Murray's robots in the language: two wheels, the car, the inchworm and the sidewinder."],
- ["Input", "cells/s13_locomotion.txt"],
- ["Subsection", "14  The mechanical connection"],
- ["Text", "{voice} Zero angular momentum makes Noether's law a connection: a floating body turns by moving its arms in a loop, as a falling cat does, with no torque."],
- ["Input", "cells/s14_cat.txt"],
- ["Subsection", "15  Swimming at low Reynolds number"],
- ["Text", "{voice} Three spheres in a line. Without hydrodynamic interaction the connection is exact and no stroke moves the swimmer (Purcell's scallop theorem); with the Oseen interaction the curvature is −7a/(12L²), giving the known (7/12) a (ε/L)² per square stroke."],
- ["Input", "cells/s15_swimmer.txt"],
- ["Subsection", "16  Choosing a gait"],
- ["Text", "{voice} A gait earns its motion where it encloses curvature: map |𝒟𝒜|, put the loop where it is largest."],
- ["Input", "cells/s16_gaits.txt"]
+[
+"Title",
+"Geometric Phase Lab"
+],
+[
+"Subtitle",
+"From vectors to the geometric phase, written in one algebraic language"
+],
+[
+"Text",
+"By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)\nAI System Programming Laboratory\nComputational Classnotes"
+],
+[
+"Text",
+"Updated {UPDATED} UTC. © Computational Classnotes · CC BY-NC-SA 4.0"
+],
+[
+"Text",
+"{voice} Seventeen sections in four parts: foundations, manifolds, bundles, and the geometric phase. Every section is written in the same symbols, the language of The Algebraic Language of Geometric Phases (first cell): g₁ ∘ g₂, ξ₁ ⨯ ξ₂, Ad_g, Exp, ⅆ, ∧, ⋆ (hodge), 𝒜 = ξ ⅆφ, 𝒟[𝒜], geometricPhase. Every result is checked; a check prints True or False. Evaluate the cells in order in a fresh kernel."
+],
+[
+"Text",
+"{voice} The thread through all four parts is one identity: a connection's curvature is the phase per unit area. It first appears as Green's theorem (§2), becomes Gauss–Bonnet (§3), the commutator of flows (§5) and of group elements (§7), the curvature of a connection (§9), and finally the turn of Foucault's pendulum, Berry's phase, the step of a robot, the turn of a floating body and the stroke of a swimmer and the step of a sidewinding snake (§11–§17)."
+],
+[
+"Section",
+"The language"
+],
+[
+"Input",
+"../src/language/gp_language.txt"
+],
+[
+"Input",
+"cells/s00_check.txt"
+],
+[
+"Section",
+"Part I  Foundations"
+],
+[
+"Subsection",
+"1  Vectors and frames"
+],
+[
+"Text",
+"{voice} A rotation is the exponential of an element of 𝔰𝔬(3); the hat turns a vector into the matrix of its cross product, and the Lie bracket of 𝔰𝔬(3) is the cross product itself."
+],
+[
+"Input",
+"cells/s01_vectors.txt"
+],
+[
+"Subsection",
+"2  Vector calculus as forms"
+],
+[
+"Text",
+"{voice} grad, curl and div are the one exterior derivative ⅆ, read through the Hodge star ⋆ and the flat and sharp maps; curl grad = 0 and div curl = 0 are both ⅆⅆ = 0; Green's theorem is the plane case of Stokes."
+],
+[
+"Input",
+"cells/s02_vectorcalculus.txt"
+],
+[
+"Subsection",
+"3  Curves and surfaces"
+],
+[
+"Text",
+"{voice} The frame connection of a surface: its exterior derivative is the Gauss curvature times the area, which makes Gauss–Bonnet a case of the area rule. The sphere and the torus."
+],
+[
+"Input",
+"cells/s03_surfaces.txt"
+],
+[
+"Section",
+"Part II  Manifolds"
+],
+[
+"Subsection",
+"4  Charts and tangent vectors"
+],
+[
+"Text",
+"{voice} Two stereographic charts of the sphere, their transition map, tangent vectors carried by the Jacobian, and forms carried by pullback. The north chart reverses orientation, which the pullback shows by its sign."
+],
+[
+"Input",
+"cells/s04_charts.txt"
+],
+[
+"Subsection",
+"5  Vector fields, flows and the Lie bracket"
+],
+[
+"Text",
+"{voice} Following X, then Y, then back along X and Y misses the start by ε²[X, Y]: the bracket measures how flows fail to commute. Brackets of the rotation fields reverse the sign of 𝔰𝔬(3)'s bracket."
+],
+[
+"Input",
+"cells/s05_fields.txt"
+],
+[
+"Subsection",
+"6  Differential forms"
+],
+[
+"Text",
+"{voice} The wedge product, the graded Leibniz rule for ⅆ, and ⅆ commuting with pullback: the rules that make Stokes' theorem chart-free."
+],
+[
+"Input",
+"cells/s06_forms.txt"
+],
+[
+"Subsection",
+"7  Lie groups"
+],
+[
+"Text",
+"{voice} Ad is a homomorphism; the Baker–Campbell–Hausdorff formula exp(εξ) exp(εη) = exp(ε(ξ + η) + ε²/2 [ξ, η]) + O(ε³) is the group form of the flow square of §5; the Jacobi identity on 𝔰𝔢(3)."
+],
+[
+"Input",
+"cells/s07_liegroups.txt"
+],
+[
+"Section",
+"Part III  Bundles"
+],
+[
+"Subsection",
+"8  Principal bundles and connections"
+],
+[
+"Text",
+"{eye} Kelly and Murray's Example 1 on Q = ℝ² × SE(2). {voice} The two axioms of a connection, checked in the language: Γ(ξ_Q) = ξ and Γ(TΦ_h v) = Ad_h Γ(v)."
+],
+[
+"Input",
+"cells/s08_bundles.txt"
+],
+[
+"Subsection",
+"9  Curvature and holonomy"
+],
+[
+"Text",
+"{voice} The small-loop law, phase ≈ Exp[−ε² 𝒟𝒜], seen converging; Ambrose–Singer: the holonomy algebra of the two-wheeled robot is the two translations, so its loops never turn it."
+],
+[
+"Input",
+"cells/s09_curvature.txt"
+],
+[
+"Subsection",
+"10  Nonholonomic constraints"
+],
+[
+"Text",
+"{voice} The car: its constraints are not integrable (Frobenius fails), and its two lifted fields with their brackets span all five directions (Chow succeeds), the same answer Proposition 5 gives from the connection."
+],
+[
+"Input",
+"cells/s10_constraints.txt"
+],
+[
+"Section",
+"Part IV  The geometric phase"
+],
+[
+"Subsection",
+"11  Parallel transport and Foucault's pendulum"
+],
+[
+"Text",
+"{voice} Carried once round its circle of latitude in a sidereal day, the swing plane turns by 360° sin(latitude): about 11.3° an hour at the Panthéon in Paris, where Foucault showed it in 1851."
+],
+[
+"Input",
+"cells/s11_foucault.txt"
+],
+[
+"Subsection",
+"12  Berry's phase"
+],
+[
+"Text",
+"{voice} A spin-½ turned slowly round a cone picks up minus half the solid angle: the same connection as §11, at half the strength, checked against Pancharatnam's discrete product."
+],
+[
+"Input",
+"cells/s12_berry.txt"
+],
+[
+"Subsection",
+"13  Locomotion"
+],
+[
+"Text",
+"{eye} Kelly and Murray's robots in the language: two wheels, the car, the inchworm and the sidewinder."
+],
+[
+"Input",
+"cells/s13_locomotion.txt"
+],
+[
+"Subsection",
+"14  The mechanical connection"
+],
+[
+"Text",
+"{voice} Zero angular momentum makes Noether's law a connection: a floating body turns by moving its arms in a loop, as a falling cat does, with no torque."
+],
+[
+"Input",
+"cells/s14_cat.txt"
+],
+[
+"Subsection",
+"15  Swimming at low Reynolds number"
+],
+[
+"Text",
+"{voice} Three spheres in a line. Without hydrodynamic interaction the connection is exact and no stroke moves the swimmer (Purcell's scallop theorem); with the Oseen interaction the curvature is −7a/(12L²), giving the known (7/12) a (ε/L)² per square stroke."
+],
+[
+"Input",
+"cells/s15_swimmer.txt"
+],
+[
+"Subsection",
+"16  Choosing a gait"
+],
+[
+"Text",
+"{voice} A gait earns its motion where it encloses curvature: map |𝒟𝒜|, put the loop where it is largest."
+],
+[
+"Input",
+"cells/s16_gaits.txt"
+],
+[
+"Subsection",
+"17  Sidewinding"
+],
+[
+"Text",
+"{voice} The sidewinder rattlesnake's two waves (Astley et al., PNAS 2015) on a 16-joint robot: contact where the vertical wave is low, and the body velocity that makes the links in contact slip least, a connection on SE(2). Straight sidewinding moves half a body length a cycle at right angles to the body; a 180° shift of the vertical wave reverses it without turning; an amplitude gradient steers it; a vertical wave 0.6 times as dense spins it. The full treatment: sidewinding/Sidewinding.nb."
+],
+[
+"Input",
+"cells/s17_sidewinding.txt"
+]
 ]

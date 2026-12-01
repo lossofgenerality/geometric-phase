@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidewinding</title>
-<meta name="ccn-build" content="2026.12.01-2024">
+<meta name="ccn-build" content="2026.12.01-2036">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -99,7 +99,7 @@ select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radi
 </aside>
 </section>
 <footer>
-By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build 2026.12.01-2024. © Computational Classnotes · CC BY-NC-SA 4.0
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build 2026.12.01-2036. © Computational Classnotes · CC BY-NC-SA 4.0
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -320,6 +320,7 @@ function makeBundle(el, opts = {}) {
 }
 
 /* BUNDLE:END */
+/* SIDEWIND:BEGIN */
 /* ===== Sidewinding, as in sidewinding/sidewind_core.wl =====
    © Computational Classnotes · CC BY-NC-SA 4.0
    16 joints alternating yaw and pitch, 17 links, body length 1. Horizontal wave: joint angles Ah (1 + g(s − 1/2)) sin(2π ξ s − τ);
@@ -370,6 +371,8 @@ function compose([x, y, t], [a, b, u]) { const c = Math.cos(t), s = Math.sin(t);
 const wrap = t => Math.atan2(Math.sin(t), Math.cos(t));   // the angle of a group element, in (−π, π], as the language reads it
 function cycle(p, n = 720, o) { let g = [0, 0, 0]; const h = 2 * Math.PI / n;
   for (let k = 1; k <= n; k++) { const xi = connectionAt((k - 0.5) * h, p, o); g = compose(g, expSE2(xi.map(v => v * h))); } return [g[0], g[1], wrap(g[2])]; }
+
+/* SIDEWIND:END */
 
 /* ----- the gaits ----- */
 const P0 = { Ah: 0.7, Av: 0.25, xi: 1, ratio: 1, phi: -Math.PI / 2, grad: 0 };

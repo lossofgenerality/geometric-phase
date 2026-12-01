@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidewinding</title>
+<meta name="ccn-build" content="__BUILD__">
+<link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field notebook on a dune: the snake, its tracks, and the numbers of each cycle.
+   IDEA: the robot's two waves drawn as they move; the sand keeps every place the body touched.
+   PICTURE: a 16-joint snake on pale sand, lifted links light and grounded links dark, its J-shaped tracks behind it.
+   COLOUR and TYPE: sand, umber body, brick-red path, white panels; Schibsted Grotesk; numbers tabular.
+   LAYOUT: stage left and wide, panel right; stacked below 900px as tabs, stage, panel. */
+:root{color-scheme:light dark;--bg:light-dark(#ece4d4,#16130f);--ink:light-dark(#18140e,#ede6da);--panel:light-dark(#ffffff,#221e18);--line:light-dark(#d6cbb6,#3b342b);--accent:#b5451b;--muted:light-dark(#62584a,#aa9f90)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px max(4vw,16px) 8px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+.appbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;margin-bottom:6px}
+.appbar .build{font-size:12px;color:var(--muted)}.appbar .say{font-size:14px;color:var(--accent)}
+button.abtn{background:#e07a12;border-color:#e07a12;color:#1a0e02;font-weight:600}
+button.abtn.new{box-shadow:0 0 0 3px rgba(224,122,18,.35)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px) 10px}
+.tabs button{flex:none}
+button,select,input{font:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start;gap:16px;padding:0 max(4vw,16px) 24px}
+.stage{position:sticky;top:12px;height:min(80vh,760px);min-height:420px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.hud{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+aside h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+aside p{margin:0 0 12px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+.ctl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.5em;gap:6px 10px;align-items:center;margin:8px 0}
+.ctl label{font-size:14px;color:var(--muted)}.ctl output{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
+td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+.ok{color:#15803d;font-weight:700}.bad{color:#ff0000;font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+.fig{border:1px solid var(--line);border-radius:8px;margin:8px 0 4px;height:150px;position:relative}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+footer{padding:12px max(4vw,16px) 28px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;height:62vh;min-height:360px}}
+</style>
+</head>
+<body>
+<header>
+<div class="appbar"><span style="margin-right:auto;display:flex;align-items:center;gap:14px"><a class="ccn-logo" href="../" aria-label="Computational Classnotes"><picture><source srcset="../brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a><a href="../" style="color:var(--muted);font-size:14px">← Geometric phase</a></span><span class="say" id="ccn-say" role="status" aria-live="polite"></span><span class="build" id="ccn-build"></span><button class="abtn" id="ccn-update" type="button">Update</button></div>
+<h1>Sidewinding</h1>
+<p class="lede">The sidewinder rattlesnake moves with two waves, one bending its body and one lifting it, a quarter-cycle apart (Astley et al., PNAS 2015). Each cycle of the waves is a closed loop of shapes, and the motion it buys is a geometric phase. Here a 16-joint snake robot runs the template on sand; every place it touches stays in the sand. The model and its numbers are those of the notebook <a href="Sidewinding.nb">Sidewinding.nb</a>.</p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Gaits"></nav>
+<main>
+<div class="stage" id="stage"><div class="hud" id="hud">drag to turn · scroll or pinch to zoom · dark links touch the sand</div></div>
+<aside>
+<div class="eyebrow" id="exFig"></div>
+<h2 id="exName"></h2>
+<p id="exAbout"></p>
+<div class="row"><button id="play" aria-pressed="true">Pause</button><button id="clear">Clear the sand</button><button id="follow" aria-pressed="true">Follow</button></div>
+<div id="sliders"></div>
+<div class="eyebrow" style="margin-top:12px">The connection along the cycle</div>
+<div class="fig"><svg id="conn" role="img" aria-label="The three components of the connection over one cycle"></svg></div>
+<p class="note">v<sub>x</sub> (along the body, blue), v<sub>y</sub> (across, red) and ω (green), per unit of wave phase. They jump each time a link touches down or lifts off.</p>
+<div class="eyebrow" style="margin-top:12px">One cycle, with these settings</div>
+<table><thead><tr><th></th><th>across</th><th>along</th><th>turn</th></tr></thead><tbody id="cyc"></tbody></table>
+<div class="eyebrow" style="margin-top:14px">Checks against the notebook</div>
+<table><thead><tr><th>Gait</th><th>here</th><th>notebook</th></tr></thead><tbody id="checks"></tbody></table>
+<p class="note" id="verdict"></p>
+</aside>
+</main>
+<footer>
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build __BUILD__. © Computational Classnotes · CC BY-NC-SA 4.0
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* CCNAPP:BEGIN */
+/* CCNAPP:END */
+/* ===== Sidewinding, as in sidewinding/sidewind_core.wl =====
+   © Computational Classnotes · CC BY-NC-SA 4.0
+   16 joints alternating yaw and pitch, 17 links, body length 1. Horizontal wave: joint angles Ah (1 + g(s − 1/2)) sin(2π ξ s − τ);
+   vertical wave: Av sin(2π ξ r s − τ + φ), which decides contact (a link touches where it is below zc). The body velocity is the one
+   that makes the links in contact slip least (viscous-like friction, no inertia); one cycle of τ is the product of its small motions. */
+const NJ = 16, ELL = 1 / (NJ + 1), SJ = Array.from({ length: NJ }, (_, i) => (i + 1) / (NJ + 1));
+function waves(tau, p) {
+  const xv = p.xi * p.ratio, h = [], v = [];
+  for (let i = 0; i < NJ; i++) { h.push(p.Ah * (1 + p.grad * (SJ[i] - 0.5)) * Math.sin(2 * Math.PI * p.xi * SJ[i] - tau)); v.push(p.Av * Math.sin(2 * Math.PI * xv * SJ[i] - tau + p.phi)); }
+  return [h, v];
+}
+function backbone(tau, p) {
+  const [h] = waves(tau, p); let head = 0; const th = [], pts = [[0, 0]];
+  for (let k = 1; k <= NJ + 1; k++) { th.push(head); if (k <= NJ && k % 2 === 1) head += h[k - 1]; }
+  for (let k = 0; k <= NJ; k++) { const l = pts[pts.length - 1]; pts.push([l[0] + ELL * Math.cos(th[k]), l[1] + ELL * Math.sin(th[k])]); }
+  const mids = [], z = [];
+  for (let k = 0; k <= NJ; k++) { mids.push([(pts[k][0] + pts[k + 1][0]) / 2, (pts[k][1] + pts[k + 1][1]) / 2]);
+    z.push(p.Av * Math.sin(2 * Math.PI * p.xi * p.ratio * ((k + 0.5) / (NJ + 1)) - tau + p.phi)); }
+  return [mids, th, z];
+}
+function bodyShape(tau, p) {
+  const [m, th, z] = backbone(tau, p); const n = m.length;
+  let cx = 0, cy = 0, tb = 0; for (let k = 0; k < n; k++) { cx += m[k][0]; cy += m[k][1]; tb += th[k]; } cx /= n; cy /= n; tb /= n;
+  const c = Math.cos(-tb), s = Math.sin(-tb);
+  return [m.map(([x, y]) => [c * (x - cx) - s * (y - cy), s * (x - cx) + c * (y - cy)]), th.map(a => a - tb), z];
+}
+function solve3(K, F) {   // Gaussian elimination with partial pivoting
+  const A = K.map((r, i) => r.concat([F[i]]));
+  for (let c = 0; c < 3; c++) { let piv = c; for (let r = c + 1; r < 3; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r; [A[c], A[piv]] = [A[piv], A[c]];
+    for (let r = c + 1; r < 3; r++) { const f = A[r][c] / A[c][c]; for (let j = c; j < 4; j++) A[r][j] -= f * A[c][j]; } }
+  const x = [0, 0, 0]; for (let r = 2; r >= 0; r--) { let s = A[r][3]; for (let j = r + 1; j < 3; j++) s -= A[r][j] * x[j]; x[r] = s / A[r][r]; }
+  return x;
+}
+function connectionAt(tau, p, o = {}) {   // −𝒜(τ): (v_x, v_y, ω) per unit of wave phase
+  const ct = o.ct ?? 1, cn = o.cn ?? 1, zc = o.zc ?? 0, d = 1e-4;
+  const [q, a, z] = bodyShape(tau, p), qp = bodyShape(tau + d, p)[0], qm = bodyShape(tau - d, p)[0];
+  const K = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], F = [0, 0, 0];
+  for (let k = 0; k < q.length; k++) { if (!(z[k] < zc)) continue;
+    const M = [[1, 0, -q[k][1]], [0, 1, q[k][0]]], t = [Math.cos(a[k]), Math.sin(a[k])], n = [-t[1], t[0]];
+    const W = [[ct*t[0]*t[0] + cn*n[0]*n[0], ct*t[0]*t[1] + cn*n[0]*n[1]], [ct*t[1]*t[0] + cn*n[1]*n[0], ct*t[1]*t[1] + cn*n[1]*n[1]]];
+    const dq = [(qp[k][0] - qm[k][0]) / (2*d), (qp[k][1] - qm[k][1]) / (2*d)];
+    const WM = [0, 1].map(i => [0, 1, 2].map(j => W[i][0]*M[0][j] + W[i][1]*M[1][j])), Wd = [W[0][0]*dq[0] + W[0][1]*dq[1], W[1][0]*dq[0] + W[1][1]*dq[1]];
+    for (let i = 0; i < 3; i++) { for (let j = 0; j < 3; j++) K[i][j] += M[0][i]*WM[0][j] + M[1][i]*WM[1][j]; F[i] += M[0][i]*Wd[0] + M[1][i]*Wd[1]; } }
+  return solve3(K, F).map(x => -x);
+}
+function expSE2([vx, vy, w]) { if (Math.abs(w) < 1e-12) return [vx, vy, w]; const s = Math.sin(w), c = Math.cos(w); return [(s*vx - (1 - c)*vy)/w, ((1 - c)*vx + s*vy)/w, w]; }
+function compose([x, y, t], [a, b, u]) { const c = Math.cos(t), s = Math.sin(t); return [x + c*a - s*b, y + s*a + c*b, t + u]; }
+const wrap = t => Math.atan2(Math.sin(t), Math.cos(t));   // the angle of a group element, in (−π, π], as the language reads it
+function cycle(p, n = 720, o) { let g = [0, 0, 0]; const h = 2 * Math.PI / n;
+  for (let k = 1; k <= n; k++) { const xi = connectionAt((k - 0.5) * h, p, o); g = compose(g, expSE2(xi.map(v => v * h))); } return [g[0], g[1], wrap(g[2])]; }
+
+/* ----- the gaits ----- */
+const P0 = { Ah: 0.7, Av: 0.25, xi: 1, ratio: 1, phi: -Math.PI / 2, grad: 0 };
+const GAITS = {
+  straight: { tab: "Sidewinding", fig: "Two waves, φ = −90°", name: "Straight sidewinding", about: "The vertical wave lifts half the body; the horizontal wave carries the lifted half sideways and sets it down ahead. The snake travels at right angles to its own axis, about half a body length per cycle, and the grounded links barely slip.", set: {} },
+  reversal: { tab: "Reversal turn", fig: "φ jumps by 180°", name: "Reversal turning", about: "Press Reverse: the vertical wave's phase jumps by 180°, so the parts that touched now lift and the lifted parts touch. The snake goes back the way it came, without turning its body. The snakes turned 89° ± 28° per cycle this way, up to 177°.", set: {}, reverse: true },
+  differential: { tab: "Differential turn", fig: "An amplitude gradient", name: "Differential turning", about: "The horizontal wave grows (or shrinks) from head to tail, so one end travels farther than the other and the snake curves, like a car steering. The snakes reached 26° ± 18° per cycle.", set: { grad: 0.8 } },
+  frequency: { tab: "Frequency turn", fig: "Vertical wave 0.6 times as dense", name: "Frequency turning", about: "Found with the robot and never seen in snakes: the vertical wave given 0.6 times the spatial frequency of the horizontal one turns the body almost in place. The robot turned up to 127° per cycle; the model, 139°.", set: { ratio: 0.6 } }
+};
+const SLIDERS = [["Ah", "horizontal amplitude", 0.2, 1.2, 0.01], ["Av", "vertical amplitude", 0.05, 0.6, 0.01], ["xi", "waves per body", 0.6, 1.6, 0.01], ["ratio", "vertical / horizontal frequency", 0.5, 1.5, 0.01], ["grad", "amplitude gradient", -1, 1, 0.01]];
+/* the notebook's numbers (Sidewinding.nb, sections 4 and 5; 720 steps): across, along (body lengths), turn (degrees) */
+const NB = { straight: [-0.517947863544233, 0.0338353708799175, 0.012397822228747352], reversal: [0.5188141971682702, -0.01570673073673064, -0.012397822195278931],
+  differential: [-0.5044401722325658, 0.0936101506608507, 12.713647698140484], frequency: [0.040839520009506296, 0.4147166644361305, -139.30939552183355] };
+
+/* ----- the stage ----- */
+const $ = s => document.querySelector(s), stage = $("#stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.insertBefore(renderer.domElement, stage.firstChild);
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+renderer.setClearColor(dark ? 0x221e18 : 0xf4eee2);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.01, 200);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9b8a6a, 0.85)); const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(2, 4, 1); scene.add(sun);
+const sand = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: dark ? 0x5b5040 : 0xe6d7b8 })); sand.rotation.x = -Math.PI / 2; scene.add(sand);
+const grid = new THREE.GridHelper(400, 400, dark ? 0x6e624f : 0xd3c19c, dark ? 0x6e624f : 0xd3c19c); grid.position.y = 0.0005; scene.add(grid);
+const linkGeo = new THREE.CylinderGeometry(0.018, 0.018, ELL * 0.96, 10);
+const matDown = new THREE.MeshLambertMaterial({ color: 0x5a3416 }), matUp = new THREE.MeshLambertMaterial({ color: 0xd9b37a });
+const links = Array.from({ length: NJ + 1 }, () => { const m = new THREE.Mesh(linkGeo, matDown); scene.add(m); return m; });
+const MAXMARK = 20000, marks = new THREE.InstancedMesh(new THREE.CircleGeometry(0.012, 8), new THREE.MeshBasicMaterial({ color: dark ? 0x2b2014 : 0x8a6a3e }), MAXMARK);
+marks.count = 0; scene.add(marks); let markNext = 0, markTotal = 0;
+const pathGeo = new THREE.BufferGeometry(), PATHMAX = 6000, pathPos = new Float32Array(PATHMAX * 3); pathGeo.setAttribute("position", new THREE.BufferAttribute(pathPos, 3)); pathGeo.setDrawRange(0, 0);
+const path = new THREE.Line(pathGeo, new THREE.LineBasicMaterial({ color: 0xb5451b })); scene.add(path); let pathN = 0;
+const W = (x, y, h) => new THREE.Vector3(x, h, -y);   // the plane (x, y) of the model is the ground (x, −z) of the scene
+let p = Object.assign({}, P0), g = [0, 0, 0], tau = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, follow = true, cur = "straight", stepCount = 0;
+const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), sc = new THREE.Vector3(1, 1, 1);
+function drawSnake() {
+  const [q, a, z] = bodyShape(tau, p), c = Math.cos(g[2]), s = Math.sin(g[2]);
+  for (let k = 0; k < q.length; k++) {
+    const wx = g[0] + c*q[k][0] - s*q[k][1], wy = g[1] + s*q[k][0] + c*q[k][1], ang = a[k] + g[2], down = z[k] < 0;
+    const hgt = 0.018 + (down ? 0 : 0.6 * z[k]);
+    const dir = new THREE.Vector3(Math.cos(ang), 0, -Math.sin(ang)); q4.setFromUnitVectors(up, dir);
+    links[k].position.copy(W(wx, wy, hgt)); links[k].quaternion.copy(q4); links[k].material = down ? matDown : matUp;
+  }
+}
+function stampTracks() {
+  const [q, , z] = bodyShape(tau, p), c = Math.cos(g[2]), s = Math.sin(g[2]), rx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
+  for (let k = 0; k < q.length; k++) if (z[k] < 0) {
+    const wx = g[0] + c*q[k][0] - s*q[k][1], wy = g[1] + s*q[k][0] + c*q[k][1];
+    m4.compose(W(wx, wy, 0.001), rx, sc); marks.setMatrixAt(markNext, m4); markNext = (markNext + 1) % MAXMARK; markTotal++; }
+  marks.count = Math.min(markTotal, MAXMARK); marks.instanceMatrix.needsUpdate = true;
+  if (pathN < PATHMAX) { const v = W(g[0], g[1], 0.002); pathPos.set([v.x, v.y, v.z], pathN * 3); pathN++; pathGeo.setDrawRange(0, pathN); pathGeo.attributes.position.needsUpdate = true; }
+}
+function clearSand() { markTotal = 0; markNext = 0; marks.count = 0; pathN = 0; pathGeo.setDrawRange(0, 0); }
+function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize);
+function placeCamera() { const v = W(g[0], g[1], 0); controls.target.copy(v); camera.position.set(v.x + 0.6, 1.5, v.z + 1.9); }
+
+/* ----- the panel ----- */
+const tabs = $("#tabs");
+Object.entries(GAITS).forEach(([k, s]) => { const b = document.createElement("button"); b.textContent = s.tab; b.dataset.k = k; b.onclick = () => select(k); tabs.appendChild(b); });
+function select(k) {
+  cur = k; const G = GAITS[k]; p = Object.assign({}, P0, G.set); g = [0, 0, 0]; tau = 0; clearSand(); placeCamera();
+  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+  $("#exFig").textContent = G.fig; $("#exName").textContent = G.name; $("#exAbout").textContent = G.about;
+  const box = $("#sliders"); box.innerHTML = "";
+  if (G.reverse) { const d = document.createElement("div"); d.className = "row"; d.innerHTML = '<button id="rev">Reverse (φ + 180°)</button><span class="note" id="phiNow"></span>'; box.appendChild(d);
+    d.querySelector("#rev").onclick = () => { p.phi = p.phi > 0 ? -Math.PI / 2 : Math.PI / 2; showPhi(); refresh(); }; }
+  SLIDERS.forEach(([key, label, lo, hi, step]) => { const d = document.createElement("div"); d.className = "ctl";
+    d.innerHTML = `<label for="s-${key}">${label}</label><input id="s-${key}" type="range" min="${lo}" max="${hi}" step="${step}" value="${p[key]}"><output>${p[key]}</output>`;
+    const inp = d.querySelector("input"), out = d.querySelector("output"); inp.oninput = () => { p[key] = +inp.value; out.textContent = inp.value; refresh(); };
+    box.appendChild(d); });
+  showPhi(); refresh(); history.replaceState(null, "", "#" + k);
+}
+function showPhi() { const e = $("#phiNow"); if (e) e.textContent = "φ = " + Math.round(p.phi / Math.PI * 180) + "°"; }
+let refreshT = null;
+function refresh() { clearTimeout(refreshT); refreshT = setTimeout(() => {
+  const c = cycle(p, 360); $("#cyc").innerHTML = `<tr><td>per cycle</td><td>${c[1].toFixed(3)}</td><td>${c[0].toFixed(3)}</td><td>${(c[2] * 180 / Math.PI).toFixed(1)}°</td></tr><tr><td class="note">body lengths, degrees</td><td></td><td></td><td></td></tr>`;
+  drawConnection(); }, 60); }
+function drawConnection() {
+  const svg = $("#conn"), w = svg.clientWidth || 300, h = svg.clientHeight || 150, N = 240, vals = [];
+  for (let i = 0; i <= N; i++) vals.push(connectionAt(2 * Math.PI * i / N, p));
+  const mx = Math.max(1e-9, ...vals.flat().map(Math.abs)), X = i => 6 + (w - 12) * i / N, Y = v => h / 2 - (h / 2 - 8) * v / mx;
+  const line = (j, col) => `<polyline fill="none" stroke="${col}" stroke-width="1.6" points="${vals.map((v, i) => X(i).toFixed(1) + "," + Y(v[j]).toFixed(1)).join(" ")}"/>`;
+  const now = X((tau % (2 * Math.PI)) / (2 * Math.PI) * N);
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = `<line x1="6" x2="${w - 6}" y1="${h / 2}" y2="${h / 2}" stroke="currentColor" stroke-opacity=".25"/>` + line(0, "#2c6db0") + line(1, "#c8371e") + line(2, "#15803d") +
+    `<line id="nowLine" x1="${now}" x2="${now}" y1="4" y2="${h - 4}" stroke="currentColor" stroke-opacity=".5"/><text x="8" y="14" font-size="11" fill="currentColor" opacity=".6">τ: 0 → 2π</text>`;
+}
+function runChecks() {
+  let all = true; const rows = Object.entries(NB).map(([k, nb]) => {
+    const pp = Object.assign({}, P0, GAITS[k].set, k === "reversal" ? { phi: Math.PI / 2 } : {}), c = cycle(pp, 720), here = [c[1], c[0], c[2] * 180 / Math.PI];
+    const ok = here.every((v, i) => Math.abs(v - nb[i]) < 1e-6 * Math.max(1, Math.abs(nb[i]))); if (!ok) all = false;
+    return `<tr><td>${GAITS[k].tab}</td><td>${here[0].toFixed(4)}, ${here[2].toFixed(2)}°</td><td class="${ok ? "ok" : "bad"}">${nb[0].toFixed(4)}, ${nb[2].toFixed(2)}°</td></tr>`; });
+  $("#checks").innerHTML = rows.join("");
+  $("#verdict").textContent = all ? "All four gaits agree with the notebook to six significant figures (sideways motion, turn per cycle)." : "Differs from the notebook: report it, please.";
+}
+$("#play").onclick = () => { playing = !playing; $("#play").setAttribute("aria-pressed", playing); $("#play").textContent = playing ? "Pause" : "Play"; };
+$("#play").setAttribute("aria-pressed", playing); $("#play").textContent = playing ? "Pause" : "Play";
+$("#clear").onclick = clearSand;
+$("#follow").onclick = () => { follow = !follow; $("#follow").setAttribute("aria-pressed", follow); };
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  if (playing) { const steps = 4, h = dt * 2.2 / steps;   // about one cycle every three seconds
+    for (let i = 0; i < steps; i++) { const xi = connectionAt(tau + h / 2, p); g = compose(g, expSE2(xi.map(v => v * h))); tau += h; }
+    if (++stepCount % 3 === 0) stampTracks(); }
+  drawSnake();
+  if (follow) { const v = W(g[0], g[1], 0), d = v.clone().sub(controls.target); controls.target.add(d.multiplyScalar(0.05)); camera.position.add(d); }
+  const nl = document.getElementById("nowLine"); if (nl) { const w = $("#conn").clientWidth || 300, x = 6 + (w - 12) * ((tau % (2 * Math.PI)) / (2 * Math.PI)); nl.setAttribute("x1", x); nl.setAttribute("x2", x); }
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+resize(); select(GAITS[location.hash.slice(1)] ? location.hash.slice(1) : "straight"); setTimeout(runChecks, 50); requestAnimationFrame(frame);
+{ const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
+  document.getElementById('ccn-build').textContent = 'build __BUILD__';
+  ccnApp({ cachePrefix: 'gp-sidewinding-', build: '__BUILD__', what: 'this page', What: 'This page', title: 'Sidewinding', say, sw: false }); }
+</script>
+</body>
+</html>

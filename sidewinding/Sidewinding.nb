@@ -1,0 +1,1612 @@
+(* Content-type: application/vnd.wolfram.cdf.text *)
+
+(*** Wolfram CDF File ***)
+(* http://www.wolfram.com/cdf *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*************************************************************************)
+(*                                                                       *)
+(*                                                                       *)
+(*  This file was created under the Wolfram Enterprise licensing terms.  *)
+(*                                                                       *)
+(*       For additional information concerning CDF licensing see:        *)
+(*                                                                       *)
+(*        www.wolfram.com/cdf/adopting-cdf/licensing-options.html        *)
+(*                                                                       *)
+(*                                                                       *)
+(*                                                                       *)
+(*************************************************************************)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[      1060,         20]
+NotebookDataLength[     70545,       1590]
+NotebookOptionsPosition[     65412,       1530]
+NotebookOutlinePosition[     65729,       1544]
+CellTagsIndexPosition[     65686,       1541]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ GraphicsBox[
+  TagBox[RasterBox[CompressedData["
+1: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
+
+    "], {{0, 76.}, {140., 0}}, {0, 255},
+    ColorFunction->RGBColor],
+   BoxForm`ImageTag["Byte", ColorSpace -> "RGB", Interleaving -> True],
+   Selectable->False],
+  DefaultBaseStyle->"ImageGraphics",
+  ImageSizeRaw->{140., 76.},
+  PlotRange->{{0, 140.}, {0, 76.}}]], "Text",
+ TextAlignment->Left,ExpressionUUID->"5da73a5a-5d32-4c64-aa88-f5278cf4e632"],
+
+Cell["Sidewinding", "Title",ExpressionUUID->"1cd38ed7-0e46-43d4-8fd6-7521d6f09d51"],
+
+Cell["\<\
+The geometric phase of the sidewinder rattlesnake's two waves, and its three \
+ways of turning, in the language of the Geometric Phase Lab\
+\>", "Subtitle",ExpressionUUID->"f84f2391-4560-412c-8c25-a97796ea8eb2"],
+
+Cell["\<\
+By Dara O Shayda and Hikari Noor Hoshino (\:661f\:91ce\:30cc\:30fc\:30eb)
+AI System Programming Laboratory
+Computational Classnotes\
+\>", "Text",ExpressionUUID->"1a5e5100-4709-46f0-b009-6b3b829243f3"],
+
+Cell["\<\
+Updated 2026-12-01 20:00 UTC. \[Copyright] Computational Classnotes \
+\[CenterDot] CC BY-NC-SA 4.0\
+\>", "Text",ExpressionUUID->"580f238d-d7f5-4bd8-94e5-cc362ad53d2a"],
+
+Cell["How to read this notebook", "Section",ExpressionUUID->"4aedb5c3-9aa0-4727-b7cd-2962b9b7039e"],
+
+Cell["\<\
+Evaluate the cells from the top; the first loads the Lab's language from the \
+repository. Each piece of code is followed by an explanation of every call, \
+the result to expect, and checks that end True. The live version is the page \
+Sidewinding, at lossofgenerality.github.io/geometric-phase/sidewinding/, \
+which runs the same model and compares its numbers with this notebook's.\
+\>", "Text",ExpressionUUID->"8dc2eaed-6511-4f7e-a655-95be15b55580"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"the", " ", 
+     RowBox[{"Lab", "'"}], "s", " ", "language"}], ",", " ", 
+    RowBox[{"from", " ", "the", " ", "repository", " ", 
+     RowBox[{"(", 
+      RowBox[{"or", " ", "from", " ", "the", " ", 
+       RowBox[{"drive", "'"}], "s", " ", "copy"}], ")"}]}], ",", " ", 
+    RowBox[{"and", " ", "the", " ", "check", " ", "function"}]}], " ", "*)"}],
+   "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+    "Get", "[", \
+"\"\<https://raw.githubusercontent.com/lossofgenerality/geometric-phase/main/\
+src/language/gp_language.txt\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"check", "[", 
+      RowBox[{"label_String", ",", " ", "test_"}], "]"}], " ", ":=", " ", 
+     RowBox[{"Row", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{"label", ",", " ", "Bold"}], "]"}], ",", " ", "\"\<:  \>\"", 
+        ",", " ", 
+        RowBox[{"TrueQ", "[", "test", "]"}]}], "}"}], "]"}]}], 
+    ";"}]}]}]], "Input",ExpressionUUID->"16a6c667-de93-4dba-80d8-\
+d115b2717a7e"],
+
+Cell["1. The animal and its template", "Section",ExpressionUUID->"216da8b1-f5b2-42c8-9b2c-ba942ed84725"],
+
+Cell["\<\
+The sidewinder rattlesnake (Crotalus cerastes) crosses loose sand by lifting \
+alternate sections of its body, moving them sideways through the air, and \
+setting them down in static contact at a new place; it leaves a row of \
+parallel tracks, and moves at a large angle to its own body axis. Astley, \
+Gong, Dai, Travers, Serrano, Vela, Choset, Mendelson, Hu and Goldman (PNAS \
+112, 6200\[Dash]6205, 2015) showed that the whole gait is described by two \
+travelling waves of the same frequency: a horizontal wave of body bending and \
+a vertical wave of lifting, a quarter-cycle apart (\[Phi] = \[PlusMinus]90\
+\[Degree]). The vertical wave decides which parts of the body touch the sand; \
+the horizontal wave moves the rest.\
+\>", "Text",ExpressionUUID->"2af08ca4-38c1-4823-97b8-c0c77e30727a"],
+
+Cell["\<\
+They found that the snakes turn by changing one wave at a time, and confirmed \
+it with a 16-joint snake robot (joints alternating between horizontal and \
+vertical bending, 94 cm long):\
+\>", "Text",ExpressionUUID->"2a9c769c-8102-4325-8f9f-804c6fa406f7"],
+
+Cell["\<\
+differential turning: an amplitude gradient along the horizontal wave, so \
+that one end travels farther than the other (snakes: 26\[Degree] \[PlusMinus] \
+18\[Degree] per cycle);\
+\>", "Item",ExpressionUUID->"fcda01fa-757a-43e1-b81a-2d51acdc2cb6"],
+
+Cell["\<\
+reversal turning: a jump of 180\[Degree] in the phase of the vertical wave, \
+which swaps the parts that touch and the parts that lift (snakes: 89\[Degree] \
+\[PlusMinus] 28\[Degree] per cycle, up to 177\[Degree]);\
+\>", "Item",ExpressionUUID->"be5d1aa7-4147-4f0a-a644-24a5e22b4082"],
+
+Cell["\<\
+frequency turning, found with the robot and not seen in snakes: the vertical \
+wave given 0.6 or 1.3 times the horizontal wave's spatial frequency, which \
+turns the robot almost in place (up to 127\[Degree] per cycle).\
+\>", "Item",ExpressionUUID->"09d7d1cf-ef42-4251-8bd9-dc7d701a59c1"],
+
+Cell["\<\
+This notebook makes the template a geometric-phase problem in the Lab's \
+language. The shape is the phase \[Tau] of the two waves; one cycle of \[Tau] \
+is a closed loop of shapes; the motion it buys is the holonomy of a \
+connection on SE(2). The paper gives the template and the measurements, but \
+no connection: the force law below is ours, the simplest that has the \
+property the paper emphasises, that the segments in contact barely slip.\
+\>", "Text",ExpressionUUID->"1f91a08d-482b-4a8f-a582-4e09cf504f8a"],
+
+Cell["2. The posture", "Section",ExpressionUUID->"dbaad3c9-65d3-40aa-8163-e4b74811b1ed"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"--", 
+       RowBox[{"--", " ", "the"}]}], " ", "robot", " ", "and", " ", "its", " ",
+       "two", " ", "waves", " ", 
+      RowBox[{"(", 
+       RowBox[{"Astley", " ", "et", " ", 
+        RowBox[{"al", ".", " ", "2015"}]}], ")"}]}], ":", " ", 
+     RowBox[{
+     "16", " ", "joints", " ", "alternating", " ", "yaw", " ", "and", " ", 
+      "pitch"}]}], ",", " ", 
+    RowBox[{"17", " ", "links"}], ",", " ", 
+    RowBox[{"body", " ", "length", " ", 
+     RowBox[{
+      RowBox[{"1", " ", "--"}], "--"}]}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"nJ", " ", "=", " ", "16"}], ";", " ", 
+    RowBox[{"ell", " ", "=", " ", 
+     RowBox[{"1.", "/", 
+      RowBox[{"(", 
+       RowBox[{"nJ", " ", "+", " ", "1"}], ")"}]}]}], ";", " ", 
+    RowBox[{"sJ", " ", "=", " ", 
+     RowBox[{
+      RowBox[{"Range", "[", "nJ", "]"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"nJ", " ", "+", " ", "1."}], ")"}]}]}], ";", " ", 
+    RowBox[{"yawQ", " ", "=", " ", 
+     RowBox[{"OddQ", " ", "/@", " ", 
+      RowBox[{"Range", "[", "nJ", "]"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"waves", "[", 
+      RowBox[{"tau_", ",", " ", "p_"}], "]"}], " ", ":=", " ", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Ah", " ", "=", " ", 
+          RowBox[{"p", "[", "\"\<Ah\>\"", "]"}]}], ",", " ", 
+         RowBox[{"Av", " ", "=", " ", 
+          RowBox[{"p", "[", "\"\<Av\>\"", "]"}]}], ",", " ", 
+         RowBox[{"xi", " ", "=", " ", 
+          RowBox[{"p", "[", "\"\<xi\>\"", "]"}]}], ",", " ", 
+         RowBox[{"xv", " ", "=", " ", 
+          RowBox[{
+           RowBox[{"p", "[", "\"\<xi\>\"", "]"}], " ", 
+           RowBox[{"p", "[", "\"\<ratio\>\"", "]"}]}]}], ",", " ", 
+         RowBox[{"ph", " ", "=", " ", 
+          RowBox[{"p", "[", "\"\<phi\>\"", "]"}]}], ",", " ", 
+         RowBox[{"g", " ", "=", " ", 
+          RowBox[{"p", "[", "\"\<grad\>\"", "]"}]}]}], "}"}], ",", "\n", "  ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Table", "[", 
+          RowBox[{
+           RowBox[{"Ah", " ", 
+            RowBox[{"(", 
+             RowBox[{"1", " ", "+", " ", 
+              RowBox[{"g", " ", 
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{"sJ", "[", 
+                  RowBox[{"[", "i", "]"}], "]"}], " ", "-", " ", 
+                 RowBox[{"1", "/", "2"}]}], ")"}]}]}], ")"}], " ", 
+            RowBox[{"Sin", "[", 
+             RowBox[{
+              RowBox[{"2", " ", "Pi", " ", "xi", " ", 
+               RowBox[{"sJ", "[", 
+                RowBox[{"[", "i", "]"}], "]"}]}], " ", "-", " ", "tau"}], 
+             "]"}]}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"i", ",", " ", "nJ"}], "}"}]}], "]"}], ",", " ", 
+         RowBox[{"Table", "[", 
+          RowBox[{
+           RowBox[{"Av", " ", 
+            RowBox[{"Sin", "[", 
+             RowBox[{
+              RowBox[{"2", " ", "Pi", " ", "xv", " ", 
+               RowBox[{"sJ", "[", 
+                RowBox[{"[", "i", "]"}], "]"}]}], " ", "-", " ", "tau", " ", "+",
+               " ", "ph"}], "]"}]}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"i", ",", " ", "nJ"}], "}"}]}], "]"}]}], "}"}]}], "]"}]}],
+     ";"}], "\n"}]}]], "Input",ExpressionUUID->"7186d32c-4e7a-4c5f-9673-\
+24495ab89d52"],
+
+Cell["Call by call:", "Text",ExpressionUUID->"c185f3ea-7f8f-4a94-b6d0-51f3643e03e6"],
+
+Cell["\<\
+nJ, ell, sJ, yawQ: sixteen joints at s = 1/17, \[Ellipsis], 16/17 along a \
+body of length 1 (so all lengths are in body lengths); odd joints bend in the \
+plane (yaw), even joints bend up and down (pitch), as on the robot.\
+\>", "Item",ExpressionUUID->"0deecacd-8483-43a5-8828-b2fbecc76e6e"],
+
+Cell["\<\
+waves[tau, p]: the two waves at phase \[Tau], as joint angles: A_h (1 + g(s \
+\[Minus] 1/2)) sin(2\[Pi]\[Xi] s \[Minus] \[Tau]) for the horizontal wave and \
+A_v sin(2\[Pi]\[Xi] r s \[Minus] \[Tau] + \[Phi]) for the vertical one. As \
+\[Tau] increases the crests move toward the tail, as in the animal. p is an \
+association of the template's constants: amplitudes Ah and Av, spatial \
+frequency xi (waves per body length), the ratio r of the vertical to the \
+horizontal spatial frequency (1 for straight sidewinding), the phase offset \
+phi, and the amplitude gradient grad (0 for straight sidewinding).\
+\>", "Item",ExpressionUUID->"446dce38-ba31-423e-bbbe-cc86f57efb72"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", " ", "the"}]}], " ", 
+     RowBox[{"posture", ":", " ", 
+      RowBox[{
+      "link", " ", "headings", " ", "from", " ", "the", " ", "yaw", " ", 
+       "joints"}]}]}], ",", " ", 
+    RowBox[{"link", " ", "midpoints", " ", "in", " ", "the", " ", "plane"}], ",",
+     " ", 
+    RowBox[{
+    "link", " ", "heights", " ", "from", " ", "the", " ", "vertical", " ", 
+     RowBox[{
+      RowBox[{"wave", " ", "--"}], "--"}]}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"backbone", "[", 
+      RowBox[{"tau_", ",", " ", "p_"}], "]"}], " ", ":=", " ", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"h", ",", " ", "v", ",", " ", 
+         RowBox[{"head", " ", "=", " ", "0."}], ",", " ", 
+         RowBox[{"th", " ", "=", " ", 
+          RowBox[{"{", "}"}]}], ",", " ", 
+         RowBox[{"pts", " ", "=", " ", 
+          RowBox[{"{", 
+           RowBox[{"{", 
+            RowBox[{"0.", ",", " ", "0."}], "}"}], "}"}]}]}], "}"}], ",", 
+       "\n", "  ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"h", ",", " ", "v"}], "}"}], " ", "=", " ", 
+         RowBox[{"waves", "[", 
+          RowBox[{"tau", ",", " ", "p"}], "]"}]}], ";", "\n", "  ", 
+        RowBox[{"Do", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"AppendTo", "[", 
+            RowBox[{"th", ",", " ", "head"}], "]"}], ";", " ", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"k", " ", "<=", " ", "nJ"}], " ", "&&", " ", 
+              RowBox[{"yawQ", "[", 
+               RowBox[{"[", "k", "]"}], "]"}]}], ",", " ", 
+             RowBox[{"head", " ", "+=", " ", 
+              RowBox[{"h", "[", 
+               RowBox[{"[", "k", "]"}], "]"}]}]}], "]"}]}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", " ", 
+            RowBox[{"nJ", " ", "+", " ", "1"}]}], "}"}]}], "]"}], ";", "\n", 
+        "  ", 
+        RowBox[{"Do", "[", 
+         RowBox[{
+          RowBox[{"AppendTo", "[", 
+           RowBox[{"pts", ",", " ", 
+            RowBox[{
+             RowBox[{"Last", "[", "pts", "]"}], " ", "+", " ", 
+             RowBox[{"ell", " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"Cos", "[", 
+                 RowBox[{"th", "[", 
+                  RowBox[{"[", "k", "]"}], "]"}], "]"}], ",", " ", 
+                RowBox[{"Sin", "[", 
+                 RowBox[{"th", "[", 
+                  RowBox[{"[", "k", "]"}], "]"}], "]"}]}], "}"}]}]}]}], "]"}],
+           ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", " ", 
+            RowBox[{"nJ", " ", "+", " ", "1"}]}], "}"}]}], "]"}], ";", "\n", 
+        "  ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"MovingAverage", "[", 
+           RowBox[{"pts", ",", " ", "2"}], "]"}], ",", " ", "th", ",", " ", 
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"p", "[", "\"\<Av\>\"", "]"}], " ", 
+             RowBox[{"Sin", "[", 
+              RowBox[{
+               RowBox[{"2", " ", "Pi", " ", 
+                RowBox[{"p", "[", "\"\<xi\>\"", "]"}], " ", 
+                RowBox[{"p", "[", "\"\<ratio\>\"", "]"}], " ", 
+                RowBox[{"(", 
+                 RowBox[{
+                  RowBox[{"(", 
+                   RowBox[{"k", " ", "-", " ", 
+                    RowBox[{"1", "/", "2"}]}], ")"}], "/", 
+                  RowBox[{"(", 
+                   RowBox[{"nJ", " ", "+", " ", "1."}], ")"}]}], ")"}]}], " ",
+                "-", " ", "tau", " ", "+", " ", 
+               RowBox[{"p", "[", "\"\<phi\>\"", "]"}]}], "]"}]}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"k", ",", " ", 
+              RowBox[{"nJ", " ", "+", " ", "1"}]}], "}"}]}], "]"}]}], 
+         "}"}]}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"bodyShape", "[", 
+      RowBox[{"tau_", ",", " ", "p_"}], "]"}], " ", ":=", " ", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "m", ",", " ", "th", ",", " ", "z", ",", " ", "c", ",", " ", "tb"}], 
+        "}"}], ",", "\n", "  ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"m", ",", " ", "th", ",", " ", "z"}], "}"}], " ", "=", " ", 
+         
+         RowBox[{"backbone", "[", 
+          RowBox[{"tau", ",", " ", "p"}], "]"}]}], ";", " ", 
+        RowBox[{"c", " ", "=", " ", 
+         RowBox[{"Mean", "[", "m", "]"}]}], ";", " ", 
+        RowBox[{"tb", " ", "=", " ", 
+         RowBox[{"Mean", "[", "th", "]"}]}], ";", "\n", "  ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"RotationMatrix", "[", 
+               RowBox[{"-", "tb"}], "]"}], " ", ".", " ", 
+              RowBox[{"(", 
+               RowBox[{"#", " ", "-", " ", "c"}], ")"}]}], ")"}], " ", "&"}], 
+           " ", "/@", " ", "m"}], ",", " ", 
+          RowBox[{"th", " ", "-", " ", "tb"}], ",", " ", "z"}], "}"}]}]}], 
+      "]"}]}], ";"}], "\n"}]}]], "Input",ExpressionUUID->"e6af72d1-84f4-40ca-\
+9f11-c014a5642d30"],
+
+Cell["\<\
+backbone[tau, p]: the headings th of the 17 links, adding the yaw angles one \
+by one from the head; the link midpoints in the plane (MovingAverage of the \
+joint positions); and the height z of each link, the vertical wave sampled at \
+the link's middle. The vertical wave is used for lifting only: its small \
+effect on the shape seen from above is neglected.\
+\>", "Item",ExpressionUUID->"9a0d460e-6218-4a68-ad30-38ca2380746f"],
+
+Cell["\<\
+bodyShape[tau, p]: the same posture in the body frame, centred on the mean of \
+the midpoints and turned to the mean heading. A body frame must be chosen \
+before velocities can be split into shape and motion; this one (centre of \
+mass, mean orientation) is the usual choice for snakes.\
+\>", "Item",ExpressionUUID->"4d753828-9d42-4ee3-98c9-21ce71ae8e75"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"p0", " ", "=", " ", 
+   RowBox[{"<|", 
+    RowBox[{
+     RowBox[{"\"\<Ah\>\"", " ", "->", " ", "0.7"}], ",", " ", 
+     RowBox[{"\"\<Av\>\"", " ", "->", " ", "0.25"}], ",", " ", 
+     RowBox[{"\"\<xi\>\"", " ", "->", " ", "1."}], ",", " ", 
+     RowBox[{"\"\<ratio\>\"", " ", "->", " ", "1."}], ",", " ", 
+     RowBox[{"\"\<phi\>\"", " ", "->", " ", 
+      RowBox[{
+       RowBox[{"-", "Pi"}], "/", "2"}]}], ",", " ", 
+     RowBox[{"\"\<grad\>\"", " ", "->", " ", "0."}]}], "|>"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"snake3D", "[", 
+    RowBox[{"tau_", ",", " ", "p_", ",", " ", 
+     RowBox[{"zc_", " ", ":", " ", "0."}]}], "]"}], " ", ":=", " ", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"q", ",", " ", "a", ",", " ", "z", ",", " ", "ends"}], "}"}], ",",
+      "\n", "   ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"q", ",", " ", "a", ",", " ", "z"}], "}"}], " ", "=", " ", 
+       RowBox[{"bodyShape", "[", 
+        RowBox[{"tau", ",", " ", "p"}], "]"}]}], ";", "\n", "   ", 
+      RowBox[{"ends", " ", "=", " ", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"q", "[", 
+             RowBox[{"[", "k", "]"}], "]"}], " ", "-", " ", 
+            RowBox[{
+             RowBox[{"ell", "/", "2"}], " ", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"Cos", "[", 
+                RowBox[{"a", "[", 
+                 RowBox[{"[", "k", "]"}], "]"}], "]"}], ",", " ", 
+               RowBox[{"Sin", "[", 
+                RowBox[{"a", "[", 
+                 RowBox[{"[", "k", "]"}], "]"}], "]"}]}], "}"}]}]}], ",", " ", 
+           RowBox[{
+            RowBox[{"q", "[", 
+             RowBox[{"[", "k", "]"}], "]"}], " ", "+", " ", 
+            RowBox[{
+             RowBox[{"ell", "/", "2"}], " ", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"Cos", "[", 
+                RowBox[{"a", "[", 
+                 RowBox[{"[", "k", "]"}], "]"}], "]"}], ",", " ", 
+               RowBox[{"Sin", "[", 
+                RowBox[{"a", "[", 
+                 RowBox[{"[", "k", "]"}], "]"}], "]"}]}], "}"}]}]}]}], "}"}], 
+         ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"k", ",", " ", 
+           RowBox[{"Length", "[", "q", "]"}]}], "}"}]}], "]"}]}], ";", "\n", 
+      "   ", 
+      RowBox[{"Graphics3D", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"CapForm", "[", "\"\<Round\>\"", "]"}], ",", " ", 
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{"If", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"z", "[", 
+                RowBox[{"[", "k", "]"}], "]"}], " ", "<", " ", "zc"}], ",", 
+              " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"RGBColor", "[", 
+                 RowBox[{"0.55", ",", " ", "0.3", ",", " ", "0.12"}], "]"}], ",",
+                 " ", 
+                RowBox[{"Tube", "[", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"Append", "[", 
+                    RowBox[{"#", ",", " ", "0.012"}], "]"}], " ", "&"}], " ", 
+                   "/@", " ", 
+                   RowBox[{"ends", "[", 
+                    RowBox[{"[", "k", "]"}], "]"}]}], ",", " ", "0.012"}], 
+                 "]"}]}], "}"}], ",", "\n", "        ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"RGBColor", "[", 
+                 RowBox[{"0.85", ",", " ", "0.7", ",", " ", "0.45"}], "]"}], ",",
+                 " ", 
+                RowBox[{"Tube", "[", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"Append", "[", 
+                    RowBox[{"#", ",", " ", 
+                    RowBox[{"0.012", " ", "+", " ", 
+                    RowBox[{"0.6", " ", 
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"z", "[", 
+                    RowBox[{"[", "k", "]"}], "]"}], " ", "-", " ", "zc"}], 
+                    ")"}]}]}]}], "]"}], " ", "&"}], " ", "/@", " ", 
+                   RowBox[{"ends", "[", 
+                    RowBox[{"[", "k", "]"}], "]"}]}], ",", " ", "0.012"}], 
+                 "]"}]}], "}"}]}], "]"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"k", ",", " ", 
+              RowBox[{"Length", "[", "q", "]"}]}], "}"}]}], "]"}], ",", "\n", 
+          "     ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"GrayLevel", "[", "0.9", "]"}], ",", " ", 
+            RowBox[{"Polygon", "[", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"-", "0.6"}], ",", " ", 
+                 RowBox[{"-", "0.4"}], ",", " ", "0"}], "}"}], ",", " ", 
+               RowBox[{"{", 
+                RowBox[{"0.6", ",", " ", 
+                 RowBox[{"-", "0.4"}], ",", " ", "0"}], "}"}], ",", " ", 
+               RowBox[{"{", 
+                RowBox[{"0.6", ",", " ", "0.4", ",", " ", "0"}], "}"}], ",", 
+               " ", 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"-", "0.6"}], ",", " ", "0.4", ",", " ", "0"}], 
+                "}"}]}], "}"}], "]"}]}], "}"}]}], "}"}], ",", "\n", "    ", 
+        RowBox[{"Boxed", " ", "->", " ", "False"}], ",", " ", 
+        RowBox[{"Lighting", " ", "->", " ", "\"\<Neutral\>\""}], ",", " ", 
+        RowBox[{"ViewPoint", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{"0.4", ",", " ", 
+           RowBox[{"-", "2.6"}], ",", " ", "1.6"}], "}"}]}], ",", " ", 
+        RowBox[{"ImageSize", " ", "->", " ", "180"}]}], "]"}]}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"Row", "[", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"snake3D", "[", 
+     RowBox[{"t", ",", " ", "p0"}], "]"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"t", ",", " ", "0", ",", " ", 
+      RowBox[{"3", " ", 
+       RowBox[{"Pi", "/", "2"}]}], ",", " ", 
+      RowBox[{"Pi", "/", "2"}]}], "}"}]}], "]"}], "]"}]}], "Input",ExpressionU\
+UID->"1eac11f9-47c2-4bfd-a83e-f07e12426401"],
+
+Cell["\<\
+Expected: four postures a quarter-cycle apart, the robot's \
+\[OpenCurlyDoubleQuote]elliptical helix\[CloseCurlyDoubleQuote]. Dark links \
+touch the sand; light links are lifted (heights exaggerated). The contact \
+patches move toward the tail as \[Tau] grows, and about half the body is down \
+at any moment (the snakes keep 44% static).\
+\>", "Text",ExpressionUUID->"f8007d54-22f2-47a8-a9bb-7495bd3446b5"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<about half of the links touch the sand\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Abs", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Mean", "[", 
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{"Count", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"bodyShape", "[", 
+              RowBox[{"t", ",", " ", "p0"}], "]"}], "[", 
+             RowBox[{"[", "3", "]"}], "]"}], ",", " ", 
+            RowBox[{"z_", " ", "/;", " ", 
+             RowBox[{"z", " ", "<", " ", "0"}]}]}], "]"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"t", ",", " ", "0.", ",", " ", 
+            RowBox[{"2", " ", "Pi"}], ",", " ", "0.05"}], "}"}]}], "]"}], 
+        "]"}], "/", "17"}], " ", "-", " ", 
+      RowBox[{"1", "/", "2"}]}], "]"}], " ", "<", " ", "0.02"}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the posture repeats after one cycle\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Max", "[", 
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"bodyShape", "[", 
+         RowBox[{"0.", ",", " ", "p0"}], "]"}], "[", 
+        RowBox[{"[", "1", "]"}], "]"}], " ", "-", " ", 
+       RowBox[{
+        RowBox[{"bodyShape", "[", 
+         RowBox[{
+          RowBox[{"2.", " ", "Pi"}], ",", " ", "p0"}], "]"}], "[", 
+        RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "]"}], " ", "<", " ", 
+    RowBox[{"10", "^", 
+     RowBox[{"-", "9"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"188a7b8e-\
+1568-4242-936e-55ab676e973a"],
+
+Cell["3. The connection: least slip where the body touches", "Section",ExpressionUUID->"ef514204-daf6-49ed-9214-53da2c54e865"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"--", 
+     RowBox[{"--", " ", "the"}]}], " ", 
+    RowBox[{"connection", ":", " ", 
+     RowBox[{
+     "the", " ", "body", " ", "velocity", " ", "per", " ", "unit", " ", "of", 
+      " ", "wave", " ", "phase", " ", "that", " ", "makes", " ", "the", " ", 
+      "segments", " ", "in", " ", "contact", " ", "slip", " ", 
+      RowBox[{
+       RowBox[{"least", " ", "--"}], "--"}]}]}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"connectionAt", "[", 
+      RowBox[{
+       RowBox[{"tau_", "?", "NumericQ"}], ",", " ", "p_", ",", " ", 
+       RowBox[{"opts", " ", ":", " ", 
+        RowBox[{"OptionsPattern", "[", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"\"\<ct\>\"", " ", "->", " ", "1."}], ",", " ", 
+           RowBox[{"\"\<cn\>\"", " ", "->", " ", "1."}], ",", " ", 
+           RowBox[{"\"\<zc\>\"", " ", "->", " ", "0."}]}], "}"}], "]"}]}]}], 
+      "]"}], " ", ":=", "\n", "  ", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"q", ",", " ", "a", ",", " ", "z", ",", " ", "dq", ",", " ", 
+         RowBox[{"d", " ", "=", " ", 
+          RowBox[{"10.", "^", 
+           RowBox[{"-", "4"}]}]}], ",", " ", 
+         RowBox[{"K", " ", "=", " ", 
+          RowBox[{"ConstantArray", "[", 
+           RowBox[{"0.", ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"3", ",", " ", "3"}], "}"}]}], "]"}]}], ",", " ", 
+         RowBox[{"F", " ", "=", " ", 
+          RowBox[{"{", 
+           RowBox[{"0.", ",", " ", "0.", ",", " ", "0."}], "}"}]}], ",", " ", 
+         "M", ",", " ", "t", ",", " ", "n", ",", " ", "W"}], "}"}], ",", "\n",
+        "   ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"q", ",", " ", "a", ",", " ", "z"}], "}"}], " ", "=", " ", 
+         RowBox[{"bodyShape", "[", 
+          RowBox[{"tau", ",", " ", "p"}], "]"}]}], ";", "\n", "   ", 
+        RowBox[{"dq", " ", "=", " ", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"bodyShape", "[", 
+              RowBox[{
+               RowBox[{"tau", " ", "+", " ", "d"}], ",", " ", "p"}], "]"}], "[", 
+             RowBox[{"[", "1", "]"}], "]"}], " ", "-", " ", 
+            RowBox[{
+             RowBox[{"bodyShape", "[", 
+              RowBox[{
+               RowBox[{"tau", " ", "-", " ", "d"}], ",", " ", "p"}], "]"}], "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], ")"}], "/", 
+          RowBox[{"(", 
+           RowBox[{"2", " ", "d"}], ")"}]}]}], ";", "\n", "   ", 
+        RowBox[{"Do", "[", 
+         RowBox[{
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"z", "[", 
+              RowBox[{"[", "k", "]"}], "]"}], " ", "<", " ", 
+             RowBox[{"OptionValue", "[", "\"\<zc\>\"", "]"}]}], ",", "\n", 
+            "      ", 
+            RowBox[{
+             RowBox[{"M", " ", "=", " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"{", 
+                 RowBox[{"1", ",", " ", "0", ",", " ", 
+                  RowBox[{"-", 
+                   RowBox[{"q", "[", 
+                    RowBox[{"[", 
+                    RowBox[{"k", ",", " ", "2"}], "]"}], "]"}]}]}], "}"}], ",",
+                 " ", 
+                RowBox[{"{", 
+                 RowBox[{"0", ",", " ", "1", ",", " ", 
+                  RowBox[{"q", "[", 
+                   RowBox[{"[", 
+                    RowBox[{"k", ",", " ", "1"}], "]"}], "]"}]}], "}"}]}], 
+               "}"}]}], ";", " ", 
+             RowBox[{"t", " ", "=", " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"Cos", "[", 
+                 RowBox[{"a", "[", 
+                  RowBox[{"[", "k", "]"}], "]"}], "]"}], ",", " ", 
+                RowBox[{"Sin", "[", 
+                 RowBox[{"a", "[", 
+                  RowBox[{"[", "k", "]"}], "]"}], "]"}]}], "}"}]}], ";", " ", 
+             
+             RowBox[{"n", " ", "=", " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"-", 
+                 RowBox[{"t", "[", 
+                  RowBox[{"[", "2", "]"}], "]"}]}], ",", " ", 
+                RowBox[{"t", "[", 
+                 RowBox[{"[", "1", "]"}], "]"}]}], "}"}]}], ";", "\n", 
+             "      ", 
+             RowBox[{"W", " ", "=", " ", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"OptionValue", "[", "\"\<ct\>\"", "]"}], " ", 
+                RowBox[{"Outer", "[", 
+                 RowBox[{"Times", ",", " ", "t", ",", " ", "t"}], "]"}]}], 
+               " ", "+", " ", 
+               RowBox[{
+                RowBox[{"OptionValue", "[", "\"\<cn\>\"", "]"}], " ", 
+                RowBox[{"Outer", "[", 
+                 RowBox[{"Times", ",", " ", "n", ",", " ", "n"}], "]"}]}]}]}],
+              ";", "\n", "      ", 
+             RowBox[{"K", " ", "+=", " ", 
+              RowBox[{
+               RowBox[{"Transpose", "[", "M", "]"}], " ", ".", " ", "W", " ", 
+               ".", " ", "M"}]}], ";", " ", 
+             RowBox[{"F", " ", "+=", " ", 
+              RowBox[{
+               RowBox[{"Transpose", "[", "M", "]"}], " ", ".", " ", "W", " ", 
+               ".", " ", 
+               RowBox[{"dq", "[", 
+                RowBox[{"[", "k", "]"}], "]"}]}]}]}]}], "]"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", " ", 
+            RowBox[{"Length", "[", "q", "]"}]}], "}"}]}], "]"}], ";", "\n", 
+        "   ", 
+        RowBox[{
+         RowBox[{"lie", "[", 
+          RowBox[{"gSE", "[", "2", "]"}], "]"}], " ", "@@", " ", 
+         RowBox[{"(", 
+          RowBox[{"-", 
+           RowBox[{"LinearSolve", "[", 
+            RowBox[{"K", ",", " ", "F"}], "]"}]}], ")"}]}]}]}], "]"}]}], 
+    ";"}], "\n"}]}]], "Input",ExpressionUUID->"21c188ad-91e4-43db-81de-\
+c0cd405e7168"],
+
+Cell["Call by call:", "Text",ExpressionUUID->"5a274a39-4a8c-4c4d-adb9-f3de13d8650e"],
+
+Cell["\<\
+A link in contact feels friction against its velocity over the ground. Its \
+velocity, in the body frame, is the body's own velocity (v_x, v_y, \[Omega]) \
+carried to the link, plus the link's velocity in the body frame from the \
+change of shape: u = (v_x \[Minus] \[Omega] q_y, v_y + \[Omega] q_x) + dq/d\
+\[Tau] \[CenterDot] \[Tau]\[Prime]. The matrix M is that first term.\
+\>", "Item",ExpressionUUID->"7824ec2b-8e41-499a-962e-52ce6499b2ad"],
+
+Cell["\<\
+The force from each contact is \[Minus]W u, with W = c_t t t\:1d40 + c_n n n\
+\:1d40 for the link's tangent t and normal n: viscous-like friction along and \
+across the link. With no inertia (the snake is slow and the sand \
+dissipative), the forces and torques of all contacts must add up to zero. \
+That is a set of three linear equations for (v_x, v_y, \[Omega]), which is \
+the minimum of the total weighted slip \[CapitalSigma] u\:1d40 W u: the snake \
+moves so that the parts that touch slide as little as they can. K and F are \
+the normal equations, and LinearSolve solves them.\
+\>", "Item",ExpressionUUID->"df5d7ce5-aacd-4f0c-8f10-c610b054f48c"],
+
+Cell["\<\
+The result is linear in the speed of the waves: the body velocity is \[Minus]\
+\|01d49c(\[Tau]) \[Tau]\[Prime], and connectionAt returns \[Minus]\|01d49c(\
+\[Tau]) as an element of \|01d530\|01d522(2), lie[gSE[2]][v_x, v_y, \
+\[Omega]]. This is Kelly and Murray's connection, eq. (29), here found from a \
+force law instead of from a constraint. Its value jumps whenever a link \
+touches down or lifts off: the connection is piecewise smooth.\
+\>", "Item",ExpressionUUID->"aa5b3554-0c34-4e3f-9658-4d94db989a61"],
+
+Cell["\<\
+Options: \"ct\" and \"cn\" set the friction along and across a link (equal \
+for static contact on sand, the default), and \"zc\" the height below which a \
+link is in contact. \[Tau]_?NumericQ: the connection is computed numerically, \
+at numbers only. d = 10\:207b\:2074 is the step of the central difference for \
+dq/d\[Tau].\
+\>", "Item",ExpressionUUID->"ea8f163e-3f48-4793-b874-958c1eab36d1"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"connectionAt", "[", 
+    RowBox[{"0.3", ",", " ", "p0"}], "]"}], ",", " ", 
+   RowBox[{"connectionAt", "[", 
+    RowBox[{"0.3", ",", " ", "p0", ",", " ", 
+     RowBox[{"\"\<cn\>\"", " ", "->", " ", "3."}]}], "]"}]}], "}"}]], "Input",\
+ExpressionUUID->"a6698fe4-315c-4b86-aa8c-26e9bc3ae337"],
+
+Cell["4. The geometric phase of one cycle", "Section",ExpressionUUID->"8d509ec6-aa34-47e7-a94a-cbc6022de48e"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"--", 
+      RowBox[{"--", " ", "the"}]}], " ", "geometric", " ", "phase", " ", "of",
+      " ", "one", " ", "cycle", " ", "of", " ", "the", " ", 
+     RowBox[{"waves", ":", " ", 
+      RowBox[{
+      "the", " ", "product", " ", "of", " ", "the", " ", "small", " ", 
+       "motions"}]}]}], ",", " ", 
+    RowBox[{"in", " ", "the", " ", 
+     RowBox[{"Lab", "'"}], "s", " ", 
+     RowBox[{
+      RowBox[{"language", " ", "--"}], "--"}]}]}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"cycle", "[", 
+      RowBox[{"p_", ",", " ", 
+       RowBox[{"n_", " ", ":", " ", "720"}], ",", " ", 
+       RowBox[{"opts", " ", ":", " ", 
+        RowBox[{"OptionsPattern", "[", "]"}]}]}], "]"}], " ", ":=", " ", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"g", " ", "=", " ", 
+          RowBox[{"identityElem", "[", 
+           RowBox[{"gSE", "[", "2", "]"}], "]"}]}], ",", " ", 
+         RowBox[{"h", " ", "=", " ", 
+          RowBox[{"2.", " ", 
+           RowBox[{"Pi", "/", "n"}]}]}]}], "}"}], ",", "\n", "  ", 
+       RowBox[{
+        RowBox[{"Do", "[", 
+         RowBox[{
+          RowBox[{"g", " ", "=", " ", 
+           RowBox[{"g", " ", "\[SmallCircle]", " ", 
+            RowBox[{"Exp", "[", 
+             RowBox[{"h", " ", 
+              RowBox[{"connectionAt", "[", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"(", 
+                  RowBox[{"k", " ", "-", " ", 
+                   RowBox[{"1", "/", "2"}]}], ")"}], " ", "h"}], ",", " ", 
+                "p", ",", " ", "opts"}], "]"}]}], "]"}]}]}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", " ", "n"}], "}"}]}], "]"}], ";", " ", "g"}]}], 
+      "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"perCycle", "[", "g_", "]"}], " ", ":=", " ", 
+     RowBox[{"With", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"c", " ", "=", " ", 
+         RowBox[{"coords", "[", "g", "]"}]}], "}"}], ",", " ", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<sideways\>\"", " ", "->", " ", 
+          RowBox[{"c", "[", 
+           RowBox[{"[", "2", "]"}], "]"}]}], ",", " ", 
+         RowBox[{"\"\<along\>\"", " ", "->", " ", 
+          RowBox[{"c", "[", 
+           RowBox[{"[", "1", "]"}], "]"}]}], ",", " ", 
+         RowBox[{"\"\<turn (deg)\>\"", " ", "->", " ", 
+          RowBox[{
+           RowBox[{"c", "[", 
+            RowBox[{"[", "3", "]"}], "]"}], "/", "Degree"}]}]}], "|>"}]}], 
+      "]"}]}], ";"}]}]}]], "Input",ExpressionUUID->"a32ea72e-74b9-49e7-bfdc-\
+790fadfa6b17"],
+
+Cell["\<\
+cycle[p, n]: the holonomy of the loop \[Tau] = 0 \[RightArrow] 2\[Pi], by n \
+small steps: each multiplies the group element by Exp of the connection times \
+the step, g \[LeftArrow] g \[SmallCircle] exp(h \|01d49c), in the language's \
+own operators. This is the path-ordered exponential of Kelly and Murray's \
+reconstruction equation g\[Prime] = g \[Xi]\:0302; no average is taken, so \
+the result is exact as n grows, not only for small loops.\
+\>", "Item",ExpressionUUID->"54ed3189-f82b-4710-8e06-af2fc42300d9"],
+
+Cell["\<\
+perCycle[g]: the coordinates of the holonomy: the displacement along and \
+across the body axis, in body lengths, and the turn in degrees.\
+\>", "Item",ExpressionUUID->"f07eee86-bf0c-415a-93a6-60de2df43f06"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"straight", " ", "=", " ", 
+   RowBox[{"cycle", "[", "p0", "]"}]}], ";"}], "\n", 
+ RowBox[{"perCycle", "[", "straight", "]"}]}], "Input",ExpressionUUID->\
+"76bc5fba-bbb5-466b-82e2-6497172450df"],
+
+Cell["\<\
+Expected: about 0.52 body lengths sideways per cycle, a small drift along the \
+body (0.03) and a turn of about a hundredth of a degree, nothing: the snake \
+moves almost at right angles to its own axis, which is sidewinding.\
+\>", "Text",ExpressionUUID->"e4f2de8a-9017-4dd3-95da-e8991dbcaf23"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<it moves sideways, at right angles to its body\>\"", ",", " ", 
+   
+   RowBox[{
+    RowBox[{
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"coords", "[", "straight", "]"}], "[", 
+       RowBox[{"[", "2", "]"}], "]"}], "]"}], " ", ">", " ", 
+     RowBox[{"10", " ", 
+      RowBox[{"Abs", "[", 
+       RowBox[{
+        RowBox[{"coords", "[", "straight", "]"}], "[", 
+        RowBox[{"[", "1", "]"}], "]"}], "]"}]}]}], " ", "&&", " ", 
+    RowBox[{
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"coords", "[", "straight", "]"}], "[", 
+       RowBox[{"[", "3", "]"}], "]"}], "]"}], " ", "<", " ", 
+     RowBox[{"10", "^", 
+      RowBox[{"-", "3"}]}]}]}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the result has converged: 720 and 1440 steps agree to \
+10^-3\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Max", "[", 
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"coords", "[", "straight", "]"}], " ", "-", " ", 
+       RowBox[{"coords", "[", 
+        RowBox[{"cycle", "[", 
+         RowBox[{"p0", ",", " ", "1440"}], "]"}], "]"}]}], "]"}], "]"}], " ", 
+    "<", " ", 
+    RowBox[{"10", "^", 
+     RowBox[{"-", "3"}]}]}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<it is geometric: a cycle run at an uneven speed buys the same \
+motion\>\"", ",", " ", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"g", " ", "=", " ", 
+        RowBox[{"identityElem", "[", 
+         RowBox[{"gSE", "[", "2", "]"}], "]"}]}], ",", " ", 
+       RowBox[{"w", " ", "=", " ", 
+        RowBox[{
+         RowBox[{"#", " ", "+", " ", 
+          RowBox[{"0.4", " ", 
+           RowBox[{"Sin", "[", "#", "]"}]}]}], " ", "&"}]}], ",", " ", 
+       RowBox[{"n", " ", "=", " ", "1440"}], ",", " ", "t0", ",", " ", "t1"}],
+       "}"}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{"Do", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"t0", " ", "=", " ", 
+          RowBox[{"w", "[", 
+           RowBox[{"2.", " ", "Pi", " ", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"k", " ", "-", " ", "1"}], ")"}], "/", "n"}]}], "]"}]}],
+          ";", " ", 
+         RowBox[{"t1", " ", "=", " ", 
+          RowBox[{"w", "[", 
+           RowBox[{"2.", " ", "Pi", " ", 
+            RowBox[{"k", "/", "n"}]}], "]"}]}], ";", " ", 
+         RowBox[{"g", " ", "=", " ", 
+          RowBox[{"g", " ", "\[SmallCircle]", " ", 
+           RowBox[{"Exp", "[", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"t1", " ", "-", " ", "t0"}], ")"}], " ", 
+             RowBox[{"connectionAt", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"(", 
+                 RowBox[{"t0", " ", "+", " ", "t1"}], ")"}], "/", "2"}], ",", 
+               " ", "p0"}], "]"}]}], "]"}]}]}]}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", " ", "n"}], "}"}]}], "]"}], ";", "\n", "   ", 
+      RowBox[{
+       RowBox[{"Max", "[", 
+        RowBox[{"Abs", "[", 
+         RowBox[{
+          RowBox[{"coords", "[", "g", "]"}], " ", "-", " ", 
+          RowBox[{"coords", "[", "straight", "]"}]}], "]"}], "]"}], " ", "<", 
+       " ", 
+       RowBox[{"10", "^", 
+        RowBox[{"-", "3"}]}]}]}]}], "]"}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<friction across a link three times that along it changes the \
+speed by about a tenth\>\"", ",", " ", 
+   RowBox[{"0.85", " ", "<", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"coords", "[", 
+       RowBox[{"cycle", "[", 
+        RowBox[{"p0", ",", " ", "720", ",", " ", 
+         RowBox[{"\"\<cn\>\"", " ", "->", " ", "3."}]}], "]"}], "]"}], "[", 
+      RowBox[{"[", "2", "]"}], "]"}], "/", 
+     RowBox[{
+      RowBox[{"coords", "[", "straight", "]"}], "[", 
+      RowBox[{"[", "2", "]"}], "]"}]}], " ", "<", " ", "0.95"}]}], 
+  "]"}]}], "Input",ExpressionUUID->"e0451a53-1c5e-4f39-b103-98feeaae17ff"],
+
+Cell["\<\
+The third check is the defining property of a geometric phase: the motion \
+depends on the loop of shapes, not on how fast it is run (Kelly and Murray, \
+\[Section]2). The fourth shows that the answer depends only mildly on the \
+friction law: anisotropy is not what drives sidewinding.\
+\>", "Text",ExpressionUUID->"1582deae-6c11-4d17-ab2a-f03811330ed5"],
+
+Cell["5. Turning, three ways", "Section",ExpressionUUID->"52838c26-5516-414d-ac47-b5e8c49e732e"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"reversal", " ", "=", " ", 
+   RowBox[{"cycle", "[", 
+    RowBox[{"Append", "[", 
+     RowBox[{"p0", ",", " ", 
+      RowBox[{"\"\<phi\>\"", " ", "->", " ", 
+       RowBox[{"Pi", "/", "2"}]}]}], "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"differential", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"gr", " ", "->", " ", 
+      RowBox[{"perCycle", "[", 
+       RowBox[{"cycle", "[", 
+        RowBox[{"Append", "[", 
+         RowBox[{"p0", ",", " ", 
+          RowBox[{"\"\<grad\>\"", " ", "->", " ", "gr"}]}], "]"}], "]"}], 
+       "]"}]}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"gr", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"-", "0.8"}], ",", " ", 
+         RowBox[{"-", "0.4"}], ",", " ", "0.4", ",", " ", "0.8"}], "}"}]}], 
+      "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"frequency", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"r", " ", "->", " ", 
+      RowBox[{"perCycle", "[", 
+       RowBox[{"cycle", "[", 
+        RowBox[{"Append", "[", 
+         RowBox[{"p0", ",", " ", 
+          RowBox[{"\"\<ratio\>\"", " ", "->", " ", "r"}]}], "]"}], "]"}], 
+       "]"}]}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"r", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"0.6", ",", " ", "0.8", ",", " ", "1.3"}], "}"}]}], "}"}]}], 
+    "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"perCycle", "[", "reversal", "]"}], ",", " ", "differential", ",", 
+   " ", "frequency"}], "}"}]}], "Input",ExpressionUUID->"a216fbc6-8dc7-495d-\
+86b6-a0b769d27c88"],
+
+Cell["Expected, with the model's numbers:", "Text",ExpressionUUID->"601ea254-c092-49df-b884-21eeef6af9fe"],
+
+Cell["\<\
+reversal (\[Phi] from \[Minus]90\[Degree] to +90\[Degree]): the sideways \
+motion changes sign, \[Minus]0.52 to +0.52 body lengths per cycle, with no \
+rotation of the body. The direction of travel turns by 180\[Degree] within \
+one cycle while the body keeps its orientation, which is the reversal turn of \
+the snakes and the robot. The snakes' measured turns (89\[Degree] \
+\[PlusMinus] 28\[Degree]) are less than 180\[Degree] because they pause and \
+resume in between; the model gives the turn of the template itself.\
+\>", "Item",ExpressionUUID->"add4b722-6a7e-4c83-83e1-d7a53d1229e0"],
+
+Cell["\<\
+differential (an amplitude gradient g): a steady turn whose sign follows the \
+gradient's, about 6\[Degree] per cycle for g = 0.4 and 13\[Degree] for g = \
+0.8, with the speed almost unchanged. The snakes reached 26\[Degree] \
+\[PlusMinus] 18\[Degree]; the robot, limited by its joints, less.\
+\>", "Item",ExpressionUUID->"04956d02-003f-4ff6-814c-b8b73b3eb402"],
+
+Cell["\<\
+frequency (the vertical wave 0.6 times as dense): the body turns by about 139\
+\[Degree] per cycle, which is almost a turn in place; at 0.8 by about 97\
+\[Degree] the other way, and at 1.3 by about 30\[Degree]. The paper reports \
+turns of up to 127\[Degree] per cycle at a ratio of 0.6 on the robot: the \
+model, which knows nothing of the robot's motors or of sand, finds the same \
+effect at the same ratio, and of the same size.\
+\>", "Item",ExpressionUUID->"aa8c0a9c-ba4e-4099-96c7-a3d7345602f8"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<reversal: the sideways motion changes sign, and the body does \
+not turn\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"coords", "[", "reversal", "]"}], "[", 
+       RowBox[{"[", "2", "]"}], "]"}], " ", 
+      RowBox[{
+       RowBox[{"coords", "[", "straight", "]"}], "[", 
+       RowBox[{"[", "2", "]"}], "]"}]}], " ", "<", " ", "0"}], " ", "&&", " ", 
+    RowBox[{
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"Abs", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"coords", "[", "reversal", "]"}], "[", 
+          RowBox[{"[", "2", "]"}], "]"}], "/", 
+         RowBox[{
+          RowBox[{"coords", "[", "straight", "]"}], "[", 
+          RowBox[{"[", "2", "]"}], "]"}]}], "]"}], " ", "-", " ", "1"}], 
+      "]"}], " ", "<", " ", "0.01"}], " ", "&&", " ", 
+    RowBox[{
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"coords", "[", "reversal", "]"}], "[", 
+       RowBox[{"[", "3", "]"}], "]"}], "]"}], " ", "<", " ", 
+     RowBox[{"10", "^", 
+      RowBox[{"-", "3"}]}]}]}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<differential: the turn follows the sign of the gradient and \
+grows with it\>\"", ",", " ", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"d", " ", "=", " ", 
+       RowBox[{
+        RowBox[{"Values", "[", "differential", "]"}], "[", 
+        RowBox[{"[", 
+         RowBox[{"All", ",", " ", "\"\<turn (deg)\>\""}], "]"}], "]"}]}], 
+      "}"}], ",", " ", 
+     RowBox[{
+      RowBox[{"d", "[", 
+       RowBox[{"[", "1", "]"}], "]"}], " ", "<", " ", 
+      RowBox[{"d", "[", 
+       RowBox[{"[", "2", "]"}], "]"}], " ", "<", " ", "0", " ", "<", " ", 
+      RowBox[{"d", "[", 
+       RowBox[{"[", "3", "]"}], "]"}], " ", "<", " ", 
+      RowBox[{"d", "[", 
+       RowBox[{"[", "4", "]"}], "]"}]}]}], "]"}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<frequency turning at a ratio of 0.6 turns the body by more \
+than 100 degrees per cycle\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Abs", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"0.6", " ", "/.", " ", "frequency"}], ")"}], 
+      "[", "\"\<turn (deg)\>\"", "]"}], "]"}], " ", ">", " ", "100"}]}], 
+  "]"}]}], "Input",ExpressionUUID->"60296052-b6bb-4db0-a51b-f94ba043b70f"],
+
+Cell["6. The tracks", "Section",ExpressionUUID->"3ef33c24-6f8a-4b1e-804a-9c8f65a6e05c"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"tracks", "[", 
+    RowBox[{"p_", ",", " ", "cycles_", ",", " ", 
+     RowBox[{"n_", " ", ":", " ", "240"}]}], "]"}], " ", ":=", " ", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"g", " ", "=", " ", 
+        RowBox[{"identityElem", "[", 
+         RowBox[{"gSE", "[", "2", "]"}], "]"}]}], ",", " ", 
+       RowBox[{"h", " ", "=", " ", 
+        RowBox[{"2.", " ", 
+         RowBox[{"Pi", "/", "n"}]}]}], ",", " ", 
+       RowBox[{"marks", " ", "=", " ", 
+        RowBox[{"{", "}"}]}], ",", " ", 
+       RowBox[{"path", " ", "=", " ", 
+        RowBox[{"{", "}"}]}], ",", " ", "q", ",", " ", "a", ",", " ", "z", ",",
+        " ", "R", ",", " ", "x"}], "}"}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{"Do", "[", 
+       RowBox[{
+        RowBox[{"With", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"tau", " ", "=", " ", 
+            RowBox[{"Mod", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"(", 
+                RowBox[{"k", " ", "-", " ", 
+                 RowBox[{"1", "/", "2"}]}], ")"}], " ", "h"}], ",", " ", 
+              RowBox[{"2", " ", "Pi"}]}], "]"}]}], "}"}], ",", "\n", "      ", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"q", ",", " ", "a", ",", " ", "z"}], "}"}], " ", "=", 
+            " ", 
+            RowBox[{"bodyShape", "[", 
+             RowBox[{"tau", ",", " ", "p"}], "]"}]}], ";", " ", 
+           RowBox[{"x", " ", "=", " ", 
+            RowBox[{"coords", "[", "g", "]"}]}], ";", " ", 
+           RowBox[{"R", " ", "=", " ", 
+            RowBox[{"RotationMatrix", "[", 
+             RowBox[{"x", "[", 
+              RowBox[{"[", "3", "]"}], "]"}], "]"}]}], ";", "\n", "      ", 
+           RowBox[{"AppendTo", "[", 
+            RowBox[{"path", ",", " ", 
+             RowBox[{"x", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", " ", ";;", " ", "2"}], "]"}], "]"}]}], "]"}], ";",
+            "\n", "      ", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"Mod", "[", 
+               RowBox[{"k", ",", " ", "6"}], "]"}], " ", "==", " ", "0"}], ",",
+              " ", 
+             RowBox[{"Do", "[", 
+              RowBox[{
+               RowBox[{"If", "[", 
+                RowBox[{
+                 RowBox[{
+                  RowBox[{"z", "[", 
+                   RowBox[{"[", "j", "]"}], "]"}], " ", "<", " ", "0"}], ",", 
+                 " ", 
+                 RowBox[{"AppendTo", "[", 
+                  RowBox[{"marks", ",", " ", 
+                   RowBox[{
+                    RowBox[{"x", "[", 
+                    RowBox[{"[", 
+                    RowBox[{"1", " ", ";;", " ", "2"}], "]"}], "]"}], " ", "+",
+                     " ", 
+                    RowBox[{"R", " ", ".", " ", 
+                    RowBox[{"q", "[", 
+                    RowBox[{"[", "j", "]"}], "]"}]}]}]}], "]"}]}], "]"}], ",",
+                " ", 
+               RowBox[{"{", 
+                RowBox[{"j", ",", " ", 
+                 RowBox[{"Length", "[", "q", "]"}]}], "}"}]}], "]"}]}], "]"}],
+            ";", "\n", "      ", 
+           RowBox[{"g", " ", "=", " ", 
+            RowBox[{"g", " ", "\[SmallCircle]", " ", 
+             RowBox[{"Exp", "[", 
+              RowBox[{"h", " ", 
+               RowBox[{"connectionAt", "[", 
+                RowBox[{"tau", ",", " ", "p"}], "]"}]}], "]"}]}]}]}]}], "]"}],
+         ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", " ", 
+          RowBox[{"cycles", " ", "n"}]}], "}"}]}], "]"}], ";", "\n", "   ", 
+      RowBox[{"Graphics", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"RGBColor", "[", 
+             RowBox[{"0.55", ",", " ", "0.3", ",", " ", "0.12"}], "]"}], ",", 
+            " ", 
+            RowBox[{"PointSize", "[", "0.006", "]"}], ",", " ", 
+            RowBox[{"Point", "[", "marks", "]"}]}], "}"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"RGBColor", "[", 
+             RowBox[{"0.8", ",", " ", "0.2", ",", " ", "0.1"}], "]"}], ",", 
+            " ", "Thick", ",", " ", 
+            RowBox[{"Line", "[", "path", "]"}]}], "}"}]}], "}"}], ",", " ", 
+        RowBox[{"ImageSize", " ", "->", " ", "220"}], ",", " ", 
+        RowBox[{"PlotRange", " ", "->", " ", "All"}]}], "]"}]}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"Row", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"tracks", "[", 
+      RowBox[{"p0", ",", " ", "3"}], "]"}], ",", " ", 
+     RowBox[{"tracks", "[", 
+      RowBox[{
+       RowBox[{"Append", "[", 
+        RowBox[{"p0", ",", " ", 
+         RowBox[{"\"\<grad\>\"", " ", "->", " ", "0.8"}]}], "]"}], ",", " ", 
+       "6"}], "]"}], ",", " ", 
+     RowBox[{"tracks", "[", 
+      RowBox[{
+       RowBox[{"Append", "[", 
+        RowBox[{"p0", ",", " ", 
+         RowBox[{"\"\<ratio\>\"", " ", "->", " ", "0.6"}]}], "]"}], ",", " ", 
+       "3"}], "]"}]}], "}"}], ",", " ", "\"\<   \>\""}], "]"}]}], "Input",Expr\
+essionUUID->"c1121244-66c9-465c-b234-106c231b34f1"],
+
+Cell["\<\
+Where the body touched the sand (brown) and the path of its centre (red), for \
+three cycles of straight sidewinding, six of differential turning and three \
+of frequency turning. The straight tracks are the snake's: short parallel \
+strokes, set at an angle to the direction of travel, each made by a different \
+part of the body in turn. Each mark is a link in contact; since the contacts \
+barely slip, the marks of one patch pile up into a stroke.\
+\>", "Text",ExpressionUUID->"6c7ea82b-0c11-4054-9eb7-9a19a5061d4c"],
+
+Cell["7. What is the paper's and what is ours", "Section",ExpressionUUID->"ba31ecec-2e59-4147-a2cc-3655ef8c6572"],
+
+Cell["\<\
+The paper's: the two-wave template, its three modulations, and the \
+measurements quoted above (snakes and robot). The robot's layout (16 joints, \
+alternating yaw and pitch).\
+\>", "Item",ExpressionUUID->"65112796-ddd4-45e7-8cc0-d7e85fd3f428"],
+
+Cell["\<\
+Ours: the amplitudes and frequency (A_h = 0.7, A_v = 0.25, one wave per body \
+length), chosen to look like the robot's elliptical helix; the contact rule \
+(a link touches where the vertical wave is below its mean); and the force law \
+(viscous-like friction on the links in contact, no inertia), whose solution \
+is the least slip. Published geometric-mechanics models of sidewinding use \
+resistive-force laws for granular media, measured for the substrate; the \
+effects found here (sideways travel, reversal without rotation, differential \
+turns, frequency turning near 0.6) do not need them, but their sizes would \
+change.\
+\>", "Item",ExpressionUUID->"e943e55f-b176-4de1-9dd0-58fbe9619c50"],
+
+Cell["\<\
+The phase is computed as the holonomy of the loop, path-ordered, in the Lab's \
+language: lie[gSE[2]], Exp, \[SmallCircle] and coords are the language's \
+(src/language/gp_language.txt).\
+\>", "Item",ExpressionUUID->"7c29fab2-f7b0-4754-8b62-800d12662a4f"],
+
+Cell["8. Sources", "Section",ExpressionUUID->"38262283-7e76-4708-961b-30a1098c2c88"],
+
+Cell["\<\
+H. C. Astley, C. Gong, J. Dai, M. Travers, M. M. Serrano, P. A. Vela, H. \
+Choset, J. R. Mendelson III, D. L. Hu and D. I. Goldman, Modulation of \
+orthogonal body waves enables high maneuverability in sidewinding locomotion, \
+PNAS 112 (2015) 6200\[Dash]6205.\
+\>", "Item",ExpressionUUID->"67bffd08-8647-4342-9569-4b53a481e71a"],
+
+Cell["\<\
+H. Marvi et al., Sidewinding with minimal slip: snake and robot ascent of \
+sandy slopes, Science 346 (2014) 224\[Dash]229 (ref. 9 of Astley et al.).\
+\>", "Item",ExpressionUUID->"39461caa-49c0-4e43-815d-7fd66dbd2940"],
+
+Cell["\<\
+J. M. Rieser et al., Geometric phase predicts locomotion performance in \
+undulating living systems across scales, PNAS (2024).\
+\>", "Item",ExpressionUUID->"8b0c65ba-5910-44a5-9cef-412f1c4004f0"],
+
+Cell["\<\
+S. D. Kelly and R. M. Murray, Geometric phases and robotic locomotion, CDS \
+94-014, 1994: the connection, eq. (29), and the reconstruction equation.\
+\>", "Item",ExpressionUUID->"4fe9e56f-3a1a-429a-91ce-8700a0a865ae"],
+
+Cell["\<\
+J. P. Ostrowski, The mechanics and control of undulatory robotic locomotion, \
+PhD thesis, Caltech, 1996.\
+\>", "Item",ExpressionUUID->"ced2fdb0-99a1-439c-a143-ebe59cda5247"]
+},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"4e9756c9-0949-4beb-856a-45b3374f4ede"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[1460, 33, 9266, 156, 70, "Text",ExpressionUUID->"5da73a5a-5d32-4c64-aa88-f5278cf4e632"],
+Cell[10729, 191, 83, 0, 70, "Title",ExpressionUUID->"1cd38ed7-0e46-43d4-8fd6-7521d6f09d51"],
+Cell[10815, 193, 221, 3, 70, "Subtitle",ExpressionUUID->"f84f2391-4560-412c-8c25-a97796ea8eb2"],
+Cell[11039, 198, 210, 4, 70, "Text",ExpressionUUID->"1a5e5100-4709-46f0-b009-6b3b829243f3"],
+Cell[11252, 204, 177, 3, 70, "Text",ExpressionUUID->"580f238d-d7f5-4bd8-94e5-cc362ad53d2a"],
+Cell[11432, 209, 99, 0, 70, "Section",ExpressionUUID->"4aedb5c3-9aa0-4727-b7cd-2962b9b7039e"],
+Cell[11534, 211, 462, 6, 70, "Text",ExpressionUUID->"8dc2eaed-6511-4f7e-a655-95be15b55580"],
+Cell[11999, 219, 1085, 30, 70, "Input",ExpressionUUID->"16a6c667-de93-4dba-80d8-d115b2717a7e"],
+Cell[13087, 251, 104, 0, 70, "Section",ExpressionUUID->"216da8b1-f5b2-42c8-9b2c-ba942ed84725"],
+Cell[13194, 253, 808, 11, 70, "Text",ExpressionUUID->"2af08ca4-38c1-4823-97b8-c0c77e30727a"],
+Cell[14005, 266, 265, 4, 70, "Text",ExpressionUUID->"2a9c769c-8102-4325-8f9f-804c6fa406f7"],
+Cell[14273, 272, 258, 4, 70, "Item",ExpressionUUID->"fcda01fa-757a-43e1-b81a-2d51acdc2cb6"],
+Cell[14534, 278, 293, 4, 70, "Item",ExpressionUUID->"be5d1aa7-4147-4f0a-a644-24a5e22b4082"],
+Cell[14830, 284, 298, 4, 70, "Item",ExpressionUUID->"09d7d1cf-ef42-4251-8bd9-dc7d701a59c1"],
+Cell[15131, 290, 525, 7, 70, "Text",ExpressionUUID->"1f91a08d-482b-4a8f-a582-4e09cf504f8a"],
+Cell[15659, 299, 88, 0, 70, "Section",ExpressionUUID->"dbaad3c9-65d3-40aa-8163-e4b74811b1ed"],
+Cell[15750, 301, 3411, 89, 70, "Input",ExpressionUUID->"7186d32c-4e7a-4c5f-9673-24495ab89d52"],
+Cell[19164, 392, 84, 0, 70, "Text",ExpressionUUID->"c185f3ea-7f8f-4a94-b6d0-51f3643e03e6"],
+Cell[19251, 394, 302, 4, 70, "Item",ExpressionUUID->"0deecacd-8483-43a5-8828-b2fbecc76e6e"],
+Cell[19556, 400, 684, 9, 70, "Item",ExpressionUUID->"446dce38-ba31-423e-bbbe-cc86f57efb72"],
+Cell[20243, 411, 5241, 138, 70, "Input",ExpressionUUID->"e6af72d1-84f4-40ca-9f11-c014a5642d30"],
+Cell[25487, 551, 440, 6, 70, "Item",ExpressionUUID->"9a0d460e-6218-4a68-ad30-38ca2380746f"],
+Cell[25930, 559, 366, 5, 70, "Item",ExpressionUUID->"4d753828-9d42-4ee3-98c9-21ce71ae8e75"],
+Cell[26299, 566, 6224, 157, 70, "Input",ExpressionUUID->"1eac11f9-47c2-4bfd-a83e-f07e12426401"],
+Cell[32526, 725, 417, 6, 70, "Text",ExpressionUUID->"f8007d54-22f2-47a8-a9bb-7495bd3446b5"],
+Cell[32946, 733, 1539, 40, 70, "Input",ExpressionUUID->"188a7b8e-1568-4242-936e-55ab676e973a"],
+Cell[34488, 775, 126, 0, 70, "Section",ExpressionUUID->"ef514204-daf6-49ed-9214-53da2c54e865"],
+Cell[34617, 777, 5871, 145, 70, "Input",ExpressionUUID->"21c188ad-91e4-43db-81de-c0cd405e7168"],
+Cell[40491, 924, 84, 0, 70, "Text",ExpressionUUID->"5a274a39-4a8c-4c4d-adb9-f3de13d8650e"],
+Cell[40578, 926, 455, 6, 70, "Item",ExpressionUUID->"7824ec2b-8e41-499a-962e-52ce6499b2ad"],
+Cell[41036, 934, 665, 9, 70, "Item",ExpressionUUID->"df5d7ce5-aacd-4f0c-8f10-c610b054f48c"],
+Cell[41704, 945, 521, 7, 70, "Item",ExpressionUUID->"aa5b3554-0c34-4e3f-9658-4d94db989a61"],
+Cell[42228, 954, 407, 6, 70, "Item",ExpressionUUID->"ea8f163e-3f48-4793-b874-958c1eab36d1"],
+Cell[42638, 962, 342, 8, 70, "Input",ExpressionUUID->"a6698fe4-315c-4b86-aa8c-26e9bc3ae337"],
+Cell[42983, 972, 109, 0, 70, "Section",ExpressionUUID->"8d509ec6-aa34-47e7-a94a-cbc6022de48e"],
+Cell[43095, 974, 2672, 72, 70, "Input",ExpressionUUID->"a32ea72e-74b9-49e7-bfdc-790fadfa6b17"],
+Cell[45770, 1048, 526, 7, 70, "Item",ExpressionUUID->"54ed3189-f82b-4710-8e06-af2fc42300d9"],
+Cell[46299, 1057, 217, 3, 70, "Item",ExpressionUUID->"f07eee86-bf0c-415a-93a6-60de2df43f06"],
+Cell[46519, 1062, 229, 5, 70, "Input",ExpressionUUID->"76bc5fba-bbb5-466b-82e2-6497172450df"],
+Cell[46751, 1069, 304, 4, 70, "Text",ExpressionUUID->"e4f2de8a-9017-4dd3-95da-e8991dbcaf23"],
+Cell[47058, 1075, 3933, 105, 70, "Input",ExpressionUUID->"e0451a53-1c5e-4f39-b103-98feeaae17ff"],
+Cell[50994, 1182, 365, 5, 70, "Text",ExpressionUUID->"1582deae-6c11-4d17-ab2a-f03811330ed5"],
+Cell[51362, 1189, 96, 0, 70, "Section",ExpressionUUID->"52838c26-5516-414d-ac47-b5e8c49e732e"],
+Cell[51461, 1191, 1592, 46, 70, "Input",ExpressionUUID->"a216fbc6-8dc7-495d-86b6-a0b769d27c88"],
+Cell[53056, 1239, 106, 0, 70, "Text",ExpressionUUID->"601ea254-c092-49df-b884-21eeef6af9fe"],
+Cell[53165, 1241, 601, 8, 70, "Item",ExpressionUUID->"add4b722-6a7e-4c83-83e1-d7a53d1229e0"],
+Cell[53769, 1251, 371, 5, 70, "Item",ExpressionUUID->"04956d02-003f-4ff6-814c-b8b73b3eb402"],
+Cell[54143, 1258, 511, 7, 70, "Item",ExpressionUUID->"aa8c0a9c-ba4e-4099-96c7-a3d7345602f8"],
+Cell[54657, 1267, 2332, 62, 70, "Input",ExpressionUUID->"60296052-b6bb-4db0-a51b-f94ba043b70f"],
+Cell[56992, 1331, 87, 0, 70, "Section",ExpressionUUID->"3ef33c24-6f8a-4b1e-804a-9c8f65a6e05c"],
+Cell[57082, 1333, 5153, 131, 70, "Input",ExpressionUUID->"c1121244-66c9-465c-b234-106c231b34f1"],
+Cell[62238, 1466, 530, 7, 70, "Text",ExpressionUUID->"6c7ea82b-0c11-4054-9eb7-9a19a5061d4c"],
+Cell[62771, 1475, 113, 0, 70, "Section",ExpressionUUID->"ba31ecec-2e59-4147-a2cc-3655ef8c6572"],
+Cell[62887, 1477, 254, 4, 70, "Item",ExpressionUUID->"65112796-ddd4-45e7-8cc0-d7e85fd3f428"],
+Cell[63144, 1483, 709, 10, 70, "Item",ExpressionUUID->"e943e55f-b176-4de1-9dd0-58fbe9619c50"],
+Cell[63856, 1495, 265, 4, 70, "Item",ExpressionUUID->"7c29fab2-f7b0-4754-8b62-800d12662a4f"],
+Cell[64124, 1501, 84, 0, 70, "Section",ExpressionUUID->"38262283-7e76-4708-961b-30a1098c2c88"],
+Cell[64211, 1503, 339, 5, 70, "Item",ExpressionUUID->"67bffd08-8647-4342-9569-4b53a481e71a"],
+Cell[64553, 1510, 228, 3, 70, "Item",ExpressionUUID->"39461caa-49c0-4e43-815d-7fd66dbd2940"],
+Cell[64784, 1515, 206, 3, 70, "Item",ExpressionUUID->"8b0c65ba-5910-44a5-9cef-412f1c4004f0"],
+Cell[64993, 1520, 228, 3, 70, "Item",ExpressionUUID->"4fe9e56f-3a1a-429a-91ce-8700a0a865ae"],
+Cell[65224, 1525, 184, 3, 70, "Item",ExpressionUUID->"ced2fdb0-99a1-439c-a143-ebe59cda5247"]
+}
+]
+*)
+
+(* End of internal cache information *)

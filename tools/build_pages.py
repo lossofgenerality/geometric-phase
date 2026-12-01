@@ -16,6 +16,14 @@ d = inline(inline(d, "CCNAPP", "src/js/ccn-app.js"), "BUNDLE", "src/js/bundle.js
 a = re.sub(r'<div class="appbar">.*?</div>\n', '<div class="appbar"><a class="ccn-logo" href="https://lossofgenerality.github.io/geometric-phase/" aria-label="Computational Classnotes"><picture><source srcset="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a></div>\n', d, count=1, flags=re.S)
 a = re.sub(r"\{ const el = document.getElementById\('ccn-say'\).*?sw: false \}\); \}", "", a, flags=re.S)
 (R/"docs/artifact.html").write_text(a)
+# the sidewinding page, and its claude.ai copy
+for src, dst, nb in [("src/sidewinding-template.html", "sidewinding", "Sidewinding.nb")]:
+    sq = inline((R/src).read_text(), "CCNAPP", "src/js/ccn-app.js").replace("__BUILD__", BUILD)
+    (R/dst/"index.html").write_text(sq)
+    sa = re.sub(r'<div class="appbar">.*?</div>\n', '<div class="appbar"><a class="ccn-logo" href="https://lossofgenerality.github.io/geometric-phase/" aria-label="Computational Classnotes"><picture><source srcset="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a></div>\n', sq, count=1, flags=re.S)
+    sa = re.sub(r"\{ const el = document.getElementById\('ccn-say'\).*?sw: false \}\); \}", "", sa, flags=re.S)
+    sa = sa.replace('href="%s"' % nb, 'href="https://lossofgenerality.github.io/geometric-phase/%s/%s"' % (dst, nb))
+    (R/dst/"artifact.html").write_text(sa)
 # the parametric plants page, and its claude.ai copy (the same page without the Update bar)
 gq = inline((R/"src/grammars-template.html").read_text(), "CCNAPP", "src/js/ccn-app.js").replace("__BUILD__", BUILD)
 (R/"grammars/index.html").write_text(gq)
@@ -33,7 +41,7 @@ print("site build", BUILD)
 def _datauri(name):
     return "data:image/png;base64," + _b64.b64encode((R/"brand"/(name + "-360.png")).read_bytes()).decode()
 SITE = "https://lossofgenerality.github.io/geometric-phase/brand/"
-for f in [R/"docs/artifact.html", R/"lab/page/artifact.html", R/"grammars/artifact.html"]:
+for f in [R/"docs/artifact.html", R/"lab/page/artifact.html", R/"grammars/artifact.html", R/"sidewinding/artifact.html"]:
     s = f.read_text()
     s = s.replace(SITE + "ccn-brand-stacked-on-dark.png", _datauri("ccn-brand-stacked-on-dark")).replace(SITE + "ccn-brand-stacked.png", _datauri("ccn-brand-stacked"))
     f.write_text(s)

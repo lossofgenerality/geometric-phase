@@ -1,11 +1,13 @@
 (* ===== 11  Parallel transport: the sphere, and Foucault's pendulum ===== *)
-chart[{th, ph}];
-\[ScriptCapitalA]S = lie[gR[1]][-Cos[th]] \[DifferentialD]ph;
-latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}];
-check["the phase of the circle at colatitude t0 is 2 Pi Cos t0: the solid angle 2 Pi (1 - Cos t0), modulo 2 Pi",
-  coords[geometricPhase[\[ScriptCapitalA]S, latitudeLoop[t0]]] == {2 Pi Cos[t0]}]
-(* Foucault: the swing plane is carried round the latitude circle once a sidereal day; colatitude = 90 deg - latitude *)
-foucault[latitudeDeg_] := With[{turn = Mod[-coords[geometricPhase[\[ScriptCapitalA]S, latitudeLoop[(90 - latitudeDeg) Degree]]][[1]], 2 Pi]},
-   <|"latitude" -> latitudeDeg, "turn per day (deg)" -> N[(2 Pi - turn)/Degree], "degrees per hour" -> N[(2 Pi - turn)/Degree/24]|>];
-Dataset[foucault /@ {90, 48.846, 0}]   (* the North Pole, the Pantheon in Paris (1851), the Equator *)
-check["Paris: the plane turns 360 sin(48.846 deg) = 271 deg a day, about 11.3 deg an hour", Abs[foucault[48.846]["degrees per hour"] - 15 Sin[48.846 Degree]] < 10^-6]
+Block[{\[ScriptCapitalA]S, latitudeLoop, foucault, $gpCoordinates},   (* this section's own names: nothing here reaches another section *)
+  chart[{th, ph}];
+  \[ScriptCapitalA]S = lie[gR[1]][-Cos[th]] \[DifferentialD]ph;
+  latitudeLoop[t0_] := curve[Function[s, {t0, s}], {0, 2 Pi}];
+  check["the phase of the circle at colatitude t0 is 2 Pi Cos t0: the solid angle 2 Pi (1 - Cos t0), modulo 2 Pi",
+    coords[geometricPhase[\[ScriptCapitalA]S, latitudeLoop[t0]]] == {2 Pi Cos[t0]}];
+  (* Foucault: the swing plane is carried round the latitude circle once a sidereal day; colatitude = 90 deg - latitude *)
+  foucault[latitudeDeg_] := With[{turn = Mod[-coords[geometricPhase[\[ScriptCapitalA]S, latitudeLoop[(90 - latitudeDeg) Degree]]][[1]], 2 Pi]},
+     <|"latitude" -> latitudeDeg, "turn per day (deg)" -> N[(2 Pi - turn)/Degree], "degrees per hour" -> N[(2 Pi - turn)/Degree/24]|>];
+  Print[Dataset[foucault /@ {90, 48.846, 0}]   (* the North Pole, the Pantheon in Paris (1851), the Equator *)];
+  check["Paris: the plane turns 360 sin(48.846 deg) = 271 deg a day, about 11.3 deg an hour", Abs[foucault[48.846]["degrees per hour"] - 15 Sin[48.846 Degree]] < 10^-6]
+]

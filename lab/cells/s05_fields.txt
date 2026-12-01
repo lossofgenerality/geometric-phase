@@ -1,11 +1,13 @@
 (* ===== 5  Vector fields, flows and the Lie bracket ===== *)
-X = vectorField[{x, y, z}, {-y, x, 0}];   (* the rotation about z *)
-Y = vectorField[{x, y, z}, {0, -z, y}];   (* the rotation about x *)
-XY = X \[Cross] Y
-check["[X, Y] = -(the rotation about y): brackets of vector fields reverse the sign of so(3)'s", XY[[2]] == -{z, 0, -x}]
-check["X acts on functions as a derivation", X[x^2 + y^2] == 0 && X[x y] == x^2 - y^2]
-(* the flow square: along X, along Y, back along X, back along Y, misses by e^2 [X, Y] *)
-p0 = {0.3, -0.2, 0.5}; e = 0.01;
-square = flow[Y, flow[X, flow[Y, flow[X, p0, e], e], -e], -e];
-check["the flows do not commute: the miss is e^2 [X, Y](p) to second order",
-  Norm[(square - p0)/e^2 - (XY[[2]] /. Thread[{x, y, z} -> p0])] < 0.05]
+Block[{X, Y, XY, p0, e, square, $gpCoordinates},   (* this section's own names: nothing here reaches another section *)
+  X = vectorField[{x, y, z}, {-y, x, 0}];   (* the rotation about z *)
+  Y = vectorField[{x, y, z}, {0, -z, y}];   (* the rotation about x *)
+  Print[XY = X \[Cross] Y];
+  check["[X, Y] = -(the rotation about y): brackets of vector fields reverse the sign of so(3)'s", XY[[2]] == -{z, 0, -x}];
+  check["X acts on functions as a derivation", X[x^2 + y^2] == 0 && X[x y] == x^2 - y^2];
+  (* the flow square: along X, along Y, back along X, back along Y, misses by e^2 [X, Y] *)
+  p0 = {0.3, -0.2, 0.5}; e = 0.01;
+  square = flow[Y, flow[X, flow[Y, flow[X, p0, e], e], -e], -e];
+  check["the flows do not commute: the miss is e^2 [X, Y](p) to second order",
+    Norm[(square - p0)/e^2 - (XY[[2]] /. Thread[{x, y, z} -> p0])] < 0.05]
+]

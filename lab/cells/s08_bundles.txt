@@ -1,14 +1,16 @@
 (* ===== 8  Principal bundles and connections: Example 1, Q = R^2 x SE(2) ===== *)
-chart[{p1, p2}];
-\[ScriptCapitalA]1 = lie[gSE[2]][-a, 0, 0] \[DifferentialD]p1 + lie[gSE[2]][0, 0, -b] \[DifferentialD]p2;
-(* Gamma(q).q' = Ad_g (g^-1 g' + A(x).x'), in the coordinates (p1, p2, x, y, th) of Q *)
-gammaOf[A_][qPoint[base_List, g : grpElem[gSE[2], m_]], {bd_List, gd_List}] := Module[{c = coords[g], body},
-   body = lie[gSE[2]][Cos[c[[3]]] gd[[1]] + Sin[c[[3]]] gd[[2]], -Sin[c[[3]]] gd[[1]] + Cos[c[[3]]] gd[[2]], gd[[3]]];
-   Ad[g][body + (atPoint[A, base])[bd]]];
-q = qPoint[{p1, p2}, gSE[2][x, y, th]];
-check["Definition 3 (1): Gamma(xi_Q) = xi", gammaOf[\[ScriptCapitalA]1][q, {{0, 0}, Drop[generator[lie[gSE[2]][u, v, om]][q], 2]}] == lie[gSE[2]][u, v, om]]
-check["Definition 3 (2): Gamma(T Phi_h v) = Ad_h Gamma(v)", Module[{h = gSE[2][hx, hy, ht], vg = {vx, vy, vth}, jac},
-   jac = D[coords[h \[SmallCircle] gSE[2][x, y, th]], {{x, y, th}}];
-   gammaOf[\[ScriptCapitalA]1][h \[CircleDot] q, {{vp1, vp2}, jac . vg}] == Ad[h][gammaOf[\[ScriptCapitalA]1][q, {{vp1, vp2}, vg}]]]]
-check["the horizontal lift satisfies Gamma = 0", With[{xi = -\[ScriptCapitalA]1[{X1, X2}]},
-   gammaOf[\[ScriptCapitalA]1][q, {{X1, X2}, {Cos[th] components[xi][[1]] - Sin[th] components[xi][[2]], Sin[th] components[xi][[1]] + Cos[th] components[xi][[2]], components[xi][[3]]}}] == lie[gSE[2]][0, 0, 0]]]
+Block[{\[ScriptCapitalA]1, gammaOf, q, jac, $gpCoordinates},   (* this section's own names: nothing here reaches another section *)
+  chart[{p1, p2}];
+  \[ScriptCapitalA]1 = lie[gSE[2]][-a, 0, 0] \[DifferentialD]p1 + lie[gSE[2]][0, 0, -b] \[DifferentialD]p2;
+  (* Gamma(q).q' = Ad_g (g^-1 g' + A(x).x'), in the coordinates (p1, p2, x, y, th) of Q *)
+  gammaOf[A_][qPoint[base_List, g : grpElem[gSE[2], m_]], {bd_List, gd_List}] := Module[{c = coords[g], body},
+     body = lie[gSE[2]][Cos[c[[3]]] gd[[1]] + Sin[c[[3]]] gd[[2]], -Sin[c[[3]]] gd[[1]] + Cos[c[[3]]] gd[[2]], gd[[3]]];
+     Ad[g][body + (atPoint[A, base])[bd]]];
+  q = qPoint[{p1, p2}, gSE[2][x, y, th]];
+  check["Definition 3 (1): Gamma(xi_Q) = xi", gammaOf[\[ScriptCapitalA]1][q, {{0, 0}, Drop[generator[lie[gSE[2]][u, v, om]][q], 2]}] == lie[gSE[2]][u, v, om]];
+  check["Definition 3 (2): Gamma(T Phi_h v) = Ad_h Gamma(v)", Module[{h = gSE[2][hx, hy, ht], vg = {vx, vy, vth}, jac},
+     jac = D[coords[h \[SmallCircle] gSE[2][x, y, th]], {{x, y, th}}];
+     gammaOf[\[ScriptCapitalA]1][h \[CircleDot] q, {{vp1, vp2}, jac . vg}] == Ad[h][gammaOf[\[ScriptCapitalA]1][q, {{vp1, vp2}, vg}]]]];
+  check["the horizontal lift satisfies Gamma = 0", With[{xi = -\[ScriptCapitalA]1[{X1, X2}]},
+     gammaOf[\[ScriptCapitalA]1][q, {{X1, X2}, {Cos[th] components[xi][[1]] - Sin[th] components[xi][[2]], Sin[th] components[xi][[1]] + Cos[th] components[xi][[2]], components[xi][[3]]}}] == lie[gSE[2]][0, 0, 0]]]
+]

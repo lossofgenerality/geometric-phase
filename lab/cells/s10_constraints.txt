@@ -1,13 +1,15 @@
 (* ===== 10  Nonholonomic constraints: Frobenius fails, Chow succeeds (the car) ===== *)
-chart[{phi, psi}];
-\[ScriptCapitalA]C = lie[gSE[2]][0, 0, 0] \[DifferentialD]phi + lie[gSE[2]][-1, 0, -Tan[phi]] \[DifferentialD]psi;
-qv = {phi, psi, x, y, th};
-liftOf[i_] := With[{xi = -components[\[ScriptCapitalA]C[UnitVector[2, i]]]},
-   vectorField[qv, Join[UnitVector[2, i], {Cos[th] xi[[1]] - Sin[th] xi[[2]], Sin[th] xi[[1]] + Cos[th] xi[[2]], xi[[3]]}]]];
-X1 = liftOf[1]; X2 = liftOf[2];
-X12 = X1 \[Cross] X2;  X212 = X2 \[Cross] X12;  X1212 = X12 \[Cross] X212;
-rankAt[fields_, pt_] := MatrixRank[N[(Last /@ fields) /. Thread[qv -> pt]]];
-pt = {0.3, 0, 0.2, -0.1, 0.4};
-check["Frobenius: the constraint distribution is not involutive ([X1, X2] leaves its span)", rankAt[{X1, X2, X12}, pt] == 3]
-check["Chow: X1, X2 and their brackets span all five directions of Q", rankAt[{X1, X2, X12, X212, X2 \[Cross] X212}, pt] == 5]
-check["the same answer from the connection: strongly controllable (Proposition 5)", controllability[\[ScriptCapitalA]C, 4, {0.3, 0}]["locally strongly controllable"]]
+Block[{\[ScriptCapitalA]C, qv, liftOf, X1, X2, X12, X212, X1212, rankAt, pt, $gpCoordinates},   (* this section's own names: nothing here reaches another section *)
+  chart[{phi, psi}];
+  \[ScriptCapitalA]C = lie[gSE[2]][0, 0, 0] \[DifferentialD]phi + lie[gSE[2]][-1, 0, -Tan[phi]] \[DifferentialD]psi;
+  qv = {phi, psi, x, y, th};
+  liftOf[i_] := With[{xi = -components[\[ScriptCapitalA]C[UnitVector[2, i]]]},
+     vectorField[qv, Join[UnitVector[2, i], {Cos[th] xi[[1]] - Sin[th] xi[[2]], Sin[th] xi[[1]] + Cos[th] xi[[2]], xi[[3]]}]]];
+  X1 = liftOf[1]; X2 = liftOf[2];
+  X12 = X1 \[Cross] X2;  X212 = X2 \[Cross] X12;  X1212 = X12 \[Cross] X212;
+  rankAt[fields_, pt_] := MatrixRank[N[(Last /@ fields) /. Thread[qv -> pt]]];
+  pt = {0.3, 0, 0.2, -0.1, 0.4};
+  check["Frobenius: the constraint distribution is not involutive ([X1, X2] leaves its span)", rankAt[{X1, X2, X12}, pt] == 3];
+  check["Chow: X1, X2 and their brackets span all five directions of Q", rankAt[{X1, X2, X12, X212, X2 \[Cross] X212}, pt] == 5];
+  check["the same answer from the connection: strongly controllable (Proposition 5)", controllability[\[ScriptCapitalA]C, 4, {0.3, 0}]["locally strongly controllable"]]
+]

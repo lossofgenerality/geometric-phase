@@ -14,7 +14,13 @@ def Item(s): P2.append(["Item", s])
 def CODE(t): I(B[t].strip())
 
 S("Part II · The Lab's language, block by block")
-T("The language is one file, src/language/gp_language.txt: an opening comment and thirteen blocks of definitions. Each block below is the file's own code, unchanged, followed by what each of its calls does, an example, and checks. Evaluated in order, these cells define the whole language: at the end of Part II it is the same language the Lab's kernel holds in the CCN Cloud. Its opening comment, a table of what to type for each of the paper's symbols, is the glossary of the Lab's start page.")
+T("The language is one file, src/language/gp_language.txt: an opening comment and fourteen blocks of definitions. Each block below is the file's own code, unchanged, followed by what each of its calls does, an example, and checks. Evaluated in order, these cells define the whole language: at the end of Part II it is the same language the Lab's kernel holds in the CCN Cloud. Its opening comment, a table of what to type for each of the paper's symbols, is the glossary of the Lab's start page.")
+
+# ---------- 0 a clean load
+t = "a clean load: earlier copies of this language's rules for d are removed"; SS("0. A clean load"); CODE(t)
+Item("Almost every rule of the language is stored with the language's own heads (lieAlg, grpElem, gpForm, …), as up-values. The one exception is ⅆ: DifferentialD is the system's own symbol, and its rules are down-values of DifferentialD (§6 below). A system symbol is shared by every context of a kernel, so a kernel that loads the language twice, or in several sessions at once, collects several copies of those rules, and the oldest is tried first, with the oldest chart.")
+Item("DownValues[DifferentialD] = Select[…]: keep only the rules that are not this language's. FreeQ[#, s_Symbol /; …] asks whether a rule mentions a symbol named gpForm or $gpCoordinates in any context; SymbolName[Unevaluated[s]] reads a symbol's name without evaluating it. The rules of the copy now being loaded are added afterwards, in §6, so they are the only ones.")
+T("A cell can keep its own names to itself with Block[{names}, body] (Part I, §9): the Lab's cells do so, so that no value of one section reaches another. A rule stored on a system symbol is outside the reach of Block or Module, which is why this block exists.")
 
 # ---------- 1 groups
 t = "groups"; SS("1. Groups: one table per group"); CODE(t)
@@ -183,5 +189,5 @@ Item("Format[x_lieAlg, OutputForm] := Format[x, InputForm], and the same for the
 I('''{ToString[lie[gSE[2]][0, a b, 0], InputForm], ToString[gSE[2][1, 2, th], InputForm]}''')
 I('''check["text form of a Lie algebra element", ToString[lie[gSE[2]][1, 2, 3], InputForm] == "(1, 2, 3)\\[GothicS]\\[GothicE](2)"]''')
 
-T("That is the whole language. Every symbol of the paper's formulas is now an expression with a meaning, and every operation between them is an up-value of one of the language's own heads, never a change to the system's functions. The Lab's sections, the paper written in the language (Geometric-Phase-Language.nb) and the TA's computations all rest on these thirteen blocks.")
-assert len(blocks) == 13, [title(b) for b in blocks]
+T("That is the whole language. Every symbol of the paper's formulas is now an expression with a meaning, and every operation between them is an up-value of one of the language's own heads, never a change to the system's functions. The Lab's sections, the paper written in the language (Geometric-Phase-Language.nb) and the TA's computations all rest on these fourteen blocks.")
+assert len(blocks) == 14, [title(b) for b in blocks]

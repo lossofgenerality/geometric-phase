@@ -1,11 +1,13 @@
 (* ===== 7  Lie groups: SO(3), SE(2), SE(3); exp, Ad and the bracket ===== *)
-\[Xi] = lie[gSE[2]][1, 2, 3/2];  \[Eta] = lie[gSE[2]][-1, 1/2, 1];
-check["Ad is a group homomorphism: Ad_(g h) = Ad_g Ad_h", With[{g = gSE[2][1, 2, 1/3], h = gSE[2][-1, 1/2, 2/3]},
-   Ad[g \[SmallCircle] h][\[Xi]] == Ad[g][Ad[h][\[Xi]]]]]
-check["Ad_exp(t xi) xi = xi: a motion fixes its own twist", Ad[Exp[t \[Xi]]][\[Xi]] == \[Xi]]
-(* Baker-Campbell-Hausdorff: exp(e xi) exp(e eta) = exp(e(xi + eta) + e^2/2 [xi, eta]) + O(e^3) *)
-bchError[e_] := Norm[N[matrixOf[Exp[e \[Xi]] \[SmallCircle] Exp[e \[Eta]]] - matrixOf[Exp[e \[Xi] + e \[Eta] + (e^2/2) (\[Xi] \[Cross] \[Eta])]]]];
-check["BCH: the error falls as e^3", Abs[Log[2, bchError[0.02]/bchError[0.01]] - 3] < 0.1]
-check["the Jacobi identity on se(3)", With[{a = lie[gSE[3]][1, 0, 2, 0, 1, 1], b = lie[gSE[3]][0, 1, 0, 1, 0, 2], c = lie[gSE[3]][2, 1, 1, 0, 1, 0]},
-   (a \[Cross] (b \[Cross] c)) + (b \[Cross] (c \[Cross] a)) + (c \[Cross] (a \[Cross] b)) == lie[gSE[3]][0, 0, 0, 0, 0, 0]]]
-check["the body velocity of exp(t xi) is the constant xi", bodyVelocity[Exp[t \[Xi]], t] == \[Xi]]
+Block[{\[Xi], \[Eta], bchError, $gpCoordinates},   (* this section's own names: nothing here reaches another section *)
+  \[Xi] = lie[gSE[2]][1, 2, 3/2];  \[Eta] = lie[gSE[2]][-1, 1/2, 1];
+  check["Ad is a group homomorphism: Ad_(g h) = Ad_g Ad_h", With[{g = gSE[2][1, 2, 1/3], h = gSE[2][-1, 1/2, 2/3]},
+     Ad[g \[SmallCircle] h][\[Xi]] == Ad[g][Ad[h][\[Xi]]]]];
+  check["Ad_exp(t xi) xi = xi: a motion fixes its own twist", Ad[Exp[t \[Xi]]][\[Xi]] == \[Xi]];
+  (* Baker-Campbell-Hausdorff: exp(e xi) exp(e eta) = exp(e(xi + eta) + e^2/2 [xi, eta]) + O(e^3) *)
+  bchError[e_] := Norm[N[matrixOf[Exp[e \[Xi]] \[SmallCircle] Exp[e \[Eta]]] - matrixOf[Exp[e \[Xi] + e \[Eta] + (e^2/2) (\[Xi] \[Cross] \[Eta])]]]];
+  check["BCH: the error falls as e^3", Abs[Log[2, bchError[0.02]/bchError[0.01]] - 3] < 0.1];
+  check["the Jacobi identity on se(3)", With[{a = lie[gSE[3]][1, 0, 2, 0, 1, 1], b = lie[gSE[3]][0, 1, 0, 1, 0, 2], c = lie[gSE[3]][2, 1, 1, 0, 1, 0]},
+     (a \[Cross] (b \[Cross] c)) + (b \[Cross] (c \[Cross] a)) + (c \[Cross] (a \[Cross] b)) == lie[gSE[3]][0, 0, 0, 0, 0, 0]]];
+  check["the body velocity of exp(t xi) is the constant xi", bodyVelocity[Exp[t \[Xi]], t] == \[Xi]]
+]

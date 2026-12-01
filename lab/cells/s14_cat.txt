@@ -1,11 +1,13 @@
 (* ===== 14  The mechanical connection: turning without pushing (the space robot, the falling cat) ===== *)
-(* zero angular momentum, mu = 0, makes Noether's law a connection: A = I^-1 <J, .>, with m = l = J = 1, rho = 1/2 *)
-massSpace = {{1, 0, 1 + Cos[q1]/2}, {0, 1, 1 + Cos[q2]/2}, {1 + Cos[q1]/2, 1 + Cos[q2]/2, 7/2 + Cos[q1] + Cos[q2]}};
-chart[{q1, q2}];
-lockedI = massSpace[[3, 3]];
-cat = lie[gR[1]][massSpace[[3, 1]]/lockedI] \[DifferentialD]q1 + lie[gR[1]][massSpace[[3, 2]]/lockedI] \[DifferentialD]q2;
-check["the momentum <J, xi_Q> vanishes on horizontal motions", Simplify[{q1d, q2d, -components[cat[{q1d, q2d}]][[1]]} . massSpace[[All, 3]]] == 0]
-turn = geometricPhase[cat, polygon[{{0, -1.2}, {1.2, -1.2}, {1.2, 0}, {0, 0}}]]
-check["the arms' square gait turns the body by -0.0867 rad, with no torque", Abs[coords[turn][[1]] + 0.0867166] < 10^-6]
-check["the curvature is odd under q1 <-> q2: loops symmetric about the diagonal give no turn",
-  Simplify[((\[DifferentialD]cat)[{1, 0}, {0, 1}] /. {q1 -> q2, q2 -> q1}) == -(\[DifferentialD]cat)[{1, 0}, {0, 1}]]]
+Block[{massSpace, lockedI, cat, turn, $gpCoordinates},   (* this section's own names: nothing here reaches another section *)
+  (* zero angular momentum, mu = 0, makes Noether's law a connection: A = I^-1 <J, .>, with m = l = J = 1, rho = 1/2 *)
+  massSpace = {{1, 0, 1 + Cos[q1]/2}, {0, 1, 1 + Cos[q2]/2}, {1 + Cos[q1]/2, 1 + Cos[q2]/2, 7/2 + Cos[q1] + Cos[q2]}};
+  chart[{q1, q2}];
+  lockedI = massSpace[[3, 3]];
+  cat = lie[gR[1]][massSpace[[3, 1]]/lockedI] \[DifferentialD]q1 + lie[gR[1]][massSpace[[3, 2]]/lockedI] \[DifferentialD]q2;
+  check["the momentum <J, xi_Q> vanishes on horizontal motions", Simplify[{q1d, q2d, -components[cat[{q1d, q2d}]][[1]]} . massSpace[[All, 3]]] == 0];
+  Print[turn = geometricPhase[cat, polygon[{{0, -1.2}, {1.2, -1.2}, {1.2, 0}, {0, 0}}]]];
+  check["the arms' square gait turns the body by -0.0867 rad, with no torque", Abs[coords[turn][[1]] + 0.0867166] < 10^-6];
+  check["the curvature is odd under q1 <-> q2: loops symmetric about the diagonal give no turn",
+    Simplify[((\[DifferentialD]cat)[{1, 0}, {0, 1}] /. {q1 -> q2, q2 -> q1}) == -(\[DifferentialD]cat)[{1, 0}, {0, 1}]]]
+]

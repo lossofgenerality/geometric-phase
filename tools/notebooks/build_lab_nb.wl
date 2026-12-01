@@ -7,4 +7,4 @@ buildLabNotebook[repo_String, logo_String, updated_String] := Module[{d = Import
           StringTrim[Import[FileNameJoin[{repo, "lab", path}], "Text"]]]]]], "Input"],
      {st_, s_} :> Cell[mark[s], st]}, {1}];
   Export[FileNameJoin[{repo, "Geometric-Phase-Lab.nb"}],
-   Notebook[Prepend[cells, Cell[BoxData[ToBoxes[Thumbnail[Import[logo], 140]]], "Text"]], StyleDefinitions -> "Default.nb"], "NB"]];
+   Notebook[Prepend[cells, Cell[BoxData[ToBoxes[Thumbnail[Import[logo], 140]]], "Text"]], StyleDefinitions -> "Default.nb", CellContext -> Notebook], "NB"]];

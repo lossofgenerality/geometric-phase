@@ -1,19 +1,21 @@
 (* ===== 15  Swimming at low Reynolds number: three spheres in a line ===== *)
-(* spheres of radius a at x, x + L1, x + L1 + L2; Stokes drag 6 Pi mu a and the Oseen interaction 1/(4 Pi mu r);
-   no inertia: the total force is zero. 🗣 Our derivation, to first order in a/L. *)
-mob[L1_, L2_] := {{1/(6 Pi a), 1/(4 Pi L1), 1/(4 Pi (L1 + L2))}, {1/(4 Pi L1), 1/(6 Pi a), 1/(4 Pi L2)}, {1/(4 Pi (L1 + L2)), 1/(4 Pi L2), 1/(6 Pi a)}};
-vels = {xd, xd + L1d, xd + L1d + L2d};
-forceFree = Total[Inverse[mob[L1, L2]] . vels];
-xdot = xd /. First@Solve[forceFree == 0, xd];
-xdot1 = Normal@Series[xdot, {a, 0, 1}] // Simplify;
-chart[{L1, L2}];
-swim = lie[gR[1]][-D[xdot1, L1d]] \[DifferentialD]L1 + lie[gR[1]][-D[xdot1, L2d]] \[DifferentialD]L2;
-check["Purcell's scallop theorem: without the interaction (a -> 0) the connection is exact, dA = 0",
-  With[{w0 = swim /. a -> 0}, (\[DifferentialD]w0) === 0]]
-curvSwim = Simplify[components[(\[DifferentialD]swim)[{1, 0}, {0, 1}]][[1]]]
-check["with the interaction, the curvature at L1 = L2 = L is -7a/(12 L^2)", Simplify[(curvSwim /. {L1 -> L, L2 -> L}) == -7 a/(12 L^2)]]
-(* 🗣 by the area rule a small square stroke of side e moves the swimmer (7/12) a (e/L)^2: the leading term of the
-   Najafi-Golestanian result (Phys. Rev. E 69, 062901, 2004), as corrected by Earl et al., J. Chem. Phys. 126, 064703 (2007), eq. (22) *)
-stroke = N[geometricPhase[swim /. a -> 1/10, polygon[{{10, 10}, {11, 10}, {11, 11}, {10, 11}}]]]
-check["a stroke of side 1 at L = 10, a = 1/10 moves the swimmer about (7/12)(1/10)(1/10)^2, to within the (e/L)^3 correction",
-  Abs[coords[stroke][[1]]/(7/12 (1/10) (1/10)^2) - 1] < 0.15]
+Block[{mob, vels, forceFree, xdot, xdot1, swim, curvSwim, stroke, $gpCoordinates},   (* this section's own names: nothing here reaches another section *)
+  (* spheres of radius a at x, x + L1, x + L1 + L2; Stokes drag 6 Pi mu a and the Oseen interaction 1/(4 Pi mu r);
+     no inertia: the total force is zero. 🗣 Our derivation, to first order in a/L. *)
+  mob[L1_, L2_] := {{1/(6 Pi a), 1/(4 Pi L1), 1/(4 Pi (L1 + L2))}, {1/(4 Pi L1), 1/(6 Pi a), 1/(4 Pi L2)}, {1/(4 Pi (L1 + L2)), 1/(4 Pi L2), 1/(6 Pi a)}};
+  vels = {xd, xd + L1d, xd + L1d + L2d};
+  forceFree = Total[Inverse[mob[L1, L2]] . vels];
+  xdot = xd /. First@Solve[forceFree == 0, xd];
+  xdot1 = Normal@Series[xdot, {a, 0, 1}] // Simplify;
+  chart[{L1, L2}];
+  swim = lie[gR[1]][-D[xdot1, L1d]] \[DifferentialD]L1 + lie[gR[1]][-D[xdot1, L2d]] \[DifferentialD]L2;
+  check["Purcell's scallop theorem: without the interaction (a -> 0) the connection is exact, dA = 0",
+    With[{w0 = swim /. a -> 0}, (\[DifferentialD]w0) === 0]];
+  Print[curvSwim = Simplify[components[(\[DifferentialD]swim)[{1, 0}, {0, 1}]][[1]]]];
+  check["with the interaction, the curvature at L1 = L2 = L is -7a/(12 L^2)", Simplify[(curvSwim /. {L1 -> L, L2 -> L}) == -7 a/(12 L^2)]];
+  (* 🗣 by the area rule a small square stroke of side e moves the swimmer (7/12) a (e/L)^2: the leading term of the
+     Najafi-Golestanian result (Phys. Rev. E 69, 062901, 2004), as corrected by Earl et al., J. Chem. Phys. 126, 064703 (2007), eq. (22) *)
+  Print[stroke = N[geometricPhase[swim /. a -> 1/10, polygon[{{10, 10}, {11, 10}, {11, 11}, {10, 11}}]]]];
+  check["a stroke of side 1 at L = 10, a = 1/10 moves the swimmer about (7/12)(1/10)(1/10)^2, to within the (e/L)^3 correction",
+    Abs[coords[stroke][[1]]/(7/12 (1/10) (1/10)^2) - 1] < 0.15]
+]

@@ -1,29 +1,31 @@
 (* ===== 17  Sidewinding: two waves on sand ===== *)
-(* Astley et al., PNAS 112 (2015): the sidewinder rattlesnake moves by a horizontal wave of bending and a vertical wave of
-   lifting, a quarter-cycle apart. A 16-joint robot, joints alternating yaw and pitch, body length 1. 🗣 Ours: a link touches
-   where the vertical wave is below its mean, and the body moves so that the links in contact slip least (no inertia). *)
-nJ = 16; ell = 1./(nJ + 1); sJ = Range[nJ]/(nJ + 1.);
-shapeAt[tau_, p_] := Module[{h, head = 0., th = {}, pts = {{0., 0.}}, m, c, tb},
-  h = Table[p["Ah"] (1 + p["grad"] (sJ[[i]] - 1/2)) Sin[2 Pi p["xi"] sJ[[i]] - tau], {i, nJ}];
-  Do[AppendTo[th, head]; If[k <= nJ && OddQ[k], head += h[[k]]], {k, nJ + 1}];
-  Do[AppendTo[pts, Last[pts] + ell {Cos[th[[k]]], Sin[th[[k]]]}], {k, nJ + 1}];
-  m = MovingAverage[pts, 2]; c = Mean[m]; tb = Mean[th];
-  {(RotationMatrix[-tb] . (# - c)) & /@ m, th - tb,
-   Table[p["Av"] Sin[2 Pi p["xi"] p["ratio"] ((k - 1/2)/(nJ + 1.)) - tau + p["phi"]], {k, nJ + 1}]}];
-(* the connection: the body velocity per unit of wave phase, from force balance on the links in contact *)
-connectionAt[tau_?NumericQ, p_] := Module[{q, a, z, dq, d = 10.^-4, K = ConstantArray[0., {3, 3}], F = {0., 0., 0.}, M},
-  {q, a, z} = shapeAt[tau, p]; dq = (shapeAt[tau + d, p][[1]] - shapeAt[tau - d, p][[1]])/(2 d);
-  Do[If[z[[k]] < 0, M = {{1, 0, -q[[k, 2]]}, {0, 1, q[[k, 1]]}}; K += Transpose[M] . M; F += Transpose[M] . dq[[k]]], {k, Length[q]}];
-  lie[gSE[2]] @@ (-LinearSolve[K, F])];
-(* the geometric phase of one cycle: the product of the small motions, in the language's own operators *)
-cycle[p_, n_ : 360] := Module[{g = identityElem[gSE[2]], h = 2. Pi/n}, Do[g = g \[SmallCircle] Exp[h connectionAt[(k - 1/2) h, p]], {k, n}]; g];
-p0 = <|"Ah" -> 0.7, "Av" -> 0.25, "xi" -> 1., "ratio" -> 1., "phi" -> -Pi/2, "grad" -> 0.|>;
-straight = coords[cycle[p0]]
-check["straight sidewinding: half a body length per cycle, at right angles to the body",
-  Abs[straight[[2]]] > 0.45 && Abs[straight[[2]]] > 10 Abs[straight[[1]]] && Abs[straight[[3]]] < 10^-3]
-check["reversal: the vertical wave shifted by 180 degrees sends it back, without turning the body",
-  With[{r = coords[cycle[Append[p0, "phi" -> Pi/2]]]}, r[[2]] straight[[2]] < 0 && Abs[r[[3]]] < 10^-3]]
-check["differential: an amplitude gradient turns it, to the side of the gradient",
-  coords[cycle[Append[p0, "grad" -> 0.8]]][[3]] > 0 > coords[cycle[Append[p0, "grad" -> -0.8]]][[3]]]
-turn06 = coords[cycle[Append[p0, "ratio" -> 0.6]]][[3]]/Degree
-check["frequency turning: a vertical wave 0.6 times as dense turns the body more than 100 degrees a cycle (the robot: up to 127)", Abs[turn06] > 100]
+Block[{nJ, ell, sJ, shapeAt, m, c, tb, connectionAt, dq, cycle, p0, straight, turn06, $gpCoordinates},   (* this section's own names: nothing here reaches another section *)
+  (* Astley et al., PNAS 112 (2015): the sidewinder rattlesnake moves by a horizontal wave of bending and a vertical wave of
+     lifting, a quarter-cycle apart. A 16-joint robot, joints alternating yaw and pitch, body length 1. 🗣 Ours: a link touches
+     where the vertical wave is below its mean, and the body moves so that the links in contact slip least (no inertia). *)
+  nJ = 16; ell = 1./(nJ + 1); sJ = Range[nJ]/(nJ + 1.);
+  shapeAt[tau_, p_] := Module[{h, head = 0., th = {}, pts = {{0., 0.}}, m, c, tb},
+    h = Table[p["Ah"] (1 + p["grad"] (sJ[[i]] - 1/2)) Sin[2 Pi p["xi"] sJ[[i]] - tau], {i, nJ}];
+    Do[AppendTo[th, head]; If[k <= nJ && OddQ[k], head += h[[k]]], {k, nJ + 1}];
+    Do[AppendTo[pts, Last[pts] + ell {Cos[th[[k]]], Sin[th[[k]]]}], {k, nJ + 1}];
+    m = MovingAverage[pts, 2]; c = Mean[m]; tb = Mean[th];
+    {(RotationMatrix[-tb] . (# - c)) & /@ m, th - tb,
+     Table[p["Av"] Sin[2 Pi p["xi"] p["ratio"] ((k - 1/2)/(nJ + 1.)) - tau + p["phi"]], {k, nJ + 1}]}];
+  (* the connection: the body velocity per unit of wave phase, from force balance on the links in contact *)
+  connectionAt[tau_?NumericQ, p_] := Module[{q, a, z, dq, d = 10.^-4, K = ConstantArray[0., {3, 3}], F = {0., 0., 0.}, M},
+    {q, a, z} = shapeAt[tau, p]; dq = (shapeAt[tau + d, p][[1]] - shapeAt[tau - d, p][[1]])/(2 d);
+    Do[If[z[[k]] < 0, M = {{1, 0, -q[[k, 2]]}, {0, 1, q[[k, 1]]}}; K += Transpose[M] . M; F += Transpose[M] . dq[[k]]], {k, Length[q]}];
+    lie[gSE[2]] @@ (-LinearSolve[K, F])];
+  (* the geometric phase of one cycle: the product of the small motions, in the language's own operators *)
+  cycle[p_, n_ : 360] := Module[{g = identityElem[gSE[2]], h = 2. Pi/n}, Do[g = g \[SmallCircle] Exp[h connectionAt[(k - 1/2) h, p]], {k, n}]; g];
+  p0 = <|"Ah" -> 0.7, "Av" -> 0.25, "xi" -> 1., "ratio" -> 1., "phi" -> -Pi/2, "grad" -> 0.|>;
+  Print[straight = coords[cycle[p0]]];
+  check["straight sidewinding: half a body length per cycle, at right angles to the body",
+    Abs[straight[[2]]] > 0.45 && Abs[straight[[2]]] > 10 Abs[straight[[1]]] && Abs[straight[[3]]] < 10^-3];
+  check["reversal: the vertical wave shifted by 180 degrees sends it back, without turning the body",
+    With[{r = coords[cycle[Append[p0, "phi" -> Pi/2]]]}, r[[2]] straight[[2]] < 0 && Abs[r[[3]]] < 10^-3]];
+  check["differential: an amplitude gradient turns it, to the side of the gradient",
+    coords[cycle[Append[p0, "grad" -> 0.8]]][[3]] > 0 > coords[cycle[Append[p0, "grad" -> -0.8]]][[3]]];
+  Print[turn06 = coords[cycle[Append[p0, "ratio" -> 0.6]]][[3]]/Degree];
+  check["frequency turning: a vertical wave 0.6 times as dense turns the body more than 100 degrees a cycle (the robot: up to 127)", Abs[turn06] > 100]
+]

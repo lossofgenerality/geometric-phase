@@ -27,6 +27,12 @@
    Conventions: twists list (v, w); xi = -A(x) x' on horizontal motions (eq. 29); [ , ] is the matrix commutator;
    for a small loop of signed area e^2 in the (x_i, x_j) plane, the phase is Exp[-e^2 DA(d_i, d_j)]. *)
 
+(* --- a clean load: earlier copies of this language's rules for d are removed --- *)
+(* DifferentialD is the system's own symbol, so its rules are shared by every context of a kernel; a kernel that loads the
+   language twice, or in several contexts at once, would otherwise try an old copy first. *)
+DownValues[DifferentialD] = Select[DownValues[DifferentialD],
+   FreeQ[#, s_Symbol /; MemberQ[{"gpForm", "$gpCoordinates"}, SymbolName[Unevaluated[s]]]] &];
+
 (* --- groups --- *)
 groupData[gSE[2]] = <|"dim" -> 3, "name" -> "SE(2)", "algebra" -> "\[GothicS]\[GothicE](2)", "abelian" -> False,
    "hat" -> Function[c, {{0, -c[[3]], c[[1]]}, {c[[3]], 0, c[[2]]}, {0, 0, 0}}],

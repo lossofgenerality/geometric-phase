@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parametric plants</title>
+<meta name="ccn-build" content="2026.12.01-1831">
+<link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a botanist's notebook kept by a programmer: exact numbers, patient growth.
+   IDEA: the parametric word and the plant side by side; every slider is a constant of the book's tables.
+   PICTURE: a live tree (or filament) on a paper-coloured stage, the word being rewritten beneath it.
+   COLOUR and TYPE: paper ground, bark brown, leaf green, heterocyst red, white panels; Schibsted Grotesk; words in monospace.
+   LAYOUT: stage left and wide, panel right; stacked below 900px as tabs, stage, panel. */
+:root{color-scheme:light dark;--bg:light-dark(#ebe7dc,#151411);--ink:light-dark(#16140f,#ece8df);--panel:light-dark(#ffffff,#211f1a);--line:light-dark(#d2ccbf,#3a362e);--accent:#2f7d4a;--bark:#6b4a2b;--muted:light-dark(#5d574c,#a8a093)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px max(4vw,16px) 8px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:700}
+.lede{margin:0;max-width:70ch;color:var(--muted)}
+.appbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;margin-bottom:6px}
+.appbar .build{font-size:12px;color:var(--muted)}.appbar .say{font-size:14px;color:var(--accent)}
+button.abtn{background:#e07a12;border-color:#e07a12;color:#1a0e02;font-weight:600}
+button.abtn:hover{filter:brightness(1.08)}button.abtn.new{box-shadow:0 0 0 3px rgba(224,122,18,.35)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px) 10px;scroll-snap-type:x proximity}
+.tabs button{flex:none;scroll-snap-align:start}
+button,select,input{font:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start;gap:16px;padding:0 max(4vw,16px) 24px}
+.stage{position:sticky;top:12px;height:min(80vh,760px);min-height:420px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.stage canvas[hidden]{display:none}
+.hud{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+aside h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+aside p{margin:0 0 12px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+.ctl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:6px 10px;align-items:center;margin:10px 0}
+.ctl label{font-size:14px;color:var(--muted)}
+.ctl output{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:16px}
+.prod{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:light-dark(#f5f2ea,#1a1915);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 12px}
+.word{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:9.5em;overflow:auto;background:light-dark(#f5f2ea,#1a1915);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+.ok{color:#15803d;font-weight:700}.bad{color:#ff0000;font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+footer{padding:12px max(4vw,16px) 28px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;height:62vh;min-height:360px}}
+</style>
+</head>
+<body>
+<header>
+<div class="appbar"><span style="margin-right:auto;display:flex;align-items:center;gap:14px"><a class="ccn-logo" href="../" aria-label="Computational Classnotes"><picture><source srcset="../brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a><a href="../" style="color:var(--muted);font-size:14px">← Geometric phase</a></span><span class="say" id="ccn-say" role="status" aria-live="polite"></span><span class="build" id="ccn-build"></span><button class="abtn" id="ccn-update" type="button">Update</button></div>
+<h1>Parametric plants</h1>
+<p class="lede">Parametric L-systems from <i>The Algorithmic Beauty of Plants</i> (Prusinkiewicz and Lindenmayer, 1990), grown live. A plant is a word of modules, letters with numbers; every step rewrites all modules at once, and a turtle draws the result. The productions, the constants and the counts are those of the notebook <a href="Parametric-Grammars-and-Modules.nb">Parametric-Grammars-and-Modules.nb</a>.</p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Plants"></nav>
+<main>
+<div class="stage" id="stage"><canvas id="flat" hidden></canvas><div class="hud" id="hud"></div></div>
+<aside>
+<div class="eyebrow" id="exFig"></div>
+<h2 id="exName"></h2>
+<p id="exAbout"></p>
+<div class="prod" id="exProd" aria-label="The productions"></div>
+<div class="row" id="presetRow"><label for="preset" class="note">The book's constants</label><select id="preset"></select></div>
+<div id="sliders"></div>
+<div class="row"><button id="grow" aria-pressed="false">Grow</button><button id="reset">Full size</button></div>
+<div class="ctl"><label for="step">Step n</label><input id="step" type="range" min="0" max="10" step="1" value="10"><output id="stepOut"></output></div>
+<div class="note" id="wordHead"></div>
+<div class="word" id="word" aria-label="The parametric word at this step"></div>
+<table><thead><tr><th>Check</th><th>here</th><th>notebook</th></tr></thead><tbody id="checks"></tbody></table>
+<p class="note" id="verdict"></p>
+</aside>
+</main>
+<footer>
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. Notebook and sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/grammars">github.com/lossofgenerality/geometric-phase/grammars</a>. Build 2026.12.01-1831. © Computational Classnotes · CC BY-NC-SA 4.0
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* CCNAPP:BEGIN */
+/* ===== CCN installable app: Install and Update buttons (ccn-hoshino-and-colleagues, common/app-delivery.md, 7) =====
+   © Computational Classnotes · CC BY-NC-SA 4.0
+   ccnApp({ cachePrefix, build, what, What, title, installNote, busyText, busy, say }) wires #ccn-install and #ccn-update. */
+function ccnApp(o) {
+  const $ = (s, el = document) => el.querySelector(s), say = o.say, busy = o.busy || (() => false), CACHE_PREFIX = o.cachePrefix;
+  if (/[?&]reinstall=/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => say("Updated to build " + o.build + "."), 300); }
+  async function ccnReinstall() {
+    if (location.protocol === "file:") return say("Updating needs the page's web address.");
+    if (busy()) return say(o.busyText);
+    say("Updating…");
+    try { const r = await fetch(location.pathname + "?u=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; }
+    catch (e) { return say("No connection: " + o.what + " was not changed. Try again online."); }
+    const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+    const own = [...new Set(performance.getEntriesByType("resource").map(e => e.name).filter(u => u.startsWith(base)))];
+    try { for (const k of await caches.keys()) if (k.startsWith(CACHE_PREFIX)) await caches.delete(k); } catch (e) {}
+    if (o.sw !== false) try { const reg = await (navigator.serviceWorker && navigator.serviceWorker.getRegistration()); if (reg) await reg.unregister(); } catch (e) {}   /* a page without its own worker leaves the site's alone */
+    await Promise.all(own.concat(o.sw === false ? [] : [base + "manifest.webmanifest", base + "sw.js"]).map(u => fetch(u, { cache: "reload" }).catch(() => {})));
+    location.replace(location.pathname + "?reinstall=" + Date.now() + location.hash);
+  }
+  $("#ccn-update").onclick = ccnReinstall;
+  /* a new release found by itself: offered, never applied without a click */
+  const offer = () => { const b = $("#ccn-update"); b.textContent = "Update now"; b.classList.add("new"); say("A new release of " + o.what + " is ready."); };
+  if (o.sw === false) {   /* no service worker: compare the build in the page's ccn-build meta tag with the one on the server */
+    const check = () => fetch(location.pathname + "?u=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(txt => {
+      const m = txt.match(/<meta name="ccn-build" content="([^"]+)"/); if (m && m[1] !== o.build) offer(); }).catch(() => {});
+    if (location.protocol !== "file:") { setTimeout(check, 4000); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); }); setInterval(check, 30 * 60 * 1000); }
+  }
+  if (o.sw !== false && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+      const watch = w => w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) offer(); });
+      if (reg.waiting && navigator.serviceWorker.controller) offer();
+      reg.addEventListener("updatefound", () => watch(reg.installing));
+      const check = () => reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+      setInterval(check, 30 * 60 * 1000);
+    }).catch(() => {});
+  }
+  /* install: the browser's own prompt where it offers one, otherwise the steps for this device */
+  let deferred = null;
+  const standalone = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches || navigator.standalone === true;
+  const instB = $("#ccn-install");
+  if (!instB) return;   /* a page that is not installed has Update only */
+  const markInstalled = () => { instB.textContent = "Installed"; instB.disabled = true; instB.title = o.What + " is installed on this device"; };
+  if (standalone()) markInstalled();
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", () => { deferred = null; markInstalled(); say("Installed: " + o.what + " now has its own icon and window."); });
+  function installHelp() {
+    const old = $(".install-help"); if (old) { old.remove(); return; }
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), mac = /Macintosh/.test(ua) && !ios, android = /Android/.test(ua), safari = /Safari/.test(ua) && !/Chrome|CriOS|Edg|Android/.test(ua);
+    const step = ios ? "Tap <b>Share</b> (the square with the arrow), then <b>Add to Home Screen</b>, then <b>Add</b>."
+      : android ? "Open the browser's menu <b>⋮</b> and choose <b>Install app</b> (on some phones, <b>Add to Home screen</b>)."
+      : mac && safari ? "Choose <b>File → Add to Dock</b>."
+      : "Click the install icon at the right of the address bar, or open the menu <b>⋮</b> → <b>Cast, save and share</b> → <b>Install page as app</b>. Firefox on a computer does not install web apps: open the page in Chrome, Edge or Safari.";
+    const d = document.createElement("div"); d.className = "install-help"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Install " + o.title);
+    d.innerHTML = `<b>Install ${o.title}</b><p>${step}</p><p class="muted" style="font-size:.84rem">${o.installNote}</p><button class="btn" type="button">Close</button>`;
+    $("button", d).onclick = () => d.remove(); document.body.appendChild(d);
+  }
+  instB.onclick = async () => {
+    if (standalone()) return say(o.What + " is already installed.");
+    if (location.protocol === "file:") return say("Installing needs the page's web address.");
+    if (deferred) { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; if (r && r.outcome === "dismissed") say("Not installed. Press Install again whenever you like."); return; }
+    installHelp();
+  };
+
+}
+
+/* CCNAPP:END */
+/* ===== Parametric L-systems (ABOP 1.10 and Chapter 2), as in grammars/gram_core.wl =====
+   © Computational Classnotes · CC BY-NC-SA 4.0
+   A module is {l: letter, p: [parameters]}; a word is an array of modules. A production is a function of a module
+   (and, for 2L systems, of its two neighbours) returning the successor, or null when it does not match. */
+const M_ = (l, ...p) => ({ l, p });
+function derive(word, prods) {             // 0L: every module at once, by the first production that matches
+  const out = [];
+  for (const m of word) { let s = null; for (const f of prods) { s = f(m); if (s) break; } if (s) out.push(...s); else out.push(m); }
+  return out;
+}
+function derive2L(word, prods, ignore) {   // 2L: a production sees (left, module, right), skipping ignored letters
+  const out = [], n = word.length, ig = new Set(ignore);
+  for (let i = 0; i < n; i++) {
+    let a = i - 1, b = i + 1; while (a >= 0 && ig.has(word[a].l)) a--; while (b < n && ig.has(word[b].l)) b++;
+    const L = a >= 0 ? word[a] : null, R = b < n ? word[b] : null; let s = null;
+    for (const f of prods) { s = f(L, word[i], R); if (s) break; }
+    if (s) out.push(...s); else out.push(word[i]);
+  }
+  return out;
+}
+/* Wolfram compares machine reals with a tolerance: two numbers that differ only in their last 7 bits are equal, so
+   5.999999999999998 >= 6 is True there. A long run of a 2L system turns on such comparisons, so the filament compares
+   the same way (ge, gt, lt), and its counts agree with the notebook's exactly: the words are identical, bit for bit. */
+const TOL = Math.pow(2, -46), weq = (a, b) => a === b || Math.abs(a - b) <= TOL * Math.max(Math.abs(a), Math.abs(b));
+const ge = (a, b) => a > b || weq(a, b), gt = (a, b) => a > b && !weq(a, b), lt = (a, b) => a < b && !weq(a, b);
+const fmt = x => Number.isInteger(x) ? String(x) : (+x.toFixed(4)).toString();
+const showWord = (w, max) => { let s = "", k = 0; for (const m of w) { s += m.l + (m.p.length ? "(" + m.p.map(fmt).join(",") + ")" : ""); if (++k >= max) { s += " …"; break; } } return s; };
+const countF = w => w.reduce((c, m) => c + (m.l === "F" ? 1 : 0), 0);
+
+/* ----- the turtle in space: columns H, L, U with y up, as in the book (1.5) ----- */
+const D2R = Math.PI / 180;
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const norm = a => Math.hypot(a[0], a[1], a[2]);
+function rotFrame(Mx, R) {   // M . R, M as three column vectors [H, L, U]
+  return [0, 1, 2].map(j => [0, 1, 2].map(i => Mx[0][i]*R[0][j] + Mx[1][i]*R[1][j] + Mx[2][i]*R[2][j]));
+}
+const rotU = a => [[Math.cos(a), Math.sin(a), 0], [-Math.sin(a), Math.cos(a), 0], [0, 0, 1]];
+const rotL = a => [[Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)]];
+const rotH = a => [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]];
+function rodrigues(v, k, a) { const c = Math.cos(a), s = Math.sin(a), kv = k[0]*v[0]+k[1]*v[1]+k[2]*v[2], kx = cross(k, v);
+  return [0, 1, 2].map(i => v[i]*c + kx[i]*s + k[i]*kv*(1 - c)); }
+function turtle(word, o) {
+  const delta = o.delta ?? 45, T = o.tropism || null, e = o.e || 0;
+  let p = [0, 0, 0], Mx = [[0, 1, 0], [-1, 0, 0], [0, 0, 1]], wd = 1; const st = [], segs = [];
+  const arg = (m, d) => m.p.length ? m.p[0] : d;
+  for (const m of word) {
+    switch (m.l) {
+      case "F": { const l = arg(m, 1), q = [p[0]+l*Mx[0][0], p[1]+l*Mx[0][1], p[2]+l*Mx[0][2]]; segs.push([p, q, wd]); p = q;
+        if (T) { const ax = cross(Mx[0], T), n = norm(ax), a = e * n; if (a > 0) { const k = ax.map(x => x / n); Mx = Mx.map(v => rodrigues(v, k, a)); } } break; }
+      case "f": { const l = arg(m, 1); p = [p[0]+l*Mx[0][0], p[1]+l*Mx[0][1], p[2]+l*Mx[0][2]]; break; }
+      case "+": Mx = rotFrame(Mx, rotU(arg(m, delta) * D2R)); break;
+      case "-": Mx = rotFrame(Mx, rotU(-arg(m, delta) * D2R)); break;
+      case "&": Mx = rotFrame(Mx, rotL(arg(m, delta) * D2R)); break;
+      case "^": Mx = rotFrame(Mx, rotL(-arg(m, delta) * D2R)); break;
+      case "\\": Mx = rotFrame(Mx, rotH(arg(m, delta) * D2R)); break;
+      case "/": Mx = rotFrame(Mx, rotH(-arg(m, delta) * D2R)); break;
+      case "|": Mx = rotFrame(Mx, rotU(Math.PI)); break;
+      case "!": wd = arg(m, wd); break;
+      case "$": { const h = Mx[0], c = cross([0, 1, 0], h), n = norm(c); if (n > 1e-12) { const l = c.map(x => x / n); Mx = [h, l, cross(h, l)]; } break; }
+      case "[": st.push([p, Mx, wd]); break;
+      case "]": [p, Mx, wd] = st.pop(); break;
+    }
+  }
+  return segs;
+}
+
+/* ----- the plants: productions and the book's constants ----- */
+const S = (...a) => a;   // a successor
+const SYSTEMS = {
+  honda: { tab: "Monopodial trees", fig: "Figure 2.6 · Honda", name: "Honda's monopodial trees",
+    about: "The main apex A makes a segment and one lateral apex at each step, then rolls by the divergence angle; laterals B and C alternate left and right, and $ keeps their branch planes horizontal. Widths shrink by 0.707 per branching (Leonardo's rule).",
+    prod: "ω : A(1,10)\np1 : A(l,w) → !(w)F(l)[&(a0)B(l·r2,w·wr)]/(d)A(l·r1,w·wr)\np2 : B(l,w) → !(w)F(l)[−(a2)$C(l·r2,w·wr)]C(l·r1,w·wr)\np3 : C(l,w) → !(w)F(l)[+(a2)$B(l·r2,w·wr)]B(l·r1,w·wr)\nd = 137.5°, wr = 0.707",
+    params: [["r1", "r1, trunk ratio", 0.5, 1, 0.01], ["r2", "r2, branch ratio", 0.4, 1, 0.01], ["a0", "a0, from the trunk", -90, 90, 1], ["a2", "a2, lateral angle", -90, 90, 1]],
+    presets: { "a": { r1: 0.9, r2: 0.6, a0: 45, a2: 45 }, "b": { r1: 0.9, r2: 0.9, a0: 45, a2: 45 }, "c": { r1: 0.9, r2: 0.8, a0: 45, a2: 45 }, "d": { r1: 0.9, r2: 0.7, a0: 30, a2: -30 } },
+    n: 10, nmax: 11, axiom: () => [M_("A", 1, 10)],
+    prods: v => { const d = 137.5, wr = 0.707; return [
+      m => m.l === "A" && m.p.length === 2 ? S(M_("!", m.p[1]), M_("F", m.p[0]), M_("["), M_("&", v.a0), M_("B", m.p[0]*v.r2, m.p[1]*wr), M_("]"), M_("/", d), M_("A", m.p[0]*v.r1, m.p[1]*wr)) : null,
+      m => m.l === "B" && m.p.length === 2 ? S(M_("!", m.p[1]), M_("F", m.p[0]), M_("["), M_("-", v.a2), M_("$"), M_("C", m.p[0]*v.r2, m.p[1]*wr), M_("]"), M_("C", m.p[0]*v.r1, m.p[1]*wr)) : null,
+      m => m.l === "C" && m.p.length === 2 ? S(M_("!", m.p[1]), M_("F", m.p[0]), M_("["), M_("+", v.a2), M_("$"), M_("B", m.p[0]*v.r2, m.p[1]*wr), M_("]"), M_("B", m.p[0]*v.r1, m.p[1]*wr)) : null]; },
+    checks: (w, n) => [["segments, 2ⁿ − 1", countF(w), Math.pow(2, n) - 1]] },
+  aono: { tab: "Sympodial trees", fig: "Figure 2.7 · Aono and Kunii", name: "Aono and Kunii's sympodial trees",
+    about: "The main apex stops at once: A makes the trunk and two apices 180° apart, and every apex B forks into two, at angles a1 and a2 with ratios r1 and r2. A small a1 lets one daughter nearly continue its mother; equal angles give an even crown.",
+    prod: "ω : A(1,10)\np1 : A(l,w) → !(w)F(l)[&(a1)B(l·r1,w·wr)]/(180)[&(a2)B(l·r2,w·wr)]\np2 : B(l,w) → !(w)F(l)[+(a1)$B(l·r1,w·wr)][−(a2)$B(l·r2,w·wr)]\nwr = 0.707",
+    params: [["r1", "r1", 0.5, 1, 0.01], ["r2", "r2", 0.4, 1, 0.01], ["a1", "a1", 0, 90, 1], ["a2", "a2", 0, 90, 1]],
+    presets: { "a": { r1: 0.9, r2: 0.7, a1: 5, a2: 65 }, "b": { r1: 0.9, r2: 0.7, a1: 10, a2: 60 }, "c": { r1: 0.9, r2: 0.8, a1: 20, a2: 50 }, "d": { r1: 0.9, r2: 0.8, a1: 35, a2: 35 } },
+    n: 10, nmax: 11, axiom: () => [M_("A", 1, 10)],
+    prods: v => { const wr = 0.707; return [
+      m => m.l === "A" && m.p.length === 2 ? S(M_("!", m.p[1]), M_("F", m.p[0]), M_("["), M_("&", v.a1), M_("B", m.p[0]*v.r1, m.p[1]*wr), M_("]"), M_("/", 180), M_("["), M_("&", v.a2), M_("B", m.p[0]*v.r2, m.p[1]*wr), M_("]")) : null,
+      m => m.l === "B" && m.p.length === 2 ? S(M_("!", m.p[1]), M_("F", m.p[0]), M_("["), M_("+", v.a1), M_("$"), M_("B", m.p[0]*v.r1, m.p[1]*wr), M_("]"), M_("["), M_("-", v.a2), M_("$"), M_("B", m.p[0]*v.r2, m.p[1]*wr), M_("]")) : null]; },
+    checks: (w, n) => [["segments, 2ⁿ − 1", countF(w), Math.pow(2, n) - 1]] },
+  ternary: { tab: "Ternary trees", fig: "Figure 2.8 · tropism", name: "Ternary branching, bent by tropism",
+    about: "New segments are born with length 50; every segment grows by lr and every width by vr = 1.732 at each step, so the tree grows the way a tree does. After each segment the heading turns toward T by e·|H × T|: gravity in a to c, a side wind in d.",
+    prod: "ω : !(1)F(200)/(45)A\np1 : A → !(vr)F(50)[&(a)F(50)A]/(d1)[&(a)F(50)A]/(d2)[&(a)F(50)A]\np2 : F(l) → F(l·lr)\np3 : !(w) → !(w·vr)",
+    params: [["d1", "d1", 0, 360, 0.01], ["d2", "d2", 0, 360, 0.01], ["a", "a, branching", 0, 90, 0.05], ["lr", "lr, elongation", 1, 2, 0.001], ["e", "e, bending", 0, 0.6, 0.01]],
+    presets: { "a": { d1: 94.74, d2: 132.63, a: 18.95, lr: 1.109, e: 0.22, T: [0, -1, 0], n: 6 }, "b": { d1: 137.5, d2: 137.5, a: 18.95, lr: 1.109, e: 0.14, T: [0, -1, 0], n: 8 },
+      "c": { d1: 112.5, d2: 157.5, a: 22.5, lr: 1.79, e: 0.27, T: [-0.02, -1, 0], n: 8 }, "d": { d1: 180, d2: 252, a: 36, lr: 1.07, e: 0.4, T: [-0.61, 0.77, -0.19], n: 6 } },
+    n: 6, nmax: 8, axiom: () => [M_("!", 1), M_("F", 200), M_("/", 45), M_("A")],
+    prods: v => { const vr = 1.732, br = () => [M_("["), M_("&", v.a), M_("F", 50), M_("A"), M_("]")]; return [
+      m => m.l === "A" && m.p.length === 0 ? S(M_("!", vr), M_("F", 50), ...br(), M_("/", v.d1), ...br(), M_("/", v.d2), ...br()) : null,
+      m => m.l === "F" && m.p.length === 1 ? S(M_("F", m.p[0]*v.lr)) : null,
+      m => m.l === "!" && m.p.length === 1 ? S(M_("!", m.p[0]*vr)) : null]; },
+    turtle: v => ({ tropism: v.T, e: v.e }),
+    checks: (w, n) => [["segments, 1 + 2(3ⁿ − 1)", countF(w), 1 + 2*(Math.pow(3, n) - 1)]] },
+  branch: { tab: "Branching pattern", fig: "(1.9) and (1.10)", name: "A branching pattern that grows",
+    about: "(1.9) appends ever shorter segments: A(s) → F(s)[+A(s/R)][−A(s/R)]. (1.10) appends segments of length 1 and lengthens the old ones by R instead: the same shape at a growing scale, which is how a sympodial plant grows. Switch between them and play the growth.",
+    prod: "(1.9)  ω : A(1)   p1 : A(s) → F(s)[+A(s/R)][−A(s/R)]\n(1.10) ω : A      p1 : A → F(1)[+A][−A]   p2 : F(s) → F(s·R)\nR = 1.456, δ = 85°",
+    params: [["R", "R", 1.2, 2, 0.001], ["delta", "δ, angle", 30, 120, 1]],
+    presets: { "(1.9), fixed lengths": { R: 1.456, delta: 85, dev: 0 }, "(1.10), growing in place": { R: 1.456, delta: 85, dev: 1 } },
+    n: 8, nmax: 12, flat: true, axiom: v => v.dev ? [M_("A")] : [M_("A", 1)],
+    prods: v => v.dev ? [
+      m => m.l === "A" && m.p.length === 0 ? S(M_("F", 1), M_("["), M_("+"), M_("A"), M_("]"), M_("["), M_("-"), M_("A"), M_("]")) : null,
+      m => m.l === "F" && m.p.length === 1 ? S(M_("F", m.p[0]*v.R)) : null] : [
+      m => m.l === "A" && m.p.length === 1 ? S(M_("F", m.p[0]), M_("["), M_("+"), M_("A", m.p[0]/v.R), M_("]"), M_("["), M_("-"), M_("A", m.p[0]/v.R), M_("]")) : null],
+    turtle: v => ({ delta: v.delta }),
+    checks: (w, n) => [["segments, 2ⁿ − 1", countF(w), Math.pow(2, n) - 1]] },
+  row: { tab: "Row of trees", fig: "Figure 1.37", name: "A row of trees",
+    about: "A Koch construction on the hypotenuse of a right triangle, p + q = c and h = √(pq), drawn with 86° instead of 90° to show its structure. The delayed version gives short segments a counter t, so that every edge is replaced only in its turn, and the triangle fills evenly.",
+    prod: "ω : F(1)    p1 : F(x) → F(x·p)+F(x·h)−−F(x·h)+F(x·q)\ndelayed:  ω : F(1,0)\np1 : F(x,t) : t=0 → F(x·p,2)+F(x·h,1)−−F(x·h,1)+F(x·q,0)\np2 : F(x,t) : t>0 → F(x,t−1)",
+    params: [["p", "p", 0.1, 0.5, 0.01], ["delta", "δ, angle", 60, 90, 1]],
+    presets: { "(a) every edge each step": { p: 0.3, delta: 86, dev: 0, n: 5 }, "(b) delayed by t": { p: 0.3, delta: 86, dev: 1, n: 10 } },
+    n: 5, nmax: 12, flat: true, axiom: v => v.dev ? [M_("F", 1, 0)] : [M_("F", 1)],
+    prods: v => { const c = 1, q = c - v.p, h = Math.sqrt(v.p * q);
+      return v.dev ? [
+        m => m.l === "F" && m.p.length === 2 && m.p[1] === 0 ? S(M_("F", m.p[0]*v.p, 2), M_("+"), M_("F", m.p[0]*h, 1), M_("-"), M_("-"), M_("F", m.p[0]*h, 1), M_("+"), M_("F", m.p[0]*q, 0)) : null,
+        m => m.l === "F" && m.p.length === 2 && m.p[1] > 0 ? S(M_("F", m.p[0], m.p[1] - 1)) : null] : [
+        m => m.l === "F" && m.p.length === 1 ? S(M_("F", m.p[0]*v.p), M_("+"), M_("F", m.p[0]*h), M_("-"), M_("-"), M_("F", m.p[0]*h), M_("+"), M_("F", m.p[0]*q)) : null]; },
+    turtle: v => ({ delta: v.delta, start: "right" }),
+    checks: (w, n, v, hist) => { const q = 1 - v.p, h = Math.sqrt(v.p * q), first = hist.length > 1 ? hist[1].filter(m => m.l === "F").map(m => fmt(m.p[0])).join(", ") : "";
+      return [["after one step: p, h, h, q", first, [v.p, h, h, q].map(fmt).join(", ")]].concat(v.dev ? [] : [["segments, 4ⁿ", countF(w), Math.pow(4, n)]]); } },
+  anabaena: { tab: "Anabaena", fig: "L-system 1.1 · Figure 1.35", name: "Anabaena catenula with heterocysts",
+    about: "A filament of cells F(s,t,c): length s, type t (0 a heterocyst, 1 and 2 vegetative) and concentration c of a nitrogen compound. Cells grow and divide unequally; the compound diffuses and decays; a young cell whose concentration falls below CT becomes a heterocyst (red). Read literally, the book's p3 makes heterocysts decay too, and they multiply; keeping them at CH gives the regular spacing of Figure 1.35.",
+    prod: "ω : −(90)F(0,0,CH)F(4,1,CH)F(0,0,CH)\np1 : F(s,t,c) : t=1 & s≥6 → F(s/3·2,2,c)f(1)F(s/3,1,c)\np2 : F(s,t,c) : t=2 & s≥6 → F(s/3,2,c)f(1)F(s/3·2,1,c)\np3 : F(h,i,k) < F(s,t,c) > F(o,p,r) : s>ST | c>CT → F(s+.1,t,c+0.25(k+r−3c))\np4 : F(h,i,k) < F(s,t,c) > F(o,p,r) : !(s>ST | c>CT) → F(0,0,CH)~H(1)\np5 : H(s) : s<3 → H(s·1.1)\nCH = 900, CT = 0.4, ST = 3.9; #ignore f ~ H",
+    params: [],
+    presets: { "heterocysts kept at CH (t > 0 in p3, p4)": { keep: 1 }, "the book's productions, literally": { keep: 0 } },
+    n: 180, nmax: 250, anabaena: true, axiom: () => [M_("-", 90), M_("F", 0, 0, 900), M_("F", 4, 1, 900), M_("F", 0, 0, 900)],
+    prods: v => { const CH = 900, CT = 0.4, ST = 3.9, veg = t => !v.keep || t > 0; return [
+      (L, m, R) => m.l === "F" && m.p[1] === 1 && ge(m.p[0], 6) ? S(M_("F", m.p[0]*(2/3), 2, m.p[2]), M_("f", 1), M_("F", m.p[0]*(1/3), 1, m.p[2])) : null,
+      (L, m, R) => m.l === "F" && m.p[1] === 2 && ge(m.p[0], 6) ? S(M_("F", m.p[0]*(1/3), 2, m.p[2]), M_("f", 1), M_("F", m.p[0]*(2/3), 1, m.p[2])) : null,
+      (L, m, R) => m.l === "F" && L && R && L.l === "F" && R.l === "F" && veg(m.p[1]) && (gt(m.p[0], ST) || gt(m.p[2], CT)) ? S(M_("F", m.p[0] + 0.1, m.p[1], m.p[2] + 0.25*(L.p[2] + R.p[2] - 3*m.p[2]))) : null,
+      (L, m, R) => m.l === "F" && L && R && L.l === "F" && R.l === "F" && veg(m.p[1]) && !(gt(m.p[0], ST) || gt(m.p[2], CT)) ? S(M_("F", 0, 0, CH), M_("~"), M_("H", 1)) : null,
+      (L, m, R) => m.l === "H" && lt(m.p[0], 3) ? S(M_("H", m.p[0]*1.1)) : null]; },
+    checks: (w, n, v, hist) => {
+      const het = x => x.filter(m => m.l === "F" && m.p[1] === 0).length;
+      const ref = v.keep ? { 100: 2, 150: 3, 200: 8, 220: 10 } : { 100: 2, 150: 3, 200: 24, 250: 88 };
+      return Object.keys(ref).filter(k => +k < hist.length).map(k => ["heterocysts at step " + k, het(hist[+k]), ref[k]]); } }
+};
+
+/* ----- the stage: three.js for plants, a 2D canvas for the filament ----- */
+const $ = s => document.querySelector(s);
+const stage = $("#stage"), flat = $("#flat");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.insertBefore(renderer.domElement, stage.firstChild);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.01, 1e6);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a60, 0.9)); const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(3, 5, 2); scene.add(sun);
+let mesh = null;
+const barkMat = new THREE.MeshLambertMaterial({ color: 0x6b4a2b }), flatMat = new THREE.MeshLambertMaterial({ color: 0x2f5d3a });
+const cyl = new THREE.CylinderGeometry(1, 1, 1, 6, 1, true);
+function drawSegments(segs, isFlat, keepView) {
+  if (mesh) { scene.remove(mesh); mesh.dispose && mesh.dispose(); mesh = null; }
+  if (!segs.length) { renderer.render(scene, camera); return; }
+  let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], wmax = 0;
+  for (const [a, b, w] of segs) { for (const q of [a, b]) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], q[i]); hi[i] = Math.max(hi[i], q[i]); } wmax = Math.max(wmax, w); }
+  const size = Math.max(hi[0]-lo[0], hi[1]-lo[1], hi[2]-lo[2]) || 1;
+  mesh = new THREE.InstancedMesh(cyl, isFlat ? flatMat : barkMat, segs.length);
+  const m4 = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0), q4 = new THREE.Quaternion(), v = new THREE.Vector3(), mid = new THREE.Vector3(), sc = new THREE.Vector3();
+  segs.forEach(([a, b, w], i) => {
+    v.set(b[0]-a[0], b[1]-a[1], b[2]-a[2]); const len = v.length() || 1e-9; v.divideScalar(len);
+    q4.setFromUnitVectors(up, v); mid.set((a[0]+b[0])/2, (a[1]+b[1])/2, (a[2]+b[2])/2);
+    const r = size * (isFlat ? 0.0022 : 0.0012 + 0.011 * w / wmax); sc.set(r, len, r);
+    m4.compose(mid, q4, sc); mesh.setMatrixAt(i, m4);
+  });
+  scene.add(mesh);
+  const c = new THREE.Vector3((lo[0]+hi[0])/2, (lo[1]+hi[1])/2, (lo[2]+hi[2])/2);
+  if (!keepView) { controls.target.copy(c); camera.position.set(c.x + (isFlat ? 0 : size*1.6), c.y + size*0.25, c.z + size*(isFlat ? 2.3 : 1.6)); camera.near = size/1000; camera.far = size*100; camera.updateProjectionMatrix(); }
+}
+function drawFilament(w) {
+  const r = stage.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2); flat.width = r.width*dpr; flat.height = r.height*dpr;
+  const g = flat.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
+  const items = []; let x = 0; for (const m of w) { if (m.l === "F") { items.push(["F", x, m.p[0], m.p[2]]); x += m.p[0]; } else if (m.l === "f") x += m.p.length ? m.p[0] : 1; else if (m.l === "H") items.push(["H", x, m.p[0]]); }
+  const total = x, rowLen = Math.max(40, Math.min(90, total)), rows = Math.ceil(total / rowLen) || 1;
+  const k = (r.width - 40) / rowLen, rowH = Math.min(46, (r.height - 40) / rows), cellH = Math.min(rowH*0.55, k*1.2);
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  for (const it of items) { const row = Math.floor(it[1] / rowLen), x0 = 20 + (it[1] - row*rowLen)*k, y0 = 20 + row*rowH + rowH/2;
+    if (it[0] === "F" && it[2] > 0) { const t = Math.min(1, it[3] / 20); g.fillStyle = `rgb(${Math.round(255 - t*(255-26))},${Math.round(255 - t*(255-115))},${Math.round(255 - t*(255-64))})`;
+      g.strokeStyle = dark ? "#777" : "#555"; g.lineWidth = 1; g.fillRect(x0, y0 - cellH/2, it[2]*k, cellH); g.strokeRect(x0, y0 - cellH/2, it[2]*k, cellH); }
+    else if (it[0] === "H") { g.fillStyle = "#d9261a"; g.beginPath(); g.arc(x0, y0, Math.max(2, 0.35*it[2]*k), 0, 2*Math.PI); g.fill(); } }
+  return total;
+}
+function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); if (cur && SYSTEMS[cur].anabaena) show(+$("#step").value, true); }
+addEventListener("resize", resize);
+
+/* ----- the panel ----- */
+let cur = null, vals = {}, hist = [], growing = false, growT = null;
+const tabs = $("#tabs");
+Object.entries(SYSTEMS).forEach(([k, s]) => { const b = document.createElement("button"); b.textContent = s.tab; b.dataset.k = k; b.onclick = () => select(k); tabs.appendChild(b); });
+function select(k) {
+  stopGrow(); cur = k; const s = SYSTEMS[k];
+  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+  $("#exFig").textContent = s.fig; $("#exName").textContent = s.name; $("#exAbout").textContent = s.about; $("#exProd").textContent = s.prod;
+  const sel = $("#preset"); sel.innerHTML = ""; Object.keys(s.presets).forEach(p => { const o = document.createElement("option"); o.value = p; o.textContent = s.anabaena || s.flat ? p : "Table row " + p; sel.appendChild(o); });
+  sel.onchange = () => applyPreset(sel.value); applyPreset(Object.keys(s.presets)[0]);
+  renderer.domElement.style.display = s.anabaena ? "none" : "block"; flat.hidden = !s.anabaena;   /* three.js sets display inline, so hidden alone would not hide it */
+  $("#hud").textContent = s.anabaena ? "the filament, in rows of equal scale · vegetative cells darker for more compound · heterocysts red" : "drag to turn · scroll or pinch to zoom";
+  history.replaceState(null, "", "#" + k);
+}
+function applyPreset(p) {
+  const s = SYSTEMS[cur]; vals = Object.assign({}, s.presets[p]);
+  const box = $("#sliders"); box.innerHTML = "";
+  s.params.forEach(([key, label, lo, hi, step]) => { const d = document.createElement("div"); d.className = "ctl";
+    d.innerHTML = `<label for="p-${key}">${label}</label><input id="p-${key}" type="range" min="${lo}" max="${hi}" step="${step}" value="${vals[key]}"><output>${vals[key]}</output>`;
+    const inp = d.querySelector("input"), out = d.querySelector("output"); inp.oninput = () => { vals[key] = +inp.value; out.textContent = inp.value; recompute(+$("#step").value, true); };
+    box.appendChild(d); });
+  const n = vals.n ?? s.n, st = $("#step"); st.max = s.nmax; st.value = n; recompute(n, false);
+}
+function recompute(n, keepView) {
+  const s = SYSTEMS[cur], P = s.prods(vals); hist = [s.axiom(vals)];
+  const N = Math.max(n, s.anabaena ? s.nmax : 0);
+  for (let i = 0; i < N; i++) hist.push(s.anabaena ? derive2L(hist[i], P, ["f", "~", "H"]) : derive(hist[i], P));
+  show(n, keepView);
+}
+function show(n, keepView) {
+  const s = SYSTEMS[cur]; if (n >= hist.length) return recompute(n, keepView);
+  const w = hist[n]; $("#stepOut").textContent = n; $("#step").value = n;
+  if (s.anabaena) drawFilament(w);
+  else { const t = s.turtle ? s.turtle(vals) : {}; let segs = turtle(w, t);
+    if (t.start === "right") segs = segs.map(([a, b, wd]) => [[a[1], a[0], a[2]], [b[1], b[0], b[2]], wd]);   // the row of trees runs to the right, the triangle above its base
+    drawSegments(segs, !!s.flat, keepView); }
+  $("#wordHead").textContent = `The word at step ${n}: ${w.length.toLocaleString("en-GB")} modules` + (w.length > 160 ? " (the first 160 shown)" : "");
+  $("#word").textContent = showWord(w, 160);
+  const rows = s.checks(w, n, vals, hist); let all = true;
+  $("#checks").innerHTML = rows.map(([lab, here, nb]) => { const ok = nb === null ? null : typeof nb === "string" ? here === nb : Math.abs(here - nb) < 1e-9; if (ok === false) all = false;
+    return `<tr><td>${lab}</td><td>${typeof here === "number" ? here.toLocaleString("en-GB") : here}</td><td class="${ok === null ? "" : ok ? "ok" : "bad"}">${nb === null ? "—" : typeof nb === "string" ? nb : nb.toLocaleString("en-GB")}</td></tr>`; }).join("");
+  const sameAsBook = Object.values(s.presets).some(pr => s.params.every(([k]) => pr[k] === vals[k]));
+  $("#verdict").textContent = rows.length ? (all ? "Agrees with the notebook." : "Differs from the notebook: report it, please.") + (s.anabaena ? " The heterocyst counts are the notebook's, computed in Wolfram Language with the same productions." : sameAsBook ? "" : " (Constants changed from the book's: the counts do not depend on them.)") : "";
+}
+$("#step").oninput = e => { stopGrow(); show(+e.target.value, true); };
+function stopGrow() { growing = false; clearTimeout(growT); $("#grow").setAttribute("aria-pressed", "false"); $("#grow").textContent = "Grow"; }
+$("#grow").onclick = () => { if (growing) return stopGrow(); growing = true; $("#grow").setAttribute("aria-pressed", "true"); $("#grow").textContent = "Pause";
+  const s = SYSTEMS[cur], end = +$("#step").max, dt = s.anabaena ? 60 : 700; let n = +$("#step").value >= end ? 0 : +$("#step").value;
+  const tick = () => { if (!growing) return; show(n, !s.anabaena); if (n >= end) return stopGrow(); n++; growT = setTimeout(tick, dt); };
+  if (!s.anabaena) { show(end, false); } tick(); };
+$("#reset").onclick = () => { stopGrow(); const s = SYSTEMS[cur]; show(+(vals.n ?? s.n), false); };
+function frame() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame); }
+resize(); select(SYSTEMS[location.hash.slice(1)] ? location.hash.slice(1) : "honda"); resize(); requestAnimationFrame(frame);
+{ const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
+  document.getElementById('ccn-build').textContent = 'build 2026.12.01-1831';
+  ccnApp({ cachePrefix: 'gp-grammars-', build: '2026.12.01-1831', what: 'this page', What: 'This page', title: 'Parametric plants', say, sw: false }); }
+</script>
+</body>
+</html>

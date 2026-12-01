@@ -1,5 +1,5 @@
-"""Build every page of the site with one build number: the home page, the animations page and the Lab.
-   One source each: src/home/, src/docs-template.html, lab/page/; shared scripts in src/js/."""
+"""Build every page of the site with one build number: the home page, the animations page, the Lab and the parametric plants.
+   One source each: src/home/, src/docs-template.html, lab/page/, src/grammars-template.html; shared scripts in src/js/."""
 import base64 as _b64
 import pathlib, datetime, re, subprocess, sys
 R = pathlib.Path(__file__).resolve().parents[1]
@@ -16,6 +16,13 @@ d = inline(inline(d, "CCNAPP", "src/js/ccn-app.js"), "BUNDLE", "src/js/bundle.js
 a = re.sub(r'<div class="appbar">.*?</div>\n', '<div class="appbar"><a class="ccn-logo" href="https://lossofgenerality.github.io/geometric-phase/" aria-label="Computational Classnotes"><picture><source srcset="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a></div>\n', d, count=1, flags=re.S)
 a = re.sub(r"\{ const el = document.getElementById\('ccn-say'\).*?sw: false \}\); \}", "", a, flags=re.S)
 (R/"docs/artifact.html").write_text(a)
+# the parametric plants page, and its claude.ai copy (the same page without the Update bar)
+gq = inline((R/"src/grammars-template.html").read_text(), "CCNAPP", "src/js/ccn-app.js").replace("__BUILD__", BUILD)
+(R/"grammars/index.html").write_text(gq)
+ga = re.sub(r'<div class="appbar">.*?</div>\n', '<div class="appbar"><a class="ccn-logo" href="https://lossofgenerality.github.io/geometric-phase/" aria-label="Computational Classnotes"><picture><source srcset="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a></div>\n', gq, count=1, flags=re.S)
+ga = re.sub(r"\{ const el = document.getElementById\('ccn-say'\).*?sw: false \}\); \}", "", ga, flags=re.S)
+ga = ga.replace('href="Parametric-Grammars-and-Modules.nb"', 'href="https://lossofgenerality.github.io/geometric-phase/grammars/Parametric-Grammars-and-Modules.nb"')
+(R/"grammars/artifact.html").write_text(ga)
 subprocess.run([sys.executable, str(R/"lab/page/build.py"), BUILD, UPD], check=True)
 # the public document on the TA: Markdown to a page in the site's style, the CCN logo at its top left
 html = subprocess.run(["pandoc", str(R/"ta/how-the-ta-works.md"), "-f", "markdown", "-t", "html5"], capture_output=True, text=True, check=True).stdout
@@ -26,7 +33,7 @@ print("site build", BUILD)
 def _datauri(name):
     return "data:image/png;base64," + _b64.b64encode((R/"brand"/(name + "-360.png")).read_bytes()).decode()
 SITE = "https://lossofgenerality.github.io/geometric-phase/brand/"
-for f in [R/"docs/artifact.html", R/"lab/page/artifact.html"]:
+for f in [R/"docs/artifact.html", R/"lab/page/artifact.html", R/"grammars/artifact.html"]:
     s = f.read_text()
     s = s.replace(SITE + "ccn-brand-stacked-on-dark.png", _datauri("ccn-brand-stacked-on-dark")).replace(SITE + "ccn-brand-stacked.png", _datauri("ccn-brand-stacked"))
     f.write_text(s)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spider walking</title>
-<meta name="ccn-build" content="2026.12.01-2253">
+<meta name="ccn-build" content="2026.12.01-2326">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radi
 </header>
 <nav class="tabs" id="tabs" aria-label="Gaits"></nav>
 <main>
-<div class="stage" id="stage"><div class="hud" id="hud">drag to turn · scroll or pinch to zoom · dark legs are on the ground</div></div>
+<div class="stage" id="stage"><div class="hud" id="hud">drag to turn · scroll or pinch to zoom · dark legs: on the ground, pushing · light legs: in the air, swinging forward</div></div>
 <aside>
 <div class="eyebrow" id="exFig"></div>
 <h2 id="exName"></h2>
@@ -100,7 +100,7 @@ select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radi
 </aside>
 </section>
 <footer>
-By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The gaits are from D. M. Wilson, Stepping patterns in tarantula spiders, J. Exp. Biol. 47 (1967); walking as principally kinematic from B. Zhao et al., PNAS 119 (2022); motion from contact switching from H. K. Hari Prasad, R. L. Hatton and K. Jayaram (2023); the leg-loss experiment from S. Wilshin et al., J. Exp. Biol. 221 (2018). The spider's layout and the force law (least slip of the feet on the ground) are ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/spider">github.com/lossofgenerality/geometric-phase/spider</a>. Build 2026.12.01-2253. © Computational Classnotes · CC BY-NC-SA 4.0
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The gaits are from D. M. Wilson, Stepping patterns in tarantula spiders, J. Exp. Biol. 47 (1967); walking as principally kinematic from B. Zhao et al., PNAS 119 (2022); motion from contact switching from H. K. Hari Prasad, R. L. Hatton and K. Jayaram (2023); the leg-loss experiment from S. Wilshin et al., J. Exp. Biol. 221 (2018). The spider's layout and the force law (least slip of the feet on the ground) are ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/spider">github.com/lossofgenerality/geometric-phase/spider</a>. Build 2026.12.01-2326. © Computational Classnotes · CC BY-NC-SA 4.0
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -368,7 +368,7 @@ if (typeof module !== "undefined") module.exports = { stride, connectionAt, foot
 /* ----- the gaits ----- */
 const P0 = { gait: "tetrapod", A: 0.2, k: 0, duty: 0.5, lost: [] };
 const GAITS = {
-  tetrapod: { tab: "Tetrapod", fig: "L1 R2 L3 R4, then R1 L2 R3 L4", name: "The alternating tetrapod", about: "Four feet are always down. Each set sweeps back while the other is carried forward, and the spider walks about 0.61 body lengths per stride. Each leg sweeps 0.2 rad (11.5°) either way, the most it can before it meets its neighbour. Opposite legs and neighbouring legs are half a cycle apart, as Wilson found in tarantulas.", set: {} },
+  tetrapod: { tab: "Tetrapod", fig: "L1 R2 L3 R4, then R1 L2 R3 L4", name: "The alternating tetrapod", about: "Four feet are always down. The light (yellow) legs are the set in the air, carried forward; the dark legs are the set on the ground, pushing; the sets swap every half stride, each leg shaded by its foot's height. Only the dark legs make the connection, so the two halves of a stride, alike in their leg movements, are different in their feet on the ground, and that is the geometric phase. Each set sweeps back while the other is carried forward, and the spider walks about 0.61 body lengths per stride. Each leg sweeps 0.2 rad (11.5°) either way, the most it can before it meets its neighbour. Opposite legs and neighbouring legs are half a cycle apart, as Wilson found in tarantulas.", set: {} },
   backward: { tab: "Backward", fig: "A → −A", name: "Walking backward", about: "Each foot lands at the back of its sweep and pushes forward: the same gait in mirror, −0.61 body lengths per stride.", set: { A: -0.2 } },
   turn: { tab: "Turning", fig: "Right legs sweep 0.7 times as far", name: "Differential turning", about: "The legs on one side sweep less far than on the other, and the spider turns away from the side that sweeps more: about 6° per stride for k = 0.3, exactly mirrored for −0.3. Steering only ever shortens a sweep, so no leg meets its neighbour.", set: { k: 0.3 } },
   sharp: { tab: "Turn in place", fig: "k = 2: the right legs sweep the other way", name: "Turning in place", about: "With k = 2 the right legs sweep the other way, as far as the left ones, and the spider turns in place, 40° per stride, its centre moving only 0.003; with k = 1 they do not sweep at all and it pivots, 20° per stride.", set: { k: 2 } },

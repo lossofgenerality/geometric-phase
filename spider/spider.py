@@ -67,6 +67,50 @@ check["it is geometric: a stride at an uneven speed buys the same motion", Modul
 check["with every foot on the ground, the same leg movements buy nothing", Max[Abs[coords[stride[Append[p0, "lift" -> False]]]]] < 10^-9]''')
 T("The last check is the heart of legged walking. With all eight feet down, the legs of the tetrapod gait only go back and forth along one line in shape space: tetrapod A at +a while tetrapod B is at −a, and back. A loop that goes back over its own path encloses nothing, and the holonomy is the identity, to rounding. The spider walks because the stroke out and the stroke back are made with different feet on the ground: two connections, one for each tetrapod, on the two halves of the same line. That is the sense in which contact switching makes a geometric phase.")
 
+SS("Why: one line in shape space, two connections")
+T("In the tetrapod gait every leg follows the same cosine, and the two sets are half a cycle apart: the legs of set A (L1, R2, L3, R4) are at +cos τ times their amplitude, those of set B (R1, L2, R3, L4) at −cos τ. So all eight angles are fixed by one number, u = cos τ. In one stride u falls from 1 to −1 (τ from 0 to π) and rises back from −1 to 1 (τ from π to 2π): the shape goes along a segment and comes back along the same segment.")
+T("With every foot on the ground the connection depends on the shape alone, ξ = −𝒜(r) ṙ. At the phase 2π − τ the shape is the one it had at τ, moving the other way, so the small motion there is the inverse of the small motion at τ. The product of the stride's small motions is e₁ e₂ … eₙ eₙ⁻¹ … e₂⁻¹ e₁⁻¹, which collapses to the identity: exactly, in SE(2), however large the sweep and although SE(2) does not commute. This is Purcell's scallop theorem on dry ground: a stroke that retraces itself buys nothing.")
+I('''n = 720; h = 2. Pi/n; down = Append[p0, "lift" -> False];
+steps = Table[Exp[h connectionAt[(k - 1/2) h, down]], {k, n}];
+Max[Table[Max[Abs[coords[steps[[k]] \\[SmallCircle] steps[[n + 1 - k]]]]], {k, n}]]''')
+T("Expected: about 10⁻¹³. Each small motion e_k of the stroke out is undone by its partner e_{n+1−k} on the stroke back.")
+I('''check["with every foot down, each small motion of the stroke back is the inverse of its partner on the stroke out", Max[Table[Max[Abs[coords[steps[[k]] \\[SmallCircle] steps[[n + 1 - k]]]]], {k, n}]] < 10^-10]''')
+T("Lifting the feet changes the connection, not the shape: the spider has one connection for each set of feet on the ground. connOnly[set] is the connection with only that set down, whatever the phase; half[c, τ₀] is the motion bought over half a stride from τ₀ with the connection c.")
+I('''setA = {"L1", "R2", "L3", "R4"}; setB = {"R1", "L2", "R3", "L4"};
+connOnly[set_][tau_] := connectionAt[tau, Append[p0, {"lift" -> False, "lost" -> Complement[legNames, set]}]];
+half[c_, from_] := Module[{g = identityElem[gSE[2]]}, Do[g = g \\[SmallCircle] Exp[h c[from + (k - 1/2) h]], {k, n/2}]; g];
+outA = half[connOnly[setA], 0.]; backB = half[connOnly[setB], Pi];
+outB = half[connOnly[setB], 0.]; backA = half[connOnly[setA], Pi];
+{perStride[outA], perStride[backB], perStride[outA \\[SmallCircle] backB], perStride[outB \\[SmallCircle] backA]}''')
+T("Expected:")
+Item("the stroke out with set A down: 0.529 forward, 0.168 to the right, and a turn of +0.50°. On the ground the A feet sweep from +A to −A, backwards relative to the body, and push it forward;")
+Item("the stroke back with set B down: 0.529 forward, 0.168 to the left, −0.50°. It runs along the same segment the other way, but with the other feet down, so it does not undo the stroke out: the B feet too sweep backwards while they are down. The two halves add, and their sideways parts nearly cancel, which is why the path of the prosoma zigzags (section 7);")
+Item("their product is the stride, 1.0571 forward;")
+Item("the other assignment, set B down on the stroke out and set A on the stroke back, walks backward by exactly the same amount: in each half the feet on the ground now sweep forwards.")
+I('''check["the stroke out with A down, then the stroke back with B down, is the stride", Max[Abs[coords[outA \\[SmallCircle] backB] - coords[straight]]] < 10^-9]
+check["the other assignment of feet to strokes walks backward by the same amount", Max[Abs[coords[outB \\[SmallCircle] backA] + coords[straight] {1, 1, 0}]] < 10^-9]''')
+T("The stride's small sideways drift, 0.0046, comes from the order of the two halves. The stroke out ends with the body turned by θ = 0.0087 rad, so the stroke back's 0.529 forward is made along a heading tilted by θ: 0.529 × 0.0087 = 0.0046 to the left. It is a second-order effect, the kind a bracket measures.")
+I('''check["the sideways drift of a stride is the turn of the stroke out times the advance of the stroke back", Abs[coords[straight][[2]] - coords[outA][[3]] coords[backB][[1]]] < 10^-4]''')
+T("Hari Prasad, Hatton and Jayaram make the contact state part of the shape. Picture two sheets, one where set A is down and one where set B is down, each holding a copy of the segment. The stride goes out along the segment on sheet A, jumps to sheet B, comes back along the segment on sheet B, and jumps back. That loop encloses the strip between the two copies of the segment, which they call a stratified panel. To first order the stride buys the difference of the two connections integrated along the segment, ∫ (𝒜_B − 𝒜_A) dr. With u as the coordinate on the segment, it is the area between two curves: dx/du on the stroke out (A down) and on the stroke back (B down).")
+I('''comps[x_] := Last[List @@ x];   (* the three components of an element of se(2) *)
+taus = Table[(k - 1/2) h, {k, n/2}];
+panel = h Total[Table[comps[connOnly[setA][t]] + comps[connOnly[setB][2 Pi - t]], {t, taus}]];
+curves = Table[{Cos[t], -comps[connOnly[setA][t]][[1]]/Sin[t], comps[connOnly[setB][2 Pi - t]][[1]]/Sin[t]}, {t, taus}];
+twoSheets = Graphics3D[{{Opacity[0.15], RGBColor[0.17, 0.43, 0.69], Polygon[{{-1.3, -0.5, 0}, {1.3, -0.5, 0}, {1.3, 0.5, 0}, {-1.3, 0.5, 0}}]},
+    {Opacity[0.15], RGBColor[0.78, 0.22, 0.12], Polygon[{{-1.3, -0.5, 1}, {1.3, -0.5, 1}, {1.3, 0.5, 1}, {-1.3, 0.5, 1}}]},
+    {Opacity[0.35], RGBColor[0.08, 0.5, 0.24], Polygon[{{-1, 0, 0}, {1, 0, 0}, {1, 0, 1}, {-1, 0, 1}}]},
+    {Thick, RGBColor[0.17, 0.43, 0.69], Arrow[{{1, 0, 0}, {-1, 0, 0}}]}, {Thick, RGBColor[0.78, 0.22, 0.12], Arrow[{{-1, 0, 1}, {1, 0, 1}}]},
+    {Dashed, GrayLevel[0.3], Line[{{-1, 0, 0}, {-1, 0, 1}}], Line[{{1, 0, 1}, {1, 0, 0}}]},
+    Text["A down", {0.9, 0.42, 0}], Text["B down", {0.9, 0.42, 1}], Text["u", {1.3, 0, 0}]},
+   Boxed -> False, ViewPoint -> {1.2, -2.6, 1.0}, ImageSize -> 220, Lighting -> "Neutral"];
+panelPlot = ListLinePlot[{curves[[All, {1, 2}]], curves[[All, {1, 3}]]},
+   Prolog -> {Opacity[0.3], RGBColor[0.08, 0.5, 0.24], Polygon[Join[curves[[All, {1, 2}]], Reverse[curves[[All, {1, 3}]]]]]},
+   PlotRange -> {All, {-0.35, 0.35}}, AxesLabel -> {"u", "dx/du"}, PlotStyle -> {RGBColor[0.17, 0.43, 0.69], RGBColor[0.78, 0.22, 0.12]}, ImageSize -> 240, AspectRatio -> 0.6];
+Print[Row[{twoSheets, panelPlot}, "   "]];
+panel''')
+T("Left, the two sheets: the stroke out along the segment with A down (blue), the jump, the stroke back with B down (red), and the panel between them (green). Right, the forward motion per unit of u on each stroke: about −0.26 on the stroke out (u falls, and the body goes forward) and +0.26 on the stroke back (u rises, and the body goes forward again). The green area between the curves is the panel, 1.0572 body lengths, against the stride's 1.0571; it gives no sideways motion and no turn, because those come only at second order. With every foot down the two curves are one curve, and the area between them is zero.")
+I('''check["the panel, the first-order sum of the two connections along the segment, gives the stride's advance to 10^-4", Abs[panel[[1]] - coords[straight][[1]]] < 10^-4 && Abs[panel[[2]]] < 10^-9 && Abs[panel[[3]]] < 10^-9]''')
+
 SS("The stride in M, and its lift in the bundle (Kelly and Murray, Figure 2)")
 T("Draw the shape space M through two of the leg angles, those of the front legs L1 and R1; over each shape stands its fibre of positions, and the lift climbs it by the position reached. In the tetrapod gait the two front legs are half a cycle apart, so the curve in M is a segment, traced out and back; the lift climbs on both strokes, because each stroke is made by the other tetrapod. In the wave gait the two front legs are still half a cycle apart, but each step is lopsided, three quarters on the ground and one quarter in the air, so the curve in M opens into a figure eight.")
 I('''liftPath[p_, strides_, n_ : 360] := Module[{g = identityElem[gSE[2]], h = 2. Pi/n, out = {{0., 0., 0.}}},

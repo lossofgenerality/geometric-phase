@@ -89,7 +89,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .85rem
       <li><a href="Geometric-Phase-Language-Tutorial.nb"><code>Geometric-Phase-Language-Tutorial.nb</code></a>: the language, call by call (38 checks).</li>
       <li><a href="grammars/Parametric-Grammars-and-Modules.nb"><code>Parametric-Grammars-and-Modules.nb</code></a>: parametric grammars and modules, ABOP §1.10 and Chapter 2 (19 checks).</li>
       <li><a href="sidewinding/Sidewinding.nb"><code>Sidewinding.nb</code></a>: the sidewinder's two-wave template as a geometric phase, and its three turns (10 checks).</li>
-      <li><a href="spider/Spider-Walking.nb"><code>Spider-Walking.nb</code></a>: a spider's alternating tetrapod as a geometric phase of contact switching, its steering and the loss of two legs (14 checks).</li>
+      <li><a href="spider/Spider-Walking.nb"><code>Spider-Walking.nb</code></a>: a spider's alternating tetrapod as a geometric phase of contact switching, its steering and the loss of two legs (19 checks).</li>
       <li><a href="ta/how-the-ta-works.html">How the Lab's TA answers</a>: worked examples, with every line of code the TA runs explained.</li>
       <li>Everything else, as text: <a href="https://github.com/lossofgenerality/geometric-phase">github.com/lossofgenerality/geometric-phase</a>.</li>
     </ul>
@@ -170,7 +170,7 @@ function ccnApp(o) {
 </script>
 <script>
 {
-  const BUILD = "2026.12.01-2124", UPDATED = "2026-12-01 21:24";
+  const BUILD = "2026.12.01-2140", UPDATED = "2026-12-01 21:40";
   const el = document.getElementById("ccn-say"), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); };
   document.getElementById("ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
   ccnApp({ cachePrefix: "gp-home-", build: BUILD, what: "the home page", What: "Geometric phase", title: "Geometric phase", say,

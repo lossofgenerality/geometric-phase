@@ -23,10 +23,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[      1060,         20]
-NotebookDataLength[     82454,       1933]
-NotebookOptionsPosition[     75995,       1859]
-NotebookOutlinePosition[     76312,       1873]
-CellTagsIndexPosition[     76269,       1870]
+NotebookDataLength[    108099,       2565]
+NotebookOptionsPosition[     99731,       2471]
+NotebookOutlinePosition[    100048,       2485]
+CellTagsIndexPosition[    100005,       2482]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -153,28 +153,28 @@ q7l1
   DefaultBaseStyle->"ImageGraphics",
   ImageSizeRaw->{140., 76.},
   PlotRange->{{0, 140.}, {0, 76.}}]], "Text",
- TextAlignment->Left,ExpressionUUID->"f6e65542-d412-4bea-8269-27ea1ec8c7db"],
+ TextAlignment->Left,ExpressionUUID->"7c3eabaf-3ffe-42ab-8e8b-c11f10dacc31"],
 
-Cell["Spider walking", "Title",ExpressionUUID->"4a014c45-c5ff-489b-a2a9-0f1313568ad1"],
+Cell["Spider walking", "Title",ExpressionUUID->"d559c185-3436-4bf8-9441-31c090459cd5"],
 
 Cell["\<\
 The geometric phase of a spider walking on eight legs: the alternating \
 tetrapod, steering, and the loss of two legs, in the language of the \
 Geometric Phase Lab\
-\>", "Subtitle",ExpressionUUID->"5299b37b-8d32-4e47-8196-d22206ef9c81"],
+\>", "Subtitle",ExpressionUUID->"8da97991-fe0c-45a1-ac0b-030f9a9a9e70"],
 
 Cell["\<\
 By Dara O Shayda and Hikari Noor Hoshino (\:661f\:91ce\:30cc\:30fc\:30eb)
 AI System Programming Laboratory
 Computational Classnotes\
-\>", "Text",ExpressionUUID->"370612c9-6d60-4fae-a8de-5dec26b8390c"],
+\>", "Text",ExpressionUUID->"d811b057-3dc6-468c-8fc7-1f38338c1b35"],
 
 Cell["\<\
-Updated 2026-12-01 22:00 UTC. \[Copyright] Computational Classnotes \
+Updated 2026-12-01 21:45 UTC. \[Copyright] Computational Classnotes \
 \[CenterDot] CC BY-NC-SA 4.0\
-\>", "Text",ExpressionUUID->"3ceca6ae-af9a-4379-976f-d50b78a90c23"],
+\>", "Text",ExpressionUUID->"6614c271-c880-4e23-bcbf-7a4aa05f4f07"],
 
-Cell["How to read this notebook", "Section",ExpressionUUID->"ed1102de-bebf-46e7-91c0-ba572b815de2"],
+Cell["How to read this notebook", "Section",ExpressionUUID->"817498b9-5213-4c66-96fe-2314024b586a"],
 
 Cell["\<\
 Evaluate the cells from the top; the first loads the Lab's language from the \
@@ -182,7 +182,7 @@ repository. Each piece of code is followed by an explanation of every call, \
 the result to expect, and checks that end True. The live version is the page \
 Spider walking, at lossofgenerality.github.io/geometric-phase/spider/, which \
 runs the same model and compares its numbers with this notebook's.\
-\>", "Text",ExpressionUUID->"c9d5e999-39b7-440d-baf2-2f9fbe2a7e22"],
+\>", "Text",ExpressionUUID->"90f62d89-cda4-4231-b00f-44d3d145e582"],
 
 Cell[BoxData[
  RowBox[{
@@ -213,10 +213,10 @@ src/language/gp_language.txt\>\"", "]"}], ";"}], "\n",
          RowBox[{"label", ",", " ", "Bold"}], "]"}], ",", " ", "\"\<:  \>\"", 
         ",", " ", 
         RowBox[{"TrueQ", "[", "test", "]"}]}], "}"}], "]"}]}], 
-    ";"}]}]}]], "Input",ExpressionUUID->"c2870492-b484-4cfb-b82e-\
-3c569b4fbba9"],
+    ";"}]}]}]], "Input",ExpressionUUID->"1e0b24b5-4db7-4e17-a7db-\
+6f2cd694c7c3"],
 
-Cell["1. The animal and its gait", "Section",ExpressionUUID->"d996f6d6-9f4c-4e2d-a234-4f76b3f2103f"],
+Cell["1. The animal and its gait", "Section",ExpressionUUID->"326a9190-f44b-4147-b134-c9713bd06628"],
 
 Cell["\<\
 Spiders walk on eight legs, numbered 1 to 4 from the front on each side, L \
@@ -227,7 +227,7 @@ the legs opposite each other and the legs next to each other on one side are \
 half a cycle apart. Four feet are always on the ground. Slow walkers also use \
 a wave gait, in which the steps run from the back legs to the front, and more \
 feet are down at once.\
-\>", "Text",ExpressionUUID->"4232271c-0e8a-4ce5-93a2-832ee1364eb1"],
+\>", "Text",ExpressionUUID->"2d2ae5ff-551f-4ef9-93c3-5f1c09be9d6d"],
 
 Cell["\<\
 Legs make and break contact, and that is what made legged walking hard for \
@@ -239,7 +239,7 @@ shape, as in slithering and in swimming at low Reynolds number. Hari Prasad, \
 Hatton and Jayaram (IEEE RA-L, 2023) treated the contacts as a discrete part \
 of the shape and showed how motion arises from switching between contact \
 states.\
-\>", "Text",ExpressionUUID->"7defb38a-245f-4432-a30e-a49e16dab81a"],
+\>", "Text",ExpressionUUID->"0e7e9d2d-92f0-4878-ab58-b686bd592eb3"],
 
 Cell["\<\
 This notebook builds a spider on that basis, in the Lab's language. The shape \
@@ -249,9 +249,9 @@ one used for the sidewinder: the body moves so that the feet on the ground \
 slip least. With four feet down, the feet cannot all stay still, because each \
 sweeps an arc about its own hip, so the least slip is the natural rule. The \
 spider itself, its leg layout and its numbers are ours.\
-\>", "Text",ExpressionUUID->"2e971ea4-d676-48f6-9ff0-7efe2d4d03fa"],
+\>", "Text",ExpressionUUID->"30da8bc1-3a3c-45fa-a981-0efc52c38abe"],
 
-Cell["2. The legs", "Section",ExpressionUUID->"3566badd-057e-49dd-a66d-d1654eb14087"],
+Cell["2. The legs", "Section",ExpressionUUID->"b0f27ff7-509b-49a3-9ee5-4fdcf9da97c9"],
 
 Cell[BoxData[
  RowBox[{
@@ -354,30 +354,30 @@ Cell[BoxData[
        "to", " ", "the", " ", "front"}], ",", " ", 
      RowBox[{
      "the", " ", "sides", " ", "half", " ", "a", " ", "cycle", " ", 
-      "apart"}]}], " ", "*)"}], "\n"}]}]], "Input",ExpressionUUID->"db570776-\
-ffdf-4059-be9c-cacb6331eb30"],
+      "apart"}]}], " ", "*)"}], "\n"}]}]], "Input",ExpressionUUID->"ec0e553f-\
+f878-4d05-801e-97ba24b68288"],
 
-Cell["Call by call:", "Text",ExpressionUUID->"711f04b8-b755-40ca-a2b3-e822f421918e"],
+Cell["Call by call:", "Text",ExpressionUUID->"bdff97b0-9400-4fe1-a5e4-b690d43820ec"],
 
 Cell["\<\
 legNames, hips: the eight legs and their hips on the prosoma, in the body \
 frame, whose origin is the middle of the prosoma and whose x axis points \
 forward. Lengths are in body lengths: prosoma and abdomen together are 1, and \
 the legs reach farther than the body is long, as in most spiders.\
-\>", "Item",ExpressionUUID->"ceab8b1b-387d-47e6-b5f4-fb907230bbdd"],
+\>", "Item",ExpressionUUID->"c9519066-6834-4a60-8e82-09e6e07c6e68"],
 
 Cell["\<\
 beta, reach: the resting direction of each leg, measured from straight ahead \
 (50\[Degree] for leg 1, 135\[Degree] for leg 4), and the distance from hip to \
 foot. The two sides are mirror images; sides is +1 for the left legs and \
 \[Minus]1 for the right.\
-\>", "Item",ExpressionUUID->"0a50e80b-d7d2-4fe7-880d-b21b653da49f"],
+\>", "Item",ExpressionUUID->"df2a38f5-7ee7-4295-9d67-27e4928b8c9a"],
 
 Cell["\<\
 gaitPhases: the phase of each leg's step. \"tetrapod\" puts L1, R2, L3, R4 at \
 0 and the other four at \[Pi]. \"wave\" lets each leg step a quarter-cycle \
 after the one behind it, with the two sides half a cycle apart.\
-\>", "Item",ExpressionUUID->"dee76ed6-7628-4c73-a2f5-228aca1c912a"],
+\>", "Item",ExpressionUUID->"42c17bdc-e375-4453-bb37-ad4a83621c61"],
 
 Cell[BoxData[
  RowBox[{
@@ -547,35 +547,35 @@ Cell[BoxData[
             RowBox[{"sides", "[", 
              RowBox[{"[", "i", "]"}], "]"}], " ", 
             RowBox[{"Sin", "[", "a", "]"}]}]}], "}"}]}]}]}], "]"}]}], ";"}], 
-   "\n"}]}]], "Input",ExpressionUUID->"18ae12f8-5e64-44c6-97b6-3926bad26445"],
+   "\n"}]}]], "Input",ExpressionUUID->"005154cf-4c27-422a-9b40-27b4cb0edff2"],
 
 Cell["\<\
 legPhase: where leg i is in its own step at gait phase \[Tau], a number from \
 0 to 2\[Pi].\
-\>", "Item",ExpressionUUID->"c7e6bcb5-3b78-4727-9692-b40d46f8ddf4"],
+\>", "Item",ExpressionUUID->"8c2e82f6-07ff-4378-8c4b-660b9a6352d5"],
 
 Cell["\<\
 stanceQ: whether the foot is on the ground: for the first fraction D (the \
 duty factor) of its step, unless the leg is lost. With the option \"lift\" -> \
 False no foot ever leaves the ground; that is a control, used in section 4.\
-\>", "Item",ExpressionUUID->"4fc0ab23-a39d-4af4-904a-8138d0ca575e"],
+\>", "Item",ExpressionUUID->"75bfe084-17f7-4ded-8367-0d36602e9682"],
 
 Cell["\<\
 swingAngle: the leg's angle forward of its rest direction. During stance the \
 foot sweeps back from +A to \[Minus]A, by half a cosine; during swing it is \
 carried forward again. legAmp scales A by 1 + k for the left legs and 1 \
 \[Minus] k for the right ones, which is how the spider will steer.\
-\>", "Item",ExpressionUUID->"3e2648a3-97aa-4193-91ac-7facadd2f0a3"],
+\>", "Item",ExpressionUUID->"deedb478-8659-4d1a-9186-186b6520ebfc"],
 
 Cell["\<\
 footHeight: zero on the ground, a small arch in the air. It only draws the \
 spider; the connection does not use it.\
-\>", "Item",ExpressionUUID->"25683a40-8183-49c3-9c84-44ca1d12f07d"],
+\>", "Item",ExpressionUUID->"c17a2fbe-ffb5-4305-962e-b7a286ede2f4"],
 
 Cell["\<\
 foot: the foot's position in the body frame, the hip plus the reach in the \
 direction beta \[Minus] swingAngle, mirrored for the right side.\
-\>", "Item",ExpressionUUID->"e882c31d-61a4-4abc-b093-7982d8d49c75"],
+\>", "Item",ExpressionUUID->"4185e62c-b11d-48f8-abac-6c4cba09bac6"],
 
 Cell[BoxData[{
  RowBox[{
@@ -727,13 +727,13 @@ Cell[BoxData[{
       RowBox[{"3", " ", 
        RowBox[{"Pi", "/", "2"}]}], ",", " ", 
       RowBox[{"Pi", "/", "2"}]}], "}"}]}], "]"}], "]"}]}], "Input",ExpressionU\
-UID->"aec7ba89-b743-44d8-bf80-645c9e9211b5"],
+UID->"7be17c8e-b1e6-4696-b912-43507ebbf16b"],
 
 Cell["\<\
 Expected: four postures a quarter-cycle apart. Dark legs are on the ground, \
 light legs in the air. At \[Tau] = 0 and \[Pi]/2 the feet of L1, R2, L3 and \
 R4 are down; at \[Pi] and 3\[Pi]/2 the other four.\
-\>", "Text",ExpressionUUID->"937580e2-0377-47c1-9e67-3083e21a4dfd"],
+\>", "Text",ExpressionUUID->"1219249b-4f22-416e-80b3-402e8d91b8fa"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -773,10 +773,10 @@ gait\>\"", ",", " ",
          RowBox[{"i", ",", " ", "8"}], "}"}]}], "]"}], "]"}], "]"}], " ", "<",
      " ", 
     RowBox[{"10", "^", 
-     RowBox[{"-", "9"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"805b0ec6-\
-8f51-4012-b89a-e98aef31cc2f"],
+     RowBox[{"-", "9"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"5d98b9dc-\
+2dce-4456-a039-f71e6fe82082"],
 
-Cell["3. The connection: least slip where the feet touch", "Section",ExpressionUUID->"c4f87234-cfd5-4f6c-b770-65eb5af5053d"],
+Cell["3. The connection: least slip where the feet touch", "Section",ExpressionUUID->"400d1130-adc5-40ac-94d7-ff9fbb237eb8"],
 
 Cell[BoxData[
  RowBox[{
@@ -871,17 +871,17 @@ Cell[BoxData[
           RowBox[{"-", 
            RowBox[{"LinearSolve", "[", 
             RowBox[{"K", ",", " ", "F"}], "]"}]}], ")"}]}]}]}], "]"}]}], 
-    ";"}], "\n"}]}]], "Input",ExpressionUUID->"362f29ed-d014-48d5-a254-\
-1a14f04fca13"],
+    ";"}], "\n"}]}]], "Input",ExpressionUUID->"f722def5-4e19-4f5f-a610-\
+013a065ba5e0"],
 
-Cell["Call by call:", "Text",ExpressionUUID->"eba0112c-ad5c-4771-9940-588a278278f2"],
+Cell["Call by call:", "Text",ExpressionUUID->"4ba56c58-1785-48b6-81f8-2efc1cec57e1"],
 
 Cell["\<\
 A foot on the ground at q in the body frame moves over the ground with the \
 body's velocity (v_x, v_y, \[Omega]) carried to it, plus its own velocity in \
 the body frame: u = (v_x \[Minus] \[Omega] q_y, v_y + \[Omega] q_x) + dq/d\
 \[Tau] \[CenterDot] \[Tau]\[Prime]. M is the first term.\
-\>", "Item",ExpressionUUID->"4767c83f-1bb8-4ad1-8a6a-e8057ae4dc8d"],
+\>", "Item",ExpressionUUID->"300f9fd1-9e7a-4c3f-807f-ff2e1186651d"],
 
 Cell["\<\
 Each foot on the ground resists with a force \[Minus]u (viscous-like \
@@ -889,7 +889,7 @@ friction, the same in every direction). With no inertia the forces and \
 torques add up to zero; that is three linear equations for (v_x, v_y, \
 \[Omega]), and their solution is the least total slip \[CapitalSigma] \
 |u|\.b2. K and F are those equations, and LinearSolve solves them.\
-\>", "Item",ExpressionUUID->"951cf1c6-fa87-41cb-b6f8-38fb666f70d5"],
+\>", "Item",ExpressionUUID->"2f8114b0-c9ed-4708-8320-62a39455a072"],
 
 Cell["\<\
 The answer is linear in \[Tau]\[Prime]: the body velocity is \
@@ -897,13 +897,13 @@ The answer is linear in \[Tau]\[Prime]: the body velocity is \
 \|01d49c(\[Tau]) as an element of \|01d530\|01d522(2). The connection jumps \
 when a set of feet lifts and the other set lands: there is one connection for \
 each set of feet on the ground, as Hari Prasad, Hatton and Jayaram describe.\
-\>", "Item",ExpressionUUID->"9f72b77e-e581-491e-a250-c3d723bbf32a"],
+\>", "Item",ExpressionUUID->"df40ff8e-6976-4c6f-9f7d-5bc235c17cb9"],
 
 Cell["\<\
 Compared with the sidewinder: the body frame needs no averaging here, because \
 the hips are fixed on the prosoma; and the contacts are points, so the \
 friction has no direction along or across.\
-\>", "Item",ExpressionUUID->"c1e5b062-adc8-4b48-9f07-efd31475e2a0"],
+\>", "Item",ExpressionUUID->"cea852dc-1c64-4c5b-b60d-f965dc886399"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -913,16 +913,16 @@ Cell[BoxData[
    RowBox[{"connectionAt", "[", 
     RowBox[{
      RowBox[{"0.5", " ", "+", " ", "Pi"}], ",", " ", "p0"}], "]"}]}], 
-  "}"}]], "Input",ExpressionUUID->"711652f8-b6c4-4a18-9693-d776d28cf7c7"],
+  "}"}]], "Input",ExpressionUUID->"f37b02d9-733b-4600-9107-37a263f59570"],
 
 Cell["\<\
 Expected: two elements of \|01d530\|01d522(2), (0.125, \[Minus]0.040, 0.002) \
 and (0.125, +0.040, \[Minus]0.002): the same forward speed, and small \
 sideways and turning speeds of opposite signs, because the two tetrapods are \
 mirror images of each other and push the body slightly to opposite sides.\
-\>", "Text",ExpressionUUID->"fde77320-d25d-4a23-a470-b7159f452567"],
+\>", "Text",ExpressionUUID->"fc2a6e5a-2aeb-4d3d-838e-c8305eab6ada"],
 
-Cell["4. The geometric phase of one stride", "Section",ExpressionUUID->"d6dd22f7-315e-4075-9fe6-20a598715ba1"],
+Cell["4. The geometric phase of one stride", "Section",ExpressionUUID->"4043e20a-e518-4690-9e91-c9732829bf2a"],
 
 Cell[BoxData[
  RowBox[{
@@ -993,32 +993,32 @@ Cell[BoxData[
           RowBox[{
            RowBox[{"c", "[", 
             RowBox[{"[", "3", "]"}], "]"}], "/", "Degree"}]}]}], "|>"}]}], 
-      "]"}]}], ";"}]}]}]], "Input",ExpressionUUID->"d71783a8-4587-470d-996d-\
-e6dc158db7bc"],
+      "]"}]}], ";"}]}]}]], "Input",ExpressionUUID->"82d28a08-6e1d-40c9-a64f-\
+c45724c8ff87"],
 
 Cell["\<\
 stride[p, n]: the holonomy of the loop \[Tau] = 0 \[RightArrow] 2\[Pi], by n \
 small steps, each g \[LeftArrow] g \[SmallCircle] exp(h \|01d49c), in the \
 language's operators: the path-ordered exponential of Kelly and Murray's \
 reconstruction equation.\
-\>", "Item",ExpressionUUID->"fdd0d4a5-1560-4eb2-975d-b7698271bd7e"],
+\>", "Item",ExpressionUUID->"59033f9d-b25d-45d2-b03f-5d859bae236a"],
 
 Cell["\<\
 perStride[g]: forward and sideways displacement in body lengths, and the turn \
 in degrees.\
-\>", "Item",ExpressionUUID->"24da34a1-4bac-40a1-bbc8-e331f1557391"],
+\>", "Item",ExpressionUUID->"30747f6f-c2ec-48f4-ada4-a793d1a7f64d"],
 
 Cell[BoxData[{
  RowBox[{
   RowBox[{"straight", " ", "=", " ", 
    RowBox[{"stride", "[", "p0", "]"}]}], ";"}], "\n", 
  RowBox[{"perStride", "[", "straight", "]"}]}], "Input",ExpressionUUID->\
-"e3702a5b-61a6-4747-a438-9c03cdad224f"],
+"c5a0654b-6c16-432a-abcd-3c296af90c2d"],
 
 Cell["\<\
 Expected: about 1.06 body lengths forward per stride, a sideways drift of \
 0.005 and no turn at all (10\:207b\.b9\.b9 degrees).\
-\>", "Text",ExpressionUUID->"8f9c3c7b-2e6b-4b94-9b01-488d9a39a4f5"],
+\>", "Text",ExpressionUUID->"b5c71da7-9909-4b50-9a2f-070bdace8c79"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -1126,8 +1126,8 @@ nothing\>\"", ",", " ",
           RowBox[{"\"\<lift\>\"", " ", "->", " ", "False"}]}], "]"}], "]"}], 
        "]"}], "]"}], "]"}], " ", "<", " ", 
     RowBox[{"10", "^", 
-     RowBox[{"-", "9"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"92e37fed-\
-5939-4fac-9807-1401d3d43b6a"],
+     RowBox[{"-", "9"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"e91c41e5-\
+63f8-4e39-8cb0-70a55fb73db8"],
 
 Cell["\<\
 The last check is the heart of legged walking. With all eight feet down, the \
@@ -1138,11 +1138,623 @@ identity, to rounding. The spider walks because the stroke out and the stroke \
 back are made with different feet on the ground: two connections, one for \
 each tetrapod, on the two halves of the same line. That is the sense in which \
 contact switching makes a geometric phase.\
-\>", "Text",ExpressionUUID->"32b4adc7-bded-44a9-b0a0-17c5fb8015dd"],
+\>", "Text",ExpressionUUID->"af75942d-9b9b-4d55-875c-2aeed878df9c"],
+
+Cell["Why: one line in shape space, two connections", "Subsection",ExpressionUUID->"ae804c28-3cff-4ec8-a46e-51a52a7c8029"],
+
+Cell["\<\
+In the tetrapod gait every leg follows the same cosine, and the two sets are \
+half a cycle apart: the legs of set A (L1, R2, L3, R4) are at +cos \[Tau] \
+times their amplitude, those of set B (R1, L2, R3, L4) at \[Minus]cos \[Tau]. \
+So all eight angles are fixed by one number, u = cos \[Tau]. In one stride u \
+falls from 1 to \[Minus]1 (\[Tau] from 0 to \[Pi]) and rises back from \
+\[Minus]1 to 1 (\[Tau] from \[Pi] to 2\[Pi]): the shape goes along a segment \
+and comes back along the same segment.\
+\>", "Text",ExpressionUUID->"94d3b67e-2b23-4bd4-8a6f-8c5b63249569"],
+
+Cell["\<\
+With every foot on the ground the connection depends on the shape alone, \
+\[Xi] = \[Minus]\|01d49c(r) \:1e59. At the phase 2\[Pi] \[Minus] \[Tau] the \
+shape is the one it had at \[Tau], moving the other way, so the small motion \
+there is the inverse of the small motion at \[Tau]. The product of the \
+stride's small motions is e\:2081 e\:2082 \[Ellipsis] e\:2099 e\:2099\:207b\
+\.b9 \[Ellipsis] e\:2082\:207b\.b9 e\:2081\:207b\.b9, which collapses to the \
+identity: exactly, in SE(2), however large the sweep and although SE(2) does \
+not commute. This is Purcell's scallop theorem on dry ground: a stroke that \
+retraces itself buys nothing.\
+\>", "Text",ExpressionUUID->"a2875577-7f0b-4fac-8ffa-4c1038c23327"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"n", " ", "=", " ", "720"}], ";", " ", 
+  RowBox[{"h", " ", "=", " ", 
+   RowBox[{"2.", " ", 
+    RowBox[{"Pi", "/", "n"}]}]}], ";", " ", 
+  RowBox[{"down", " ", "=", " ", 
+   RowBox[{"Append", "[", 
+    RowBox[{"p0", ",", " ", 
+     RowBox[{"\"\<lift\>\"", " ", "->", " ", "False"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"steps", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"Exp", "[", 
+      RowBox[{"h", " ", 
+       RowBox[{"connectionAt", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"k", " ", "-", " ", 
+            RowBox[{"1", "/", "2"}]}], ")"}], " ", "h"}], ",", " ", "down"}], 
+        "]"}]}], "]"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", " ", "n"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"Max", "[", 
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"Max", "[", 
+     RowBox[{"Abs", "[", 
+      RowBox[{"coords", "[", 
+       RowBox[{
+        RowBox[{"steps", "[", 
+         RowBox[{"[", "k", "]"}], "]"}], " ", "\[SmallCircle]", " ", 
+        RowBox[{"steps", "[", 
+         RowBox[{"[", 
+          RowBox[{"n", " ", "+", " ", "1", " ", "-", " ", "k"}], "]"}], 
+         "]"}]}], "]"}], "]"}], "]"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"k", ",", " ", "n"}], "}"}]}], "]"}], "]"}]}], "Input",Expression\
+UUID->"559a6065-949e-44e2-940e-1cf79658492c"],
+
+Cell["\<\
+Expected: about 10\:207b\.b9\.b3. Each small motion e_k of the stroke out is \
+undone by its partner e_{n+1\[Minus]k} on the stroke back.\
+\>", "Text",ExpressionUUID->"137ab721-25c8-4cad-894d-1859169e54eb"],
+
+Cell[BoxData[
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<with every foot down, each small motion of the stroke back is \
+the inverse of its partner on the stroke out\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Max", "[", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Max", "[", 
+        RowBox[{"Abs", "[", 
+         RowBox[{"coords", "[", 
+          RowBox[{
+           RowBox[{"steps", "[", 
+            RowBox[{"[", "k", "]"}], "]"}], " ", "\[SmallCircle]", " ", 
+           RowBox[{"steps", "[", 
+            RowBox[{"[", 
+             RowBox[{"n", " ", "+", " ", "1", " ", "-", " ", "k"}], "]"}], 
+            "]"}]}], "]"}], "]"}], "]"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"k", ",", " ", "n"}], "}"}]}], "]"}], "]"}], " ", "<", " ", 
+    RowBox[{"10", "^", 
+     RowBox[{"-", "10"}]}]}]}], "]"}]], "Input",ExpressionUUID->"87f9b412-\
+50ab-4a98-a181-8bbfd22adb47"],
+
+Cell["\<\
+Lifting the feet changes the connection, not the shape: the spider has one \
+connection for each set of feet on the ground. connOnly[set] is the \
+connection with only that set down, whatever the phase; half[c, \[Tau]\:2080] \
+is the motion bought over half a stride from \[Tau]\:2080 with the connection \
+c.\
+\>", "Text",ExpressionUUID->"e96e61a9-a94e-474e-b06c-3d3d203ef771"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"setA", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{"\"\<L1\>\"", ",", " ", "\"\<R2\>\"", ",", " ", "\"\<L3\>\"", ",",
+      " ", "\"\<R4\>\""}], "}"}]}], ";", " ", 
+  RowBox[{"setB", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{"\"\<R1\>\"", ",", " ", "\"\<L2\>\"", ",", " ", "\"\<R3\>\"", ",",
+      " ", "\"\<L4\>\""}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"connOnly", "[", "set_", "]"}], "[", "tau_", "]"}], " ", ":=", 
+   " ", 
+   RowBox[{"connectionAt", "[", 
+    RowBox[{"tau", ",", " ", 
+     RowBox[{"Append", "[", 
+      RowBox[{"p0", ",", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"\"\<lift\>\"", " ", "->", " ", "False"}], ",", " ", 
+         RowBox[{"\"\<lost\>\"", " ", "->", " ", 
+          RowBox[{"Complement", "[", 
+           RowBox[{"legNames", ",", " ", "set"}], "]"}]}]}], "}"}]}], "]"}]}],
+     "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"half", "[", 
+    RowBox[{"c_", ",", " ", "from_"}], "]"}], " ", ":=", " ", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"g", " ", "=", " ", 
+       RowBox[{"identityElem", "[", 
+        RowBox[{"gSE", "[", "2", "]"}], "]"}]}], "}"}], ",", " ", 
+     RowBox[{
+      RowBox[{"Do", "[", 
+       RowBox[{
+        RowBox[{"g", " ", "=", " ", 
+         RowBox[{"g", " ", "\[SmallCircle]", " ", 
+          RowBox[{"Exp", "[", 
+           RowBox[{"h", " ", 
+            RowBox[{"c", "[", 
+             RowBox[{"from", " ", "+", " ", 
+              RowBox[{
+               RowBox[{"(", 
+                RowBox[{"k", " ", "-", " ", 
+                 RowBox[{"1", "/", "2"}]}], ")"}], " ", "h"}]}], "]"}]}], 
+           "]"}]}]}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", " ", 
+          RowBox[{"n", "/", "2"}]}], "}"}]}], "]"}], ";", " ", "g"}]}], 
+    "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"outA", " ", "=", " ", 
+   RowBox[{"half", "[", 
+    RowBox[{
+     RowBox[{"connOnly", "[", "setA", "]"}], ",", " ", "0."}], "]"}]}], ";", 
+  " ", 
+  RowBox[{"backB", " ", "=", " ", 
+   RowBox[{"half", "[", 
+    RowBox[{
+     RowBox[{"connOnly", "[", "setB", "]"}], ",", " ", "Pi"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"outB", " ", "=", " ", 
+   RowBox[{"half", "[", 
+    RowBox[{
+     RowBox[{"connOnly", "[", "setB", "]"}], ",", " ", "0."}], "]"}]}], ";", 
+  " ", 
+  RowBox[{"backA", " ", "=", " ", 
+   RowBox[{"half", "[", 
+    RowBox[{
+     RowBox[{"connOnly", "[", "setA", "]"}], ",", " ", "Pi"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"perStride", "[", "outA", "]"}], ",", " ", 
+   RowBox[{"perStride", "[", "backB", "]"}], ",", " ", 
+   RowBox[{"perStride", "[", 
+    RowBox[{"outA", " ", "\[SmallCircle]", " ", "backB"}], "]"}], ",", " ", 
+   RowBox[{"perStride", "[", 
+    RowBox[{"outB", " ", "\[SmallCircle]", " ", "backA"}], "]"}]}], 
+  "}"}]}], "Input",ExpressionUUID->"ebd2e05b-01e0-4b06-8f81-9c91165db136"],
+
+Cell["Expected:", "Text",ExpressionUUID->"361b77f9-94f9-442a-b510-a5225a441209"],
+
+Cell["\<\
+the stroke out with set A down: 0.529 forward, 0.168 to the right, and a turn \
+of +0.50\[Degree]. On the ground the A feet sweep from +A to \[Minus]A, \
+backwards relative to the body, and push it forward;\
+\>", "Item",ExpressionUUID->"7db35431-5cd6-4f25-b478-ff7960487149"],
+
+Cell["\<\
+the stroke back with set B down: 0.529 forward, 0.168 to the left, \
+\[Minus]0.50\[Degree]. It runs along the same segment the other way, but with \
+the other feet down, so it does not undo the stroke out: the B feet too sweep \
+backwards while they are down. The two halves add, and their sideways parts \
+nearly cancel, which is why the path of the prosoma zigzags (section 7);\
+\>", "Item",ExpressionUUID->"a3898d2c-25d7-42f0-9460-eea289b4fed9"],
+
+Cell["their product is the stride, 1.0571 forward;", "Item",ExpressionUUID->"7968a9d1-06c1-42c7-bae4-e64c216f3954"],
+
+Cell["\<\
+the other assignment, set B down on the stroke out and set A on the stroke \
+back, walks backward by exactly the same amount: in each half the feet on the \
+ground now sweep forwards.\
+\>", "Item",ExpressionUUID->"ebb53b28-93d2-4e42-a209-6758436c08da"],
+
+Cell[BoxData[{
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the stroke out with A down, then the stroke back with B down, \
+is the stride\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Max", "[", 
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"coords", "[", 
+        RowBox[{"outA", " ", "\[SmallCircle]", " ", "backB"}], "]"}], " ", "-",
+        " ", 
+       RowBox[{"coords", "[", "straight", "]"}]}], "]"}], "]"}], " ", "<", 
+    " ", 
+    RowBox[{"10", "^", 
+     RowBox[{"-", "9"}]}]}]}], "]"}], "\n", 
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the other assignment of feet to strokes walks backward by the \
+same amount\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Max", "[", 
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"coords", "[", 
+        RowBox[{"outB", " ", "\[SmallCircle]", " ", "backA"}], "]"}], " ", "+",
+        " ", 
+       RowBox[{
+        RowBox[{"coords", "[", "straight", "]"}], " ", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", " ", "1", ",", " ", "0"}], "}"}]}]}], "]"}], "]"}],
+     " ", "<", " ", 
+    RowBox[{"10", "^", 
+     RowBox[{"-", "9"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"5783a929-\
+f88f-4f51-8752-f52581a18a1e"],
+
+Cell["\<\
+The stride's small sideways drift, 0.0046, comes from the order of the two \
+halves. The stroke out ends with the body turned by \[Theta] = 0.0087 rad, so \
+the stroke back's 0.529 forward is made along a heading tilted by \[Theta]: \
+0.529 \[Times] 0.0087 = 0.0046 to the left. It is a second-order effect, the \
+kind a bracket measures.\
+\>", "Text",ExpressionUUID->"63468c05-7382-48fb-8d20-b258e48e7d32"],
+
+Cell[BoxData[
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the sideways drift of a stride is the turn of the stroke out \
+times the advance of the stroke back\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"Abs", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"coords", "[", "straight", "]"}], "[", 
+       RowBox[{"[", "2", "]"}], "]"}], " ", "-", " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"coords", "[", "outA", "]"}], "[", 
+        RowBox[{"[", "3", "]"}], "]"}], " ", 
+       RowBox[{
+        RowBox[{"coords", "[", "backB", "]"}], "[", 
+        RowBox[{"[", "1", "]"}], "]"}]}]}], "]"}], " ", "<", " ", 
+    RowBox[{"10", "^", 
+     RowBox[{"-", "4"}]}]}]}], "]"}]], "Input",ExpressionUUID->"075a65ac-76dc-\
+4fca-a0d8-64d2c4ff76a8"],
+
+Cell["\<\
+Hari Prasad, Hatton and Jayaram make the contact state part of the shape. \
+Picture two sheets, one where set A is down and one where set B is down, each \
+holding a copy of the segment. The stride goes out along the segment on sheet \
+A, jumps to sheet B, comes back along the segment on sheet B, and jumps back. \
+That loop encloses the strip between the two copies of the segment, which \
+they call a stratified panel. To first order the stride buys the difference \
+of the two connections integrated along the segment, \[Integral] (\|01d49c_B \
+\[Minus] \|01d49c_A) dr. With u as the coordinate on the segment, it is the \
+area between two curves: dx/du on the stroke out (A down) and on the stroke \
+back (B down).\
+\>", "Text",ExpressionUUID->"e1b8f80a-dbea-436b-8b32-0a6380113ee1"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"comps", "[", "x_", "]"}], " ", ":=", " ", 
+    RowBox[{"Last", "[", 
+     RowBox[{"List", " ", "@@", " ", "x"}], "]"}]}], ";"}], "   ", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "the", " ", "three", " ", "components", " ", "of", " ", "an", " ", 
+    "element", " ", "of", " ", "se", 
+    RowBox[{"(", "2", ")"}]}], " ", "*)"}]}], "\n", 
+ RowBox[{
+  RowBox[{"taus", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"k", " ", "-", " ", 
+        RowBox[{"1", "/", "2"}]}], ")"}], " ", "h"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", " ", 
+       RowBox[{"n", "/", "2"}]}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"panel", " ", "=", " ", 
+   RowBox[{"h", " ", 
+    RowBox[{"Total", "[", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"comps", "[", 
+         RowBox[{
+          RowBox[{"connOnly", "[", "setA", "]"}], "[", "t", "]"}], "]"}], " ",
+         "+", " ", 
+        RowBox[{"comps", "[", 
+         RowBox[{
+          RowBox[{"connOnly", "[", "setB", "]"}], "[", 
+          RowBox[{
+           RowBox[{"2", " ", "Pi"}], " ", "-", " ", "t"}], "]"}], "]"}]}], ",",
+        " ", 
+       RowBox[{"{", 
+        RowBox[{"t", ",", " ", "taus"}], "}"}]}], "]"}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"curves", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Cos", "[", "t", "]"}], ",", " ", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{
+          RowBox[{"comps", "[", 
+           RowBox[{
+            RowBox[{"connOnly", "[", "setA", "]"}], "[", "t", "]"}], "]"}], "[", 
+          RowBox[{"[", "1", "]"}], "]"}]}], "/", 
+        RowBox[{"Sin", "[", "t", "]"}]}], ",", " ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"comps", "[", 
+          RowBox[{
+           RowBox[{"connOnly", "[", "setB", "]"}], "[", 
+           RowBox[{
+            RowBox[{"2", " ", "Pi"}], " ", "-", " ", "t"}], "]"}], "]"}], "[", 
+         RowBox[{"[", "1", "]"}], "]"}], "/", 
+        RowBox[{"Sin", "[", "t", "]"}]}]}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"t", ",", " ", "taus"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"twoSheets", " ", "=", " ", 
+   RowBox[{"Graphics3D", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Opacity", "[", "0.15", "]"}], ",", " ", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"0.17", ",", " ", "0.43", ",", " ", "0.69"}], "]"}], ",", 
+         " ", 
+         RowBox[{"Polygon", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1.3"}], ",", " ", 
+              RowBox[{"-", "0.5"}], ",", " ", "0"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"1.3", ",", " ", 
+              RowBox[{"-", "0.5"}], ",", " ", "0"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"1.3", ",", " ", "0.5", ",", " ", "0"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1.3"}], ",", " ", "0.5", ",", " ", "0"}], "}"}]}],
+            "}"}], "]"}]}], "}"}], ",", "\n", "    ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Opacity", "[", "0.15", "]"}], ",", " ", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"0.78", ",", " ", "0.22", ",", " ", "0.12"}], "]"}], ",", 
+         " ", 
+         RowBox[{"Polygon", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1.3"}], ",", " ", 
+              RowBox[{"-", "0.5"}], ",", " ", "1"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"1.3", ",", " ", 
+              RowBox[{"-", "0.5"}], ",", " ", "1"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"1.3", ",", " ", "0.5", ",", " ", "1"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1.3"}], ",", " ", "0.5", ",", " ", "1"}], "}"}]}],
+            "}"}], "]"}]}], "}"}], ",", "\n", "    ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Opacity", "[", "0.35", "]"}], ",", " ", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"0.08", ",", " ", "0.5", ",", " ", "0.24"}], "]"}], ",", 
+         " ", 
+         RowBox[{"Polygon", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "0"}], "}"}], ",", 
+            " ", 
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0", ",", " ", "0"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "1"}], "}"}]}], 
+           "}"}], "]"}]}], "}"}], ",", "\n", "    ", 
+       RowBox[{"{", 
+        RowBox[{"Thick", ",", " ", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"0.17", ",", " ", "0.43", ",", " ", "0.69"}], "]"}], ",", 
+         " ", 
+         RowBox[{"Arrow", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0", ",", " ", "0"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "0"}], "}"}]}], 
+           "}"}], "]"}]}], "}"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"Thick", ",", " ", 
+         RowBox[{"RGBColor", "[", 
+          RowBox[{"0.78", ",", " ", "0.22", ",", " ", "0.12"}], "]"}], ",", 
+         " ", 
+         RowBox[{"Arrow", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "1"}], "}"}], ",", 
+            " ", 
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0", ",", " ", "1"}], "}"}]}], "}"}], 
+          "]"}]}], "}"}], ",", "\n", "    ", 
+       RowBox[{"{", 
+        RowBox[{"Dashed", ",", " ", 
+         RowBox[{"GrayLevel", "[", "0.3", "]"}], ",", " ", 
+         RowBox[{"Line", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "0"}], "}"}], ",", 
+            " ", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "1"}], "}"}]}], 
+           "}"}], "]"}], ",", " ", 
+         RowBox[{"Line", "[", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0", ",", " ", "0"}], "}"}]}], "}"}], 
+          "]"}]}], "}"}], ",", "\n", "    ", 
+       RowBox[{"Text", "[", 
+        RowBox[{"\"\<A down\>\"", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"0.9", ",", " ", "0.42", ",", " ", "0"}], "}"}]}], "]"}], ",",
+        " ", 
+       RowBox[{"Text", "[", 
+        RowBox[{"\"\<B down\>\"", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"0.9", ",", " ", "0.42", ",", " ", "1"}], "}"}]}], "]"}], ",",
+        " ", 
+       RowBox[{"Text", "[", 
+        RowBox[{"\"\<u\>\"", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"1.3", ",", " ", "0", ",", " ", "0"}], "}"}]}], "]"}]}], 
+      "}"}], ",", "\n", "   ", 
+     RowBox[{"Boxed", " ", "->", " ", "False"}], ",", " ", 
+     RowBox[{"ViewPoint", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"1.2", ",", " ", 
+        RowBox[{"-", "2.6"}], ",", " ", "1.0"}], "}"}]}], ",", " ", 
+     RowBox[{"ImageSize", " ", "->", " ", "220"}], ",", " ", 
+     RowBox[{"Lighting", " ", "->", " ", "\"\<Neutral\>\""}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"panelPlot", " ", "=", " ", 
+   RowBox[{"ListLinePlot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"curves", "[", 
+        RowBox[{"[", 
+         RowBox[{"All", ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"1", ",", " ", "2"}], "}"}]}], "]"}], "]"}], ",", " ", 
+       RowBox[{"curves", "[", 
+        RowBox[{"[", 
+         RowBox[{"All", ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"1", ",", " ", "3"}], "}"}]}], "]"}], "]"}]}], "}"}], ",", 
+     "\n", "   ", 
+     RowBox[{"Prolog", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Opacity", "[", "0.3", "]"}], ",", " ", 
+        RowBox[{"RGBColor", "[", 
+         RowBox[{"0.08", ",", " ", "0.5", ",", " ", "0.24"}], "]"}], ",", " ", 
+        RowBox[{"Polygon", "[", 
+         RowBox[{"Join", "[", 
+          RowBox[{
+           RowBox[{"curves", "[", 
+            RowBox[{"[", 
+             RowBox[{"All", ",", " ", 
+              RowBox[{"{", 
+               RowBox[{"1", ",", " ", "2"}], "}"}]}], "]"}], "]"}], ",", " ", 
+           
+           RowBox[{"Reverse", "[", 
+            RowBox[{"curves", "[", 
+             RowBox[{"[", 
+              RowBox[{"All", ",", " ", 
+               RowBox[{"{", 
+                RowBox[{"1", ",", " ", "3"}], "}"}]}], "]"}], "]"}], "]"}]}], 
+          "]"}], "]"}]}], "}"}]}], ",", "\n", "   ", 
+     RowBox[{"PlotRange", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"All", ",", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "0.35"}], ",", " ", "0.35"}], "}"}]}], "}"}]}], ",", 
+     " ", 
+     RowBox[{"AxesLabel", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<u\>\"", ",", " ", "\"\<dx/du\>\""}], "}"}]}], ",", " ", 
+     RowBox[{"PlotStyle", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"RGBColor", "[", 
+         RowBox[{"0.17", ",", " ", "0.43", ",", " ", "0.69"}], "]"}], ",", 
+        " ", 
+        RowBox[{"RGBColor", "[", 
+         RowBox[{"0.78", ",", " ", "0.22", ",", " ", "0.12"}], "]"}]}], 
+       "}"}]}], ",", " ", 
+     RowBox[{"ImageSize", " ", "->", " ", "240"}], ",", " ", 
+     RowBox[{"AspectRatio", " ", "->", " ", "0.6"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Print", "[", 
+   RowBox[{"Row", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"twoSheets", ",", " ", "panelPlot"}], "}"}], ",", 
+     " ", "\"\<   \>\""}], "]"}], "]"}], ";"}], "\n", "panel"}], "Input",Expre\
+ssionUUID->"2469ddf5-0c03-4541-a31c-f41c77247817"],
+
+Cell["\<\
+Left, the two sheets: the stroke out along the segment with A down (blue), \
+the jump, the stroke back with B down (red), and the panel between them \
+(green). Right, the forward motion per unit of u on each stroke: about \
+\[Minus]0.26 on the stroke out (u falls, and the body goes forward) and +0.26 \
+on the stroke back (u rises, and the body goes forward again). The green area \
+between the curves is the panel, 1.0572 body lengths, against the stride's \
+1.0571; it gives no sideways motion and no turn, because those come only at \
+second order. With every foot down the two curves are one curve, and the area \
+between them is zero.\
+\>", "Text",ExpressionUUID->"258bce21-518a-4b80-a2ca-fefc531ac284"],
+
+Cell[BoxData[
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the panel, the first-order sum of the two connections along \
+the segment, gives the stride's advance to 10^-4\>\"", ",", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Abs", "[", 
+      RowBox[{
+       RowBox[{"panel", "[", 
+        RowBox[{"[", "1", "]"}], "]"}], " ", "-", " ", 
+       RowBox[{
+        RowBox[{"coords", "[", "straight", "]"}], "[", 
+        RowBox[{"[", "1", "]"}], "]"}]}], "]"}], " ", "<", " ", 
+     RowBox[{"10", "^", 
+      RowBox[{"-", "4"}]}]}], " ", "&&", " ", 
+    RowBox[{
+     RowBox[{"Abs", "[", 
+      RowBox[{"panel", "[", 
+       RowBox[{"[", "2", "]"}], "]"}], "]"}], " ", "<", " ", 
+     RowBox[{"10", "^", 
+      RowBox[{"-", "9"}]}]}], " ", "&&", " ", 
+    RowBox[{
+     RowBox[{"Abs", "[", 
+      RowBox[{"panel", "[", 
+       RowBox[{"[", "3", "]"}], "]"}], "]"}], " ", "<", " ", 
+     RowBox[{"10", "^", 
+      RowBox[{"-", "9"}]}]}]}]}], "]"}]], "Input",ExpressionUUID->"83166290-\
+e8f4-4c74-9838-5c53237d38d7"],
 
 Cell["\<\
 The stride in M, and its lift in the bundle (Kelly and Murray, Figure 2)\
-\>", "Subsection",ExpressionUUID->"4a2a4c4a-eecf-4995-b5a5-ce66a95c1206"],
+\>", "Subsection",ExpressionUUID->"fd2bb528-a149-441b-abba-c6c63c029446"],
 
 Cell["\<\
 Draw the shape space M through two of the leg angles, those of the front legs \
@@ -1153,7 +1765,7 @@ climbs on both strokes, because each stroke is made by the other tetrapod. In \
 the wave gait the two front legs are still half a cycle apart, but each step \
 is lopsided, three quarters on the ground and one quarter in the air, so the \
 curve in M opens into a figure eight.\
-\>", "Text",ExpressionUUID->"d497ab98-826b-480d-8b45-1622fedce263"],
+\>", "Text",ExpressionUUID->"1db66a21-0192-46dd-9825-78b3c99bb492"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1373,8 +1985,8 @@ Cell[BoxData[{
     RowBox[{
      RowBox[{"bundlePicture", "[", "p0", "]"}], ",", " ", 
      RowBox[{"bundlePicture", "[", "pWave", "]"}]}], "}"}], ",", 
-   " ", "\"\<   \>\""}], "]"}]}], "Input",ExpressionUUID->"6fb0e815-65aa-49f5-\
-901d-83b671a64206"],
+   " ", "\"\<   \>\""}], "]"}]}], "Input",ExpressionUUID->"2ced4b3b-0dc0-4b9a-\
+a696-6b525b7af8c0"],
 
 Cell["\<\
 Left, the tetrapod gait: the base curve is a segment and the lift rises by \
@@ -1382,7 +1994,7 @@ Left, the tetrapod gait: the base curve is a segment and the lift rises by \
 wave gait: the base curve is a figure eight and the lift rises by 0.70 a \
 stride. The height is x, the distance walked. The page draws the same picture \
 live.\
-\>", "Text",ExpressionUUID->"5cdd2069-5a07-4516-a6b5-ddea353960d3"],
+\>", "Text",ExpressionUUID->"7272c35e-dff3-420b-8d29-57bd28ba7e13"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -1423,10 +2035,10 @@ angle is minus the other\>\"", ",", " ",
          RowBox[{"2", " ", "Pi"}], ",", " ", "0.1"}], "}"}]}], "]"}], "]"}], 
     " ", "<", " ", 
     RowBox[{"10", "^", 
-     RowBox[{"-", "12"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"97249c19-\
-d3f5-4646-975a-b0006d461c51"],
+     RowBox[{"-", "12"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"50edee2e-\
+e130-40bb-b552-15b1c084dad8"],
 
-Cell["5. Steering", "Section",ExpressionUUID->"4eab2e3c-76b6-4b39-a450-7f8e31483adb"],
+Cell["5. Steering", "Section",ExpressionUUID->"f7a1c8c2-6933-4b4b-8e6a-1d0ef305d959"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1477,34 +2089,34 @@ Cell[BoxData[{
    RowBox[{"perStride", "[", "backward", "]"}], ",", " ", "turns", ",", " ", 
    "sharpTurns", ",", " ", 
    RowBox[{"perStride", "[", "wave", "]"}]}], "}"}]}], "Input",ExpressionUUID->\
-"45f08f6b-0149-48ac-b988-e048ad75ff51"],
+"01cf74d4-375e-4b5a-8f7f-ca5c6612957d"],
 
-Cell["Expected, with the model's numbers:", "Text",ExpressionUUID->"1ea3ad08-67ec-415a-81d9-bfa4d1a3ab6e"],
+Cell["Expected, with the model's numbers:", "Text",ExpressionUUID->"7e5c9a15-ba12-474d-9813-3b117b246cb7"],
 
 Cell["\<\
 backward (A \[RightArrow] \[Minus]A, so that each foot lands at the back of \
 its sweep and pushes forward): \[Minus]1.06 body lengths per stride, the same \
 gait run in mirror.\
-\>", "Item",ExpressionUUID->"c49002a2-d0fc-418e-8794-5a5aae870920"],
+\>", "Item",ExpressionUUID->"6ab0b0b7-ef6e-44d9-af1d-468eed5fce26"],
 
 Cell["\<\
 differential (the left legs sweep 1 + k times as far, the right legs 1 \
 \[Minus] k): a steady turn away from the side that sweeps more, about 21\
 \[Degree] per stride for k = 0.3, and exactly mirrored for \[Minus]k.\
-\>", "Item",ExpressionUUID->"a26bd2a1-b730-4b4e-90e3-2440ad4e4780"],
+\>", "Item",ExpressionUUID->"84e9c83f-ec78-4315-85b0-1b5377e17d2d"],
 
 Cell["\<\
 sharp turns: with k = 1 the right legs do not sweep at all and the spider \
 pivots, 70\[Degree] per stride; with k = 2 they sweep the other way and it \
 turns 140\[Degree] per stride. Its centre still moves about a body length, on \
 a tight arc.\
-\>", "Item",ExpressionUUID->"359d0df7-9037-4b51-ac3e-a81f49bca5a0"],
+\>", "Item",ExpressionUUID->"912de832-3b73-4e51-804e-710f466e5bb4"],
 
 Cell["\<\
 the wave gait, with duty factor 0.75: 0.70 body lengths per stride, straight. \
 Six feet are on the ground at a time, so each stroke is shared among more \
 feet and pushes less far.\
-\>", "Item",ExpressionUUID->"7e6b1cbf-bb66-4fc1-a763-f09875ba65ef"],
+\>", "Item",ExpressionUUID->"e2aa9075-7979-409b-bb79-176411d39485"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -1575,10 +2187,10 @@ Cell[BoxData[{
        RowBox[{"coords", "[", "wave", "]"}], "[", 
        RowBox[{"[", "3", "]"}], "]"}], "]"}], " ", "<", " ", 
      RowBox[{"10", "^", 
-      RowBox[{"-", "6"}]}]}]}]}], "]"}]}], "Input",ExpressionUUID->"67316a66-\
-4f80-41e1-9905-ad053f7d62e9"],
+      RowBox[{"-", "6"}]}]}]}]}], "]"}]}], "Input",ExpressionUUID->"f4627d5a-\
+9ee1-4638-b553-51fa30998343"],
 
-Cell["6. Losing two legs", "Section",ExpressionUUID->"44d28767-fa66-48fb-b8ef-45bfeb262674"],
+Cell["6. Losing two legs", "Section",ExpressionUUID->"83696ce0-d137-46fb-89d0-908b6d356f56"],
 
 Cell["\<\
 Spiders shed legs to escape (autotomy). Wilshin, Shamble, Hovey, Harris, \
@@ -1588,7 +2200,7 @@ found no detectable change in running speed; the spiders changed the timing \
 of their steps, spending more of each stride with four feet down than with \
 two (they call it limping). The model can at least ask what the unchanged \
 gait would do.\
-\>", "Text",ExpressionUUID->"6f46bd1a-1091-441b-9bed-47f617a5c170"],
+\>", "Text",ExpressionUUID->"e45d40f8-d29f-4de6-a5d6-a9b0f0393dea"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1600,8 +2212,8 @@ Cell[BoxData[{
        RowBox[{"{", 
         RowBox[{"\"\<L1\>\"", ",", " ", "\"\<R4\>\""}], "}"}]}]}], "]"}], 
     "]"}]}], ";"}], "\n", 
- RowBox[{"perStride", "[", "lost", "]"}]}], "Input",ExpressionUUID->"b472a101-\
-850b-4c30-8b90-b6786b6a56cb"],
+ RowBox[{"perStride", "[", "lost", "]"}]}], "Input",ExpressionUUID->"0f490827-\
+3bb5-4389-b9f6-f92cd0d87666"],
 
 Cell["\<\
 Expected: 1.08 body lengths forward per stride, as fast as before (2% \
@@ -1610,7 +2222,7 @@ degree. With only R2 and L3 on the ground for half the stride, the body is \
 pushed off its axis by about 16\[Degree]. The model has no way to keep its \
 balance and no reason to limp; the living spiders, which do both, keep their \
 speed too.\
-\>", "Text",ExpressionUUID->"fd135101-2379-4048-9d74-270bb0c49009"],
+\>", "Text",ExpressionUUID->"ce0638e2-1b38-4093-8838-c69dfd0d08b0"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -1654,10 +2266,10 @@ axis\>\"", ",", " ",
        RowBox[{
         RowBox[{"coords", "[", "lost", "]"}], "[", 
         RowBox[{"[", "2", "]"}], "]"}]}], "]"}], "/", "Degree"}], " ", ">", 
-    " ", "10"}]}], "]"}]}], "Input",ExpressionUUID->"348e39d8-c056-4028-b530-\
-07ecdf7242b9"],
+    " ", "10"}]}], "]"}]}], "Input",ExpressionUUID->"4a1034ab-1bbf-4186-a2bd-\
+5746eec86021"],
 
-Cell["7. The footprints", "Section",ExpressionUUID->"091f6ea6-ce13-4d96-87da-6fd3e527bf8e"],
+Cell["7. The footprints", "Section",ExpressionUUID->"02679321-1da2-4d4b-80f6-689521559e04"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1784,16 +2396,16 @@ Cell[BoxData[{
           RowBox[{"{", 
            RowBox[{"\"\<L1\>\"", ",", " ", "\"\<R4\>\""}], "}"}]}]}], "]"}], ",",
         " ", "3"}], "]"}]}], "}"}], ",", " ", "\"\<   \>\""}], 
-  "]"}]}], "Input",ExpressionUUID->"9c276041-8934-461e-8b48-be7c4fa48c7b"],
+  "]"}]}], "Input",ExpressionUUID->"dcf53230-2198-4cde-b323-cf581d2a7644"],
 
 Cell["\<\
 Where the feet were on the ground (brown) and the path of the centre of the \
 prosoma (red): three strides straight ahead, eight of a differential turn, \
 three without L1 and R4. Each foot leaves a short stroke, because the feet \
 slip a little: four feet on four arcs cannot all stand still.\
-\>", "Text",ExpressionUUID->"251b5cd0-1c08-491a-9857-bcbdf76672d4"],
+\>", "Text",ExpressionUUID->"d6683425-5293-468b-9321-004a86c9a618"],
 
-Cell["8. What is from the papers and what is ours", "Section",ExpressionUUID->"90a484ae-2c63-4e46-86e1-bbe5775d71bc"],
+Cell["8. What is from the papers and what is ours", "Section",ExpressionUUID->"49b34f50-f612-4596-a622-43aab53e39bf"],
 
 Cell["\<\
 From the papers: the alternating tetrapod (Wilson 1967) and the wave gait; \
@@ -1801,7 +2413,7 @@ walking as principally kinematic, like slithering (Zhao et al. 2022); motion \
 from contact switching, one connection per set of feet on the ground (Hari \
 Prasad et al. 2023); the leg-loss experiment and its result (Wilshin et al. \
 2018).\
-\>", "Item",ExpressionUUID->"c9f2ae29-e420-4485-850d-57ed1d4fab26"],
+\>", "Item",ExpressionUUID->"f69a3995-4d03-4673-b002-c90905714573"],
 
 Cell["\<\
 Ours: the spider's layout (hips, rest directions, reach), the sweep amplitude \
@@ -1813,49 +2425,49 @@ resistive-force laws for the substrate; the effects found here (a straight \
 walk from contact switching alone, the mirror backward walk, differential \
 turns, a drift after losing two legs) do not need them, but their sizes would \
 change.\
-\>", "Item",ExpressionUUID->"d3922c64-44e4-4e22-96e3-4ac94931eba5"],
+\>", "Item",ExpressionUUID->"c3cfdfc7-392a-48ea-b3f2-f30b3c31bac3"],
 
 Cell["\<\
 The phase is the holonomy of the loop, path-ordered, in the Lab's language: \
 lie[gSE[2]], Exp, \[SmallCircle] and coords are the language's \
 (src/language/gp_language.txt). The sidewinder (Sidewinding.nb) uses the same \
 force law and the same code for the stride.\
-\>", "Item",ExpressionUUID->"ed9ca7f3-6ccb-4091-89c0-80655ac239cd"],
+\>", "Item",ExpressionUUID->"9ff3f561-649a-46dc-877d-908e1a5a6a53"],
 
-Cell["9. Sources", "Section",ExpressionUUID->"ef8b195a-f8fe-4723-9369-2e9acce4bd8b"],
+Cell["9. Sources", "Section",ExpressionUUID->"35fb7799-abb1-44bc-a438-73d4de9ad7fc"],
 
 Cell["\<\
 D. M. Wilson, Stepping patterns in tarantula spiders, J. Exp. Biol. 47 (1967) \
 133\[Dash]151.\
-\>", "Item",ExpressionUUID->"d268b70b-0818-437c-b38e-f24d6749a032"],
+\>", "Item",ExpressionUUID->"b79df925-c550-4314-8796-0d381236f98c"],
 
 Cell["\<\
 B. Zhao, B. Bittner, G. Clifton, N. Gravish and S. Revzen, Walking is like \
 slithering: a unifying, data-driven view of locomotion, PNAS 119 (2022) \
 e2113222119.\
-\>", "Item",ExpressionUUID->"efb209fd-e6c3-4410-8375-330d1d9206e8"],
+\>", "Item",ExpressionUUID->"0cf4239c-b579-43f5-b3c6-e9d68a2bfb4f"],
 
 Cell["\<\
 H. K. Hari Prasad, R. L. Hatton and K. Jayaram, Geometric mechanics of \
 contact-switching systems, IEEE Robotics and Automation Letters (2023), \
 arXiv:2306.10276.\
-\>", "Item",ExpressionUUID->"ed2d32c8-c8aa-4037-9e88-26e3a5a9a27b"],
+\>", "Item",ExpressionUUID->"444b46d2-7284-440b-88be-c21ad8fceb0d"],
 
 Cell["\<\
 S. Wilshin, P. S. Shamble, K. J. Hovey, R. Harris, A. J. Spence and S. T. \
 Hsieh, Limping following limb loss increases locomotor stability, J. Exp. \
 Biol. 221 (2018) jeb174268.\
-\>", "Item",ExpressionUUID->"a306246c-ef53-4493-98ef-014df0baee05"],
+\>", "Item",ExpressionUUID->"0cf7e49b-a804-470b-8b14-705c49c79ae8"],
 
 Cell["\<\
 B. Chong et al., A general locomotion control framework for multi-legged \
 locomotors, Bioinspiration & Biomimetics (2022), arXiv:2112.00662.\
-\>", "Item",ExpressionUUID->"c014714d-f3f4-4aec-b498-04590ad38393"],
+\>", "Item",ExpressionUUID->"9f787ac8-59e2-456a-b408-03597abe9513"],
 
 Cell["\<\
 S. D. Kelly and R. M. Murray, Geometric phases and robotic locomotion, CDS \
 94-014, 1994: the connection and the reconstruction equation.\
-\>", "Item",ExpressionUUID->"d04becab-0408-4d09-8aea-7b92fcb50f8f"]
+\>", "Item",ExpressionUUID->"3642699f-368d-43b2-a860-cf1e97eaf9bb"]
 },
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
 StyleDefinitions->"Default.nb",
@@ -1872,82 +2484,102 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[1460, 33, 7196, 122, 70, "Text",ExpressionUUID->"f6e65542-d412-4bea-8269-27ea1ec8c7db"],
-Cell[8659, 157, 86, 0, 70, "Title",ExpressionUUID->"4a014c45-c5ff-489b-a2a9-0f1313568ad1"],
-Cell[8748, 159, 246, 4, 70, "Subtitle",ExpressionUUID->"5299b37b-8d32-4e47-8196-d22206ef9c81"],
-Cell[8997, 165, 210, 4, 70, "Text",ExpressionUUID->"370612c9-6d60-4fae-a8de-5dec26b8390c"],
-Cell[9210, 171, 177, 3, 70, "Text",ExpressionUUID->"3ceca6ae-af9a-4379-976f-d50b78a90c23"],
-Cell[9390, 176, 99, 0, 70, "Section",ExpressionUUID->"ed1102de-bebf-46e7-91c0-ba572b815de2"],
-Cell[9492, 178, 460, 6, 70, "Text",ExpressionUUID->"c9d5e999-39b7-440d-baf2-2f9fbe2a7e22"],
-Cell[9955, 186, 1085, 30, 70, "Input",ExpressionUUID->"c2870492-b484-4cfb-b82e-3c569b4fbba9"],
-Cell[11043, 218, 100, 0, 70, "Section",ExpressionUUID->"d996f6d6-9f4c-4e2d-a234-4f76b3f2103f"],
-Cell[11146, 220, 652, 9, 70, "Text",ExpressionUUID->"4232271c-0e8a-4ce5-93a2-832ee1364eb1"],
-Cell[11801, 231, 697, 10, 70, "Text",ExpressionUUID->"7defb38a-245f-4432-a30e-a49e16dab81a"],
-Cell[12501, 243, 607, 8, 70, "Text",ExpressionUUID->"2e971ea4-d676-48f6-9ff0-7efe2d4d03fa"],
-Cell[13111, 253, 85, 0, 70, "Section",ExpressionUUID->"3566badd-057e-49dd-a66d-d1654eb14087"],
-Cell[13199, 255, 3731, 102, 70, "Input",ExpressionUUID->"db570776-ffdf-4059-be9c-cacb6331eb30"],
-Cell[16933, 359, 84, 0, 70, "Text",ExpressionUUID->"711f04b8-b755-40ca-a2b3-e822f421918e"],
-Cell[17020, 361, 375, 5, 70, "Item",ExpressionUUID->"ceab8b1b-387d-47e6-b5f4-fb907230bbdd"],
-Cell[17398, 368, 337, 5, 70, "Item",ExpressionUUID->"0a50e80b-d7d2-4fe7-880d-b21b653da49f"],
-Cell[17738, 375, 299, 4, 70, "Item",ExpressionUUID->"dee76ed6-7628-4c73-a2f5-228aca1c912a"],
-Cell[18040, 381, 6282, 168, 70, "Input",ExpressionUUID->"18ae12f8-5e64-44c6-97b6-3926bad26445"],
-Cell[24325, 551, 170, 3, 70, "Item",ExpressionUUID->"c7e6bcb5-3b78-4727-9692-b40d46f8ddf4"],
-Cell[24498, 556, 310, 4, 70, "Item",ExpressionUUID->"4fc0ab23-a39d-4af4-904a-8138d0ca575e"],
-Cell[24811, 562, 376, 5, 70, "Item",ExpressionUUID->"3e2648a3-97aa-4193-91ac-7facadd2f0a3"],
-Cell[25190, 569, 195, 3, 70, "Item",ExpressionUUID->"25683a40-8183-49c3-9c84-44ca1d12f07d"],
-Cell[25388, 574, 220, 3, 70, "Item",ExpressionUUID->"e882c31d-61a4-4abc-b093-7982d8d49c75"],
-Cell[25611, 579, 6004, 150, 70, "Input",ExpressionUUID->"aec7ba89-b743-44d8-bf80-645c9e9211b5"],
-Cell[31618, 731, 285, 4, 70, "Text",ExpressionUUID->"937580e2-0377-47c1-9e67-3083e21a4dfd"],
-Cell[31906, 737, 1430, 39, 70, "Input",ExpressionUUID->"805b0ec6-8f51-4012-b89a-e98aef31cc2f"],
-Cell[33339, 778, 124, 0, 70, "Section",ExpressionUUID->"c4f87234-cfd5-4f6c-b770-65eb5af5053d"],
-Cell[33466, 780, 3699, 94, 70, "Input",ExpressionUUID->"362f29ed-d014-48d5-a254-1a14f04fca13"],
-Cell[37168, 876, 84, 0, 70, "Text",ExpressionUUID->"eba0112c-ad5c-4771-9940-588a278278f2"],
-Cell[37255, 878, 367, 5, 70, "Item",ExpressionUUID->"4767c83f-1bb8-4ad1-8a6a-e8057ae4dc8d"],
-Cell[37625, 885, 433, 6, 70, "Item",ExpressionUUID->"951cf1c6-fa87-41cb-b6f8-38fb666f70d5"],
-Cell[38061, 893, 452, 6, 70, "Item",ExpressionUUID->"9f72b77e-e581-491e-a250-c3d723bbf32a"],
-Cell[38516, 901, 274, 4, 70, "Item",ExpressionUUID->"c1e5b062-adc8-4b48-9f07-efd31475e2a0"],
-Cell[38793, 907, 318, 8, 70, "Input",ExpressionUUID->"711652f8-b6c4-4a18-9693-d776d28cf7c7"],
-Cell[39114, 917, 382, 5, 70, "Text",ExpressionUUID->"fde77320-d25d-4a23-a470-b7159f452567"],
-Cell[39499, 924, 110, 0, 70, "Section",ExpressionUUID->"d6dd22f7-315e-4075-9fe6-20a598715ba1"],
-Cell[39612, 926, 2525, 70, 70, "Input",ExpressionUUID->"d71783a8-4587-470d-996d-e6dc158db7bc"],
-Cell[42140, 998, 333, 5, 70, "Item",ExpressionUUID->"fdd0d4a5-1560-4eb2-975d-b7698271bd7e"],
-Cell[42476, 1005, 170, 3, 70, "Item",ExpressionUUID->"24da34a1-4bac-40a1-bbc8-e331f1557391"],
-Cell[42649, 1010, 231, 5, 70, "Input",ExpressionUUID->"e3702a5b-61a6-4747-a438-9c03cdad224f"],
-Cell[42883, 1017, 207, 3, 70, "Text",ExpressionUUID->"8f9c3c7b-2e6b-4b94-9b01-488d9a39a4f5"],
-Cell[43093, 1022, 3947, 107, 70, "Input",ExpressionUUID->"92e37fed-5939-4fac-9807-1401d3d43b6a"],
-Cell[47043, 1131, 665, 9, 70, "Text",ExpressionUUID->"32b4adc7-bded-44a9-b0a0-17c5fb8015dd"],
-Cell[47711, 1142, 157, 2, 70, "Subsection",ExpressionUUID->"4a2a4c4a-eecf-4995-b5a5-ce66a95c1206"],
-Cell[47871, 1146, 672, 9, 70, "Text",ExpressionUUID->"d497ab98-826b-480d-8b45-1622fedce263"],
-Cell[48546, 1157, 8563, 219, 70, "Input",ExpressionUUID->"6fb0e815-65aa-49f5-901d-83b671a64206"],
-Cell[57112, 1378, 393, 6, 70, "Text",ExpressionUUID->"5cdd2069-5a07-4516-a6b5-ddea353960d3"],
-Cell[57508, 1386, 1472, 40, 70, "Input",ExpressionUUID->"97249c19-d3f5-4646-975a-b0006d461c51"],
-Cell[58983, 1428, 85, 0, 70, "Section",ExpressionUUID->"4eab2e3c-76b6-4b39-a450-7f8e31483adb"],
-Cell[59071, 1430, 1700, 49, 70, "Input",ExpressionUUID->"45f08f6b-0149-48ac-b988-e048ad75ff51"],
-Cell[60774, 1481, 106, 0, 70, "Text",ExpressionUUID->"1ea3ad08-67ec-415a-81d9-bfa4d1a3ab6e"],
-Cell[60883, 1483, 256, 4, 70, "Item",ExpressionUUID->"c49002a2-d0fc-418e-8794-5a5aae870920"],
-Cell[61142, 1489, 295, 4, 70, "Item",ExpressionUUID->"a26bd2a1-b730-4b4e-90e3-2440ad4e4780"],
-Cell[61440, 1495, 324, 5, 70, "Item",ExpressionUUID->"359d0df7-9037-4b51-ac3e-a81f49bca5a0"],
-Cell[61767, 1502, 260, 4, 70, "Item",ExpressionUUID->"7e6b1cbf-bb66-4fc1-a763-f09875ba65ef"],
-Cell[62030, 1508, 2487, 70, 70, "Input",ExpressionUUID->"67316a66-4f80-41e1-9905-ad053f7d62e9"],
-Cell[64520, 1580, 92, 0, 70, "Section",ExpressionUUID->"44d28767-fa66-48fb-b8ef-45bfeb262674"],
-Cell[64615, 1582, 557, 8, 70, "Text",ExpressionUUID->"6f46bd1a-1091-441b-9bed-47f617a5c170"],
-Cell[65175, 1592, 423, 11, 70, "Input",ExpressionUUID->"b472a101-850b-4c30-8b90-b6786b6a56cb"],
-Cell[65601, 1605, 474, 7, 70, "Text",ExpressionUUID->"fd135101-2379-4048-9d74-270bb0c49009"],
-Cell[66078, 1614, 1535, 43, 70, "Input",ExpressionUUID->"348e39d8-c056-4028-b530-07ecdf7242b9"],
-Cell[67616, 1659, 91, 0, 70, "Section",ExpressionUUID->"091f6ea6-ce13-4d96-87da-6fd3e527bf8e"],
-Cell[67710, 1661, 4893, 125, 70, "Input",ExpressionUUID->"9c276041-8934-461e-8b48-be7c4fa48c7b"],
-Cell[72606, 1788, 372, 5, 70, "Text",ExpressionUUID->"251b5cd0-1c08-491a-9857-bcbdf76672d4"],
-Cell[72981, 1795, 117, 0, 70, "Section",ExpressionUUID->"90a484ae-2c63-4e46-86e1-bbe5775d71bc"],
-Cell[73101, 1797, 396, 6, 70, "Item",ExpressionUUID->"c9f2ae29-e420-4485-850d-57ed1d4fab26"],
-Cell[73500, 1805, 685, 10, 70, "Item",ExpressionUUID->"d3922c64-44e4-4e22-96e3-4ac94931eba5"],
-Cell[74188, 1817, 345, 5, 70, "Item",ExpressionUUID->"ed9ca7f3-6ccb-4091-89c0-80655ac239cd"],
-Cell[74536, 1824, 84, 0, 70, "Section",ExpressionUUID->"ef8b195a-f8fe-4723-9369-2e9acce4bd8b"],
-Cell[74623, 1826, 173, 3, 70, "Item",ExpressionUUID->"d268b70b-0818-437c-b38e-f24d6749a032"],
-Cell[74799, 1831, 242, 4, 70, "Item",ExpressionUUID->"efb209fd-e6c3-4410-8375-330d1d9206e8"],
-Cell[75044, 1837, 243, 4, 70, "Item",ExpressionUUID->"ed2d32c8-c8aa-4037-9e88-26e3a5a9a27b"],
-Cell[75290, 1843, 258, 4, 70, "Item",ExpressionUUID->"a306246c-ef53-4493-98ef-014df0baee05"],
-Cell[75551, 1849, 220, 3, 70, "Item",ExpressionUUID->"c014714d-f3f4-4aec-b498-04590ad38393"],
-Cell[75774, 1854, 217, 3, 70, "Item",ExpressionUUID->"d04becab-0408-4d09-8aea-7b92fcb50f8f"]
+Cell[1460, 33, 7196, 122, 70, "Text",ExpressionUUID->"7c3eabaf-3ffe-42ab-8e8b-c11f10dacc31"],
+Cell[8659, 157, 86, 0, 70, "Title",ExpressionUUID->"d559c185-3436-4bf8-9441-31c090459cd5"],
+Cell[8748, 159, 246, 4, 70, "Subtitle",ExpressionUUID->"8da97991-fe0c-45a1-ac0b-030f9a9a9e70"],
+Cell[8997, 165, 210, 4, 70, "Text",ExpressionUUID->"d811b057-3dc6-468c-8fc7-1f38338c1b35"],
+Cell[9210, 171, 177, 3, 70, "Text",ExpressionUUID->"6614c271-c880-4e23-bcbf-7a4aa05f4f07"],
+Cell[9390, 176, 99, 0, 70, "Section",ExpressionUUID->"817498b9-5213-4c66-96fe-2314024b586a"],
+Cell[9492, 178, 460, 6, 70, "Text",ExpressionUUID->"90f62d89-cda4-4231-b00f-44d3d145e582"],
+Cell[9955, 186, 1085, 30, 70, "Input",ExpressionUUID->"1e0b24b5-4db7-4e17-a7db-6f2cd694c7c3"],
+Cell[11043, 218, 100, 0, 70, "Section",ExpressionUUID->"326a9190-f44b-4147-b134-c9713bd06628"],
+Cell[11146, 220, 652, 9, 70, "Text",ExpressionUUID->"2d2ae5ff-551f-4ef9-93c3-5f1c09be9d6d"],
+Cell[11801, 231, 697, 10, 70, "Text",ExpressionUUID->"0e7e9d2d-92f0-4878-ab58-b686bd592eb3"],
+Cell[12501, 243, 607, 8, 70, "Text",ExpressionUUID->"30da8bc1-3a3c-45fa-a981-0efc52c38abe"],
+Cell[13111, 253, 85, 0, 70, "Section",ExpressionUUID->"b0f27ff7-509b-49a3-9ee5-4fdcf9da97c9"],
+Cell[13199, 255, 3731, 102, 70, "Input",ExpressionUUID->"ec0e553f-f878-4d05-801e-97ba24b68288"],
+Cell[16933, 359, 84, 0, 70, "Text",ExpressionUUID->"bdff97b0-9400-4fe1-a5e4-b690d43820ec"],
+Cell[17020, 361, 375, 5, 70, "Item",ExpressionUUID->"c9519066-6834-4a60-8e82-09e6e07c6e68"],
+Cell[17398, 368, 337, 5, 70, "Item",ExpressionUUID->"df2a38f5-7ee7-4295-9d67-27e4928b8c9a"],
+Cell[17738, 375, 299, 4, 70, "Item",ExpressionUUID->"42c17bdc-e375-4453-bb37-ad4a83621c61"],
+Cell[18040, 381, 6282, 168, 70, "Input",ExpressionUUID->"005154cf-4c27-422a-9b40-27b4cb0edff2"],
+Cell[24325, 551, 170, 3, 70, "Item",ExpressionUUID->"8c2e82f6-07ff-4378-8c4b-660b9a6352d5"],
+Cell[24498, 556, 310, 4, 70, "Item",ExpressionUUID->"75bfe084-17f7-4ded-8367-0d36602e9682"],
+Cell[24811, 562, 376, 5, 70, "Item",ExpressionUUID->"deedb478-8659-4d1a-9186-186b6520ebfc"],
+Cell[25190, 569, 195, 3, 70, "Item",ExpressionUUID->"c17a2fbe-ffb5-4305-962e-b7a286ede2f4"],
+Cell[25388, 574, 220, 3, 70, "Item",ExpressionUUID->"4185e62c-b11d-48f8-abac-6c4cba09bac6"],
+Cell[25611, 579, 6004, 150, 70, "Input",ExpressionUUID->"7be17c8e-b1e6-4696-b912-43507ebbf16b"],
+Cell[31618, 731, 285, 4, 70, "Text",ExpressionUUID->"1219249b-4f22-416e-80b3-402e8d91b8fa"],
+Cell[31906, 737, 1430, 39, 70, "Input",ExpressionUUID->"5d98b9dc-2dce-4456-a039-f71e6fe82082"],
+Cell[33339, 778, 124, 0, 70, "Section",ExpressionUUID->"400d1130-adc5-40ac-94d7-ff9fbb237eb8"],
+Cell[33466, 780, 3699, 94, 70, "Input",ExpressionUUID->"f722def5-4e19-4f5f-a610-013a065ba5e0"],
+Cell[37168, 876, 84, 0, 70, "Text",ExpressionUUID->"4ba56c58-1785-48b6-81f8-2efc1cec57e1"],
+Cell[37255, 878, 367, 5, 70, "Item",ExpressionUUID->"300f9fd1-9e7a-4c3f-807f-ff2e1186651d"],
+Cell[37625, 885, 433, 6, 70, "Item",ExpressionUUID->"2f8114b0-c9ed-4708-8320-62a39455a072"],
+Cell[38061, 893, 452, 6, 70, "Item",ExpressionUUID->"df40ff8e-6976-4c6f-9f7d-5bc235c17cb9"],
+Cell[38516, 901, 274, 4, 70, "Item",ExpressionUUID->"cea852dc-1c64-4c5b-b60d-f965dc886399"],
+Cell[38793, 907, 318, 8, 70, "Input",ExpressionUUID->"f37b02d9-733b-4600-9107-37a263f59570"],
+Cell[39114, 917, 382, 5, 70, "Text",ExpressionUUID->"fc2a6e5a-2aeb-4d3d-838e-c8305eab6ada"],
+Cell[39499, 924, 110, 0, 70, "Section",ExpressionUUID->"4043e20a-e518-4690-9e91-c9732829bf2a"],
+Cell[39612, 926, 2525, 70, 70, "Input",ExpressionUUID->"82d28a08-6e1d-40c9-a64f-c45724c8ff87"],
+Cell[42140, 998, 333, 5, 70, "Item",ExpressionUUID->"59033f9d-b25d-45d2-b03f-5d859bae236a"],
+Cell[42476, 1005, 170, 3, 70, "Item",ExpressionUUID->"30747f6f-c2ec-48f4-ada4-a793d1a7f64d"],
+Cell[42649, 1010, 231, 5, 70, "Input",ExpressionUUID->"c5a0654b-6c16-432a-abcd-3c296af90c2d"],
+Cell[42883, 1017, 207, 3, 70, "Text",ExpressionUUID->"b5c71da7-9909-4b50-9a2f-070bdace8c79"],
+Cell[43093, 1022, 3947, 107, 70, "Input",ExpressionUUID->"e91c41e5-63f8-4e39-8cb0-70a55fb73db8"],
+Cell[47043, 1131, 665, 9, 70, "Text",ExpressionUUID->"af75942d-9b9b-4d55-875c-2aeed878df9c"],
+Cell[47711, 1142, 122, 0, 70, "Subsection",ExpressionUUID->"ae804c28-3cff-4ec8-a46e-51a52a7c8029"],
+Cell[47836, 1144, 583, 8, 70, "Text",ExpressionUUID->"94d3b67e-2b23-4bd4-8a6f-8c5b63249569"],
+Cell[48422, 1154, 726, 10, 70, "Text",ExpressionUUID->"a2875577-7f0b-4fac-8ffa-4c1038c23327"],
+Cell[49151, 1166, 1394, 40, 70, "Input",ExpressionUUID->"559a6065-949e-44e2-940e-1cf79658492c"],
+Cell[50548, 1208, 216, 3, 70, "Text",ExpressionUUID->"137ab721-25c8-4cad-894d-1859169e54eb"],
+Cell[50767, 1213, 891, 22, 70, "Input",ExpressionUUID->"87f9b412-50ab-4a98-a181-8bbfd22adb47"],
+Cell[51661, 1237, 388, 6, 70, "Text",ExpressionUUID->"e96e61a9-a94e-474e-b06c-3d3d203ef771"],
+Cell[52052, 1245, 2952, 84, 70, "Input",ExpressionUUID->"ebd2e05b-01e0-4b06-8f81-9c91165db136"],
+Cell[55007, 1331, 80, 0, 70, "Text",ExpressionUUID->"361b77f9-94f9-442a-b510-a5225a441209"],
+Cell[55090, 1333, 285, 4, 70, "Item",ExpressionUUID->"7db35431-5cd6-4f25-b478-ff7960487149"],
+Cell[55378, 1339, 458, 6, 70, "Item",ExpressionUUID->"a3898d2c-25d7-42f0-9460-eea289b4fed9"],
+Cell[55839, 1347, 115, 0, 70, "Item",ExpressionUUID->"7968a9d1-06c1-42c7-bae4-e64c216f3954"],
+Cell[55957, 1349, 262, 4, 70, "Item",ExpressionUUID->"ebb53b28-93d2-4e42-a209-6758436c08da"],
+Cell[56222, 1355, 1165, 32, 70, "Input",ExpressionUUID->"5783a929-f88f-4f51-8752-f52581a18a1e"],
+Cell[57390, 1389, 417, 6, 70, "Text",ExpressionUUID->"63468c05-7382-48fb-8d20-b258e48e7d32"],
+Cell[57810, 1397, 739, 19, 70, "Input",ExpressionUUID->"075a65ac-76dc-4fca-a0d8-64d2c4ff76a8"],
+Cell[58552, 1418, 798, 11, 70, "Text",ExpressionUUID->"e1b8f80a-dbea-436b-8b32-0a6380113ee1"],
+Cell[59353, 1431, 10360, 280, 70, "Input",ExpressionUUID->"2469ddf5-0c03-4541-a31c-f41c77247817"],
+Cell[69716, 1713, 719, 10, 70, "Text",ExpressionUUID->"258bce21-518a-4b80-a2ca-fefc531ac284"],
+Cell[70438, 1725, 1006, 27, 70, "Input",ExpressionUUID->"83166290-e8f4-4c74-9838-5c53237d38d7"],
+Cell[71447, 1754, 157, 2, 70, "Subsection",ExpressionUUID->"fd2bb528-a149-441b-abba-c6c63c029446"],
+Cell[71607, 1758, 672, 9, 70, "Text",ExpressionUUID->"1db66a21-0192-46dd-9825-78b3c99bb492"],
+Cell[72282, 1769, 8563, 219, 70, "Input",ExpressionUUID->"2ced4b3b-0dc0-4b9a-a696-6b525b7af8c0"],
+Cell[80848, 1990, 393, 6, 70, "Text",ExpressionUUID->"7272c35e-dff3-420b-8d29-57bd28ba7e13"],
+Cell[81244, 1998, 1472, 40, 70, "Input",ExpressionUUID->"50edee2e-e130-40bb-b552-15b1c084dad8"],
+Cell[82719, 2040, 85, 0, 70, "Section",ExpressionUUID->"f7a1c8c2-6933-4b4b-8e6a-1d0ef305d959"],
+Cell[82807, 2042, 1700, 49, 70, "Input",ExpressionUUID->"01cf74d4-375e-4b5a-8f7f-ca5c6612957d"],
+Cell[84510, 2093, 106, 0, 70, "Text",ExpressionUUID->"7e5c9a15-ba12-474d-9813-3b117b246cb7"],
+Cell[84619, 2095, 256, 4, 70, "Item",ExpressionUUID->"6ab0b0b7-ef6e-44d9-af1d-468eed5fce26"],
+Cell[84878, 2101, 295, 4, 70, "Item",ExpressionUUID->"84e9c83f-ec78-4315-85b0-1b5377e17d2d"],
+Cell[85176, 2107, 324, 5, 70, "Item",ExpressionUUID->"912de832-3b73-4e51-804e-710f466e5bb4"],
+Cell[85503, 2114, 260, 4, 70, "Item",ExpressionUUID->"e2aa9075-7979-409b-bb79-176411d39485"],
+Cell[85766, 2120, 2487, 70, 70, "Input",ExpressionUUID->"f4627d5a-9ee1-4638-b553-51fa30998343"],
+Cell[88256, 2192, 92, 0, 70, "Section",ExpressionUUID->"83696ce0-d137-46fb-89d0-908b6d356f56"],
+Cell[88351, 2194, 557, 8, 70, "Text",ExpressionUUID->"e45d40f8-d29f-4de6-a5d6-a9b0f0393dea"],
+Cell[88911, 2204, 423, 11, 70, "Input",ExpressionUUID->"0f490827-3bb5-4389-b9f6-f92cd0d87666"],
+Cell[89337, 2217, 474, 7, 70, "Text",ExpressionUUID->"ce0638e2-1b38-4093-8838-c69dfd0d08b0"],
+Cell[89814, 2226, 1535, 43, 70, "Input",ExpressionUUID->"4a1034ab-1bbf-4186-a2bd-5746eec86021"],
+Cell[91352, 2271, 91, 0, 70, "Section",ExpressionUUID->"02679321-1da2-4d4b-80f6-689521559e04"],
+Cell[91446, 2273, 4893, 125, 70, "Input",ExpressionUUID->"dcf53230-2198-4cde-b323-cf581d2a7644"],
+Cell[96342, 2400, 372, 5, 70, "Text",ExpressionUUID->"d6683425-5293-468b-9321-004a86c9a618"],
+Cell[96717, 2407, 117, 0, 70, "Section",ExpressionUUID->"49b34f50-f612-4596-a622-43aab53e39bf"],
+Cell[96837, 2409, 396, 6, 70, "Item",ExpressionUUID->"f69a3995-4d03-4673-b002-c90905714573"],
+Cell[97236, 2417, 685, 10, 70, "Item",ExpressionUUID->"c3cfdfc7-392a-48ea-b3f2-f30b3c31bac3"],
+Cell[97924, 2429, 345, 5, 70, "Item",ExpressionUUID->"9ff3f561-649a-46dc-877d-908e1a5a6a53"],
+Cell[98272, 2436, 84, 0, 70, "Section",ExpressionUUID->"35fb7799-abb1-44bc-a438-73d4de9ad7fc"],
+Cell[98359, 2438, 173, 3, 70, "Item",ExpressionUUID->"b79df925-c550-4314-8796-0d381236f98c"],
+Cell[98535, 2443, 242, 4, 70, "Item",ExpressionUUID->"0cf4239c-b579-43f5-b3c6-e9d68a2bfb4f"],
+Cell[98780, 2449, 243, 4, 70, "Item",ExpressionUUID->"444b46d2-7284-440b-88be-c21ad8fceb0d"],
+Cell[99026, 2455, 258, 4, 70, "Item",ExpressionUUID->"0cf7e49b-a804-470b-8b14-705c49c79ae8"],
+Cell[99287, 2461, 220, 3, 70, "Item",ExpressionUUID->"9f787ac8-59e2-456a-b408-03597abe9513"],
+Cell[99510, 2466, 217, 3, 70, "Item",ExpressionUUID->"3642699f-368d-43b2-a860-cf1e97eaf9bb"]
 }
 ]
 *)

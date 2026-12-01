@@ -18,7 +18,7 @@ a = re.sub(r"\{ const el = document.getElementById\('ccn-say'\).*?sw: false \}\)
 (R/"docs/artifact.html").write_text(a)
 # the sidewinding page, and its claude.ai copy
 for src, dst, nb in [("src/sidewinding-template.html", "sidewinding", "Sidewinding.nb")]:
-    sq = inline((R/src).read_text(), "CCNAPP", "src/js/ccn-app.js").replace("__BUILD__", BUILD)
+    sq = inline(inline((R/src).read_text(), "CCNAPP", "src/js/ccn-app.js"), "BUNDLE", "src/js/bundle.js").replace("__BUILD__", BUILD)
     (R/dst/"index.html").write_text(sq)
     sa = re.sub(r'<div class="appbar">.*?</div>\n', '<div class="appbar"><a class="ccn-logo" href="https://lossofgenerality.github.io/geometric-phase/" aria-label="Computational Classnotes"><picture><source srcset="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a></div>\n', sq, count=1, flags=re.S)
     sa = re.sub(r"\{ const el = document.getElementById\('ccn-say'\).*?sw: false \}\); \}", "", sa, flags=re.S)

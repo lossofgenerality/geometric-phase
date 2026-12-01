@@ -50,6 +50,14 @@ td:first-child,th:first-child{text-align:left;white-space:normal}
 .fig{border:1px solid var(--line);border-radius:8px;margin:8px 0 4px;height:150px;position:relative}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 footer{padding:12px max(4vw,16px) 28px;font-size:13px;color:var(--muted)}
+.bundle{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start;gap:16px;padding:0 max(4vw,16px) 24px}
+.bstage{position:relative;height:min(70vh,560px);min-height:380px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.bstage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.bundle h2{font-size:22px;line-height:1.15;margin:0 0 6px}
+.key{display:grid;grid-template-columns:22px 1fr;gap:4px 8px;font-size:14px;margin:8px 0 12px}
+.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-top:9px}
+select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:16px}
+@media(max-width:900px){.bundle{grid-template-columns:minmax(0,1fr)}.bstage{min-height:340px}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;height:62vh;min-height:360px}}
 </style>
 </head>
@@ -78,6 +86,18 @@ footer{padding:12px max(4vw,16px) 28px;font-size:13px;color:var(--muted)}
 <p class="note" id="verdict"></p>
 </aside>
 </main>
+<section class="bundle" aria-label="The bundle picture">
+<div class="bstage" id="bstage"><div class="hud">the bundle Q = M × G · drag to orbit, scroll to zoom</div></div>
+<aside>
+<div class="eyebrow">Kelly and Murray's Figure 2, for this gait</div>
+<h2>The cycle in M, and its lift in the bundle</h2>
+<p>The sheet is the shape space M, drawn through the horizontal wave's two modal amplitudes, w₁ = A<sub>h</sub> cos τ and w₂ = A<sub>h</sub> sin τ: one cycle of the waves is the circle c(t). Over each shape stands its fibre {x} × G of positions in the plane. The connection lifts the circle to the horizontal curve c*(t), which climbs the fibre as the snake moves; it does not close, and the gap on the starting fibre is the <b>geometric phase</b> h of one cycle. Faint curves: the next two cycles.</p>
+<div class="key"><i style="background:#2c6db0"></i><span>c(t), the cycle of shapes in M</span><i style="background:#c8371e"></i><span>c*(t), its horizontal lift</span><i style="background:#15803d"></i><span>h, the gap on the fibre: the geometric phase</span></div>
+<div class="row"><label for="bFibre" class="note">Height on the fibre</label><select id="bFibre"><option value="0">x, along the body</option><option value="1" selected>y, across the body</option><option value="2">θ, the turn</option></select></div>
+<table><thead><tr><th>One cycle</th><th>Δx</th><th>Δy</th><th>Δθ (rad)</th></tr></thead><tbody id="bRows"></tbody></table>
+<p class="note">h = g(0)⁻¹ g(1) in the body's frame at the start, the same as the notebook's holonomy; the lift is computed with 1,200 steps a cycle. The steps in the lift are the moments a link touches down or lifts off.</p>
+</aside>
+</section>
 <footer>
 By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build __BUILD__. © Computational Classnotes · CC BY-NC-SA 4.0
 </footer>
@@ -86,6 +106,8 @@ By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programmin
 <script>
 /* CCNAPP:BEGIN */
 /* CCNAPP:END */
+/* BUNDLE:BEGIN */
+/* BUNDLE:END */
 /* ===== Sidewinding, as in sidewinding/sidewind_core.wl =====
    © Computational Classnotes · CC BY-NC-SA 4.0
    16 joints alternating yaw and pitch, 17 links, body length 1. Horizontal wave: joint angles Ah (1 + g(s − 1/2)) sin(2π ξ s − τ);
@@ -212,7 +234,7 @@ function showPhi() { const e = $("#phiNow"); if (e) e.textContent = "φ = " + Ma
 let refreshT = null;
 function refresh() { clearTimeout(refreshT); refreshT = setTimeout(() => {
   const c = cycle(p, 360); $("#cyc").innerHTML = `<tr><td>per cycle</td><td>${c[1].toFixed(3)}</td><td>${c[0].toFixed(3)}</td><td>${(c[2] * 180 / Math.PI).toFixed(1)}°</td></tr><tr><td class="note">body lengths, degrees</td><td></td><td></td><td></td></tr>`;
-  drawConnection(); }, 60); }
+  drawConnection(); setBundle(); }, 60); }
 function drawConnection() {
   const svg = $("#conn"), w = svg.clientWidth || 300, h = svg.clientHeight || 150, N = 240, vals = [];
   for (let i = 0; i <= N; i++) vals.push(connectionAt(2 * Math.PI * i / N, p));
@@ -246,6 +268,19 @@ function frame(t) {
   const nl = document.getElementById("nowLine"); if (nl) { const w = $("#conn").clientWidth || 300, x = 6 + (w - 12) * ((tau % (2 * Math.PI)) / (2 * Math.PI)); nl.setAttribute("x1", x); nl.setAttribute("x2", x); }
   controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
 }
+/* ----- the bundle picture: the cycle in M (the horizontal wave's modal amplitudes) and its lift in Q = M × SE(2) ----- */
+const bundle = makeBundle(document.getElementById("bstage"), { colors: { text: dark ? "#ede6da" : "#18140e", base: dark ? 0x4a4236 : 0xe2d6bd } });
+document.getElementById("bFibre").onchange = e => bundle.setFibre(+e.target.value);
+let bundleT = null;
+function setBundle() { clearTimeout(bundleT); bundleT = setTimeout(() => {
+  const n = bundle.state.n, cycles = bundle.state.cycles, h = 2 * Math.PI / n, path = [[0, 0, 0]]; let gg = [0, 0, 0];
+  for (let i = 1; i <= n * cycles; i++) { gg = compose(gg, expSE2(connectionAt((i - 0.5) * h, p).map(v => v * h))); path.push(gg.slice()); }
+  const info = bundle.set({ id: "sidewinding", name: "Sidewinding", group: "SE(2)", fibre: +document.getElementById("bFibre").value,
+    shape: s => [p.Ah * Math.cos(2 * Math.PI * s), p.Ah * Math.sin(2 * Math.PI * s)], lift: s => path[Math.round(s * n)] }, { k: +document.getElementById("bFibre").value });
+  const f4 = v => (Math.abs(v) < 5e-6 ? 0 : v).toFixed(4), c3 = info.cycles[2];
+  document.getElementById("bRows").innerHTML = `<tr><td>geometric phase h</td><td>${f4(info.phase[0])}</td><td>${f4(info.phase[1])}</td><td>${f4(info.phase[2])}</td></tr>`
+    + `<tr><td>after three cycles (ground)</td><td>${f4(c3[0])}</td><td>${f4(c3[1])}</td><td>${f4(c3[2])}</td></tr>`;
+}, 120); }
 resize(); select(GAITS[location.hash.slice(1)] ? location.hash.slice(1) : "straight"); setTimeout(runChecks, 50); requestAnimationFrame(frame);
 { const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
   document.getElementById('ccn-build').textContent = 'build __BUILD__';

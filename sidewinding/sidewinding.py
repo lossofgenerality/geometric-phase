@@ -63,6 +63,23 @@ check["it is geometric: a cycle run at an uneven speed buys the same motion", Mo
    Max[Abs[coords[g] - coords[straight]]] < 10^-3]]
 check["friction across a link three times that along it changes the speed by about a tenth", 0.85 < coords[cycle[p0, 720, "cn" -> 3.]][[2]]/coords[straight][[2]] < 0.95]''')
 T("The third check is the defining property of a geometric phase: the motion depends on the loop of shapes, not on how fast it is run (Kelly and Murray, §2). The fourth shows that the answer depends only mildly on the friction law: anisotropy is not what drives sidewinding.")
+SS("The cycle in M, and its lift in the bundle (Kelly and Murray, Figure 2)")
+T("Draw the shape space M through the horizontal wave's two modal amplitudes, w\u2081 = A_h cos \u03c4 and w\u2082 = A_h sin \u03c4: one cycle of the waves is a circle c(t) in M. Over each shape stands its fibre of positions; the lift c*(t) climbs the fibre by the position the snake has reached. It does not close: the gap on the starting fibre is the geometric phase of one cycle. Here the height is y, the motion across the body, for three cycles.")
+I('''liftPath[p_, cycles_, n_ : 360] := Module[{g = identityElem[gSE[2]], h = 2. Pi/n, out = {{0., 0., 0.}}},
+   Do[g = g \\[SmallCircle] Exp[h connectionAt[(k - 1/2) h, p]]; AppendTo[out, coords[g]], {k, cycles n}]; out];
+bundlePicture[p_, fibre_ : 2, cycles_ : 3, n_ : 360] := Module[{P = liftPath[p, cycles, n], w, base, lift, hs},
+   w[k_] := p["Ah"] {Cos[2 Pi k/n], Sin[2 Pi k/n]};
+   hs = 1.2/Max[Abs[P[[All, fibre]]]];
+   base = Table[Append[w[k], 0], {k, 0, n}];
+   lift = Table[Append[w[k], 0.2 + 1.2 + hs P[[k + 1, fibre]]], {k, 0, cycles n}];
+   Graphics3D[{{Opacity[0.25], GrayLevel[0.7], Polygon[Table[1.3 p["Ah"] {Cos[a], Sin[a], 0}, {a, 0, 2 Pi, Pi/24}]]},
+     {RGBColor[0.17, 0.43, 0.69], Thick, Line[base]}, {RGBColor[0.78, 0.22, 0.12], Thick, Line[lift[[1 ;; n + 1]]]},
+     {RGBColor[0.78, 0.22, 0.12], Opacity[0.35], Line[lift[[n + 1 ;;]]]}, {GrayLevel[0.2], Line[{Append[w[0], 0], Append[w[0], 2.9]}]},
+     {RGBColor[0.08, 0.5, 0.24], PointSize[0.025], Point[{lift[[1]], lift[[n + 1]]}]}},
+    Boxed -> False, ViewPoint -> {2.4, -1.8, 1.1}, ImageSize -> 240, Lighting -> "Neutral"]];
+Row[{bundlePicture[p0], bundlePicture[Append[p0, "grad" -> 0.8], 3]}, "   "]''')
+T("Left, straight sidewinding with height y: the lift descends by the same 0.52 at every cycle, a regular staircase whose steps are the moments links touch down or lift off. Right, differential turning with height \u03b8: the lift climbs by the turn of each cycle. The same picture is drawn live, for every gait and setting, at the bottom of the page.")
+I('''check["the lift's gap after one cycle is the holonomy", Module[{P = liftPath[p0, 1, 720]}, Max[Abs[Last[P] - coords[straight]]] < 10^-9]]''')
 
 S("5. Turning, three ways")
 I('''reversal = cycle[Append[p0, "phi" -> Pi/2]];

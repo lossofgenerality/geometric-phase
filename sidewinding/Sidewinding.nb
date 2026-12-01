@@ -23,10 +23,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[      1060,         20]
-NotebookDataLength[     70545,       1590]
-NotebookOptionsPosition[     65412,       1530]
-NotebookOutlinePosition[     65729,       1544]
-CellTagsIndexPosition[     65686,       1541]
+NotebookDataLength[     80889,       1845]
+NotebookOptionsPosition[     75274,       1780]
+NotebookOutlinePosition[     75591,       1794]
+CellTagsIndexPosition[     75548,       1791]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -187,27 +187,27 @@ dpastS2+cNjs509MVhnKOG4dM2M8JqNdeqDMGzfzuen394p+nH4Wc6kJJOMS
   DefaultBaseStyle->"ImageGraphics",
   ImageSizeRaw->{140., 76.},
   PlotRange->{{0, 140.}, {0, 76.}}]], "Text",
- TextAlignment->Left,ExpressionUUID->"5da73a5a-5d32-4c64-aa88-f5278cf4e632"],
+ TextAlignment->Left,ExpressionUUID->"66417e97-117c-415e-afa4-3df656a3650d"],
 
-Cell["Sidewinding", "Title",ExpressionUUID->"1cd38ed7-0e46-43d4-8fd6-7521d6f09d51"],
+Cell["Sidewinding", "Title",ExpressionUUID->"759ea4c5-f90c-4770-854a-8a48f7cd9404"],
 
 Cell["\<\
 The geometric phase of the sidewinder rattlesnake's two waves, and its three \
 ways of turning, in the language of the Geometric Phase Lab\
-\>", "Subtitle",ExpressionUUID->"f84f2391-4560-412c-8c25-a97796ea8eb2"],
+\>", "Subtitle",ExpressionUUID->"be38c0f5-ff46-47a9-91c5-10b4b2b7efb0"],
 
 Cell["\<\
 By Dara O Shayda and Hikari Noor Hoshino (\:661f\:91ce\:30cc\:30fc\:30eb)
 AI System Programming Laboratory
 Computational Classnotes\
-\>", "Text",ExpressionUUID->"1a5e5100-4709-46f0-b009-6b3b829243f3"],
+\>", "Text",ExpressionUUID->"4425a94d-dbd6-4f06-b094-5379ea5cf9d0"],
 
 Cell["\<\
-Updated 2026-12-01 20:00 UTC. \[Copyright] Computational Classnotes \
+Updated 2026-12-01 20:20 UTC. \[Copyright] Computational Classnotes \
 \[CenterDot] CC BY-NC-SA 4.0\
-\>", "Text",ExpressionUUID->"580f238d-d7f5-4bd8-94e5-cc362ad53d2a"],
+\>", "Text",ExpressionUUID->"4dea66af-e9df-41d4-b3ea-7f33572c2725"],
 
-Cell["How to read this notebook", "Section",ExpressionUUID->"4aedb5c3-9aa0-4727-b7cd-2962b9b7039e"],
+Cell["How to read this notebook", "Section",ExpressionUUID->"50488a3c-8971-4ba9-947a-4f2133951737"],
 
 Cell["\<\
 Evaluate the cells from the top; the first loads the Lab's language from the \
@@ -215,7 +215,7 @@ repository. Each piece of code is followed by an explanation of every call, \
 the result to expect, and checks that end True. The live version is the page \
 Sidewinding, at lossofgenerality.github.io/geometric-phase/sidewinding/, \
 which runs the same model and compares its numbers with this notebook's.\
-\>", "Text",ExpressionUUID->"8dc2eaed-6511-4f7e-a655-95be15b55580"],
+\>", "Text",ExpressionUUID->"9e9e1977-c8a7-49b8-844d-be6bf881d114"],
 
 Cell[BoxData[
  RowBox[{
@@ -246,10 +246,10 @@ src/language/gp_language.txt\>\"", "]"}], ";"}], "\n",
          RowBox[{"label", ",", " ", "Bold"}], "]"}], ",", " ", "\"\<:  \>\"", 
         ",", " ", 
         RowBox[{"TrueQ", "[", "test", "]"}]}], "}"}], "]"}]}], 
-    ";"}]}]}]], "Input",ExpressionUUID->"16a6c667-de93-4dba-80d8-\
-d115b2717a7e"],
+    ";"}]}]}]], "Input",ExpressionUUID->"3d3262fa-5bb4-4cfc-8a3e-\
+84f4ea4ca78b"],
 
-Cell["1. The animal and its template", "Section",ExpressionUUID->"216da8b1-f5b2-42c8-9b2c-ba942ed84725"],
+Cell["1. The animal and its template", "Section",ExpressionUUID->"45aa133a-7141-4115-a05f-bc63512651e1"],
 
 Cell["\<\
 The sidewinder rattlesnake (Crotalus cerastes) crosses loose sand by lifting \
@@ -262,31 +262,31 @@ travelling waves of the same frequency: a horizontal wave of body bending and \
 a vertical wave of lifting, a quarter-cycle apart (\[Phi] = \[PlusMinus]90\
 \[Degree]). The vertical wave decides which parts of the body touch the sand; \
 the horizontal wave moves the rest.\
-\>", "Text",ExpressionUUID->"2af08ca4-38c1-4823-97b8-c0c77e30727a"],
+\>", "Text",ExpressionUUID->"064ecacb-da8d-4ea6-a4ef-63d00d6c079e"],
 
 Cell["\<\
 They found that the snakes turn by changing one wave at a time, and confirmed \
 it with a 16-joint snake robot (joints alternating between horizontal and \
 vertical bending, 94 cm long):\
-\>", "Text",ExpressionUUID->"2a9c769c-8102-4325-8f9f-804c6fa406f7"],
+\>", "Text",ExpressionUUID->"cc9b9580-d934-477a-b9d1-7d3b4e4ec321"],
 
 Cell["\<\
 differential turning: an amplitude gradient along the horizontal wave, so \
 that one end travels farther than the other (snakes: 26\[Degree] \[PlusMinus] \
 18\[Degree] per cycle);\
-\>", "Item",ExpressionUUID->"fcda01fa-757a-43e1-b81a-2d51acdc2cb6"],
+\>", "Item",ExpressionUUID->"76939d21-2f2a-449c-b956-e50c34c037f6"],
 
 Cell["\<\
 reversal turning: a jump of 180\[Degree] in the phase of the vertical wave, \
 which swaps the parts that touch and the parts that lift (snakes: 89\[Degree] \
 \[PlusMinus] 28\[Degree] per cycle, up to 177\[Degree]);\
-\>", "Item",ExpressionUUID->"be5d1aa7-4147-4f0a-a644-24a5e22b4082"],
+\>", "Item",ExpressionUUID->"d4c51852-e446-453f-9b13-3b3bc460643a"],
 
 Cell["\<\
 frequency turning, found with the robot and not seen in snakes: the vertical \
 wave given 0.6 or 1.3 times the horizontal wave's spatial frequency, which \
 turns the robot almost in place (up to 127\[Degree] per cycle).\
-\>", "Item",ExpressionUUID->"09d7d1cf-ef42-4251-8bd9-dc7d701a59c1"],
+\>", "Item",ExpressionUUID->"b6079679-c1aa-40bf-93e6-1dc75a8a3e54"],
 
 Cell["\<\
 This notebook makes the template a geometric-phase problem in the Lab's \
@@ -295,9 +295,9 @@ is a closed loop of shapes; the motion it buys is the holonomy of a \
 connection on SE(2). The paper gives the template and the measurements, but \
 no connection: the force law below is ours, the simplest that has the \
 property the paper emphasises, that the segments in contact barely slip.\
-\>", "Text",ExpressionUUID->"1f91a08d-482b-4a8f-a582-4e09cf504f8a"],
+\>", "Text",ExpressionUUID->"86a3e125-2218-4d37-bcf1-a879477d5df8"],
 
-Cell["2. The posture", "Section",ExpressionUUID->"dbaad3c9-65d3-40aa-8163-e4b74811b1ed"],
+Cell["2. The posture", "Section",ExpressionUUID->"41f4e8e3-1251-4976-9be3-06a9b7728dfd"],
 
 Cell[BoxData[
  RowBox[{
@@ -387,16 +387,16 @@ Cell[BoxData[
                " ", "ph"}], "]"}]}], ",", " ", 
            RowBox[{"{", 
             RowBox[{"i", ",", " ", "nJ"}], "}"}]}], "]"}]}], "}"}]}], "]"}]}],
-     ";"}], "\n"}]}]], "Input",ExpressionUUID->"7186d32c-4e7a-4c5f-9673-\
-24495ab89d52"],
+     ";"}], "\n"}]}]], "Input",ExpressionUUID->"c9cc04dd-0fbc-4208-8de5-\
+4fc2623f6686"],
 
-Cell["Call by call:", "Text",ExpressionUUID->"c185f3ea-7f8f-4a94-b6d0-51f3643e03e6"],
+Cell["Call by call:", "Text",ExpressionUUID->"61566e07-48fc-4d3f-82e6-14a818829d13"],
 
 Cell["\<\
 nJ, ell, sJ, yawQ: sixteen joints at s = 1/17, \[Ellipsis], 16/17 along a \
 body of length 1 (so all lengths are in body lengths); odd joints bend in the \
 plane (yaw), even joints bend up and down (pitch), as on the robot.\
-\>", "Item",ExpressionUUID->"0deecacd-8483-43a5-8828-b2fbecc76e6e"],
+\>", "Item",ExpressionUUID->"7c9b6e58-faec-42c2-a574-7232f1e84542"],
 
 Cell["\<\
 waves[tau, p]: the two waves at phase \[Tau], as joint angles: A_h (1 + g(s \
@@ -407,7 +407,7 @@ association of the template's constants: amplitudes Ah and Av, spatial \
 frequency xi (waves per body length), the ratio r of the vertical to the \
 horizontal spatial frequency (1 for straight sidewinding), the phase offset \
 phi, and the amplitude gradient grad (0 for straight sidewinding).\
-\>", "Item",ExpressionUUID->"446dce38-ba31-423e-bbbe-cc86f57efb72"],
+\>", "Item",ExpressionUUID->"1e80aa22-55af-45d5-ae86-ca8d0687c529"],
 
 Cell[BoxData[
  RowBox[{
@@ -546,8 +546,8 @@ Cell[BoxData[
                RowBox[{"#", " ", "-", " ", "c"}], ")"}]}], ")"}], " ", "&"}], 
            " ", "/@", " ", "m"}], ",", " ", 
           RowBox[{"th", " ", "-", " ", "tb"}], ",", " ", "z"}], "}"}]}]}], 
-      "]"}]}], ";"}], "\n"}]}]], "Input",ExpressionUUID->"e6af72d1-84f4-40ca-\
-9f11-c014a5642d30"],
+      "]"}]}], ";"}], "\n"}]}]], "Input",ExpressionUUID->"864cc23d-3a77-4caf-\
+a9f8-7634669b2cb7"],
 
 Cell["\<\
 backbone[tau, p]: the headings th of the 17 links, adding the yaw angles one \
@@ -555,14 +555,14 @@ by one from the head; the link midpoints in the plane (MovingAverage of the \
 joint positions); and the height z of each link, the vertical wave sampled at \
 the link's middle. The vertical wave is used for lifting only: its small \
 effect on the shape seen from above is neglected.\
-\>", "Item",ExpressionUUID->"9a0d460e-6218-4a68-ad30-38ca2380746f"],
+\>", "Item",ExpressionUUID->"56ca6ae2-0141-4f1b-94ed-92f274432c42"],
 
 Cell["\<\
 bodyShape[tau, p]: the same posture in the body frame, centred on the mean of \
 the midpoints and turned to the mean heading. A body frame must be chosen \
 before velocities can be split into shape and motion; this one (centre of \
 mass, mean orientation) is the usual choice for snakes.\
-\>", "Item",ExpressionUUID->"4d753828-9d42-4ee3-98c9-21ce71ae8e75"],
+\>", "Item",ExpressionUUID->"ddfc7827-dcb8-48f3-952d-d3c8face5bdf"],
 
 Cell[BoxData[{
  RowBox[{
@@ -721,7 +721,7 @@ Cell[BoxData[{
       RowBox[{"3", " ", 
        RowBox[{"Pi", "/", "2"}]}], ",", " ", 
       RowBox[{"Pi", "/", "2"}]}], "}"}]}], "]"}], "]"}]}], "Input",ExpressionU\
-UID->"1eac11f9-47c2-4bfd-a83e-f07e12426401"],
+UID->"f5480703-700e-4474-a33b-5f2afb9273e0"],
 
 Cell["\<\
 Expected: four postures a quarter-cycle apart, the robot's \
@@ -729,7 +729,7 @@ Expected: four postures a quarter-cycle apart, the robot's \
 touch the sand; light links are lifted (heights exaggerated). The contact \
 patches move toward the tail as \[Tau] grows, and about half the body is down \
 at any moment (the snakes keep 44% static).\
-\>", "Text",ExpressionUUID->"f8007d54-22f2-47a8-a9bb-7495bd3446b5"],
+\>", "Text",ExpressionUUID->"4416a47e-e485-4a1c-b706-c55aadc4887e"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -770,10 +770,10 @@ Cell[BoxData[{
           RowBox[{"2.", " ", "Pi"}], ",", " ", "p0"}], "]"}], "[", 
         RowBox[{"[", "1", "]"}], "]"}]}], "]"}], "]"}], " ", "<", " ", 
     RowBox[{"10", "^", 
-     RowBox[{"-", "9"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"188a7b8e-\
-1568-4242-936e-55ab676e973a"],
+     RowBox[{"-", "9"}]}]}]}], "]"}]}], "Input",ExpressionUUID->"2fa9274c-\
+3ae9-429d-831b-b7579e5afba0"],
 
-Cell["3. The connection: least slip where the body touches", "Section",ExpressionUUID->"ef514204-daf6-49ed-9214-53da2c54e865"],
+Cell["3. The connection: least slip where the body touches", "Section",ExpressionUUID->"055a5876-d31a-4946-a8db-e333f430ce2d"],
 
 Cell[BoxData[
  RowBox[{
@@ -919,10 +919,10 @@ Cell[BoxData[
           RowBox[{"-", 
            RowBox[{"LinearSolve", "[", 
             RowBox[{"K", ",", " ", "F"}], "]"}]}], ")"}]}]}]}], "]"}]}], 
-    ";"}], "\n"}]}]], "Input",ExpressionUUID->"21c188ad-91e4-43db-81de-\
-c0cd405e7168"],
+    ";"}], "\n"}]}]], "Input",ExpressionUUID->"4c4459f8-3ce2-4282-8ab1-\
+1f825e12071f"],
 
-Cell["Call by call:", "Text",ExpressionUUID->"5a274a39-4a8c-4c4d-adb9-f3de13d8650e"],
+Cell["Call by call:", "Text",ExpressionUUID->"34eab349-4923-418f-880d-866529ddc369"],
 
 Cell["\<\
 A link in contact feels friction against its velocity over the ground. Its \
@@ -930,7 +930,7 @@ velocity, in the body frame, is the body's own velocity (v_x, v_y, \[Omega]) \
 carried to the link, plus the link's velocity in the body frame from the \
 change of shape: u = (v_x \[Minus] \[Omega] q_y, v_y + \[Omega] q_x) + dq/d\
 \[Tau] \[CenterDot] \[Tau]\[Prime]. The matrix M is that first term.\
-\>", "Item",ExpressionUUID->"7824ec2b-8e41-499a-962e-52ce6499b2ad"],
+\>", "Item",ExpressionUUID->"b1c7725d-aa65-4485-ba30-2ef8a31c5d4e"],
 
 Cell["\<\
 The force from each contact is \[Minus]W u, with W = c_t t t\:1d40 + c_n n n\
@@ -941,7 +941,7 @@ That is a set of three linear equations for (v_x, v_y, \[Omega]), which is \
 the minimum of the total weighted slip \[CapitalSigma] u\:1d40 W u: the snake \
 moves so that the parts that touch slide as little as they can. K and F are \
 the normal equations, and LinearSolve solves them.\
-\>", "Item",ExpressionUUID->"df5d7ce5-aacd-4f0c-8f10-c610b054f48c"],
+\>", "Item",ExpressionUUID->"92981432-1306-4f24-a8bd-9cd9e4e78c5f"],
 
 Cell["\<\
 The result is linear in the speed of the waves: the body velocity is \[Minus]\
@@ -950,7 +950,7 @@ The result is linear in the speed of the waves: the body velocity is \[Minus]\
 \[Omega]]. This is Kelly and Murray's connection, eq. (29), here found from a \
 force law instead of from a constraint. Its value jumps whenever a link \
 touches down or lifts off: the connection is piecewise smooth.\
-\>", "Item",ExpressionUUID->"aa5b3554-0c34-4e3f-9658-4d94db989a61"],
+\>", "Item",ExpressionUUID->"fb6f7866-edc4-40ea-a17a-fe8564f414fb"],
 
 Cell["\<\
 Options: \"ct\" and \"cn\" set the friction along and across a link (equal \
@@ -958,7 +958,7 @@ for static contact on sand, the default), and \"zc\" the height below which a \
 link is in contact. \[Tau]_?NumericQ: the connection is computed numerically, \
 at numbers only. d = 10\:207b\:2074 is the step of the central difference for \
 dq/d\[Tau].\
-\>", "Item",ExpressionUUID->"ea8f163e-3f48-4793-b874-958c1eab36d1"],
+\>", "Item",ExpressionUUID->"1456e31f-273b-4191-8fea-e205faa8a62b"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -968,9 +968,9 @@ Cell[BoxData[
    RowBox[{"connectionAt", "[", 
     RowBox[{"0.3", ",", " ", "p0", ",", " ", 
      RowBox[{"\"\<cn\>\"", " ", "->", " ", "3."}]}], "]"}]}], "}"}]], "Input",\
-ExpressionUUID->"a6698fe4-315c-4b86-aa8c-26e9bc3ae337"],
+ExpressionUUID->"872216ed-7df4-4896-acd3-bcf64970b707"],
 
-Cell["4. The geometric phase of one cycle", "Section",ExpressionUUID->"8d509ec6-aa34-47e7-a94a-cbc6022de48e"],
+Cell["4. The geometric phase of one cycle", "Section",ExpressionUUID->"87e83d13-8f76-4b88-a4db-c53f78a1bdde"],
 
 Cell[BoxData[
  RowBox[{
@@ -1043,8 +1043,8 @@ Cell[BoxData[
           RowBox[{
            RowBox[{"c", "[", 
             RowBox[{"[", "3", "]"}], "]"}], "/", "Degree"}]}]}], "|>"}]}], 
-      "]"}]}], ";"}]}]}]], "Input",ExpressionUUID->"a32ea72e-74b9-49e7-bfdc-\
-790fadfa6b17"],
+      "]"}]}], ";"}]}]}]], "Input",ExpressionUUID->"52eaa7c5-9d38-4931-934a-\
+9c675da0e5eb"],
 
 Cell["\<\
 cycle[p, n]: the holonomy of the loop \[Tau] = 0 \[RightArrow] 2\[Pi], by n \
@@ -1053,25 +1053,25 @@ the step, g \[LeftArrow] g \[SmallCircle] exp(h \|01d49c), in the language's \
 own operators. This is the path-ordered exponential of Kelly and Murray's \
 reconstruction equation g\[Prime] = g \[Xi]\:0302; no average is taken, so \
 the result is exact as n grows, not only for small loops.\
-\>", "Item",ExpressionUUID->"54ed3189-f82b-4710-8e06-af2fc42300d9"],
+\>", "Item",ExpressionUUID->"6cb77752-31dc-48c3-b731-aa0836e77789"],
 
 Cell["\<\
 perCycle[g]: the coordinates of the holonomy: the displacement along and \
 across the body axis, in body lengths, and the turn in degrees.\
-\>", "Item",ExpressionUUID->"f07eee86-bf0c-415a-93a6-60de2df43f06"],
+\>", "Item",ExpressionUUID->"8fbe9113-8dd8-4b70-bdc7-5b930ac44f94"],
 
 Cell[BoxData[{
  RowBox[{
   RowBox[{"straight", " ", "=", " ", 
    RowBox[{"cycle", "[", "p0", "]"}]}], ";"}], "\n", 
  RowBox[{"perCycle", "[", "straight", "]"}]}], "Input",ExpressionUUID->\
-"76bc5fba-bbb5-466b-82e2-6497172450df"],
+"b4a3bfcc-0f15-4f6a-92ae-2a91bf095e7d"],
 
 Cell["\<\
 Expected: about 0.52 body lengths sideways per cycle, a small drift along the \
 body (0.03) and a turn of about a hundredth of a degree, nothing: the snake \
 moves almost at right angles to its own axis, which is sidewinding.\
-\>", "Text",ExpressionUUID->"e4f2de8a-9017-4dd3-95da-e8991dbcaf23"],
+\>", "Text",ExpressionUUID->"ba3ea33e-9a3d-4393-b896-f2e35c01b2c8"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -1178,16 +1178,266 @@ speed by about a tenth\>\"", ",", " ",
      RowBox[{
       RowBox[{"coords", "[", "straight", "]"}], "[", 
       RowBox[{"[", "2", "]"}], "]"}]}], " ", "<", " ", "0.95"}]}], 
-  "]"}]}], "Input",ExpressionUUID->"e0451a53-1c5e-4f39-b103-98feeaae17ff"],
+  "]"}]}], "Input",ExpressionUUID->"f588ba2e-1614-42aa-87cc-1d299a91b48d"],
 
 Cell["\<\
 The third check is the defining property of a geometric phase: the motion \
 depends on the loop of shapes, not on how fast it is run (Kelly and Murray, \
 \[Section]2). The fourth shows that the answer depends only mildly on the \
 friction law: anisotropy is not what drives sidewinding.\
-\>", "Text",ExpressionUUID->"1582deae-6c11-4d17-ab2a-f03811330ed5"],
+\>", "Text",ExpressionUUID->"d87d853e-9ff8-45e5-bf14-80c54eccddc4"],
 
-Cell["5. Turning, three ways", "Section",ExpressionUUID->"52838c26-5516-414d-ac47-b5e8c49e732e"],
+Cell["\<\
+The cycle in M, and its lift in the bundle (Kelly and Murray, Figure 2)\
+\>", "Subsection",ExpressionUUID->"da8076ee-a830-4d54-9838-2467bf847df7"],
+
+Cell["\<\
+Draw the shape space M through the horizontal wave's two modal amplitudes, w\
+\:2081 = A_h cos \[Tau] and w\:2082 = A_h sin \[Tau]: one cycle of the waves \
+is a circle c(t) in M. Over each shape stands its fibre of positions; the \
+lift c*(t) climbs the fibre by the position the snake has reached. It does \
+not close: the gap on the starting fibre is the geometric phase of one cycle. \
+Here the height is y, the motion across the body, for three cycles.\
+\>", "Text",ExpressionUUID->"5abd4dfa-ff06-4f0d-917f-f19f7e408fc8"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"liftPath", "[", 
+    RowBox[{"p_", ",", " ", "cycles_", ",", " ", 
+     RowBox[{"n_", " ", ":", " ", "360"}]}], "]"}], " ", ":=", " ", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"g", " ", "=", " ", 
+        RowBox[{"identityElem", "[", 
+         RowBox[{"gSE", "[", "2", "]"}], "]"}]}], ",", " ", 
+       RowBox[{"h", " ", "=", " ", 
+        RowBox[{"2.", " ", 
+         RowBox[{"Pi", "/", "n"}]}]}], ",", " ", 
+       RowBox[{"out", " ", "=", " ", 
+        RowBox[{"{", 
+         RowBox[{"{", 
+          RowBox[{"0.", ",", " ", "0.", ",", " ", "0."}], "}"}], "}"}]}]}], 
+      "}"}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{"Do", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"g", " ", "=", " ", 
+          RowBox[{"g", " ", "\[SmallCircle]", " ", 
+           RowBox[{"Exp", "[", 
+            RowBox[{"h", " ", 
+             RowBox[{"connectionAt", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"(", 
+                 RowBox[{"k", " ", "-", " ", 
+                  RowBox[{"1", "/", "2"}]}], ")"}], " ", "h"}], ",", " ", 
+               "p"}], "]"}]}], "]"}]}]}], ";", " ", 
+         RowBox[{"AppendTo", "[", 
+          RowBox[{"out", ",", " ", 
+           RowBox[{"coords", "[", "g", "]"}]}], "]"}]}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", " ", 
+          RowBox[{"cycles", " ", "n"}]}], "}"}]}], "]"}], ";", " ", "out"}]}],
+     "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"bundlePicture", "[", 
+    RowBox[{"p_", ",", " ", 
+     RowBox[{"fibre_", " ", ":", " ", "2"}], ",", " ", 
+     RowBox[{"cycles_", " ", ":", " ", "3"}], ",", " ", 
+     RowBox[{"n_", " ", ":", " ", "360"}]}], "]"}], " ", ":=", " ", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"P", " ", "=", " ", 
+        RowBox[{"liftPath", "[", 
+         RowBox[{"p", ",", " ", "cycles", ",", " ", "n"}], "]"}]}], ",", " ", 
+       "w", ",", " ", "base", ",", " ", "lift", ",", " ", "hs"}], "}"}], ",", 
+     "\n", "   ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"w", "[", "k_", "]"}], " ", ":=", " ", 
+       RowBox[{
+        RowBox[{"p", "[", "\"\<Ah\>\"", "]"}], " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Cos", "[", 
+           RowBox[{"2", " ", "Pi", " ", 
+            RowBox[{"k", "/", "n"}]}], "]"}], ",", " ", 
+          RowBox[{"Sin", "[", 
+           RowBox[{"2", " ", "Pi", " ", 
+            RowBox[{"k", "/", "n"}]}], "]"}]}], "}"}]}]}], ";", "\n", "   ", 
+      RowBox[{"hs", " ", "=", " ", 
+       RowBox[{"1.2", "/", 
+        RowBox[{"Max", "[", 
+         RowBox[{"Abs", "[", 
+          RowBox[{"P", "[", 
+           RowBox[{"[", 
+            RowBox[{"All", ",", " ", "fibre"}], "]"}], "]"}], "]"}], 
+         "]"}]}]}], ";", "\n", "   ", 
+      RowBox[{"base", " ", "=", " ", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"Append", "[", 
+          RowBox[{
+           RowBox[{"w", "[", "k", "]"}], ",", " ", "0"}], "]"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"k", ",", " ", "0", ",", " ", "n"}], "}"}]}], "]"}]}], ";", 
+      "\n", "   ", 
+      RowBox[{"lift", " ", "=", " ", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"Append", "[", 
+          RowBox[{
+           RowBox[{"w", "[", "k", "]"}], ",", " ", 
+           RowBox[{"0.2", " ", "+", " ", "1.2", " ", "+", " ", 
+            RowBox[{"hs", " ", 
+             RowBox[{"P", "[", 
+              RowBox[{"[", 
+               RowBox[{
+                RowBox[{"k", " ", "+", " ", "1"}], ",", " ", "fibre"}], "]"}],
+               "]"}]}]}]}], "]"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"k", ",", " ", "0", ",", " ", 
+           RowBox[{"cycles", " ", "n"}]}], "}"}]}], "]"}]}], ";", "\n", "   ", 
+      RowBox[{"Graphics3D", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"Opacity", "[", "0.25", "]"}], ",", " ", 
+            RowBox[{"GrayLevel", "[", "0.7", "]"}], ",", " ", 
+            RowBox[{"Polygon", "[", 
+             RowBox[{"Table", "[", 
+              RowBox[{
+               RowBox[{"1.3", " ", 
+                RowBox[{"p", "[", "\"\<Ah\>\"", "]"}], " ", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"Cos", "[", "a", "]"}], ",", " ", 
+                  RowBox[{"Sin", "[", "a", "]"}], ",", " ", "0"}], "}"}]}], ",",
+                " ", 
+               RowBox[{"{", 
+                RowBox[{"a", ",", " ", "0", ",", " ", 
+                 RowBox[{"2", " ", "Pi"}], ",", " ", 
+                 RowBox[{"Pi", "/", "24"}]}], "}"}]}], "]"}], "]"}]}], "}"}], 
+          ",", "\n", "     ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"RGBColor", "[", 
+             RowBox[{"0.17", ",", " ", "0.43", ",", " ", "0.69"}], "]"}], ",",
+             " ", "Thick", ",", " ", 
+            RowBox[{"Line", "[", "base", "]"}]}], "}"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"RGBColor", "[", 
+             RowBox[{"0.78", ",", " ", "0.22", ",", " ", "0.12"}], "]"}], ",",
+             " ", "Thick", ",", " ", 
+            RowBox[{"Line", "[", 
+             RowBox[{"lift", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", " ", ";;", " ", 
+                RowBox[{"n", " ", "+", " ", "1"}]}], "]"}], "]"}], "]"}]}], 
+           "}"}], ",", "\n", "     ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"RGBColor", "[", 
+             RowBox[{"0.78", ",", " ", "0.22", ",", " ", "0.12"}], "]"}], ",",
+             " ", 
+            RowBox[{"Opacity", "[", "0.35", "]"}], ",", " ", 
+            RowBox[{"Line", "[", 
+             RowBox[{"lift", "[", 
+              RowBox[{"[", 
+               RowBox[{
+                RowBox[{"n", " ", "+", " ", "1"}], " ", ";;"}], "]"}], "]"}], 
+             "]"}]}], "}"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"GrayLevel", "[", "0.2", "]"}], ",", " ", 
+            RowBox[{"Line", "[", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"Append", "[", 
+                RowBox[{
+                 RowBox[{"w", "[", "0", "]"}], ",", " ", "0"}], "]"}], ",", 
+               " ", 
+               RowBox[{"Append", "[", 
+                RowBox[{
+                 RowBox[{"w", "[", "0", "]"}], ",", " ", "2.9"}], "]"}]}], 
+              "}"}], "]"}]}], "}"}], ",", "\n", "     ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"RGBColor", "[", 
+             RowBox[{"0.08", ",", " ", "0.5", ",", " ", "0.24"}], "]"}], ",", 
+            " ", 
+            RowBox[{"PointSize", "[", "0.025", "]"}], ",", " ", 
+            RowBox[{"Point", "[", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"lift", "[", 
+                RowBox[{"[", "1", "]"}], "]"}], ",", " ", 
+               RowBox[{"lift", "[", 
+                RowBox[{"[", 
+                 RowBox[{"n", " ", "+", " ", "1"}], "]"}], "]"}]}], "}"}], 
+             "]"}]}], "}"}]}], "}"}], ",", "\n", "    ", 
+        RowBox[{"Boxed", " ", "->", " ", "False"}], ",", " ", 
+        RowBox[{"ViewPoint", " ", "->", " ", 
+         RowBox[{"{", 
+          RowBox[{"2.4", ",", " ", 
+           RowBox[{"-", "1.8"}], ",", " ", "1.1"}], "}"}]}], ",", " ", 
+        RowBox[{"ImageSize", " ", "->", " ", "240"}], ",", " ", 
+        RowBox[{"Lighting", " ", "->", " ", "\"\<Neutral\>\""}]}], "]"}]}]}], 
+    "]"}]}], ";"}], "\n", 
+ RowBox[{"Row", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"bundlePicture", "[", "p0", "]"}], ",", " ", 
+     RowBox[{"bundlePicture", "[", 
+      RowBox[{
+       RowBox[{"Append", "[", 
+        RowBox[{"p0", ",", " ", 
+         RowBox[{"\"\<grad\>\"", " ", "->", " ", "0.8"}]}], "]"}], ",", " ", 
+       "3"}], "]"}]}], "}"}], ",", " ", "\"\<   \>\""}], "]"}]}], "Input",Expr\
+essionUUID->"85305e43-aa2f-4e0e-a337-00b49892058e"],
+
+Cell["\<\
+Left, straight sidewinding with height y: the lift descends by the same 0.52 \
+at every cycle, a regular staircase whose steps are the moments links touch \
+down or lift off. Right, differential turning with height \[Theta]: the lift \
+climbs by the turn of each cycle. The same picture is drawn live, for every \
+gait and setting, at the bottom of the page.\
+\>", "Text",ExpressionUUID->"570ff51c-8d59-40ce-9627-397dec8d5169"],
+
+Cell[BoxData[
+ RowBox[{"check", "[", 
+  RowBox[{"\"\<the lift's gap after one cycle is the holonomy\>\"", ",", " ", 
+   
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"P", " ", "=", " ", 
+       RowBox[{"liftPath", "[", 
+        RowBox[{"p0", ",", " ", "1", ",", " ", "720"}], "]"}]}], "}"}], ",", 
+     " ", 
+     RowBox[{
+      RowBox[{"Max", "[", 
+       RowBox[{"Abs", "[", 
+        RowBox[{
+         RowBox[{"Last", "[", "P", "]"}], " ", "-", " ", 
+         RowBox[{"coords", "[", "straight", "]"}]}], "]"}], "]"}], " ", "<", 
+      " ", 
+      RowBox[{"10", "^", 
+       RowBox[{"-", "9"}]}]}]}], "]"}]}], "]"}]], "Input",ExpressionUUID->\
+"b33c94bb-6039-434c-bf2d-f4f251194e9e"],
+
+Cell["5. Turning, three ways", "Section",ExpressionUUID->"2e926b03-6d2a-4c4a-8991-bee14b164fef"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1234,10 +1484,10 @@ Cell[BoxData[{
  RowBox[{"{", 
   RowBox[{
    RowBox[{"perCycle", "[", "reversal", "]"}], ",", " ", "differential", ",", 
-   " ", "frequency"}], "}"}]}], "Input",ExpressionUUID->"a216fbc6-8dc7-495d-\
-86b6-a0b769d27c88"],
+   " ", "frequency"}], "}"}]}], "Input",ExpressionUUID->"5a2eb616-4555-44ff-\
+956a-cd00c096cd3e"],
 
-Cell["Expected, with the model's numbers:", "Text",ExpressionUUID->"601ea254-c092-49df-b884-21eeef6af9fe"],
+Cell["Expected, with the model's numbers:", "Text",ExpressionUUID->"8710a164-0146-4032-b73b-58780b50663e"],
 
 Cell["\<\
 reversal (\[Phi] from \[Minus]90\[Degree] to +90\[Degree]): the sideways \
@@ -1247,14 +1497,14 @@ one cycle while the body keeps its orientation, which is the reversal turn of \
 the snakes and the robot. The snakes' measured turns (89\[Degree] \
 \[PlusMinus] 28\[Degree]) are less than 180\[Degree] because they pause and \
 resume in between; the model gives the turn of the template itself.\
-\>", "Item",ExpressionUUID->"add4b722-6a7e-4c83-83e1-d7a53d1229e0"],
+\>", "Item",ExpressionUUID->"43ff5b6b-fc4e-44f1-a214-b3f7e000d090"],
 
 Cell["\<\
 differential (an amplitude gradient g): a steady turn whose sign follows the \
 gradient's, about 6\[Degree] per cycle for g = 0.4 and 13\[Degree] for g = \
 0.8, with the speed almost unchanged. The snakes reached 26\[Degree] \
 \[PlusMinus] 18\[Degree]; the robot, limited by its joints, less.\
-\>", "Item",ExpressionUUID->"04956d02-003f-4ff6-814c-b8b73b3eb402"],
+\>", "Item",ExpressionUUID->"268d4b10-cc16-4690-9ab2-27853f93d2cf"],
 
 Cell["\<\
 frequency (the vertical wave 0.6 times as dense): the body turns by about 139\
@@ -1263,7 +1513,7 @@ frequency (the vertical wave 0.6 times as dense): the body turns by about 139\
 turns of up to 127\[Degree] per cycle at a ratio of 0.6 on the robot: the \
 model, which knows nothing of the robot's motors or of sand, finds the same \
 effect at the same ratio, and of the same size.\
-\>", "Item",ExpressionUUID->"aa8c0a9c-ba4e-4099-96c7-a3d7345602f8"],
+\>", "Item",ExpressionUUID->"3a5e73f1-e823-426a-b886-98396763d7a8"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -1327,9 +1577,9 @@ than 100 degrees per cycle\>\"", ",", " ",
       RowBox[{"(", 
        RowBox[{"0.6", " ", "/.", " ", "frequency"}], ")"}], 
       "[", "\"\<turn (deg)\>\"", "]"}], "]"}], " ", ">", " ", "100"}]}], 
-  "]"}]}], "Input",ExpressionUUID->"60296052-b6bb-4db0-a51b-f94ba043b70f"],
+  "]"}]}], "Input",ExpressionUUID->"c0631485-ec93-45ba-a20e-878a1ea378c8"],
 
-Cell["6. The tracks", "Section",ExpressionUUID->"3ef33c24-6f8a-4b1e-804a-9c8f65a6e05c"],
+Cell["6. The tracks", "Section",ExpressionUUID->"2c0b254d-7513-48ae-a1fb-7cb93668a6d9"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1462,7 +1712,7 @@ Cell[BoxData[{
         RowBox[{"p0", ",", " ", 
          RowBox[{"\"\<ratio\>\"", " ", "->", " ", "0.6"}]}], "]"}], ",", " ", 
        "3"}], "]"}]}], "}"}], ",", " ", "\"\<   \>\""}], "]"}]}], "Input",Expr\
-essionUUID->"c1121244-66c9-465c-b234-106c231b34f1"],
+essionUUID->"383760b3-dd6b-49ca-9e08-14c4a715955d"],
 
 Cell["\<\
 Where the body touched the sand (brown) and the path of its centre (red), for \
@@ -1471,15 +1721,15 @@ of frequency turning. The straight tracks are the snake's: short parallel \
 strokes, set at an angle to the direction of travel, each made by a different \
 part of the body in turn. Each mark is a link in contact; since the contacts \
 barely slip, the marks of one patch pile up into a stroke.\
-\>", "Text",ExpressionUUID->"6c7ea82b-0c11-4054-9eb7-9a19a5061d4c"],
+\>", "Text",ExpressionUUID->"72c6935a-bd1b-46b4-b4ad-72e510d6853c"],
 
-Cell["7. What is the paper's and what is ours", "Section",ExpressionUUID->"ba31ecec-2e59-4147-a2cc-3655ef8c6572"],
+Cell["7. What is the paper's and what is ours", "Section",ExpressionUUID->"593a084e-1c09-47a8-b206-e491c7692184"],
 
 Cell["\<\
 The paper's: the two-wave template, its three modulations, and the \
 measurements quoted above (snakes and robot). The robot's layout (16 joints, \
 alternating yaw and pitch).\
-\>", "Item",ExpressionUUID->"65112796-ddd4-45e7-8cc0-d7e85fd3f428"],
+\>", "Item",ExpressionUUID->"421866a6-9c61-4c1c-ad2b-f256b93e16cd"],
 
 Cell["\<\
 Ours: the amplitudes and frequency (A_h = 0.7, A_v = 0.25, one wave per body \
@@ -1491,42 +1741,42 @@ resistive-force laws for granular media, measured for the substrate; the \
 effects found here (sideways travel, reversal without rotation, differential \
 turns, frequency turning near 0.6) do not need them, but their sizes would \
 change.\
-\>", "Item",ExpressionUUID->"e943e55f-b176-4de1-9dd0-58fbe9619c50"],
+\>", "Item",ExpressionUUID->"a4e9f948-c1e7-4989-ac1a-1ab8ca1b878c"],
 
 Cell["\<\
 The phase is computed as the holonomy of the loop, path-ordered, in the Lab's \
 language: lie[gSE[2]], Exp, \[SmallCircle] and coords are the language's \
 (src/language/gp_language.txt).\
-\>", "Item",ExpressionUUID->"7c29fab2-f7b0-4754-8b62-800d12662a4f"],
+\>", "Item",ExpressionUUID->"92deae24-92bc-416d-9d24-adde9dcb5c68"],
 
-Cell["8. Sources", "Section",ExpressionUUID->"38262283-7e76-4708-961b-30a1098c2c88"],
+Cell["8. Sources", "Section",ExpressionUUID->"d83ee7e6-e840-49b4-8947-0414d6d5e12f"],
 
 Cell["\<\
 H. C. Astley, C. Gong, J. Dai, M. Travers, M. M. Serrano, P. A. Vela, H. \
 Choset, J. R. Mendelson III, D. L. Hu and D. I. Goldman, Modulation of \
 orthogonal body waves enables high maneuverability in sidewinding locomotion, \
 PNAS 112 (2015) 6200\[Dash]6205.\
-\>", "Item",ExpressionUUID->"67bffd08-8647-4342-9569-4b53a481e71a"],
+\>", "Item",ExpressionUUID->"b5d0b7b7-fa4b-46fa-b4ef-53597e0ec3fc"],
 
 Cell["\<\
 H. Marvi et al., Sidewinding with minimal slip: snake and robot ascent of \
 sandy slopes, Science 346 (2014) 224\[Dash]229 (ref. 9 of Astley et al.).\
-\>", "Item",ExpressionUUID->"39461caa-49c0-4e43-815d-7fd66dbd2940"],
+\>", "Item",ExpressionUUID->"833e5146-d6eb-4898-b824-d920f34702a3"],
 
 Cell["\<\
 J. M. Rieser et al., Geometric phase predicts locomotion performance in \
 undulating living systems across scales, PNAS (2024).\
-\>", "Item",ExpressionUUID->"8b0c65ba-5910-44a5-9cef-412f1c4004f0"],
+\>", "Item",ExpressionUUID->"d55f93e6-e214-4626-b12e-fbbd37e632ea"],
 
 Cell["\<\
 S. D. Kelly and R. M. Murray, Geometric phases and robotic locomotion, CDS \
 94-014, 1994: the connection, eq. (29), and the reconstruction equation.\
-\>", "Item",ExpressionUUID->"4fe9e56f-3a1a-429a-91ce-8700a0a865ae"],
+\>", "Item",ExpressionUUID->"ef2c7496-aaa0-48f4-97b9-6832d94b143a"],
 
 Cell["\<\
 J. P. Ostrowski, The mechanics and control of undulatory robotic locomotion, \
 PhD thesis, Caltech, 1996.\
-\>", "Item",ExpressionUUID->"ced2fdb0-99a1-439c-a143-ebe59cda5247"]
+\>", "Item",ExpressionUUID->"bdfe8f73-cb92-4796-8403-6916e4dce71f"]
 },
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
 StyleDefinitions->"Default.nb",
@@ -1543,68 +1793,73 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[1460, 33, 9266, 156, 70, "Text",ExpressionUUID->"5da73a5a-5d32-4c64-aa88-f5278cf4e632"],
-Cell[10729, 191, 83, 0, 70, "Title",ExpressionUUID->"1cd38ed7-0e46-43d4-8fd6-7521d6f09d51"],
-Cell[10815, 193, 221, 3, 70, "Subtitle",ExpressionUUID->"f84f2391-4560-412c-8c25-a97796ea8eb2"],
-Cell[11039, 198, 210, 4, 70, "Text",ExpressionUUID->"1a5e5100-4709-46f0-b009-6b3b829243f3"],
-Cell[11252, 204, 177, 3, 70, "Text",ExpressionUUID->"580f238d-d7f5-4bd8-94e5-cc362ad53d2a"],
-Cell[11432, 209, 99, 0, 70, "Section",ExpressionUUID->"4aedb5c3-9aa0-4727-b7cd-2962b9b7039e"],
-Cell[11534, 211, 462, 6, 70, "Text",ExpressionUUID->"8dc2eaed-6511-4f7e-a655-95be15b55580"],
-Cell[11999, 219, 1085, 30, 70, "Input",ExpressionUUID->"16a6c667-de93-4dba-80d8-d115b2717a7e"],
-Cell[13087, 251, 104, 0, 70, "Section",ExpressionUUID->"216da8b1-f5b2-42c8-9b2c-ba942ed84725"],
-Cell[13194, 253, 808, 11, 70, "Text",ExpressionUUID->"2af08ca4-38c1-4823-97b8-c0c77e30727a"],
-Cell[14005, 266, 265, 4, 70, "Text",ExpressionUUID->"2a9c769c-8102-4325-8f9f-804c6fa406f7"],
-Cell[14273, 272, 258, 4, 70, "Item",ExpressionUUID->"fcda01fa-757a-43e1-b81a-2d51acdc2cb6"],
-Cell[14534, 278, 293, 4, 70, "Item",ExpressionUUID->"be5d1aa7-4147-4f0a-a644-24a5e22b4082"],
-Cell[14830, 284, 298, 4, 70, "Item",ExpressionUUID->"09d7d1cf-ef42-4251-8bd9-dc7d701a59c1"],
-Cell[15131, 290, 525, 7, 70, "Text",ExpressionUUID->"1f91a08d-482b-4a8f-a582-4e09cf504f8a"],
-Cell[15659, 299, 88, 0, 70, "Section",ExpressionUUID->"dbaad3c9-65d3-40aa-8163-e4b74811b1ed"],
-Cell[15750, 301, 3411, 89, 70, "Input",ExpressionUUID->"7186d32c-4e7a-4c5f-9673-24495ab89d52"],
-Cell[19164, 392, 84, 0, 70, "Text",ExpressionUUID->"c185f3ea-7f8f-4a94-b6d0-51f3643e03e6"],
-Cell[19251, 394, 302, 4, 70, "Item",ExpressionUUID->"0deecacd-8483-43a5-8828-b2fbecc76e6e"],
-Cell[19556, 400, 684, 9, 70, "Item",ExpressionUUID->"446dce38-ba31-423e-bbbe-cc86f57efb72"],
-Cell[20243, 411, 5241, 138, 70, "Input",ExpressionUUID->"e6af72d1-84f4-40ca-9f11-c014a5642d30"],
-Cell[25487, 551, 440, 6, 70, "Item",ExpressionUUID->"9a0d460e-6218-4a68-ad30-38ca2380746f"],
-Cell[25930, 559, 366, 5, 70, "Item",ExpressionUUID->"4d753828-9d42-4ee3-98c9-21ce71ae8e75"],
-Cell[26299, 566, 6224, 157, 70, "Input",ExpressionUUID->"1eac11f9-47c2-4bfd-a83e-f07e12426401"],
-Cell[32526, 725, 417, 6, 70, "Text",ExpressionUUID->"f8007d54-22f2-47a8-a9bb-7495bd3446b5"],
-Cell[32946, 733, 1539, 40, 70, "Input",ExpressionUUID->"188a7b8e-1568-4242-936e-55ab676e973a"],
-Cell[34488, 775, 126, 0, 70, "Section",ExpressionUUID->"ef514204-daf6-49ed-9214-53da2c54e865"],
-Cell[34617, 777, 5871, 145, 70, "Input",ExpressionUUID->"21c188ad-91e4-43db-81de-c0cd405e7168"],
-Cell[40491, 924, 84, 0, 70, "Text",ExpressionUUID->"5a274a39-4a8c-4c4d-adb9-f3de13d8650e"],
-Cell[40578, 926, 455, 6, 70, "Item",ExpressionUUID->"7824ec2b-8e41-499a-962e-52ce6499b2ad"],
-Cell[41036, 934, 665, 9, 70, "Item",ExpressionUUID->"df5d7ce5-aacd-4f0c-8f10-c610b054f48c"],
-Cell[41704, 945, 521, 7, 70, "Item",ExpressionUUID->"aa5b3554-0c34-4e3f-9658-4d94db989a61"],
-Cell[42228, 954, 407, 6, 70, "Item",ExpressionUUID->"ea8f163e-3f48-4793-b874-958c1eab36d1"],
-Cell[42638, 962, 342, 8, 70, "Input",ExpressionUUID->"a6698fe4-315c-4b86-aa8c-26e9bc3ae337"],
-Cell[42983, 972, 109, 0, 70, "Section",ExpressionUUID->"8d509ec6-aa34-47e7-a94a-cbc6022de48e"],
-Cell[43095, 974, 2672, 72, 70, "Input",ExpressionUUID->"a32ea72e-74b9-49e7-bfdc-790fadfa6b17"],
-Cell[45770, 1048, 526, 7, 70, "Item",ExpressionUUID->"54ed3189-f82b-4710-8e06-af2fc42300d9"],
-Cell[46299, 1057, 217, 3, 70, "Item",ExpressionUUID->"f07eee86-bf0c-415a-93a6-60de2df43f06"],
-Cell[46519, 1062, 229, 5, 70, "Input",ExpressionUUID->"76bc5fba-bbb5-466b-82e2-6497172450df"],
-Cell[46751, 1069, 304, 4, 70, "Text",ExpressionUUID->"e4f2de8a-9017-4dd3-95da-e8991dbcaf23"],
-Cell[47058, 1075, 3933, 105, 70, "Input",ExpressionUUID->"e0451a53-1c5e-4f39-b103-98feeaae17ff"],
-Cell[50994, 1182, 365, 5, 70, "Text",ExpressionUUID->"1582deae-6c11-4d17-ab2a-f03811330ed5"],
-Cell[51362, 1189, 96, 0, 70, "Section",ExpressionUUID->"52838c26-5516-414d-ac47-b5e8c49e732e"],
-Cell[51461, 1191, 1592, 46, 70, "Input",ExpressionUUID->"a216fbc6-8dc7-495d-86b6-a0b769d27c88"],
-Cell[53056, 1239, 106, 0, 70, "Text",ExpressionUUID->"601ea254-c092-49df-b884-21eeef6af9fe"],
-Cell[53165, 1241, 601, 8, 70, "Item",ExpressionUUID->"add4b722-6a7e-4c83-83e1-d7a53d1229e0"],
-Cell[53769, 1251, 371, 5, 70, "Item",ExpressionUUID->"04956d02-003f-4ff6-814c-b8b73b3eb402"],
-Cell[54143, 1258, 511, 7, 70, "Item",ExpressionUUID->"aa8c0a9c-ba4e-4099-96c7-a3d7345602f8"],
-Cell[54657, 1267, 2332, 62, 70, "Input",ExpressionUUID->"60296052-b6bb-4db0-a51b-f94ba043b70f"],
-Cell[56992, 1331, 87, 0, 70, "Section",ExpressionUUID->"3ef33c24-6f8a-4b1e-804a-9c8f65a6e05c"],
-Cell[57082, 1333, 5153, 131, 70, "Input",ExpressionUUID->"c1121244-66c9-465c-b234-106c231b34f1"],
-Cell[62238, 1466, 530, 7, 70, "Text",ExpressionUUID->"6c7ea82b-0c11-4054-9eb7-9a19a5061d4c"],
-Cell[62771, 1475, 113, 0, 70, "Section",ExpressionUUID->"ba31ecec-2e59-4147-a2cc-3655ef8c6572"],
-Cell[62887, 1477, 254, 4, 70, "Item",ExpressionUUID->"65112796-ddd4-45e7-8cc0-d7e85fd3f428"],
-Cell[63144, 1483, 709, 10, 70, "Item",ExpressionUUID->"e943e55f-b176-4de1-9dd0-58fbe9619c50"],
-Cell[63856, 1495, 265, 4, 70, "Item",ExpressionUUID->"7c29fab2-f7b0-4754-8b62-800d12662a4f"],
-Cell[64124, 1501, 84, 0, 70, "Section",ExpressionUUID->"38262283-7e76-4708-961b-30a1098c2c88"],
-Cell[64211, 1503, 339, 5, 70, "Item",ExpressionUUID->"67bffd08-8647-4342-9569-4b53a481e71a"],
-Cell[64553, 1510, 228, 3, 70, "Item",ExpressionUUID->"39461caa-49c0-4e43-815d-7fd66dbd2940"],
-Cell[64784, 1515, 206, 3, 70, "Item",ExpressionUUID->"8b0c65ba-5910-44a5-9cef-412f1c4004f0"],
-Cell[64993, 1520, 228, 3, 70, "Item",ExpressionUUID->"4fe9e56f-3a1a-429a-91ce-8700a0a865ae"],
-Cell[65224, 1525, 184, 3, 70, "Item",ExpressionUUID->"ced2fdb0-99a1-439c-a143-ebe59cda5247"]
+Cell[1460, 33, 9266, 156, 70, "Text",ExpressionUUID->"66417e97-117c-415e-afa4-3df656a3650d"],
+Cell[10729, 191, 83, 0, 70, "Title",ExpressionUUID->"759ea4c5-f90c-4770-854a-8a48f7cd9404"],
+Cell[10815, 193, 221, 3, 70, "Subtitle",ExpressionUUID->"be38c0f5-ff46-47a9-91c5-10b4b2b7efb0"],
+Cell[11039, 198, 210, 4, 70, "Text",ExpressionUUID->"4425a94d-dbd6-4f06-b094-5379ea5cf9d0"],
+Cell[11252, 204, 177, 3, 70, "Text",ExpressionUUID->"4dea66af-e9df-41d4-b3ea-7f33572c2725"],
+Cell[11432, 209, 99, 0, 70, "Section",ExpressionUUID->"50488a3c-8971-4ba9-947a-4f2133951737"],
+Cell[11534, 211, 462, 6, 70, "Text",ExpressionUUID->"9e9e1977-c8a7-49b8-844d-be6bf881d114"],
+Cell[11999, 219, 1085, 30, 70, "Input",ExpressionUUID->"3d3262fa-5bb4-4cfc-8a3e-84f4ea4ca78b"],
+Cell[13087, 251, 104, 0, 70, "Section",ExpressionUUID->"45aa133a-7141-4115-a05f-bc63512651e1"],
+Cell[13194, 253, 808, 11, 70, "Text",ExpressionUUID->"064ecacb-da8d-4ea6-a4ef-63d00d6c079e"],
+Cell[14005, 266, 265, 4, 70, "Text",ExpressionUUID->"cc9b9580-d934-477a-b9d1-7d3b4e4ec321"],
+Cell[14273, 272, 258, 4, 70, "Item",ExpressionUUID->"76939d21-2f2a-449c-b956-e50c34c037f6"],
+Cell[14534, 278, 293, 4, 70, "Item",ExpressionUUID->"d4c51852-e446-453f-9b13-3b3bc460643a"],
+Cell[14830, 284, 298, 4, 70, "Item",ExpressionUUID->"b6079679-c1aa-40bf-93e6-1dc75a8a3e54"],
+Cell[15131, 290, 525, 7, 70, "Text",ExpressionUUID->"86a3e125-2218-4d37-bcf1-a879477d5df8"],
+Cell[15659, 299, 88, 0, 70, "Section",ExpressionUUID->"41f4e8e3-1251-4976-9be3-06a9b7728dfd"],
+Cell[15750, 301, 3411, 89, 70, "Input",ExpressionUUID->"c9cc04dd-0fbc-4208-8de5-4fc2623f6686"],
+Cell[19164, 392, 84, 0, 70, "Text",ExpressionUUID->"61566e07-48fc-4d3f-82e6-14a818829d13"],
+Cell[19251, 394, 302, 4, 70, "Item",ExpressionUUID->"7c9b6e58-faec-42c2-a574-7232f1e84542"],
+Cell[19556, 400, 684, 9, 70, "Item",ExpressionUUID->"1e80aa22-55af-45d5-ae86-ca8d0687c529"],
+Cell[20243, 411, 5241, 138, 70, "Input",ExpressionUUID->"864cc23d-3a77-4caf-a9f8-7634669b2cb7"],
+Cell[25487, 551, 440, 6, 70, "Item",ExpressionUUID->"56ca6ae2-0141-4f1b-94ed-92f274432c42"],
+Cell[25930, 559, 366, 5, 70, "Item",ExpressionUUID->"ddfc7827-dcb8-48f3-952d-d3c8face5bdf"],
+Cell[26299, 566, 6224, 157, 70, "Input",ExpressionUUID->"f5480703-700e-4474-a33b-5f2afb9273e0"],
+Cell[32526, 725, 417, 6, 70, "Text",ExpressionUUID->"4416a47e-e485-4a1c-b706-c55aadc4887e"],
+Cell[32946, 733, 1539, 40, 70, "Input",ExpressionUUID->"2fa9274c-3ae9-429d-831b-b7579e5afba0"],
+Cell[34488, 775, 126, 0, 70, "Section",ExpressionUUID->"055a5876-d31a-4946-a8db-e333f430ce2d"],
+Cell[34617, 777, 5871, 145, 70, "Input",ExpressionUUID->"4c4459f8-3ce2-4282-8ab1-1f825e12071f"],
+Cell[40491, 924, 84, 0, 70, "Text",ExpressionUUID->"34eab349-4923-418f-880d-866529ddc369"],
+Cell[40578, 926, 455, 6, 70, "Item",ExpressionUUID->"b1c7725d-aa65-4485-ba30-2ef8a31c5d4e"],
+Cell[41036, 934, 665, 9, 70, "Item",ExpressionUUID->"92981432-1306-4f24-a8bd-9cd9e4e78c5f"],
+Cell[41704, 945, 521, 7, 70, "Item",ExpressionUUID->"fb6f7866-edc4-40ea-a17a-fe8564f414fb"],
+Cell[42228, 954, 407, 6, 70, "Item",ExpressionUUID->"1456e31f-273b-4191-8fea-e205faa8a62b"],
+Cell[42638, 962, 342, 8, 70, "Input",ExpressionUUID->"872216ed-7df4-4896-acd3-bcf64970b707"],
+Cell[42983, 972, 109, 0, 70, "Section",ExpressionUUID->"87e83d13-8f76-4b88-a4db-c53f78a1bdde"],
+Cell[43095, 974, 2672, 72, 70, "Input",ExpressionUUID->"52eaa7c5-9d38-4931-934a-9c675da0e5eb"],
+Cell[45770, 1048, 526, 7, 70, "Item",ExpressionUUID->"6cb77752-31dc-48c3-b731-aa0836e77789"],
+Cell[46299, 1057, 217, 3, 70, "Item",ExpressionUUID->"8fbe9113-8dd8-4b70-bdc7-5b930ac44f94"],
+Cell[46519, 1062, 229, 5, 70, "Input",ExpressionUUID->"b4a3bfcc-0f15-4f6a-92ae-2a91bf095e7d"],
+Cell[46751, 1069, 304, 4, 70, "Text",ExpressionUUID->"ba3ea33e-9a3d-4393-b896-f2e35c01b2c8"],
+Cell[47058, 1075, 3933, 105, 70, "Input",ExpressionUUID->"f588ba2e-1614-42aa-87cc-1d299a91b48d"],
+Cell[50994, 1182, 365, 5, 70, "Text",ExpressionUUID->"d87d853e-9ff8-45e5-bf14-80c54eccddc4"],
+Cell[51362, 1189, 156, 2, 70, "Subsection",ExpressionUUID->"da8076ee-a830-4d54-9838-2467bf847df7"],
+Cell[51521, 1193, 536, 7, 70, "Text",ExpressionUUID->"5abd4dfa-ff06-4f0d-917f-f19f7e408fc8"],
+Cell[52060, 1202, 8006, 205, 70, "Input",ExpressionUUID->"85305e43-aa2f-4e0e-a337-00b49892058e"],
+Cell[60069, 1409, 437, 6, 70, "Text",ExpressionUUID->"570ff51c-8d59-40ce-9627-397dec8d5169"],
+Cell[60509, 1417, 712, 20, 70, "Input",ExpressionUUID->"b33c94bb-6039-434c-bf2d-f4f251194e9e"],
+Cell[61224, 1439, 96, 0, 70, "Section",ExpressionUUID->"2e926b03-6d2a-4c4a-8991-bee14b164fef"],
+Cell[61323, 1441, 1592, 46, 70, "Input",ExpressionUUID->"5a2eb616-4555-44ff-956a-cd00c096cd3e"],
+Cell[62918, 1489, 106, 0, 70, "Text",ExpressionUUID->"8710a164-0146-4032-b73b-58780b50663e"],
+Cell[63027, 1491, 601, 8, 70, "Item",ExpressionUUID->"43ff5b6b-fc4e-44f1-a214-b3f7e000d090"],
+Cell[63631, 1501, 371, 5, 70, "Item",ExpressionUUID->"268d4b10-cc16-4690-9ab2-27853f93d2cf"],
+Cell[64005, 1508, 511, 7, 70, "Item",ExpressionUUID->"3a5e73f1-e823-426a-b886-98396763d7a8"],
+Cell[64519, 1517, 2332, 62, 70, "Input",ExpressionUUID->"c0631485-ec93-45ba-a20e-878a1ea378c8"],
+Cell[66854, 1581, 87, 0, 70, "Section",ExpressionUUID->"2c0b254d-7513-48ae-a1fb-7cb93668a6d9"],
+Cell[66944, 1583, 5153, 131, 70, "Input",ExpressionUUID->"383760b3-dd6b-49ca-9e08-14c4a715955d"],
+Cell[72100, 1716, 530, 7, 70, "Text",ExpressionUUID->"72c6935a-bd1b-46b4-b4ad-72e510d6853c"],
+Cell[72633, 1725, 113, 0, 70, "Section",ExpressionUUID->"593a084e-1c09-47a8-b206-e491c7692184"],
+Cell[72749, 1727, 254, 4, 70, "Item",ExpressionUUID->"421866a6-9c61-4c1c-ad2b-f256b93e16cd"],
+Cell[73006, 1733, 709, 10, 70, "Item",ExpressionUUID->"a4e9f948-c1e7-4989-ac1a-1ab8ca1b878c"],
+Cell[73718, 1745, 265, 4, 70, "Item",ExpressionUUID->"92deae24-92bc-416d-9d24-adde9dcb5c68"],
+Cell[73986, 1751, 84, 0, 70, "Section",ExpressionUUID->"d83ee7e6-e840-49b4-8947-0414d6d5e12f"],
+Cell[74073, 1753, 339, 5, 70, "Item",ExpressionUUID->"b5d0b7b7-fa4b-46fa-b4ef-53597e0ec3fc"],
+Cell[74415, 1760, 228, 3, 70, "Item",ExpressionUUID->"833e5146-d6eb-4898-b824-d920f34702a3"],
+Cell[74646, 1765, 206, 3, 70, "Item",ExpressionUUID->"d55f93e6-e214-4626-b12e-fbbd37e632ea"],
+Cell[74855, 1770, 228, 3, 70, "Item",ExpressionUUID->"ef2c7496-aaa0-48f4-97b9-6832d94b143a"],
+Cell[75086, 1775, 184, 3, 70, "Item",ExpressionUUID->"bdfe8f73-cb92-4796-8403-6916e4dce71f"]
 }
 ]
 *)

@@ -23,10 +23,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[      1060,         20]
-NotebookDataLength[    129792,       2983]
+NotebookDataLength[    129815,       2984]
 NotebookOptionsPosition[    119427,       2868]
-NotebookOutlinePosition[    119744,       2882]
-CellTagsIndexPosition[    119701,       2879]
+NotebookOutlinePosition[    119767,       2883]
+CellTagsIndexPosition[    119724,       2880]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -187,27 +187,27 @@ dpastS2+cNjs509MVhnKOG4dM2M8JqNdeqDMGzfzuen394p+nH4Wc6kJJOMS
   DefaultBaseStyle->"ImageGraphics",
   ImageSizeRaw->{140., 76.},
   PlotRange->{{0, 140.}, {0, 76.}}]], "Text",
- TextAlignment->Left,ExpressionUUID->"b43419fd-422e-46e2-93f6-1f72128b23af"],
+ TextAlignment->Left,ExpressionUUID->"72ddec97-5902-46ba-bc28-2c98397c6b52"],
 
-Cell["Parametric Grammars and Modules", "Title",ExpressionUUID->"c662cbe5-3f29-4cfc-931a-0384e6a8c398"],
+Cell["Parametric Grammars and Modules", "Title",ExpressionUUID->"2bf3e01a-e853-4f19-b8c6-3e1bbc5fc6aa"],
 
 Cell["\<\
 Parametric L-systems of The Algorithmic Beauty of Plants, \[Section]1.10, in \
 Wolfram Language: modules, productions, derivations, context, and the turtle\
-\>", "Subtitle",ExpressionUUID->"01bef62a-0c31-4c42-8781-6a251da13541"],
+\>", "Subtitle",ExpressionUUID->"ce97c592-f757-47bf-b2f8-3e273342735f"],
 
 Cell["\<\
 By Dara O Shayda and Hikari Noor Hoshino (\:661f\:91ce\:30cc\:30fc\:30eb)
 AI System Programming Laboratory
 Computational Classnotes\
-\>", "Text",ExpressionUUID->"0a22fd96-edac-4380-93a6-443f531139dd"],
+\>", "Text",ExpressionUUID->"323c2843-a6b4-4f10-9b61-c350e47ebd12"],
 
 Cell["\<\
 Updated 2026-12-01 18:05 UTC. \[Copyright] Computational Classnotes \
 \[CenterDot] CC BY-NC-SA 4.0\
-\>", "Text",ExpressionUUID->"bc8c912f-812c-4307-a0bf-5a864335e4dc"],
+\>", "Text",ExpressionUUID->"553b5879-63f5-42d8-8920-392441b2d9b2"],
 
-Cell["How to read this notebook", "Section",ExpressionUUID->"6fde5271-f542-448e-afb0-d7c254eb2435"],
+Cell["How to read this notebook", "Section",ExpressionUUID->"c6d65375-1292-432a-ba8f-e7ea8ec627cf"],
 
 Cell["\<\
 Evaluate the cells from the top. Each piece of code is followed by an \
@@ -215,7 +215,7 @@ explanation of every call, the result to expect, and checks that end True. \
 The examples are the book's, with its numbers, so that every result can be \
 compared with the page it comes from. This is the first notebook of a longer \
 project: the whole of The Algorithmic Beauty of Plants in Wolfram Language.\
-\>", "Text",ExpressionUUID->"22f03648-9104-4f79-ae92-66408c61a685"],
+\>", "Text",ExpressionUUID->"dbd26496-2b1f-41ba-a059-6bd2aa7f70c5"],
 
 Cell[BoxData[
  RowBox[{
@@ -238,9 +238,9 @@ Cell[BoxData[
         RowBox[{"label", ",", " ", "Bold"}], "]"}], ",", " ", "\"\<:  \>\"", ",",
         " ", 
        RowBox[{"TrueQ", "[", "test", "]"}]}], "}"}], "]"}]}], 
-   ";"}]}]], "Input",ExpressionUUID->"a4fca588-f9e4-4b93-8749-b6a24bfe4606"],
+   ";"}]}]], "Input",ExpressionUUID->"4c0e14ea-b5fc-4062-8222-cd5be8f5bca2"],
 
-Cell["1. What a parametric grammar is", "Section",ExpressionUUID->"a45b0e69-8c69-4287-bc28-cf0ad0996e56"],
+Cell["1. What a parametric grammar is", "Section",ExpressionUUID->"e9c19e64-241d-4287-be25-108f33660add"],
 
 Cell["\<\
 An L-system rewrites a word letter by letter, all letters at once. A \
@@ -252,23 +252,23 @@ Algorithmic Beauty of Plants presents it in \[Section]1.10 (pp. 40\[Dash]50). \
 The section \[OpenCurlyDoubleQuote]Parametric \
 grammars\[CloseCurlyDoubleQuote] of the Wikipedia article on L-systems \
 summarises the same definition.\
-\>", "Text",ExpressionUUID->"51476aeb-0111-4587-afeb-e7996b57eab0"],
+\>", "Text",ExpressionUUID->"cfc4cbc6-5de8-471a-b5e8-dfd038e6e68e"],
 
 Cell["\<\
 A module is a letter with parameters: A(a\:2081, a\:2082, \[Ellipsis], \
 a\:2099), with A from an alphabet V and the a\:1d62 real numbers. A letter \
 with no parameters is a module too.\
-\>", "Item",ExpressionUUID->"d96bacc2-ee29-4d5d-92af-d407888e7cfe"],
+\>", "Item",ExpressionUUID->"439e3c97-b6b9-42fd-8ee2-9f0df252abe9"],
 
 Cell["\<\
 A parametric word is a string of modules, such as B(2)A(4, 4).\
-\>", "Item",ExpressionUUID->"a6e417a5-143c-4048-ab66-a25fd384a6f6"],
+\>", "Item",ExpressionUUID->"903737d7-f4ba-4e60-bd8f-657a9d7c9017"],
 
 Cell["\<\
 A parametric 0L-system is G = \:27e8V, \[CapitalSigma], \[Omega], P\:27e9: \
 the alphabet V, a set \[CapitalSigma] of formal parameters (names such as x, \
 y, t), the axiom \[Omega] (the first word), and a finite set P of productions.\
-\>", "Item",ExpressionUUID->"dfa5c217-c3f1-4873-9de6-8fac1a51a4aa"],
+\>", "Item",ExpressionUUID->"12dc9bf7-f924-4342-aff4-41c0656d38f7"],
 
 Cell["\<\
 A production is written predecessor : condition \[RightArrow] successor, for \
@@ -276,7 +276,7 @@ example A(t) : t > 5 \[RightArrow] B(t + 1)CD(t^0.5, t \[Minus] 2). The \
 predecessor is a letter with formal parameters; the condition is a logical \
 expression in them (an empty condition, written *, is always true); the \
 successor is a word whose parameters are arithmetic expressions in them.\
-\>", "Item",ExpressionUUID->"57f74a47-016f-4d64-b684-80409744b1fc"],
+\>", "Item",ExpressionUUID->"7164e630-ffae-4136-b076-d1a87db0a681"],
 
 Cell["\<\
 A production matches a module when three things hold: the letters are the \
@@ -287,7 +287,7 @@ successor, with the same values put into its expressions. A module that no \
 production matches is replaced by itself. All modules of a word are rewritten \
 in the same step, each from the old word: that is one derivation step, \
 written \[Mu] \[DoubleRightArrow] \[Nu].\
-\>", "Text",ExpressionUUID->"7e4f04bd-d2e9-470e-81cf-ef1a7c87161f"],
+\>", "Text",ExpressionUUID->"8766fe86-2168-4091-a9be-0f8eb5ea9873"],
 
 Cell["\<\
 In a 2L-system (context-sensitive), a production may also look at the \
@@ -295,15 +295,15 @@ neighbours: A(x) < B(y) > C(z) : x + y + z > 10 \[RightArrow] E((x + \
 y)/2)F((y + z)/2) rewrites a B(y) whose left neighbour is an A and whose \
 right neighbour is a C, and its condition and successor may use all three \
 modules' parameters.\
-\>", "Text",ExpressionUUID->"e7b89ae8-accc-4b16-9e3a-480661105275"],
+\>", "Text",ExpressionUUID->"0264fcd7-5521-4518-a29b-f3c55e041f2a"],
 
 Cell["2. The word \[OpenCurlyDoubleQuote]module\[CloseCurlyDoubleQuote]", \
-"Section",ExpressionUUID->"54fcff22-c56d-4f24-a33f-876685c5a05d"],
+"Section",ExpressionUUID->"b57a35ea-3f52-4248-a141-76e48d17daf9"],
 
 Cell["\<\
 The word has three uses that meet in this notebook, and it is worth keeping \
 them apart.\
-\>", "Text",ExpressionUUID->"23a4e900-d4b2-4ef6-bb5b-66dab8213e7d"],
+\>", "Text",ExpressionUUID->"52ebc7f5-97a5-4a77-8f4b-b49d3d479ac3"],
 
 Cell["\<\
 In botany and in the plant-modelling papers of Prusinkiewicz and colleagues, \
@@ -311,14 +311,14 @@ a module is a discrete constructional unit of a plant that is repeated as the \
 plant develops: an internode, a leaf, a bud, an apex, a flower. The plant is \
 a collection of modules, and its development is the birth, growth and death \
 of modules.\
-\>", "Item",ExpressionUUID->"b77c0f9e-9add-4e1d-8e53-6b2dbcec609b"],
+\>", "Item",ExpressionUUID->"46fad510-5660-4bf4-a5b8-d27444823284"],
 
 Cell["\<\
 In the formalism, a module is the symbol for one such unit: a letter with its \
 parameters, A(a\:2081, \[Ellipsis], a\:2099). The parameters carry the unit's \
 state (its length, age, width, concentration). A parametric word is the whole \
 plant, module by module.\
-\>", "Item",ExpressionUUID->"7a32318f-5d21-4983-bd33-bb9deb4dfe24"],
+\>", "Item",ExpressionUUID->"3697fa6b-e8de-44cc-815f-e0815f43a07f"],
 
 Cell["\<\
 In the modelling languages built on the formalism, L+C (Karwowski and \
@@ -326,14 +326,14 @@ Prusinkiewicz, 2003) and L-Py (Boudon et al., 2012), a module is declared \
 before it is used, with the names of its parameters: module Apex(age), \
 Internode(length, radius). The declaration fixes the letter and the number of \
 its parameters, which is what matching requires.\
-\>", "Item",ExpressionUUID->"f3df2cea-d9de-4750-a57b-7bdd0141ae4a"],
+\>", "Item",ExpressionUUID->"fe1a21f5-9345-46e8-9e55-b25691c74402"],
 
 Cell["\<\
 In Wolfram Language, Module[{x, y}, body] is something else: a lexical scope. \
 It makes x and y private names for the duration of body (the kernel renames \
 them x$123, so that they never collide with names outside). It has nothing to \
 do with plants.\
-\>", "Item",ExpressionUUID->"5c823565-cc98-4ed9-bd68-53c5f8acd549"],
+\>", "Item",ExpressionUUID->"5858a9fb-5299-4b89-ad52-a4aa648cad24"],
 
 Cell["\<\
 The two meet in \[Section]7 below: a production whose successor needs \
@@ -341,9 +341,9 @@ intermediate values computes them inside a Wolfram Module, the way L+C lets a \
 production run a block of C++ code before it produces its successor. So the \
 grammar's modules are the data, and Wolfram's Module is one of the tools for \
 writing the productions.\
-\>", "Text",ExpressionUUID->"c2331e57-23d5-4941-8e08-b74f52ae6809"],
+\>", "Text",ExpressionUUID->"f543338d-2dd4-4446-8444-5d59b8a8f1f4"],
 
-Cell["3. Modules and words as Wolfram expressions", "Section",ExpressionUUID->"f15fc342-39d3-4396-a3bc-9462542b7456"],
+Cell["3. Modules and words as Wolfram expressions", "Section",ExpressionUUID->"16e64f16-8d6b-4df1-a0f9-5e4b4fad4608"],
 
 Cell["\<\
 The natural representation: a module A(a\:2081, \[Ellipsis], a\:2099) is the \
@@ -355,7 +355,7 @@ D, E and N, which as symbols are already taken by the system (D is the \
 derivative, E the number e, N numerical evaluation). And a string head has no \
 rules of its own, so nothing evaluates a module behind our back: \"D\"[3, 7] \
 stays as it is.\
-\>", "Text",ExpressionUUID->"9d3b5206-48e7-485e-9e45-dab40219d9ed"],
+\>", "Text",ExpressionUUID->"aa83d7ff-4373-4858-b212-86f558c13f1b"],
 
 Cell[BoxData[
  RowBox[{
@@ -429,15 +429,15 @@ Cell[BoxData[
      RowBox[{"showWord", "[", "w_List", "]"}], " ", ":=", " ", 
      RowBox[{"StringJoin", "[", 
       RowBox[{"showModule", " ", "/@", " ", "w"}], "]"}]}], ";"}], 
-   "\n"}]}]], "Input",ExpressionUUID->"2db53089-779e-4c1f-aba0-7dea2e76662b"],
+   "\n"}]}]], "Input",ExpressionUUID->"da9513ad-ed11-4dbe-a7b0-78ef4d547c04"],
 
-Cell["Call by call:", "Text",ExpressionUUID->"604844ce-5a08-48e5-b76b-37fe36f2919e"],
+Cell["Call by call:", "Text",ExpressionUUID->"9f274688-fba2-4f3f-a3ea-50e94c87b641"],
 
 Cell["\<\
 moduleRE: a regular expression for one module: one letter or turtle symbol, \
 then optionally a parenthesised list of parameters. Group 1 is the letter, \
 group 3 the parameters.\
-\>", "Item",ExpressionUUID->"39bbe2cf-0ad0-4bb6-b96d-0378852ac571"],
+\>", "Item",ExpressionUUID->"41291641-0d3d-479f-a47f-d2b9f0a9b8c0"],
 
 Cell["\<\
 parseWord[s_String]: StringDelete removes spaces; StringCases finds every \
@@ -447,13 +447,13 @@ builds \"A\"[a\:2081, \[Ellipsis]]. The detour through $letter is needed \
 because a string head cannot be written as \"$1\"[\[Ellipsis]] directly in \
 the rule (the string \"$1\" would be applied, not the letter it stands for); \
 the final /. puts the letter in place.\
-\>", "Item",ExpressionUUID->"949dc38e-58fd-43bf-9b50-675739772b32"],
+\>", "Item",ExpressionUUID->"f760d7bb-302c-424a-a758-875a39364391"],
 
 Cell["\<\
 showModule and showWord: back to the book's notation, A(4,4), one module at a \
 time, then joined. ToString[#, InputForm] writes each parameter as it would \
 be typed.\
-\>", "Item",ExpressionUUID->"f3ba767a-c228-4b4e-8a46-113d8847e01b"],
+\>", "Item",ExpressionUUID->"d1ced653-4b00-44e0-ba76-7d44e26bb4ee"],
 
 Cell[BoxData[{
  RowBox[{"w0", " ", "=", " ", 
@@ -465,13 +465,13 @@ Cell[BoxData[{
    " ", 
    RowBox[{"Head", " ", "/@", " ", 
     RowBox[{"parseWord", "[", "\"\<CD(3,7)E\>\"", "]"}]}]}], "}"}]}], "Input",\
-ExpressionUUID->"d1c4f0ac-dbce-433d-a18f-3506b038f99d"],
+ExpressionUUID->"d635f64d-3510-4692-8520-8e24ac47d4ca"],
 
 Cell["\<\
 Expected: {\"B\"[2], \"A\"[4, 4]}; then the word written back, B(2)A(4,4); \
 the branching word as nine modules (the brackets and the two turns are \
 modules with no parameters); and the heads C, D, E as strings.\
-\>", "Text",ExpressionUUID->"cb628d7f-7555-4794-9ec5-9fbcd91d9a8f"],
+\>", "Text",ExpressionUUID->"1e61d01d-2ac0-455b-9f5a-e439ccacf0d0"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -494,38 +494,38 @@ Cell[BoxData[{
     RowBox[{"{", 
      RowBox[{"\"\<D\>\"", "[", 
       RowBox[{"3", ",", " ", "7"}], "]"}], "}"}]}]}], "]"}]}], "Input",Express\
-ionUUID->"b2dfbff0-d5eb-421b-98b1-3b84cdab07b3"],
+ionUUID->"91d29532-4b76-4c49-8004-7bdc245313b3"],
 
-Cell["4. Productions as rules", "Section",ExpressionUUID->"24abbbfe-7f6b-4858-986d-6048318d6e3c"],
+Cell["4. Productions as rules", "Section",ExpressionUUID->"e7c86a34-deaa-4287-b3ee-395371ddda7d"],
 
 Cell["\<\
 A production pred : cond \[RightArrow] succ becomes a delayed rule, pattern \
 /; condition :> successor. Each part of the book's definition of matching is \
 a part of the Wolfram pattern:\
-\>", "Text",ExpressionUUID->"17dcf399-bd10-4d51-bdd3-61f824fbd588"],
+\>", "Text",ExpressionUUID->"0fce70af-639a-4468-a9ef-1f31ec7fbf8d"],
 
-Cell["the same letter: the head of the pattern, \"A\"[\[Ellipsis]];", "Item",ExpressionUUID->"788823ff-d7d6-4713-959a-6c43e5d5866f"],
+Cell["the same letter: the head of the pattern, \"A\"[\[Ellipsis]];", "Item",ExpressionUUID->"2083b5c3-b5b5-416e-80aa-de4ae473745f"],
 
 Cell["\<\
 the same number of parameters: one blank per formal parameter, \"A\"[x_, y_] \
 matches only modules with exactly two parameters;\
-\>", "Item",ExpressionUUID->"1252c281-3930-424d-af81-a57bb668f594"],
+\>", "Item",ExpressionUUID->"757c333a-7e92-4346-ae69-9eb0ea05b204"],
 
 Cell["\<\
 the condition: /; y <= 3, evaluated with the module's values in place of x \
 and y;\
-\>", "Item",ExpressionUUID->"127e11fa-66a9-4ebb-a119-7556913c65d6"],
+\>", "Item",ExpressionUUID->"1d6111b2-8d37-4601-b468-359ef44a6d2b"],
 
 Cell["\<\
 substitution by position: the named blanks x_ and y_ take the values in \
 order, and :> (RuleDelayed) evaluates the successor afresh with them, every \
 time the rule is used (Part I of the tutorial, \[Section]1).\
-\>", "Item",ExpressionUUID->"5a13f76d-ecea-463b-a0eb-c76fe693abcc"],
+\>", "Item",ExpressionUUID->"6bc776c7-0f3d-4691-869b-2b75741795c3"],
 
 Cell["\<\
 The successor is a list of modules. For production (1.6) of the book, A(t) : \
 t > 5 \[RightArrow] B(t + 1)CD(t^0.5, t \[Minus] 2):\
-\>", "Text",ExpressionUUID->"50bb57f6-df09-4cbe-93ce-ecbe10c67877"],
+\>", "Text",ExpressionUUID->"66cd2638-99e2-47ae-a24c-7995007777f6"],
 
 Cell[BoxData[{
  RowBox[{
@@ -548,13 +548,13 @@ Cell[BoxData[{
  RowBox[{"Replace", "[", 
   RowBox[{
    RowBox[{"\"\<A\>\"", "[", "9", "]"}], ",", " ", "p16"}], "]"}]}], "Input",E\
-xpressionUUID->"4eec65ab-0670-4108-b605-5d955d639409"],
+xpressionUUID->"73889ba0-1be1-4c55-9f16-02fb5d059fb7"],
 
 Cell["\<\
 Expected: {\"B\"[10], \"C\"[], \"D\"[3., 7]}, the book's B(10)CD(3, 7). (The \
 book writes 3; 9^0.5 is the decimal 3. in the kernel, because 0.5 is a \
 decimal.)\
-\>", "Text",ExpressionUUID->"7dedfcff-b240-4d10-9d12-b25230073364"],
+\>", "Text",ExpressionUUID->"1a520d1a-c2c5-4253-a324-d60cd5a8905a"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -569,15 +569,15 @@ Cell[BoxData[
    RowBox[{"Replace", "[", 
     RowBox[{
      RowBox[{"\"\<B\>\"", "[", "9", "]"}], ",", " ", "p16"}], "]"}]}], 
-  "}"}]], "Input",ExpressionUUID->"fe358fde-f07b-4462-bae1-7f9dba9ed5e6"],
+  "}"}]], "Input",ExpressionUUID->"8888370a-c49c-4443-b0ee-9996db754cbe"],
 
 Cell["\<\
 Expected: all three unchanged. A(4) fails the condition, A(9, 1) has two \
 parameters where the predecessor has one, B(9) has another letter: the three \
 ways a production can fail to match.\
-\>", "Text",ExpressionUUID->"3841d89b-be6e-4810-94c4-4c82164f3fa5"],
+\>", "Text",ExpressionUUID->"73329a7d-0ff3-4f06-9928-d33646db9ca5"],
 
-Cell["5. Derivation: every module at once", "Section",ExpressionUUID->"67528147-a2b9-4ec0-a330-0c6d9d76c092"],
+Cell["5. Derivation: every module at once", "Section",ExpressionUUID->"178983c2-5aa4-491a-a29a-6744242a38e0"],
 
 Cell[BoxData[
  RowBox[{
@@ -621,10 +621,10 @@ Cell[BoxData[
      RowBox[{"NestList", "[", 
       RowBox[{
        RowBox[{"derive", "[", "prods", "]"}], ",", " ", "axiom", ",", " ", 
-       "n"}], "]"}]}], ";"}], "\n"}]}]], "Input",ExpressionUUID->"3e4b1670-\
-e307-492d-94fe-4d762af58d09"],
+       "n"}], "]"}]}], ";"}], "\n"}]}]], "Input",ExpressionUUID->"f057c0a0-\
+774a-41f5-9784-edc5d546c5fe"],
 
-Cell["Call by call:", "Text",ExpressionUUID->"6ab8d021-75a6-4dbf-bda7-8619dc2585a7"],
+Cell["Call by call:", "Text",ExpressionUUID->"14591ebb-3f71-497e-8ff6-71a249b3d367"],
 
 Cell["\<\
 derive[prods_List][w_List]: for each module of w (the /@ maps over the list), \
@@ -633,22 +633,22 @@ Append[prods, m_ :> {m}] adds a last rule that matches anything and returns \
 it unchanged: the book's \[OpenCurlyDoubleQuote]a module replaces itself if \
 no matching production is found\[CloseCurlyDoubleQuote]. Each module becomes \
 a list, and Flatten[\[Ellipsis], 1] joins the lists into the new word.\
-\>", "Item",ExpressionUUID->"b6ff6b0c-f405-4e32-979e-9ee7c593404d"],
+\>", "Item",ExpressionUUID->"57d314ee-8fe9-4fe4-8dff-3f0058e548a9"],
 
 Cell["\<\
 Every module is rewritten from the old word w, never from a partly rewritten \
 one: this is the parallel rewriting of L-systems, and it comes for free from \
 /@.\
-\>", "Item",ExpressionUUID->"54f8a7d0-5026-4de6-9868-2b48f56dabe2"],
+\>", "Item",ExpressionUUID->"662168af-dfa5-434c-a133-6bc74b317068"],
 
 Cell["\<\
 derivation[prods, axiom, n]: NestList applies derive n times and keeps every \
 word: \[Mu]\:2080 = \[Omega], \[Mu]\:2081, \[Ellipsis], \[Mu]\:2099.\
-\>", "Item",ExpressionUUID->"d9c50f61-2835-45d8-bc1e-edf3336a3e63"],
+\>", "Item",ExpressionUUID->"70d06c58-735e-40ce-a1f2-e0a49d71069a"],
 
 Cell["\<\
 The Wikipedia example, a(x, y) : x == 0 \[RightArrow] a(1, y + 1)b(2, 3):\
-\>", "Text",ExpressionUUID->"59a2974d-0497-44d5-bcf9-2f6635a85d55"],
+\>", "Text",ExpressionUUID->"52ea615e-40d7-42ff-82be-e2f175adf1e3"],
 
 Cell[BoxData[{
  RowBox[{
@@ -678,16 +678,16 @@ Cell[BoxData[{
     RowBox[{
      RowBox[{"derive", "[", "pw", "]"}], "[", 
      RowBox[{"parseWord", "[", "\"\<a(1,2)\>\"", "]"}], "]"}], "]"}]}], 
-  "}"}]}], "Input",ExpressionUUID->"9e84b92c-3f4e-43e3-a2a6-d1e5351bf1f5"],
+  "}"}]}], "Input",ExpressionUUID->"2d3755c7-4d5a-4a6c-a98c-ec79d4b5b0d6"],
 
 Cell["\<\
 Expected: a(1,3)b(2,3), and a(1,2) unchanged, because its first parameter is \
 not 0.\
-\>", "Text",ExpressionUUID->"d43aad5f-3f78-4810-9f3d-e806266ffbab"],
+\>", "Text",ExpressionUUID->"3ec354eb-eedd-48f3-be52-d5d4628dad8e"],
 
 Cell["\<\
 The book's example (1.7), with four productions and the axiom B(2)A(4,4):\
-\>", "Text",ExpressionUUID->"a54d005b-fb13-4cef-ad45-4da90a745049"],
+\>", "Text",ExpressionUUID->"bab764b9-15bd-4200-959c-f7461cdc97df"],
 
 Cell[BoxData[{
  RowBox[{
@@ -735,8 +735,8 @@ Cell[BoxData[{
    RowBox[{"derivation", "[", 
     RowBox[{"p17", ",", " ", 
      RowBox[{"parseWord", "[", "\"\<B(2)A(4,4)\>\"", "]"}], ",", " ", "5"}], 
-    "]"}]}], "]"}]}], "Input",ExpressionUUID->"6ae50432-657b-47fd-badd-\
-c33f1f8b6662"],
+    "]"}]}], "]"}]}], "Input",ExpressionUUID->"fcea7fe6-598f-4408-a09e-\
+e4a9bde897cd"],
 
 Cell["\<\
 Expected, the strings of the book's Figure 1.34 and two more: B(2)A(4,4); \
@@ -744,7 +744,7 @@ B(1)B(4)A(1,0); B(0)B(3)A(2,1); CB(2)A(4,3); CB(1)A(8,7); CB(0)B(8)A(8/7,0). \
 In the first step A(4, 4) has y = 4 > 3, so p2 applies and the word grows by \
 one module; B(2) has x \[GreaterEqual] 1, so p4 counts it down. C has no \
 production and stays.\
-\>", "Text",ExpressionUUID->"d35fd8e6-27e5-4d50-92a7-c55574bd23f2"],
+\>", "Text",ExpressionUUID->"b69fb90e-a027-42a2-9898-fcc52b079378"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -793,9 +793,9 @@ Cell[BoxData[{
       RowBox[{"\"\<C\>\"", "[", "]"}], ",", " ", 
       RowBox[{"\"\<Q\>\"", "[", 
        RowBox[{"1", ",", " ", "2"}], "]"}]}], "}"}]}]}], "]"}]}], "Input",Expr\
-essionUUID->"32f3e235-3ac7-4691-bdbc-5b8923c64f58"],
+essionUUID->"4cb0d602-11ce-459e-9d0a-c134744af250"],
 
-Cell["6. Context: parametric 2L-systems", "Section",ExpressionUUID->"17b1c92a-592c-4d13-b379-87aaf27a2c6f"],
+Cell["6. Context: parametric 2L-systems", "Section",ExpressionUUID->"c53744bb-6e58-4055-8fa0-a437e7bf3610"],
 
 Cell[BoxData[
  RowBox[{
@@ -894,10 +894,10 @@ Cell[BoxData[
          RowBox[{"{", 
           RowBox[{"i", ",", " ", 
            RowBox[{"Length", "[", "w", "]"}]}], "}"}]}], "]"}], ",", " ", 
-       "1"}], "]"}]}], ";"}], "\n"}]}]], "Input",ExpressionUUID->"de49a56f-\
-7821-40be-84e1-353bf8aab50c"],
+       "1"}], "]"}]}], ";"}], "\n"}]}]], "Input",ExpressionUUID->"80faed35-\
+4973-459d-ad26-da930d147d31"],
 
-Cell["Call by call:", "Text",ExpressionUUID->"1e720cff-a668-4a62-9f12-7729c4a017a6"],
+Cell["Call by call:", "Text",ExpressionUUID->"f570ca46-669b-4b2c-ab18-f74860da05b3"],
 
 Cell["\<\
 neighbours[w, i, ignore]: the triple {left neighbour, module i, right \
@@ -905,7 +905,7 @@ neighbour}. The two While loops step over modules whose letters are in the \
 ignore list (the book's #ignore statement: modules that do not count as \
 context, such as turtle commands or shapes attached to a cell). At either end \
 of the word the missing neighbour is None.\
-\>", "Item",ExpressionUUID->"f9fd5a9e-c6f4-4871-b2d2-41a44a69f4ab"],
+\>", "Item",ExpressionUUID->"6897cc9e-2504-4a6b-ab3c-fa8dc2968b8a"],
 
 Cell["\<\
 derive2L[prods, ignore][w]: the same as derive, but each production is a rule \
@@ -913,7 +913,7 @@ for a triple: {left, pred, right} /; cond :> succ. A context-free production \
 is written with blanks for the context, {_, \"A\"[t_], _}. The last rule {_, \
 m_, _} :> {m} keeps an unmatched module. ignore_List : {} is optional, with \
 the empty list as default.\
-\>", "Item",ExpressionUUID->"27ccfc12-5c11-43d8-abd8-1544cc0008e3"],
+\>", "Item",ExpressionUUID->"02d945c9-0ee7-4bb8-9669-8a477babce7d"],
 
 Cell[BoxData[{
  RowBox[{
@@ -945,14 +945,14 @@ Cell[BoxData[{
   RowBox[{
    RowBox[{"derive2L", "[", "pctx", "]"}], "[", 
    RowBox[{"parseWord", "[", "\"\<A(4)B(5)C(6)\>\"", "]"}], "]"}], 
-  "]"}]}], "Input",ExpressionUUID->"998f515f-b3c8-46a5-a8ed-7d78668b345e"],
+  "]"}]}], "Input",ExpressionUUID->"05e5ca64-e89e-46b1-a139-c2a0b4dbee45"],
 
 Cell["\<\
 Expected: A(4)E(9/2)F(11/2)C(6): B(5) has an A on its left and a C on its \
 right, and 4 + 5 + 6 > 10, so it becomes E(4.5)F(5.5) as in the book (written \
 here as exact fractions, because the parameters are integers). A(4) and C(6) \
 have no production and stay.\
-\>", "Text",ExpressionUUID->"1223c6f8-bd42-4c00-ad8f-aa604cdee7e0"],
+\>", "Text",ExpressionUUID->"40971914-90e6-480d-b055-9721e9309b8a"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -986,9 +986,9 @@ rewritten\>\"", ",", " ",
      RowBox[{"parseWord", "[", "\"\<A(4)fB(5)fC(6)\>\"", "]"}], "]"}], " ", "===",
      " ", 
     RowBox[{"parseWord", "[", "\"\<A(4)fE(9/2)F(11/2)fC(6)\>\"", "]"}]}]}], 
-  "]"}]}], "Input",ExpressionUUID->"030aa00e-c42e-473f-9646-25eea8d75310"],
+  "]"}]}], "Input",ExpressionUUID->"a246e622-e1b6-4dd1-b32f-4c16fd2d4ef8"],
 
-Cell["Anabaena catenula with heterocysts (L-system 1.1)", "Subsection",ExpressionUUID->"c7492b6f-a41b-4669-a02e-eb4e9003eeeb"],
+Cell["Anabaena catenula with heterocysts (L-system 1.1)", "Subsection",ExpressionUUID->"5e1ac67e-efa9-4b45-a237-037c658367ba"],
 
 Cell["\<\
 The book's example of a 2L-system with parameters: a filament of cells F(s, \
@@ -999,7 +999,7 @@ between neighbours and decays (p3); a young cell whose concentration falls \
 below CT becomes a heterocyst (p4), drawn as a disk H that grows (p5). The \
 constants are the book's: CH = 900, CT = 0.4, ST = 3.9. The productions, as \
 written in the book:\
-\>", "Text",ExpressionUUID->"10e4935d-c4da-48eb-b06c-fa83d6935bd7"],
+\>", "Text",ExpressionUUID->"7903b9d6-c7b7-4e84-8d22-a426f26dd6bb"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1156,7 +1156,7 @@ Cell[BoxData[{
      RowBox[{"\"\<F\>\"", "[", 
       RowBox[{"_", ",", " ", 
        RowBox[{"1", " ", "|", " ", "2"}], ",", " ", "_"}], "]"}]}], "]"}]}], 
-  "}"}]}], "Input",ExpressionUUID->"d8d84b51-dfb9-42ec-926e-39c347da6c33"],
+  "}"}]}], "Input",ExpressionUUID->"00b1abdc-dcc6-432b-8149-97511e996b95"],
 
 Cell["\<\
 p1 and p2 match any F of type 1 or 2 regardless of context, so they are \
@@ -1164,7 +1164,7 @@ written with blanks on both sides; p3 and p4 need two F neighbours, and the \
 cells at the ends, whose outer neighbour is the turtle command \[Minus](90) \
 or nothing, keep their values. The book's #ignore f \[Tilde] H becomes the \
 ignore list {\"f\", \"~\", \"H\"}: gaps and disks are not context.\
-\>", "Text",ExpressionUUID->"f4943e6f-c27d-40c2-bab6-bde0d0ca630a"],
+\>", "Text",ExpressionUUID->"a5b5e3f1-4cb1-4602-a752-06d04fdf2168"],
 
 Cell["\<\
 Read literally, this system lets a heterocyst decay too. A heterocyst F(0, 0, \
@@ -1177,7 +1177,7 @@ above), not the sparse, regular pattern of the book's Figure 1.35. The \
 model's own hypothesis, stated in the book, is that heterocysts produce the \
 compound. Restricting p3 and p4 to vegetative cells (t > 0), so that a \
 heterocyst keeps the concentration CH, gives the regular pattern:\
-\>", "Text",ExpressionUUID->"b082e379-daac-4223-8f06-83400c6ad7b8"],
+\>", "Text",ExpressionUUID->"afb871b6-313c-430f-b953-d434b13c9fa8"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1284,7 +1284,7 @@ Cell[BoxData[{
     RowBox[{"spacing", "[", 
      RowBox[{"run", "[", 
       RowBox[{"[", "221", "]"}], "]"}], "]"}], "]"}]}], "}"}]}], "Input",Expre\
-ssionUUID->"ce3d7704-b695-4582-8e10-a4abe2d56e07"],
+ssionUUID->"156c51da-adfc-487f-818c-db06085d6189"],
 
 Cell["\<\
 Expected: two heterocysts (the ends) for a long time, then new ones in \
@@ -1294,7 +1294,7 @@ and 20 and stays there as the filament grows. Whether the book's program \
 treated heterocysts this way (for instance through the shape H attached to \
 them) is not stated in the text; the restriction t > 0 is ours, and the cell \
 above shows why it is needed.\
-\>", "Text",ExpressionUUID->"63b21ddd-6411-4d9f-8a61-4db27d7e9116"],
+\>", "Text",ExpressionUUID->"cfff18cb-4aff-4d2e-8670-2feb7d033555"],
 
 Cell[BoxData[
  RowBox[{
@@ -1410,8 +1410,8 @@ Cell[BoxData[
         RowBox[{"Graphics", "[", 
          RowBox[{"g", ",", " ", 
           RowBox[{"PlotRange", " ", "->", " ", "All"}]}], "]"}]}]}], "]"}]}], 
-    ";"}], "\n"}]}]], "Input",ExpressionUUID->"1bbde299-cddb-4e20-a03d-\
-589bf0a96cc2"],
+    ";"}], "\n"}]}]], "Input",ExpressionUUID->"f4b1d182-26d4-4bd2-9385-\
+76660317238c"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1475,7 +1475,7 @@ Cell[BoxData[{
    RowBox[{"inRows", "[", 
     RowBox[{"run", "[", 
      RowBox[{"[", "180", "]"}], "]"}], "]"}]}], "}"}]}], "Input",ExpressionUUI\
-D->"10f1a341-43ce-401d-afa8-9dc2cba47b5b"],
+D->"44cf15e7-92d1-4d98-b8dc-6b1be2c2e619"],
 
 Cell["\<\
 The filament at step 120 (about 75 units long; its two end cells are the \
@@ -1486,7 +1486,7 @@ disks. anabaenaPicture walks along the word, adding each cell's length s to \
 the position x; f(1) leaves a gap of 1; H(s) draws a disk where the walk \
 stands. inRows shows windows of the same picture with PlotRange, so all rows \
 have the same scale.\
-\>", "Text",ExpressionUUID->"4122c68f-8a60-4dc4-a7ca-3eb4d76a93f3"],
+\>", "Text",ExpressionUUID->"5e904908-574d-4507-88e6-9f272f9381c9"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -1505,10 +1505,10 @@ apart\>\"", ",", " ",
      RowBox[{"spacing", "[", 
       RowBox[{"run", "[", 
        RowBox[{"[", "221", "]"}], "]"}], "]"}], "]"}], " ", "<=", " ", 
-    "20"}]}], "]"}]}], "Input",ExpressionUUID->"533fcd89-c479-41f6-b116-\
-101c35a0a44b"],
+    "20"}]}], "]"}]}], "Input",ExpressionUUID->"214c8381-429c-4991-8305-\
+72b62a7e5867"],
 
-Cell["7. Turtle interpretation, and Module inside a production", "Section",ExpressionUUID->"2b6f8014-af41-4723-bd3e-fd7725cbd98a"],
+Cell["7. Turtle interpretation, and Module inside a production", "Section",ExpressionUUID->"66875e97-fd6f-40bd-adfd-e742606f5d2e"],
 
 Cell["\<\
 A word can be drawn by a turtle: F(a) moves forward a step of length a and \
@@ -1517,7 +1517,7 @@ draws, f(a) moves without drawing, +(a) turns left by a degrees and \
 without a parameter uses the default step and angle (\[Section]1.10.3 of the \
 book). The three-dimensional symbols &, ^, / and \\ are left for the \
 companion work on the whole book; here the turtle is in the plane.\
-\>", "Text",ExpressionUUID->"eade91d1-74b3-438a-b521-d1693f55d61e"],
+\>", "Text",ExpressionUUID->"b3716900-ad6c-4730-a34c-2bddcb994a87"],
 
 Cell[BoxData[
  RowBox[{
@@ -1645,8 +1645,8 @@ Cell[BoxData[
           RowBox[{
            RowBox[{"CapForm", "[", "\"\<Round\>\"", "]"}], ",", " ", 
            RowBox[{"Line", "[", "lines", "]"}]}], "}"}], "]"}]}]}], "]"}]}], 
-    ";"}], "\n"}]}]], "Input",ExpressionUUID->"8df3c470-49a1-4760-99f7-\
-b784aa5946e2"],
+    ";"}], "\n"}]}]], "Input",ExpressionUUID->"01c86d65-d550-4a5f-958e-\
+c3d3d26a0876"],
 
 Cell["\<\
 turtle2D[w, delta, step, start]: the state is the position p, the heading a \
@@ -1654,7 +1654,7 @@ in degrees and a stack st. Do walks through the word; Switch acts on the \
 module's letter. If[Length[m] > 0, First[m], step] takes the first parameter \
 if there is one, the default otherwise. Every F adds a segment {p, q} to \
 lines. The result is Graphics of the lines.\
-\>", "Item",ExpressionUUID->"e861d7d5-1eef-48ed-a049-6d922d74d6fb"],
+\>", "Item",ExpressionUUID->"d2030364-8334-4e6f-a63b-07e6bc899f29"],
 
 Cell["\<\
 The book's \[OpenCurlyDoubleQuote]row of trees\[CloseCurlyDoubleQuote] (\
@@ -1664,7 +1664,7 @@ angle 86\[Degree] instead of 90\[Degree] to make the structure visible. Here \
 is where Wolfram's Module meets the grammar's modules: the successor needs \
 the derived constants q and h, and a Module computes them as private \
 intermediates, as an L+C production would in a block of C++ before produce:\
-\>", "Text",ExpressionUUID->"f7581965-c32d-4faf-bec6-20bb9ae8e2b0"],
+\>", "Text",ExpressionUUID->"68710eac-5c13-4955-a99f-f0e2cc2516f0"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1794,7 +1794,7 @@ Cell[BoxData[{
           RowBox[{"0", ",", " ", "0"}], "}"}], ",", " ", "0"}], "}"}]}], 
       "]"}], ",", " ", 
      RowBox[{"ImageSize", " ", "->", " ", "240"}]}], "]"}]}], "}"}]}], "Input",\
-ExpressionUUID->"5920d34b-7bdf-43d0-bce7-839be63638b0"],
+ExpressionUUID->"bc8567a4-5b8f-47b2-b50c-c7708e45b1e4"],
 
 Cell["\<\
 Two ways of using Module, both legitimate. In rowOfTrees the Module is inside \
@@ -1805,7 +1805,7 @@ Wolfram puts their values into the rules before they are stored. The second \
 curve delays the rewriting of short segments with a second parameter t, a \
 counter that p2 decreases, so that every edge is replaced only when its turn \
 comes: it fills the triangle evenly (the book's Figure 1.37b).\
-\>", "Text",ExpressionUUID->"7cedf2aa-01b6-470f-8547-5a4065745147"],
+\>", "Text",ExpressionUUID->"9adf3004-eb85-42da-9d6f-f9ab0394e5af"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -1850,7 +1850,7 @@ p, h, h, q\>\"", ",", " ",
          RowBox[{"p", " ", "q"}]}], "]"}], " ", "<", " ", 
        RowBox[{"10", "^", 
         RowBox[{"-", "12"}]}]}]}]}], "]"}]}], "]"}]}], "Input",ExpressionUUID->\
-"cfd15695-a9e5-42b1-9e5a-d160ff6631ad"],
+"8f89db39-03c3-4f8b-8880-b50ef9e587e7"],
 
 Cell["\<\
 The branching pattern (1.9), A(s) \[RightArrow] F(s)[+A(s/R)][\[Minus]A(s/R)] \
@@ -1859,7 +1859,7 @@ A \[RightArrow] F(1)[+A][\[Minus]A], F(s) \[RightArrow] F(s R), side by side \
 for steps 1 to 6. In (1.9) each new segment is shorter; in (1.10) each new \
 segment has length 1 and every old one grows by the factor R: the same \
 shapes, at growing scales, which is how a tree grows.\
-\>", "Text",ExpressionUUID->"dbe71ee9-d3f4-4dfe-8288-4cb76d6074ca"],
+\>", "Text",ExpressionUUID->"63ffe832-105b-4c61-af65-b72062f6dcbd"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1939,7 +1939,7 @@ Cell[BoxData[{
           RowBox[{"1.2", "^", "n"}]}]}]}], "]"}], ",", " ", 
       RowBox[{"{", 
        RowBox[{"n", ",", " ", "6"}], "}"}]}], "]"}]}], "}"}], "]"}]}], "Input",\
-ExpressionUUID->"662d4a7d-fd5b-44d9-b1a8-f6ba481807c5"],
+ExpressionUUID->"0a7ba0bb-bf06-4b7f-ae89-f48b76f2dc58"],
 
 Cell[BoxData[
  RowBox[{"check", "[", 
@@ -1992,16 +1992,16 @@ Cell[BoxData[
          
          RowBox[{"10", "^", 
           RowBox[{"-", "9"}]}]}]}]}], "]"}]}], "]"}]}], "]"}]], "Input",Expres\
-sionUUID->"0f03eae6-8a19-46e7-9c83-81988d22b79c"],
+sionUUID->"e03b70e6-6c17-4df7-b5cb-ab5ac0215da4"],
 
 Cell["\<\
 The test compares the lists of segment lengths, which come in the same order \
 in both words: scaled to the longest, they agree. The words differ only in \
 the way the lengths are carried, as parameters fixed at birth or grown in \
 place.\
-\>", "Text",ExpressionUUID->"ae4294b8-3801-4fb6-b16a-f38862ba2875"],
+\>", "Text",ExpressionUUID->"4d4178a0-8c6f-4052-9644-11b7c4916052"],
 
-Cell["8. Plants: the turtle in space", "Section",ExpressionUUID->"0a2f208b-3112-45ed-80ad-63ac07751255"],
+Cell["8. Plants: the turtle in space", "Section",ExpressionUUID->"460044ac-294a-49c8-ab3d-a10b9387f98c"],
 
 Cell["\<\
 The book's Chapter 2 models trees with parametric L-systems drawn by a turtle \
@@ -2009,32 +2009,32 @@ in three dimensions. The turtle carries a position and three unit vectors: \
 its heading H, left L and up U (columns of the matrix M below), with y \
 pointing up, as in the book. The parametric symbols use their first parameter \
 as an angle in degrees:\
-\>", "Text",ExpressionUUID->"bbca4665-cb09-49be-9029-b395d6f620c6"],
+\>", "Text",ExpressionUUID->"329b818e-15b4-4ee1-b999-4641dbe2e530"],
 
 Cell["\<\
 +(a) and \[Minus](a) turn around U; &(a) and ^(a) pitch down and up around L; \
 \\(a) and /(a) roll around H; | turns around (180\[Degree]). Each multiplies \
 M on the right by the book's rotation matrix R_U, R_L or R_H (\[Section]1.5).\
 \
-\>", "Item",ExpressionUUID->"909c829c-af73-4083-8b3d-652f54690a67"],
+\>", "Item",ExpressionUUID->"ac8f7e03-9e31-4121-87fc-33593955f243"],
 
 Cell["\<\
 !(w) sets the width of the segments that follow; F(l) draws a segment of \
 length l with the current width.\
-\>", "Item",ExpressionUUID->"2fa9fba0-a4a3-4790-9224-4c08cf0618e6"],
+\>", "Item",ExpressionUUID->"47bcf71f-bb7a-4c51-b689-1166d3884235"],
 
 Cell["\<\
 $ rolls the turtle around its heading until L is horizontal: L = (V \[Times] \
 H)/|V \[Times] H| and U = H \[Times] L, with V the vertical. This keeps \
 branch planes \[OpenCurlyDoubleQuote]closest to a horizontal plane\
 \[CloseCurlyDoubleQuote], as Honda's model requires.\
-\>", "Item",ExpressionUUID->"0cacf6ac-80ba-436d-a13f-e414640173f8"],
+\>", "Item",ExpressionUUID->"e529996d-446f-47ce-9dca-f4273b89d669"],
 
 Cell["\<\
 Tropism: after each F, the heading turns toward a vector T (gravity, wind) by \
 the angle \[Alpha] = e|H \[Times] T|, around the axis H \[Times] T. e is the \
 branch's susceptibility to bending (the option \"Elasticity\").\
-\>", "Item",ExpressionUUID->"483eb52c-64ec-436e-90a3-f7ac29627f36"],
+\>", "Item",ExpressionUUID->"a126c307-9b4a-4c3e-ba39-6b4b39cf7a1d"],
 
 Cell[BoxData[
  RowBox[{
@@ -2357,8 +2357,8 @@ Cell[BoxData[
             RowBox[{"ViewVertical", " ", "->", " ", 
              RowBox[{"{", 
               RowBox[{"0", ",", " ", "1", ",", " ", "0"}], "}"}]}]}], "]"}]}],
-          "]"}]}]}], "]"}]}], ";"}]}]}]], "Input",ExpressionUUID->"c648e2dd-\
-f175-49a8-bb84-b5bffe6121b0"],
+          "]"}]}]}], "]"}]}], ";"}]}]}]], "Input",ExpressionUUID->"8f8ee629-\
+c0f9-4442-94b2-d15c0f576628"],
 
 Cell["\<\
 Call by call: rotU, rotL and rotH are the book's three rotation matrices. In \
@@ -2368,9 +2368,9 @@ stack st keeps {p, M, wd}: a branch restores the width too. RotationMatrix[a, \
 ax] . M bends the whole frame for tropism. At the end, the segments are \
 grouped by width (GroupBy) and each group is one Line, drawn thicker for \
 wider branches.\
-\>", "Text",ExpressionUUID->"2ff34992-4e35-404e-93d3-fc50d10dce18"],
+\>", "Text",ExpressionUUID->"3632a864-bcc7-46d9-a5f1-7a7a02b6c12f"],
 
-Cell["Honda's monopodial trees (Figure 2.6)", "Subsection",ExpressionUUID->"2c90084f-fb5f-4592-a2d3-5a2d621ea063"],
+Cell["Honda's monopodial trees (Figure 2.6)", "Subsection",ExpressionUUID->"a68608fd-29b9-47d2-99b6-7cc5622f88d9"],
 
 Cell["\<\
 A main axis A produces, at each step, a segment F and a lateral apex B, then \
@@ -2380,7 +2380,7 @@ segments, a0 and a2 the branching angles, and wr = 0.707 the width ratio from \
 Leonardo da Vinci's rule that the daughters' cross-sections add up to the \
 mother's (2 w\:2082\.b2 = w\:2081\.b2). The four trees use the four rows of \
 the book's Table 2.1.\
-\>", "Text",ExpressionUUID->"c1ebe614-f42d-4260-9e7e-5363147af98a"],
+\>", "Text",ExpressionUUID->"b1a613f8-6a4c-4fd9-894f-e368d9311b5c"],
 
 Cell[BoxData[{
  RowBox[{
@@ -2480,9 +2480,9 @@ Cell[BoxData[{
         RowBox[{"{", 
          RowBox[{"0.9", ",", " ", "0.7", ",", " ", "30", ",", " ", 
           RowBox[{"-", "30"}]}], "}"}]}], "}"}]}], "}"}]}], "]"}], 
-  "]"}]}], "Input",ExpressionUUID->"785177cf-7719-4615-a637-29da865ca3b6"],
+  "]"}]}], "Input",ExpressionUUID->"ab070c40-a10d-45a8-b47c-94a0f6a80ccd"],
 
-Cell["Aono and Kunii's sympodial trees (Figure 2.7)", "Subsection",ExpressionUUID->"10f5f0cb-d82c-4a9d-ae25-558cc9be2bc5"],
+Cell["Aono and Kunii's sympodial trees (Figure 2.7)", "Subsection",ExpressionUUID->"3c716678-eefa-4623-acc5-d1b7825f1162"],
 
 Cell["\<\
 Here the main apex stops: A makes the trunk and two lateral apices, set 180\
@@ -2490,7 +2490,7 @@ Here the main apex stops: A makes the trunk and two lateral apices, set 180\
 with contraction ratios r1 and r2 (Table 2.2). A small a1 makes one daughter \
 nearly continue its mother, so the tree looks as if it had a main axis; equal \
 angles give an even crown.\
-\>", "Text",ExpressionUUID->"3ef740f2-a0e8-4a97-b24d-41834dec951f"],
+\>", "Text",ExpressionUUID->"4a88a5b6-eb2b-4124-be28-cf64a3086458"],
 
 Cell[BoxData[{
  RowBox[{
@@ -2577,9 +2577,9 @@ Cell[BoxData[{
         RowBox[{"{", 
          RowBox[{"0.9", ",", " ", "0.8", ",", " ", "35", ",", " ", "35"}], 
          "}"}]}], "}"}]}], "}"}]}], "]"}], "]"}]}], "Input",ExpressionUUID->\
-"83876993-de63-434c-b228-7bc50fc84ed3"],
+"5319becd-4e33-4046-8312-e1fe027e4483"],
 
-Cell["Trees with ternary branching and tropism (Figure 2.8)", "Subsection",ExpressionUUID->"84c3d805-e14a-4d96-9014-5fc228d07fc4"],
+Cell["Trees with ternary branching and tropism (Figure 2.8)", "Subsection",ExpressionUUID->"f1178360-b3db-462f-9535-3c8db81bafd1"],
 
 Cell["\<\
 The developmental way of (1.10), in space: new segments are born with length \
@@ -2590,7 +2590,7 @@ divergence angles d1 and d2. Gravity or wind bends them: the four trees use \
 the four rows of Table 2.3, with their tropism vectors T, susceptibilities e \
 and numbers of steps n. Note that a production can rewrite the turtle's own \
 symbols: !(w) :> !(w vr) makes old branches thicken.\
-\>", "Text",ExpressionUUID->"cd5f610f-8417-4fc1-8303-077a99acaca5"],
+\>", "Text",ExpressionUUID->"8b317d8f-d2c9-4e82-9488-7ea3d68f6f8a"],
 
 Cell[BoxData[{
  RowBox[{
@@ -2703,7 +2703,7 @@ Cell[BoxData[{
       RowBox[{"ImageSize", " ", "->", " ", "150"}]}], "]"}], ",", " ", 
     RowBox[{"{", 
      RowBox[{"t", ",", " ", "table23"}], "}"}]}], "]"}], "]"}]}], "Input",Expr\
-essionUUID->"b50851e7-a6ba-48f5-9b53-419221d0f3fe"],
+essionUUID->"2a857a29-6349-4c4e-9d6a-a3aff544b27c"],
 
 Cell["\<\
 Expected: four rows of four small trees, as in the book's Figures 2.6, 2.7 \
@@ -2711,7 +2711,7 @@ and 2.8: Honda's trees with a straight trunk and alternating laterals; the \
 sympodial forks, from one-sided to umbrella-like; and the ternary trees bent \
 by gravity (a to c) and by a wind from one side (d). The drawings are lines, \
 not the book's rendered surfaces. Drag a tree to turn it.\
-\>", "Text",ExpressionUUID->"08f88820-f024-4cfb-a089-18003837f786"],
+\>", "Text",ExpressionUUID->"f930f365-685b-4c3c-8b71-19dd84fdef9e"],
 
 Cell[BoxData[{
  RowBox[{"check", "[", 
@@ -2809,9 +2809,9 @@ decimals\>\"", ",", " ",
          RowBox[{"l", " ", ".", " ", "h"}], "]"}], " ", "<", " ", 
         RowBox[{"10", "^", 
          RowBox[{"-", "12"}]}]}]}]}]}], "]"}]}], "]"}]}], "Input",ExpressionUU\
-ID->"e9061e38-5a79-465e-8acf-1079b471b88d"],
+ID->"5a461986-bd5b-46b2-b8eb-704cbda691ae"],
 
-Cell["9. Sources", "Section",ExpressionUUID->"4826edca-ed9b-4d2c-b7d5-3b3e8504f59d"],
+Cell["9. Sources", "Section",ExpressionUUID->"650d5776-dc68-4f56-9a0a-90a7f7dde8bd"],
 
 Cell["\<\
 P. Prusinkiewicz and A. Lindenmayer, The Algorithmic Beauty of Plants, \
@@ -2819,53 +2819,54 @@ Springer-Verlag, 1990: \[Section]1.10, Parametric L-systems, pp. 40\[Dash]50 \
 (definitions, examples (1.6) to (1.10), L-system 1.1, Figures 1.34 to 1.40), \
 and Chapter 2, Modeling of trees, pp. 51\[Dash]62 (Figures 2.6 to 2.8, Tables \
 2.1 to 2.3). Electronic edition: algorithmicbotany.org.\
-\>", "Item",ExpressionUUID->"597d9da7-67fe-49ef-ac1d-983186cfbd63"],
+\>", "Item",ExpressionUUID->"0265c4ff-656c-4f08-ab7b-d964c73f0c8f"],
 
 Cell["\<\
 A. Lindenmayer, Adding continuous components to L-systems, in G. Rozenberg \
 and A. Salomaa (eds.), L Systems, Lecture Notes in Computer Science 15, \
 Springer, 1974, pp. 53\[Dash]68.\
-\>", "Item",ExpressionUUID->"1d2a916b-e481-4150-9816-c7f8fae35aac"],
+\>", "Item",ExpressionUUID->"bfa54f73-2141-4dcb-b1be-09cd329ad8ef"],
 
 Cell["\<\
 P. Prusinkiewicz and J. Hanan, Visualization of botanical structures and \
 processes using parametric L-systems, in D. Thalmann (ed.), Scientific \
 Visualization and Graphics Simulation, Wiley, 1990, pp. 183\[Dash]201.\
-\>", "Item",ExpressionUUID->"74dbd73a-2e4d-46e9-a4a9-7a8873c22eb6"],
+\>", "Item",ExpressionUUID->"3cfcc0c1-5a71-495b-b38a-5f147fc93ab0"],
 
 Cell["\<\
 J. Hanan, Parametric L-systems and their application to the modelling and \
 visualization of plants, PhD thesis, University of Regina, 1992.\
-\>", "Item",ExpressionUUID->"e84c5293-94d3-4343-8c87-a809beb79358"],
+\>", "Item",ExpressionUUID->"54201e11-1d40-4120-ad6a-ead9ca60a941"],
 
 Cell["\<\
 C. G. de Koster and A. Lindenmayer, Discrete and continuous models for \
 heterocyst differentiation in growing filaments of blue-green bacteria, Acta \
 Biotheoretica 36 (1987), pp. 249\[Dash]273.\
-\>", "Item",ExpressionUUID->"eea601e5-5328-4915-96d8-7cb7c803fab7"],
+\>", "Item",ExpressionUUID->"30e3f9c9-862f-4125-8472-17066d2d412a"],
 
 Cell["\<\
 P. Prusinkiewicz, M. Hammel, J. Hanan and R. M\[EHacek]ch, L-systems: from \
 the theory to visual models of plants, Proceedings of the 2nd CSIRO Symposium \
 on Computational Challenges in Life Sciences, 1996.\
-\>", "Item",ExpressionUUID->"eea78876-506c-47c0-8372-5fb16c1c75b2"],
+\>", "Item",ExpressionUUID->"aef6f5c5-e7cd-44c8-8fa2-8bfe07481e73"],
 
 Cell["\<\
 R. Karwowski and P. Prusinkiewicz, Design and implementation of the L+C \
 modeling language, Electronic Notes in Theoretical Computer Science 86(2), \
 2003.\
-\>", "Item",ExpressionUUID->"45582f9f-fe7c-4ba5-9f4b-949e41c1fad5"],
+\>", "Item",ExpressionUUID->"a53371a1-0531-4d64-8e75-32ad8b8bddc4"],
 
 Cell["\<\
 F. Boudon, C. Pradal, T. Cokelaer, P. Prusinkiewicz and C. Godin, L-Py: an \
 L-system simulation framework for modeling plant architecture development \
 based on a dynamic language, Frontiers in Plant Science 3:76, 2012.\
-\>", "Item",ExpressionUUID->"aa9de046-6b6a-4b8b-86d0-2be1bc5fd4fd"],
+\>", "Item",ExpressionUUID->"1a6a5b3d-d0f9-4ddc-943d-18c67a5e7be6"],
 
 Cell["Wikipedia, L-system, section \[OpenCurlyDoubleQuote]Parametric grammars\
-\[CloseCurlyDoubleQuote].", "Item",ExpressionUUID->"3936f363-4dce-4b47-b068-\
-14313c57f61a"]
+\[CloseCurlyDoubleQuote].", "Item",ExpressionUUID->"b8948c48-74c2-44e9-860e-\
+4bea0132a695"]
 },
+CellContext->Notebook,
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
 StyleDefinitions->"Default.nb",
 ExpressionUUID->"4e9756c9-0949-4beb-856a-45b3374f4ede"
@@ -2881,123 +2882,123 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[1460, 33, 9266, 156, 70, "Text",ExpressionUUID->"b43419fd-422e-46e2-93f6-1f72128b23af"],
-Cell[10729, 191, 103, 0, 70, "Title",ExpressionUUID->"c662cbe5-3f29-4cfc-931a-0384e6a8c398"],
-Cell[10835, 193, 238, 3, 70, "Subtitle",ExpressionUUID->"01bef62a-0c31-4c42-8781-6a251da13541"],
-Cell[11076, 198, 210, 4, 70, "Text",ExpressionUUID->"0a22fd96-edac-4380-93a6-443f531139dd"],
-Cell[11289, 204, 177, 3, 70, "Text",ExpressionUUID->"bc8c912f-812c-4307-a0bf-5a864335e4dc"],
-Cell[11469, 209, 99, 0, 70, "Section",ExpressionUUID->"6fde5271-f542-448e-afb0-d7c254eb2435"],
-Cell[11571, 211, 459, 6, 70, "Text",ExpressionUUID->"22f03648-9104-4f79-ae92-66408c61a685"],
-Cell[12033, 219, 783, 21, 70, "Input",ExpressionUUID->"a4fca588-f9e4-4b93-8749-b6a24bfe4606"],
-Cell[12819, 242, 105, 0, 70, "Section",ExpressionUUID->"a45b0e69-8c69-4287-bc28-cf0ad0996e56"],
-Cell[12927, 244, 685, 10, 70, "Text",ExpressionUUID->"51476aeb-0111-4587-afeb-e7996b57eab0"],
-Cell[13615, 256, 264, 4, 70, "Item",ExpressionUUID->"d96bacc2-ee29-4d5d-92af-d407888e7cfe"],
-Cell[13882, 262, 141, 2, 70, "Item",ExpressionUUID->"a6e417a5-143c-4048-ab66-a25fd384a6f6"],
-Cell[14026, 266, 313, 4, 70, "Item",ExpressionUUID->"dfa5c217-c3f1-4873-9de6-8fac1a51a4aa"],
-Cell[14342, 272, 455, 6, 70, "Item",ExpressionUUID->"57f74a47-016f-4d64-b684-80409744b1fc"],
-Cell[14800, 280, 656, 9, 70, "Text",ExpressionUUID->"7e4f04bd-d2e9-470e-81cf-ef1a7c87161f"],
-Cell[15459, 291, 393, 6, 70, "Text",ExpressionUUID->"e7b89ae8-accc-4b16-9e3a-480661105275"],
-Cell[15855, 299, 141, 1, 70, "Section",ExpressionUUID->"54fcff22-c56d-4f24-a33f-876685c5a05d"],
-Cell[15999, 302, 168, 3, 70, "Text",ExpressionUUID->"23a4e900-d4b2-4ef6-bb5b-66dab8213e7d"],
-Cell[16170, 307, 406, 6, 70, "Item",ExpressionUUID->"b77c0f9e-9add-4e1d-8e53-6b2dbcec609b"],
-Cell[16579, 315, 343, 5, 70, "Item",ExpressionUUID->"7a32318f-5d21-4983-bd33-bb9deb4dfe24"],
-Cell[16925, 322, 428, 6, 70, "Item",ExpressionUUID->"f3df2cea-d9de-4750-a57b-7bdd0141ae4a"],
-Cell[17356, 330, 332, 5, 70, "Item",ExpressionUUID->"5c823565-cc98-4ed9-bd68-53c5f8acd549"],
-Cell[17691, 337, 412, 6, 70, "Text",ExpressionUUID->"c2331e57-23d5-4941-8e08-b74f52ae6809"],
-Cell[18106, 345, 117, 0, 70, "Section",ExpressionUUID->"f15fc342-39d3-4396-a3bc-9462542b7456"],
-Cell[18226, 347, 713, 10, 70, "Text",ExpressionUUID->"9d3b5206-48e7-485e-9e45-dab40219d9ed"],
-Cell[18942, 359, 2785, 72, 70, "Input",ExpressionUUID->"2db53089-779e-4c1f-aba0-7dea2e76662b"],
-Cell[21730, 433, 84, 0, 70, "Text",ExpressionUUID->"604844ce-5a08-48e5-b76b-37fe36f2919e"],
-Cell[21817, 435, 257, 4, 70, "Item",ExpressionUUID->"39bbe2cf-0ad0-4bb6-b96d-0378852ac571"],
-Cell[22077, 441, 578, 8, 70, "Item",ExpressionUUID->"949dc38e-58fd-43bf-9b50-675739772b32"],
-Cell[22658, 451, 246, 4, 70, "Item",ExpressionUUID->"f3ba767a-c228-4b4e-8a46-113d8847e01b"],
-Cell[22907, 457, 446, 10, 70, "Input",ExpressionUUID->"d1c4f0ac-dbce-433d-a18f-3506b038f99d"],
-Cell[23356, 469, 291, 4, 70, "Text",ExpressionUUID->"cb628d7f-7555-4794-9ec5-9fbcd91d9a8f"],
-Cell[23650, 475, 912, 21, 70, "Input",ExpressionUUID->"b2dfbff0-d5eb-421b-98b1-3b84cdab07b3"],
-Cell[24565, 498, 97, 0, 70, "Section",ExpressionUUID->"24abbbfe-7f6b-4858-986d-6048318d6e3c"],
-Cell[24665, 500, 266, 4, 70, "Text",ExpressionUUID->"17dcf399-bd10-4d51-bdd3-61f824fbd588"],
-Cell[24934, 506, 132, 0, 70, "Item",ExpressionUUID->"788823ff-d7d6-4713-959a-6c43e5d5866f"],
-Cell[25069, 508, 207, 3, 70, "Item",ExpressionUUID->"1252c281-3930-424d-af81-a57bb668f594"],
-Cell[25279, 513, 162, 3, 70, "Item",ExpressionUUID->"127e11fa-66a9-4ebb-a119-7556913c65d6"],
-Cell[25444, 518, 291, 4, 70, "Item",ExpressionUUID->"5a13f76d-ecea-463b-a0eb-c76fe693abcc"],
-Cell[25738, 524, 210, 3, 70, "Text",ExpressionUUID->"50bb57f6-df09-4cbe-93ce-ecbe10c67877"],
-Cell[25951, 529, 763, 21, 70, "Input",ExpressionUUID->"4eec65ab-0670-4108-b605-5d955d639409"],
-Cell[26717, 552, 240, 4, 70, "Text",ExpressionUUID->"7dedfcff-b240-4d10-9d12-b25230073364"],
-Cell[26960, 558, 500, 13, 70, "Input",ExpressionUUID->"fe358fde-f07b-4462-bae1-7f9dba9ed5e6"],
-Cell[27463, 573, 269, 4, 70, "Text",ExpressionUUID->"3841d89b-be6e-4810-94c4-4c82164f3fa5"],
-Cell[27735, 579, 109, 0, 70, "Section",ExpressionUUID->"67528147-a2b9-4ec0-a330-0c6d9d76c092"],
-Cell[27847, 581, 1504, 43, 70, "Input",ExpressionUUID->"3e4b1670-e307-492d-94fe-4d762af58d09"],
-Cell[29354, 626, 84, 0, 70, "Text",ExpressionUUID->"6ab8d021-75a6-4dbf-bda7-8619dc2585a7"],
-Cell[29441, 628, 538, 7, 70, "Item",ExpressionUUID->"b6ff6b0c-f405-4e32-979e-9ee7c593404d"],
-Cell[29982, 637, 240, 4, 70, "Item",ExpressionUUID->"54f8a7d0-5026-4de6-9868-2b48f56dabe2"],
-Cell[30225, 643, 226, 3, 70, "Item",ExpressionUUID->"d9c50f61-2835-45d8-bc1e-edf3336a3e63"],
-Cell[30454, 648, 152, 2, 70, "Text",ExpressionUUID->"59a2974d-0497-44d5-bcf9-2f6635a85d55"],
-Cell[30609, 652, 974, 28, 70, "Input",ExpressionUUID->"9e84b92c-3f4e-43e3-a2a6-d1e5351bf1f5"],
-Cell[31586, 682, 164, 3, 70, "Text",ExpressionUUID->"d43aad5f-3f78-4810-9f3d-e806266ffbab"],
-Cell[31753, 687, 152, 2, 70, "Text",ExpressionUUID->"a54d005b-fb13-4cef-ad45-4da90a745049"],
-Cell[31908, 691, 1732, 47, 70, "Input",ExpressionUUID->"6ae50432-657b-47fd-badd-c33f1f8b6662"],
-Cell[33643, 740, 409, 6, 70, "Text",ExpressionUUID->"d35fd8e6-27e5-4d50-92a7-c55574bd23f2"],
-Cell[34055, 748, 1730, 47, 70, "Input",ExpressionUUID->"32f3e235-3ac7-4691-bdbc-5b8923c64f58"],
-Cell[35788, 797, 107, 0, 70, "Section",ExpressionUUID->"17b1c92a-592c-4d13-b379-87aaf27a2c6f"],
-Cell[35898, 799, 3635, 98, 70, "Input",ExpressionUUID->"de49a56f-7821-40be-84e1-353bf8aab50c"],
-Cell[39536, 899, 84, 0, 70, "Text",ExpressionUUID->"1e720cff-a668-4a62-9f12-7729c4a017a6"],
-Cell[39623, 901, 424, 6, 70, "Item",ExpressionUUID->"f9fd5a9e-c6f4-4871-b2d2-41a44a69f4ab"],
-Cell[40050, 909, 421, 6, 70, "Item",ExpressionUUID->"27ccfc12-5c11-43d8-abd8-1544cc0008e3"],
-Cell[40474, 917, 1068, 30, 70, "Input",ExpressionUUID->"998f515f-b3c8-46a5-a8ed-7d78668b345e"],
-Cell[41545, 949, 342, 5, 70, "Text",ExpressionUUID->"1223c6f8-bd42-4c00-ad8f-aa604cdee7e0"],
-Cell[41890, 956, 1261, 32, 70, "Input",ExpressionUUID->"030aa00e-c42e-473f-9646-25eea8d75310"],
-Cell[43154, 990, 126, 0, 70, "Subsection",ExpressionUUID->"c7492b6f-a41b-4669-a02e-eb4e9003eeeb"],
-Cell[43283, 992, 637, 9, 70, "Text",ExpressionUUID->"10e4935d-c4da-48eb-b06c-fa83d6935bd7"],
-Cell[43923, 1003, 5844, 155, 70, "Input",ExpressionUUID->"d8d84b51-dfb9-42ec-926e-39c347da6c33"],
-Cell[49770, 1160, 452, 6, 70, "Text",ExpressionUUID->"f4943e6f-c27d-40c2-bab6-bde0d0ca630a"],
-Cell[50225, 1168, 840, 11, 70, "Text",ExpressionUUID->"b082e379-daac-4223-8f06-83400c6ad7b8"],
-Cell[51068, 1181, 3808, 105, 70, "Input",ExpressionUUID->"ce3d7704-b695-4582-8e10-a4abe2d56e07"],
-Cell[54879, 1288, 570, 8, 70, "Text",ExpressionUUID->"63b21ddd-6411-4d9f-8a61-4db27d7e9116"],
-Cell[55452, 1298, 4642, 115, 70, "Input",ExpressionUUID->"1bbde299-cddb-4e20-a03d-589bf0a96cc2"],
-Cell[60097, 1415, 2234, 62, 70, "Input",ExpressionUUID->"10f1a341-43ce-401d-afa8-9dc2cba47b5b"],
-Cell[62334, 1479, 637, 9, 70, "Text",ExpressionUUID->"4122c68f-8a60-4dc4-a7ca-3eb4d76a93f3"],
-Cell[62974, 1490, 706, 18, 70, "Input",ExpressionUUID->"533fcd89-c479-41f6-b116-101c35a0a44b"],
-Cell[63683, 1510, 130, 0, 70, "Section",ExpressionUUID->"2b6f8014-af41-4723-bd3e-fd7725cbd98a"],
-Cell[63816, 1512, 515, 7, 70, "Text",ExpressionUUID->"eade91d1-74b3-438a-b521-d1693f55d61e"],
-Cell[64334, 1521, 5177, 127, 70, "Input",ExpressionUUID->"8df3c470-49a1-4760-99f7-b784aa5946e2"],
-Cell[69514, 1650, 429, 6, 70, "Item",ExpressionUUID->"e861d7d5-1eef-48ed-a049-6d922d74d6fb"],
-Cell[69946, 1658, 612, 8, 70, "Text",ExpressionUUID->"f7581965-c32d-4faf-bec6-20bb9ae8e2b0"],
-Cell[70561, 1668, 4695, 128, 70, "Input",ExpressionUUID->"5920d34b-7bdf-43d0-bce7-839be63638b0"],
-Cell[75259, 1798, 683, 9, 70, "Text",ExpressionUUID->"7cedf2aa-01b6-470f-8547-5a4065745147"],
-Cell[75945, 1809, 1570, 43, 70, "Input",ExpressionUUID->"cfd15695-a9e5-42b1-9e5a-d160ff6631ad"],
-Cell[77518, 1854, 521, 7, 70, "Text",ExpressionUUID->"dbe71ee9-d3f4-4dfe-8288-4cb76d6074ca"],
-Cell[78042, 1863, 2987, 78, 70, "Input",ExpressionUUID->"662d4a7d-fd5b-44d9-b1a8-f6ba481807c5"],
-Cell[81032, 1943, 1921, 51, 70, "Input",ExpressionUUID->"0f03eae6-8a19-46e7-9c83-81988d22b79c"],
-Cell[82956, 1996, 317, 5, 70, "Text",ExpressionUUID->"ae4294b8-3801-4fb6-b16a-f38862ba2875"],
-Cell[83276, 2003, 104, 0, 70, "Section",ExpressionUUID->"0a2f208b-3112-45ed-80ad-63ac07751255"],
-Cell[83383, 2005, 412, 6, 70, "Text",ExpressionUUID->"bbca4665-cb09-49be-9029-b395d6f620c6"],
-Cell[83798, 2013, 317, 5, 70, "Item",ExpressionUUID->"909c829c-af73-4083-8b3d-652f54690a67"],
-Cell[84118, 2020, 186, 3, 70, "Item",ExpressionUUID->"2fa9fba0-a4a3-4790-9224-4c08cf0618e6"],
-Cell[84307, 2025, 352, 5, 70, "Item",ExpressionUUID->"0cacf6ac-80ba-436d-a13f-e414640173f8"],
-Cell[84662, 2032, 301, 4, 70, "Item",ExpressionUUID->"483eb52c-64ec-436e-90a3-f7ac29627f36"],
-Cell[84966, 2038, 13360, 322, 70, "Input",ExpressionUUID->"c648e2dd-f175-49a8-bb84-b5bffe6121b0"],
-Cell[98329, 2362, 561, 8, 70, "Text",ExpressionUUID->"2ff34992-4e35-404e-93d3-fc50d10dce18"],
-Cell[98893, 2372, 114, 0, 70, "Subsection",ExpressionUUID->"2c90084f-fb5f-4592-a2d3-5a2d621ea063"],
-Cell[99010, 2374, 571, 8, 70, "Text",ExpressionUUID->"c1ebe614-f42d-4260-9e7e-5363147af98a"],
-Cell[99584, 2384, 3961, 98, 70, "Input",ExpressionUUID->"785177cf-7719-4615-a637-29da865ca3b6"],
-Cell[103548, 2484, 122, 0, 70, "Subsection",ExpressionUUID->"10f5f0cb-d82c-4a9d-ae25-558cc9be2bc5"],
-Cell[103673, 2486, 419, 6, 70, "Text",ExpressionUUID->"3ef740f2-a0e8-4a97-b24d-41834dec951f"],
-Cell[104095, 2494, 3458, 85, 70, "Input",ExpressionUUID->"83876993-de63-434c-b228-7bc50fc84ed3"],
-Cell[107556, 2581, 130, 0, 70, "Subsection",ExpressionUUID->"84c3d805-e14a-4d96-9014-5fc228d07fc4"],
-Cell[107689, 2583, 672, 9, 70, "Text",ExpressionUUID->"cd5f610f-8417-4fc1-8303-077a99acaca5"],
-Cell[108364, 2594, 4500, 111, 70, "Input",ExpressionUUID->"b50851e7-a6ba-48f5-9b53-419221d0f3fe"],
-Cell[112867, 2707, 448, 6, 70, "Text",ExpressionUUID->"08f88820-f024-4cfb-a089-18003837f786"],
-Cell[113318, 2715, 3502, 96, 70, "Input",ExpressionUUID->"e9061e38-5a79-465e-8acf-1079b471b88d"],
-Cell[116823, 2813, 84, 0, 70, "Section",ExpressionUUID->"4826edca-ed9b-4d2c-b7d5-3b3e8504f59d"],
-Cell[116910, 2815, 445, 6, 70, "Item",ExpressionUUID->"597d9da7-67fe-49ef-ac1d-983186cfbd63"],
-Cell[117358, 2823, 262, 4, 70, "Item",ExpressionUUID->"1d2a916b-e481-4150-9816-c7f8fae35aac"],
-Cell[117623, 2829, 297, 4, 70, "Item",ExpressionUUID->"74dbd73a-2e4d-46e9-a4a9-7a8873c22eb6"],
-Cell[117923, 2835, 219, 3, 70, "Item",ExpressionUUID->"e84c5293-94d3-4343-8c87-a809beb79358"],
-Cell[118145, 2840, 274, 4, 70, "Item",ExpressionUUID->"eea601e5-5328-4915-96d8-7cb7c803fab7"],
-Cell[118422, 2846, 287, 4, 70, "Item",ExpressionUUID->"eea78876-506c-47c0-8372-5fb16c1c75b2"],
-Cell[118712, 2852, 235, 4, 70, "Item",ExpressionUUID->"45582f9f-fe7c-4ba5-9f4b-949e41c1fad5"],
-Cell[118950, 2858, 299, 4, 70, "Item",ExpressionUUID->"aa9de046-6b6a-4b8b-86d0-2be1bc5fd4fd"],
-Cell[119252, 2864, 171, 2, 70, "Item",ExpressionUUID->"3936f363-4dce-4b47-b068-14313c57f61a"]
+Cell[1460, 33, 9266, 156, 70, "Text",ExpressionUUID->"72ddec97-5902-46ba-bc28-2c98397c6b52"],
+Cell[10729, 191, 103, 0, 70, "Title",ExpressionUUID->"2bf3e01a-e853-4f19-b8c6-3e1bbc5fc6aa"],
+Cell[10835, 193, 238, 3, 70, "Subtitle",ExpressionUUID->"ce97c592-f757-47bf-b2f8-3e273342735f"],
+Cell[11076, 198, 210, 4, 70, "Text",ExpressionUUID->"323c2843-a6b4-4f10-9b61-c350e47ebd12"],
+Cell[11289, 204, 177, 3, 70, "Text",ExpressionUUID->"553b5879-63f5-42d8-8920-392441b2d9b2"],
+Cell[11469, 209, 99, 0, 70, "Section",ExpressionUUID->"c6d65375-1292-432a-ba8f-e7ea8ec627cf"],
+Cell[11571, 211, 459, 6, 70, "Text",ExpressionUUID->"dbd26496-2b1f-41ba-a059-6bd2aa7f70c5"],
+Cell[12033, 219, 783, 21, 70, "Input",ExpressionUUID->"4c0e14ea-b5fc-4062-8222-cd5be8f5bca2"],
+Cell[12819, 242, 105, 0, 70, "Section",ExpressionUUID->"e9c19e64-241d-4287-be25-108f33660add"],
+Cell[12927, 244, 685, 10, 70, "Text",ExpressionUUID->"cfc4cbc6-5de8-471a-b5e8-dfd038e6e68e"],
+Cell[13615, 256, 264, 4, 70, "Item",ExpressionUUID->"439e3c97-b6b9-42fd-8ee2-9f0df252abe9"],
+Cell[13882, 262, 141, 2, 70, "Item",ExpressionUUID->"903737d7-f4ba-4e60-bd8f-657a9d7c9017"],
+Cell[14026, 266, 313, 4, 70, "Item",ExpressionUUID->"12dc9bf7-f924-4342-aff4-41c0656d38f7"],
+Cell[14342, 272, 455, 6, 70, "Item",ExpressionUUID->"7164e630-ffae-4136-b076-d1a87db0a681"],
+Cell[14800, 280, 656, 9, 70, "Text",ExpressionUUID->"8766fe86-2168-4091-a9be-0f8eb5ea9873"],
+Cell[15459, 291, 393, 6, 70, "Text",ExpressionUUID->"0264fcd7-5521-4518-a29b-f3c55e041f2a"],
+Cell[15855, 299, 141, 1, 70, "Section",ExpressionUUID->"b57a35ea-3f52-4248-a141-76e48d17daf9"],
+Cell[15999, 302, 168, 3, 70, "Text",ExpressionUUID->"52ebc7f5-97a5-4a77-8f4b-b49d3d479ac3"],
+Cell[16170, 307, 406, 6, 70, "Item",ExpressionUUID->"46fad510-5660-4bf4-a5b8-d27444823284"],
+Cell[16579, 315, 343, 5, 70, "Item",ExpressionUUID->"3697fa6b-e8de-44cc-815f-e0815f43a07f"],
+Cell[16925, 322, 428, 6, 70, "Item",ExpressionUUID->"fe1a21f5-9345-46e8-9e55-b25691c74402"],
+Cell[17356, 330, 332, 5, 70, "Item",ExpressionUUID->"5858a9fb-5299-4b89-ad52-a4aa648cad24"],
+Cell[17691, 337, 412, 6, 70, "Text",ExpressionUUID->"f543338d-2dd4-4446-8444-5d59b8a8f1f4"],
+Cell[18106, 345, 117, 0, 70, "Section",ExpressionUUID->"16e64f16-8d6b-4df1-a0f9-5e4b4fad4608"],
+Cell[18226, 347, 713, 10, 70, "Text",ExpressionUUID->"aa83d7ff-4373-4858-b212-86f558c13f1b"],
+Cell[18942, 359, 2785, 72, 70, "Input",ExpressionUUID->"da9513ad-ed11-4dbe-a7b0-78ef4d547c04"],
+Cell[21730, 433, 84, 0, 70, "Text",ExpressionUUID->"9f274688-fba2-4f3f-a3ea-50e94c87b641"],
+Cell[21817, 435, 257, 4, 70, "Item",ExpressionUUID->"41291641-0d3d-479f-a47f-d2b9f0a9b8c0"],
+Cell[22077, 441, 578, 8, 70, "Item",ExpressionUUID->"f760d7bb-302c-424a-a758-875a39364391"],
+Cell[22658, 451, 246, 4, 70, "Item",ExpressionUUID->"d1ced653-4b00-44e0-ba76-7d44e26bb4ee"],
+Cell[22907, 457, 446, 10, 70, "Input",ExpressionUUID->"d635f64d-3510-4692-8520-8e24ac47d4ca"],
+Cell[23356, 469, 291, 4, 70, "Text",ExpressionUUID->"1e61d01d-2ac0-455b-9f5a-e439ccacf0d0"],
+Cell[23650, 475, 912, 21, 70, "Input",ExpressionUUID->"91d29532-4b76-4c49-8004-7bdc245313b3"],
+Cell[24565, 498, 97, 0, 70, "Section",ExpressionUUID->"e7c86a34-deaa-4287-b3ee-395371ddda7d"],
+Cell[24665, 500, 266, 4, 70, "Text",ExpressionUUID->"0fce70af-639a-4468-a9ef-1f31ec7fbf8d"],
+Cell[24934, 506, 132, 0, 70, "Item",ExpressionUUID->"2083b5c3-b5b5-416e-80aa-de4ae473745f"],
+Cell[25069, 508, 207, 3, 70, "Item",ExpressionUUID->"757c333a-7e92-4346-ae69-9eb0ea05b204"],
+Cell[25279, 513, 162, 3, 70, "Item",ExpressionUUID->"1d6111b2-8d37-4601-b468-359ef44a6d2b"],
+Cell[25444, 518, 291, 4, 70, "Item",ExpressionUUID->"6bc776c7-0f3d-4691-869b-2b75741795c3"],
+Cell[25738, 524, 210, 3, 70, "Text",ExpressionUUID->"66cd2638-99e2-47ae-a24c-7995007777f6"],
+Cell[25951, 529, 763, 21, 70, "Input",ExpressionUUID->"73889ba0-1be1-4c55-9f16-02fb5d059fb7"],
+Cell[26717, 552, 240, 4, 70, "Text",ExpressionUUID->"1a520d1a-c2c5-4253-a324-d60cd5a8905a"],
+Cell[26960, 558, 500, 13, 70, "Input",ExpressionUUID->"8888370a-c49c-4443-b0ee-9996db754cbe"],
+Cell[27463, 573, 269, 4, 70, "Text",ExpressionUUID->"73329a7d-0ff3-4f06-9928-d33646db9ca5"],
+Cell[27735, 579, 109, 0, 70, "Section",ExpressionUUID->"178983c2-5aa4-491a-a29a-6744242a38e0"],
+Cell[27847, 581, 1504, 43, 70, "Input",ExpressionUUID->"f057c0a0-774a-41f5-9784-edc5d546c5fe"],
+Cell[29354, 626, 84, 0, 70, "Text",ExpressionUUID->"14591ebb-3f71-497e-8ff6-71a249b3d367"],
+Cell[29441, 628, 538, 7, 70, "Item",ExpressionUUID->"57d314ee-8fe9-4fe4-8dff-3f0058e548a9"],
+Cell[29982, 637, 240, 4, 70, "Item",ExpressionUUID->"662168af-dfa5-434c-a133-6bc74b317068"],
+Cell[30225, 643, 226, 3, 70, "Item",ExpressionUUID->"70d06c58-735e-40ce-a1f2-e0a49d71069a"],
+Cell[30454, 648, 152, 2, 70, "Text",ExpressionUUID->"52ea615e-40d7-42ff-82be-e2f175adf1e3"],
+Cell[30609, 652, 974, 28, 70, "Input",ExpressionUUID->"2d3755c7-4d5a-4a6c-a98c-ec79d4b5b0d6"],
+Cell[31586, 682, 164, 3, 70, "Text",ExpressionUUID->"3ec354eb-eedd-48f3-be52-d5d4628dad8e"],
+Cell[31753, 687, 152, 2, 70, "Text",ExpressionUUID->"bab764b9-15bd-4200-959c-f7461cdc97df"],
+Cell[31908, 691, 1732, 47, 70, "Input",ExpressionUUID->"fcea7fe6-598f-4408-a09e-e4a9bde897cd"],
+Cell[33643, 740, 409, 6, 70, "Text",ExpressionUUID->"b69fb90e-a027-42a2-9898-fcc52b079378"],
+Cell[34055, 748, 1730, 47, 70, "Input",ExpressionUUID->"4cb0d602-11ce-459e-9d0a-c134744af250"],
+Cell[35788, 797, 107, 0, 70, "Section",ExpressionUUID->"c53744bb-6e58-4055-8fa0-a437e7bf3610"],
+Cell[35898, 799, 3635, 98, 70, "Input",ExpressionUUID->"80faed35-4973-459d-ad26-da930d147d31"],
+Cell[39536, 899, 84, 0, 70, "Text",ExpressionUUID->"f570ca46-669b-4b2c-ab18-f74860da05b3"],
+Cell[39623, 901, 424, 6, 70, "Item",ExpressionUUID->"6897cc9e-2504-4a6b-ab3c-fa8dc2968b8a"],
+Cell[40050, 909, 421, 6, 70, "Item",ExpressionUUID->"02d945c9-0ee7-4bb8-9669-8a477babce7d"],
+Cell[40474, 917, 1068, 30, 70, "Input",ExpressionUUID->"05e5ca64-e89e-46b1-a139-c2a0b4dbee45"],
+Cell[41545, 949, 342, 5, 70, "Text",ExpressionUUID->"40971914-90e6-480d-b055-9721e9309b8a"],
+Cell[41890, 956, 1261, 32, 70, "Input",ExpressionUUID->"a246e622-e1b6-4dd1-b32f-4c16fd2d4ef8"],
+Cell[43154, 990, 126, 0, 70, "Subsection",ExpressionUUID->"5e1ac67e-efa9-4b45-a237-037c658367ba"],
+Cell[43283, 992, 637, 9, 70, "Text",ExpressionUUID->"7903b9d6-c7b7-4e84-8d22-a426f26dd6bb"],
+Cell[43923, 1003, 5844, 155, 70, "Input",ExpressionUUID->"00b1abdc-dcc6-432b-8149-97511e996b95"],
+Cell[49770, 1160, 452, 6, 70, "Text",ExpressionUUID->"a5b5e3f1-4cb1-4602-a752-06d04fdf2168"],
+Cell[50225, 1168, 840, 11, 70, "Text",ExpressionUUID->"afb871b6-313c-430f-b953-d434b13c9fa8"],
+Cell[51068, 1181, 3808, 105, 70, "Input",ExpressionUUID->"156c51da-adfc-487f-818c-db06085d6189"],
+Cell[54879, 1288, 570, 8, 70, "Text",ExpressionUUID->"cfff18cb-4aff-4d2e-8670-2feb7d033555"],
+Cell[55452, 1298, 4642, 115, 70, "Input",ExpressionUUID->"f4b1d182-26d4-4bd2-9385-76660317238c"],
+Cell[60097, 1415, 2234, 62, 70, "Input",ExpressionUUID->"44cf15e7-92d1-4d98-b8dc-6b1be2c2e619"],
+Cell[62334, 1479, 637, 9, 70, "Text",ExpressionUUID->"5e904908-574d-4507-88e6-9f272f9381c9"],
+Cell[62974, 1490, 706, 18, 70, "Input",ExpressionUUID->"214c8381-429c-4991-8305-72b62a7e5867"],
+Cell[63683, 1510, 130, 0, 70, "Section",ExpressionUUID->"66875e97-fd6f-40bd-adfd-e742606f5d2e"],
+Cell[63816, 1512, 515, 7, 70, "Text",ExpressionUUID->"b3716900-ad6c-4730-a34c-2bddcb994a87"],
+Cell[64334, 1521, 5177, 127, 70, "Input",ExpressionUUID->"01c86d65-d550-4a5f-958e-c3d3d26a0876"],
+Cell[69514, 1650, 429, 6, 70, "Item",ExpressionUUID->"d2030364-8334-4e6f-a63b-07e6bc899f29"],
+Cell[69946, 1658, 612, 8, 70, "Text",ExpressionUUID->"68710eac-5c13-4955-a99f-f0e2cc2516f0"],
+Cell[70561, 1668, 4695, 128, 70, "Input",ExpressionUUID->"bc8567a4-5b8f-47b2-b50c-c7708e45b1e4"],
+Cell[75259, 1798, 683, 9, 70, "Text",ExpressionUUID->"9adf3004-eb85-42da-9d6f-f9ab0394e5af"],
+Cell[75945, 1809, 1570, 43, 70, "Input",ExpressionUUID->"8f89db39-03c3-4f8b-8880-b50ef9e587e7"],
+Cell[77518, 1854, 521, 7, 70, "Text",ExpressionUUID->"63ffe832-105b-4c61-af65-b72062f6dcbd"],
+Cell[78042, 1863, 2987, 78, 70, "Input",ExpressionUUID->"0a7ba0bb-bf06-4b7f-ae89-f48b76f2dc58"],
+Cell[81032, 1943, 1921, 51, 70, "Input",ExpressionUUID->"e03b70e6-6c17-4df7-b5cb-ab5ac0215da4"],
+Cell[82956, 1996, 317, 5, 70, "Text",ExpressionUUID->"4d4178a0-8c6f-4052-9644-11b7c4916052"],
+Cell[83276, 2003, 104, 0, 70, "Section",ExpressionUUID->"460044ac-294a-49c8-ab3d-a10b9387f98c"],
+Cell[83383, 2005, 412, 6, 70, "Text",ExpressionUUID->"329b818e-15b4-4ee1-b999-4641dbe2e530"],
+Cell[83798, 2013, 317, 5, 70, "Item",ExpressionUUID->"ac8f7e03-9e31-4121-87fc-33593955f243"],
+Cell[84118, 2020, 186, 3, 70, "Item",ExpressionUUID->"47bcf71f-bb7a-4c51-b689-1166d3884235"],
+Cell[84307, 2025, 352, 5, 70, "Item",ExpressionUUID->"e529996d-446f-47ce-9dca-f4273b89d669"],
+Cell[84662, 2032, 301, 4, 70, "Item",ExpressionUUID->"a126c307-9b4a-4c3e-ba39-6b4b39cf7a1d"],
+Cell[84966, 2038, 13360, 322, 70, "Input",ExpressionUUID->"8f8ee629-c0f9-4442-94b2-d15c0f576628"],
+Cell[98329, 2362, 561, 8, 70, "Text",ExpressionUUID->"3632a864-bcc7-46d9-a5f1-7a7a02b6c12f"],
+Cell[98893, 2372, 114, 0, 70, "Subsection",ExpressionUUID->"a68608fd-29b9-47d2-99b6-7cc5622f88d9"],
+Cell[99010, 2374, 571, 8, 70, "Text",ExpressionUUID->"b1a613f8-6a4c-4fd9-894f-e368d9311b5c"],
+Cell[99584, 2384, 3961, 98, 70, "Input",ExpressionUUID->"ab070c40-a10d-45a8-b47c-94a0f6a80ccd"],
+Cell[103548, 2484, 122, 0, 70, "Subsection",ExpressionUUID->"3c716678-eefa-4623-acc5-d1b7825f1162"],
+Cell[103673, 2486, 419, 6, 70, "Text",ExpressionUUID->"4a88a5b6-eb2b-4124-be28-cf64a3086458"],
+Cell[104095, 2494, 3458, 85, 70, "Input",ExpressionUUID->"5319becd-4e33-4046-8312-e1fe027e4483"],
+Cell[107556, 2581, 130, 0, 70, "Subsection",ExpressionUUID->"f1178360-b3db-462f-9535-3c8db81bafd1"],
+Cell[107689, 2583, 672, 9, 70, "Text",ExpressionUUID->"8b317d8f-d2c9-4e82-9488-7ea3d68f6f8a"],
+Cell[108364, 2594, 4500, 111, 70, "Input",ExpressionUUID->"2a857a29-6349-4c4e-9d6a-a3aff544b27c"],
+Cell[112867, 2707, 448, 6, 70, "Text",ExpressionUUID->"f930f365-685b-4c3c-8b71-19dd84fdef9e"],
+Cell[113318, 2715, 3502, 96, 70, "Input",ExpressionUUID->"5a461986-bd5b-46b2-b8eb-704cbda691ae"],
+Cell[116823, 2813, 84, 0, 70, "Section",ExpressionUUID->"650d5776-dc68-4f56-9a0a-90a7f7dde8bd"],
+Cell[116910, 2815, 445, 6, 70, "Item",ExpressionUUID->"0265c4ff-656c-4f08-ab7b-d964c73f0c8f"],
+Cell[117358, 2823, 262, 4, 70, "Item",ExpressionUUID->"bfa54f73-2141-4dcb-b1be-09cd329ad8ef"],
+Cell[117623, 2829, 297, 4, 70, "Item",ExpressionUUID->"3cfcc0c1-5a71-495b-b38a-5f147fc93ab0"],
+Cell[117923, 2835, 219, 3, 70, "Item",ExpressionUUID->"54201e11-1d40-4120-ad6a-ead9ca60a941"],
+Cell[118145, 2840, 274, 4, 70, "Item",ExpressionUUID->"30e3f9c9-862f-4125-8472-17066d2d412a"],
+Cell[118422, 2846, 287, 4, 70, "Item",ExpressionUUID->"aef6f5c5-e7cd-44c8-8fa2-8bfe07481e73"],
+Cell[118712, 2852, 235, 4, 70, "Item",ExpressionUUID->"a53371a1-0531-4d64-8e75-32ad8b8bddc4"],
+Cell[118950, 2858, 299, 4, 70, "Item",ExpressionUUID->"1a6a5b3d-d0f9-4ddc-943d-18c67a5e7be6"],
+Cell[119252, 2864, 171, 2, 70, "Item",ExpressionUUID->"b8948c48-74c2-44e9-860e-4bea0132a695"]
 }
 ]
 *)

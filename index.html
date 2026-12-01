@@ -163,7 +163,7 @@ function ccnApp(o) {
 </script>
 <script>
 {
-  const BUILD = "2026.12.01-2054", UPDATED = "2026-12-01 20:54";
+  const BUILD = "2026.12.01-2057", UPDATED = "2026-12-01 20:57";
   const el = document.getElementById("ccn-say"), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); };
   document.getElementById("ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
   ccnApp({ cachePrefix: "gp-home-", build: BUILD, what: "the home page", What: "Geometric phase", title: "Geometric phase", say,

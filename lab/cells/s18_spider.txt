@@ -1,0 +1,33 @@
+(* ===== 18  Spider walking: eight legs, two sets of feet ===== *)
+Block[{hips, beta, reach, sides, phases, legPhase, stanceQ, swing, foot, connectionAt, stride, p0, straight, lost, $gpCoordinates},   (* this section's own names: nothing here reaches another section *)
+  (* Spiders walk in the alternating tetrapod (Wilson 1967): L1, R2, L3, R4 step together, then R1, L2, R3, L4. Walking is
+     principally kinematic, like slithering (Zhao et al., PNAS 2022), and its motion comes from switching which feet are down
+     (Hari Prasad, Hatton and Jayaram, 2023). 🗣 Ours: the spider's layout, in body lengths, and the force law: the body moves
+     so that the feet on the ground slip least (no inertia), as for the sidewinder in §17. *)
+  hips = Join[Table[{x, 0.1}, {x, {0.12, 0.04, -0.04, -0.12}}], Table[{x, -0.1}, {x, {0.12, 0.04, -0.04, -0.12}}]];
+  beta = {50, 80, 105, 135} Degree; reach = {1.0, 0.85, 0.8, 1.0}; sides = {1, 1, 1, 1, -1, -1, -1, -1};
+  phases = Pi {0, 1, 0, 1, 1, 0, 1, 0};                                   (* legs L1..L4, R1..R4 *)
+  legPhase[tau_, i_] := Mod[tau - phases[[i]], 2. Pi];
+  stanceQ[tau_, i_, p_] := ! MemberQ[p["lost"], i] && (! p["lift"] || legPhase[tau, i] < Pi);
+  (* each foot is swept back from +A to −A on the ground and carried forward in the air; k makes the left legs sweep more *)
+  swing[tau_, i_, p_] := p["A"] (1 + sides[[i]] p["k"]) Cos[legPhase[tau, i]];
+  foot[tau_, i_, p_] := With[{a = beta[[Mod[i - 1, 4] + 1]] - swing[tau, i, p]}, hips[[i]] + reach[[Mod[i - 1, 4] + 1]] {Cos[a], sides[[i]] Sin[a]}];
+  (* the connection: one for each set of feet on the ground, from the balance of their friction forces *)
+  connectionAt[tau_?NumericQ, p_] := Module[{d = 10.^-5, K = ConstantArray[0., {3, 3}], F = {0., 0., 0.}, q, M},
+    Do[If[stanceQ[tau, i, p], q = foot[tau, i, p]; M = {{1, 0, -q[[2]]}, {0, 1, q[[1]]}};
+       K += Transpose[M] . M; F += Transpose[M] . ((foot[tau + d, i, p] - foot[tau - d, i, p])/(2 d))], {i, 8}];
+    lie[gSE[2]] @@ (-LinearSolve[K, F])];
+  (* the geometric phase of one stride: the product of the small motions, in the language's own operators *)
+  stride[p_, n_ : 360] := Module[{g = identityElem[gSE[2]], h = 2. Pi/n}, Do[g = g \[SmallCircle] Exp[h connectionAt[(k - 1/2) h, p]], {k, n}]; coords[g]];
+  p0 = <|"A" -> 0.35, "k" -> 0., "lift" -> True, "lost" -> {}|>;
+  Print[straight = stride[p0]];
+  check["the tetrapod walks straight ahead, more than a body length a stride", straight[[1]] > 1 && Abs[straight[[2]]] < 0.01 && Abs[straight[[3]]] < 10^-6];
+  check["with every foot on the ground the same leg movements buy nothing: the stride goes out and back along one line in shape space",
+    Max[Abs[stride[Append[p0, "lift" -> False]]]] < 10^-9];
+  check["backward: A to −A walks the same distance the other way", Abs[stride[Append[p0, "A" -> -0.35]][[1]] + straight[[1]]] < 10^-9];
+  check["differential: the left legs sweeping more turn the spider to the right, and −k mirrors it",
+    With[{r = stride[Append[p0, "k" -> 0.3]][[3]], l = stride[Append[p0, "k" -> -0.3]][[3]]}, r < 0 && Abs[r + l] < 10^-6]];
+  Print[lost = stride[Append[p0, "lost" -> {1, 8}]]];
+  check["without L1 and R4 (Wilshin et al. 2018) it keeps its speed but drifts more than 10 degrees to the left",
+    Abs[lost[[1]]/straight[[1]] - 1] < 0.05 && ArcTan[lost[[1]], lost[[2]]] > 10 Degree]
+]

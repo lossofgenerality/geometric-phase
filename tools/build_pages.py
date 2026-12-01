@@ -1,4 +1,4 @@
-"""Build every page of the site with one build number: the home page, the animations page, the Lab and the parametric plants.
+"""Build every page of the site with one build number: the home page, the animations page, the Lab, the parametric plants, sidewinding and the spider.
    One source each: src/home/, src/docs-template.html, lab/page/, src/grammars-template.html; shared scripts in src/js/."""
 import base64 as _b64
 import pathlib, datetime, re, subprocess, sys
@@ -17,8 +17,9 @@ a = re.sub(r'<div class="appbar">.*?</div>\n', '<div class="appbar"><a class="cc
 a = re.sub(r"\{ const el = document.getElementById\('ccn-say'\).*?sw: false \}\); \}", "", a, flags=re.S)
 (R/"docs/artifact.html").write_text(a)
 # the sidewinding page, and its claude.ai copy
-for src, dst, nb in [("src/sidewinding-template.html", "sidewinding", "Sidewinding.nb")]:
-    sq = inline(inline(inline((R/src).read_text(), "CCNAPP", "src/js/ccn-app.js"), "BUNDLE", "src/js/bundle.js"), "SIDEWIND", "src/js/sidewind.js").replace("__BUILD__", BUILD)
+for src, dst, nb, tag, js in [("src/sidewinding-template.html", "sidewinding", "Sidewinding.nb", "SIDEWIND", "src/js/sidewind.js"),
+                              ("src/spider-template.html", "spider", "Spider-Walking.nb", "SPIDER", "src/js/spider.js")]:
+    sq = inline(inline(inline((R/src).read_text(), "CCNAPP", "src/js/ccn-app.js"), "BUNDLE", "src/js/bundle.js"), tag, js).replace("__BUILD__", BUILD)
     (R/dst/"index.html").write_text(sq)
     sa = re.sub(r'<div class="appbar">.*?</div>\n', '<div class="appbar"><a class="ccn-logo" href="https://lossofgenerality.github.io/geometric-phase/" aria-label="Computational Classnotes"><picture><source srcset="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="https://lossofgenerality.github.io/geometric-phase/brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a></div>\n', sq, count=1, flags=re.S)
     sa = re.sub(r"\{ const el = document.getElementById\('ccn-say'\).*?sw: false \}\); \}", "", sa, flags=re.S)
@@ -41,7 +42,7 @@ print("site build", BUILD)
 def _datauri(name):
     return "data:image/png;base64," + _b64.b64encode((R/"brand"/(name + "-360.png")).read_bytes()).decode()
 SITE = "https://lossofgenerality.github.io/geometric-phase/brand/"
-for f in [R/"docs/artifact.html", R/"lab/page/artifact.html", R/"grammars/artifact.html", R/"sidewinding/artifact.html"]:
+for f in [R/"docs/artifact.html", R/"lab/page/artifact.html", R/"grammars/artifact.html", R/"sidewinding/artifact.html", R/"spider/artifact.html"]:
     s = f.read_text()
     s = s.replace(SITE + "ccn-brand-stacked-on-dark.png", _datauri("ccn-brand-stacked-on-dark")).replace(SITE + "ccn-brand-stacked.png", _datauri("ccn-brand-stacked"))
     f.write_text(s)

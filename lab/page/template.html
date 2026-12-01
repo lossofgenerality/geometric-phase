@@ -110,6 +110,7 @@ __CSS__
 __BUNDLE__
 __CCNAPP__
 __SIDEWIND__
+__SPIDER__
 </script>
 <script>
 {
@@ -124,11 +125,11 @@ const PARTS = [
  ["Part I · Foundations", [["s01", "1", "Vectors and frames"], ["s02", "2", "Vector calculus as forms"], ["s03", "3", "Curves and surfaces"]]],
  ["Part II · Manifolds", [["s04", "4", "Charts and tangent vectors"], ["s05", "5", "Vector fields and flows"], ["s06", "6", "Differential forms"], ["s07", "7", "Lie groups"]]],
  ["Part III · Bundles", [["s08", "8", "Bundles and connections"], ["s09", "9", "Curvature and holonomy"], ["s10", "10", "Nonholonomic constraints"]]],
- ["Part IV · The geometric phase", [["s11", "11", "Foucault's pendulum"], ["s12", "12", "Berry's phase"], ["s13", "13", "Locomotion"], ["s14", "14", "Turning without pushing"], ["s15", "15", "Swimming slowly"], ["s16", "16", "Choosing a gait"], ["s17", "17", "Sidewinding"]]],
+ ["Part IV · The geometric phase", [["s11", "11", "Foucault's pendulum"], ["s12", "12", "Berry's phase"], ["s13", "13", "Locomotion"], ["s14", "14", "Turning without pushing"], ["s15", "15", "Swimming slowly"], ["s16", "16", "Choosing a gait"], ["s17", "17", "Sidewinding"], ["s18", "18", "Spider walking"]]],
  ["Practice", [["quiz", "✓", "Self-check"], ["wolfram", "WL", "Wolfram Language"], ["connect", "🔑", "Connect"]]]
 ];
 const LEDE = {
- start: "Every section of this Lab is written in one algebraic language: the symbols of Kelly and Murray's Geometric Phases and Robotic Locomotion (1994), given their mathematics in Wolfram Language. One identity runs through all seventeen sections: a connection's curvature is the phase per unit area.",
+ start: "Every section of this Lab is written in one algebraic language: the symbols of Kelly and Murray's Geometric Phases and Robotic Locomotion (1994), given their mathematics in Wolfram Language. One identity runs through all eighteen sections: a connection's curvature is the phase per unit area.",
  s01: "A rotation is the exponential of an element of 𝔰𝔬(3). The hat turns a vector ω into the matrix of ω×, and the Lie bracket of 𝔰𝔬(3) is the cross product. Turn the axis and the angle; the orange frame is exp(ω̂) applied to the grey one.",
  s02: "grad, curl and div are one operator, the exterior derivative ⅆ. Green's theorem is Stokes' theorem in the plane: the circulation of w round a rectangle equals the integral of ⅆw over it. Resize the rectangle: the two numbers move together.",
  s03: "A surface's frame connection has the Gauss curvature times the area as its derivative, so Gauss–Bonnet is an area rule. On the torus the outside curves like a sphere and the inside like a saddle; they cancel exactly.",
@@ -146,6 +147,7 @@ const LEDE = {
  s15: "Three spheres in syrup. Without hydrodynamic interaction no stroke moves them (Purcell's scallop theorem). With it, the curvature is −7a/(12L²), and a square stroke of side ε moves the swimmer (7/12) a (ε/L)².",
  s16: "A gait earns its motion where it encloses curvature. Click the map to place a circular gait of the space robot's arms: the turn follows the colour beneath it.",
  s17: "The sidewinder rattlesnake moves with two waves a quarter-cycle apart: one bends the body, one lifts it (Astley et al., 2015). The links in contact barely slip, and the snake travels at right angles to itself, half a body length a cycle. Shift the vertical wave by 180° and it goes back without turning; grade the bending and it steers; make the vertical wave 0.6 times as dense and it spins almost in place. The full page, with the bundle picture: Sidewinding.",
+ s18: "A spider walks on two sets of four feet, L1, R2, L3, R4 and then R1, L2, R3, L4: the alternating tetrapod (Wilson, 1967). With every foot kept on the ground the same leg movements buy nothing, because the stride goes out and back along one line in shape space; the spider walks because the stroke out and the stroke back are made with different feet down, two connections on the two halves of one line. Sweep one side more and it turns; lose L1 and R4 and it keeps its speed but drifts. The full page, with the bundle picture: Spider walking.",
  quiz: "Eight questions on the ideas of the Lab.",
  wolfram: "A free cell with the whole language loaded. Write in the paper's symbols; the buttons insert them.",
  connect: "In the hosted copy of the Lab, the cells run through your own connector to the CCN Cloud. On the Lab's own site they run on the Lab's kernel in the CCN Cloud: enter the CCN Key."
@@ -540,6 +542,36 @@ DEMOS.s17 = (fig, ctr, read) => {
   setMode("straight"); requestAnimationFrame(step);
 };
 
+DEMOS.s18 = (fig, ctr, read) => {
+  const P0 = { gait: "tetrapod", A: 0.35, k: 0, duty: 0.5, lost: [], lift: true }, MODES = { "tetrapod": {}, "backward": { A: -0.35 }, "turning (k = 0.3)": { k: 0.3 }, "sharp turn (k = 2)": { k: 2 }, "wave gait": { gait: "wave", duty: 0.75 }, "L1 and R4 lost": { lost: ["L1", "R4"] }, "every foot down": { lift: false } };
+  let p = Object.assign({}, P0), tau = 0, g = [0, 0, 0], run = !reduced, marks = [], path = [], per = null, view = [0, 0];
+  const setMode = m => { p = Object.assign({}, P0, MODES[m]); per = SPIDER.stride(p, 360); };
+  const { redraw } = canvasFig(fig, (G, W, H) => { G.clearRect(0, 0, W, H); const sc = Math.min(W, H) / 4.2;
+    view[0] += (g[0] - view[0]) * 0.05; view[1] += (g[1] - view[1]) * 0.05;
+    const X = x => W / 2 + (x - view[0]) * sc, Y = y => H / 2 - (y - view[1]) * sc, c = Math.cos(g[2]), s = Math.sin(g[2]), w = ([x, y]) => [g[0] + c * x - s * y, g[1] + s * x + c * y];
+    G.fillStyle = css("--muted"); marks.forEach(([x, y]) => G.fillRect(X(x) - 1, Y(y) - 1, 2, 2));
+    G.strokeStyle = css("--accent"); G.globalAlpha = 0.6; G.beginPath(); path.forEach(([x, y], i) => i ? G.lineTo(X(x), Y(y)) : G.moveTo(X(x), Y(y))); G.stroke(); G.globalAlpha = 1;
+    G.lineCap = "round";
+    for (let i = 0; i < 8; i++) { if (p.lost.includes(SPIDER.LEGS[i])) continue; const h = w(SPIDER.HIPS[i]), f0 = SPIDER.foot(tau, i, p), f = w(f0), hp = SPIDER.HIPS[i], kn = w([hp[0] + 0.45 * (f0[0] - hp[0]) * 1.1, hp[1] + 0.45 * (f0[1] - hp[1]) * 1.1]), down = SPIDER.stanceQ(tau, i, p);
+      G.strokeStyle = down ? css("--ink") : "#c9a46a"; G.lineWidth = down ? 3 : 2; G.beginPath(); G.moveTo(X(h[0]), Y(h[1])); G.lineTo(X(kn[0]), Y(kn[1])); G.lineTo(X(f[0]), Y(f[1])); G.stroke(); }
+    G.fillStyle = css("--ink"); [[0, 0, 0.2, 0.14], [-0.48, 0, 0.3, 0.2]].forEach(([x, y, a, b]) => { const q = w([x, y]); G.beginPath(); G.ellipse(X(q[0]), Y(q[1]), a * sc, b * sc, -g[2], 0, 2 * Math.PI); G.fill(); });
+    G.lineWidth = 1; });
+  let k = 0;
+  const step = () => { if (run && fig.offsetParent) { const h = 2 * Math.PI / 240;
+      for (let i = 0; i < 2; i++) { g = SPIDER.compose(g, SPIDER.expSE2(SPIDER.connectionAt(tau + h / 2, p).map(v => v * h))); tau += h; }
+      if (++k % 4 === 0) { for (let i = 0; i < 8; i++) if (SPIDER.stanceQ(tau, i, p)) { const f = SPIDER.foot(tau, i, p), c = Math.cos(g[2]), s = Math.sin(g[2]); marks.push([g[0] + c * f[0] - s * f[1], g[1] + s * f[0] + c * f[1]]); }
+        if (marks.length > 6000) marks.splice(0, marks.length - 6000); path.push([g[0], g[1]]); if (path.length > 2000) path.shift(); }
+      redraw();
+      const z = v => Math.abs(v) < 5e-4 ? 0 : v;
+      read.textContent = `one stride: forward ${z(per[0]).toFixed(3)}, sideways ${z(per[1]).toFixed(3)} body lengths, turn ${z(per[2] * 180 / Math.PI).toFixed(1)}° · dark legs are on the ground · the full page with the bundle picture: lossofgenerality.github.io/geometric-phase/spider/`; }
+    requestAnimationFrame(step); };
+  const sel = document.createElement("select"); sel.className = "btn"; sel.setAttribute("aria-label", "Gait");
+  Object.keys(MODES).forEach(m => { const o = document.createElement("option"); o.value = m; o.textContent = m; sel.appendChild(o); });
+  sel.onchange = () => { setMode(sel.value); marks = []; path = []; }; ctr.appendChild(sel);
+  const pb = document.createElement("button"); pb.className = "btn"; pb.textContent = run ? "Pause" : "Play"; pb.onclick = () => { run = !run; pb.textContent = run ? "Pause" : "Play"; }; ctr.appendChild(pb);
+  setMode("tetrapod"); requestAnimationFrame(step);
+};
+
 /* ======================= quiz ======================= */
 const QUIZ = [
  ["What is the geometric phase of a gait?", ["The time a cycle takes", "The net change of position after a closed loop of shapes", "The curvature at the starting shape", "The work done by the actuators"], 1, "It is the holonomy: the group element reached by lifting a closed loop of shapes."],
@@ -617,7 +649,8 @@ const TA_STARTERS = {
   s08: ["Explain Figure 2 of the paper for the two-wheeled robot."], s09: ["Compute the curvature of the two-wheeled robot and compare it with Example 8."],
   s10: ["Why can a car be parallel parked?"], s11: ["How fast does a Foucault pendulum turn in Dublin?"], s12: ["What is the Berry phase for a cone of half-angle 60°?"],
   s13: ["How far does the inchworm move per caterpillar cycle, and why?"], s14: ["How does a falling cat turn with zero angular momentum?"],
-  s15: ["What is the slow swimmer?"], s16: ["Where should a gait sit on the curvature map to turn the most?"], s17: ["Why does a sidewinder move at right angles to its body?", "How does a reversal turn work?"]
+  s15: ["What is the slow swimmer?"], s16: ["Where should a gait sit on the curvature map to turn the most?"], s17: ["Why does a sidewinder move at right angles to its body?", "How does a reversal turn work?"],
+  s18: ["Why does a spider with every foot on the ground not move?", "Plot the turn per stride against k, from §18."]
 };
 const taEl = document.createElement("aside"); taEl.className = "ta"; taEl.hidden = true; taEl.setAttribute("aria-label", "Ask the TA");
 taEl.innerHTML = `<div class="ta-head"><h3>Ask the TA</h3><button class="btn" type="button" id="ta-new">New</button><button class="btn" type="button" id="ta-close" aria-label="Close">✕</button></div>

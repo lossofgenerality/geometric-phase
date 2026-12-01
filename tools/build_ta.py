@@ -1,5 +1,5 @@
 """Build the TA's knowledge pack, ta/knowledge.json, from the Lab's own files (one source each):
-   the seventeen sections (their ledes and Wolfram cells), the language and its glossary, the paper written in the
+   the eighteen sections (their ledes and Wolfram cells), the language and its glossary, the paper written in the
    language, the paper's notebook section by section with its summary of results, the tutorial on the language (Part II names the
    language's blocks instead of repeating them), and the Lab's results and references.
    The rules (ta/rules.md) and the tool (ta/tool.json) are carried in the pack, so pages and the examination send the same."""
@@ -55,6 +55,8 @@ def plainAll(cells):  # a notebook as plain text, its code included
     return uni("\n\n".join(out))
 sw = json.loads((R/"sidewinding/sidewinding_cells.json").read_text())
 docs.append({"name": "Sidewinding: the notebook, text and code (the model of Lab §17 in full)", "source": "sidewinding/Sidewinding.nb (sidewinding/sidewinding_cells.json)", "text": plainAll(sw["G"])})
+sp = json.loads((R/"spider/spider_cells.json").read_text())
+docs.append({"name": "Spider walking: the notebook, text and code (the model of Lab §18 in full)", "source": "spider/Spider-Walking.nb (spider/spider_cells.json)", "text": plainAll(sp["G"])})
 gr = json.loads((R/"grammars/grammar_cells.json").read_text())
 docs.append({"name": "Parametric grammars and modules: the notebook, text and code", "source": "grammars/Parametric-Grammars-and-Modules.nb (grammars/grammar_cells.json)", "text": plainAll(gr["G"])})
 docs.append({"name": "The Lab's companion pages and their demonstrations", "source": "ta/pages.md", "text": (R/"ta/pages.md").read_text()})

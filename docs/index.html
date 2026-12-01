@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geometric phases in motion</title>
-<meta name="ccn-build" content="2026.12.01-2057">
+<meta name="ccn-build" content="2026.12.01-2124">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -58,6 +58,7 @@ footer{padding:12px max(4vw,16px) 28px;font-size:13px;color:var(--muted)}
 .eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--brick);font-weight:700;margin-bottom:4px}
 .key{display:grid;grid-template-columns:22px 1fr;gap:4px 8px;font-size:14px;margin:8px 0 12px}
 .key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-top:9px}
+@media(max-width:600px){td,th{white-space:normal;font-size:14px;padding:5px 2px}}
 @media(max-width:900px){main,.bundle{grid-template-columns:minmax(0,1fr)}.stage{min-height:380px}.bstage{min-height:360px}}
 @media(prefers-reduced-motion:reduce){.hud::after{content:" · motion paused: press Play"}}
 </style>
@@ -669,8 +670,8 @@ function frame(now) {
 select('sphere');
 requestAnimationFrame(frame);
 { const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
-  document.getElementById('ccn-build').textContent = 'build 2026.12.01-2057';
-  ccnApp({ cachePrefix: 'gp-docs-', build: '2026.12.01-2057', what: 'this page', What: 'This page', title: 'Geometric phases in motion', say, sw: false }); }
+  document.getElementById('ccn-build').textContent = 'build 2026.12.01-2124';
+  ccnApp({ cachePrefix: 'gp-docs-', build: '2026.12.01-2124', what: 'this page', What: 'This page', title: 'Geometric phases in motion', say, sw: false }); }
 }
 </script>
 </body>

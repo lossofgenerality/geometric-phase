@@ -17,7 +17,7 @@
 ],
 [
 "Text",
-"{voice} Seventeen sections in four parts: foundations, manifolds, bundles, and the geometric phase. Every section is written in the same symbols, the language of The Algebraic Language of Geometric Phases (first cell): g₁ ∘ g₂, ξ₁ ⨯ ξ₂, Ad_g, Exp, ⅆ, ∧, ⋆ (hodge), 𝒜 = ξ ⅆφ, 𝒟[𝒜], geometricPhase. Every result is checked; a check prints True or False. Evaluate the cells in order in a fresh kernel."
+"{voice} Eighteen sections in four parts: foundations, manifolds, bundles, and the geometric phase. Every section is written in the same symbols, the language of The Algebraic Language of Geometric Phases (first cell): g₁ ∘ g₂, ξ₁ ⨯ ξ₂, Ad_g, Exp, ⅆ, ∧, ⋆ (hodge), 𝒜 = ξ ⅆφ, 𝒟[𝒜], geometricPhase. Every result is checked; a check prints True or False. Evaluate the cells in order in a fresh kernel."
 ],
 [
 "Text",
@@ -254,5 +254,17 @@
 [
 "Input",
 "cells/s17_sidewinding.txt"
+],
+[
+"Subsection",
+"18  Spider walking"
+],
+[
+"Text",
+"{voice} The alternating tetrapod of spiders (Wilson 1967): L1, R2, L3, R4 step together, then R1, L2, R3, L4. Walking is principally kinematic, like slithering (Zhao et al., PNAS 2022), and the feet on the ground slip least, as for the sidewinder. With every foot kept down the stride goes out and back along one line in shape space and buys nothing; with the feet lifting, the stroke out and the stroke back are made by different feet, two connections (Hari Prasad, Hatton and Jayaram, 2023), and the spider walks 1.06 body lengths a stride. Sweeping one side more turns it; losing L1 and R4 (Wilshin et al. 2018) keeps its speed but makes it drift. The full page: Spider walking (spider/), and its notebook Spider-Walking.nb."
+],
+[
+"Input",
+"cells/s18_spider.txt"
 ]
 ]

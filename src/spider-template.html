@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spider walking</title>
+<meta name="ccn-build" content="__BUILD__">
+<link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field notebook on a pale floor: the spider, its footprints, and the numbers of each stride.
+   IDEA: eight legs drawn as they step; the floor keeps every place a foot touched.
+   PICTURE: a spider on pale ground, feet in the air light and feet on the ground dark, two rows of short strokes behind it.
+   COLOUR and TYPE: sand, umber body, brick-red path, white panels; Schibsted Grotesk; numbers tabular.
+   LAYOUT: stage left and wide, panel right; stacked below 900px as tabs, stage, panel. */
+:root{color-scheme:light dark;--bg:light-dark(#ece4d4,#16130f);--ink:light-dark(#18140e,#ede6da);--panel:light-dark(#ffffff,#221e18);--line:light-dark(#d6cbb6,#3b342b);--accent:#b5451b;--muted:light-dark(#62584a,#aa9f90)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{padding:22px max(4vw,16px) 8px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+.appbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;margin-bottom:6px}
+.appbar .build{font-size:12px;color:var(--muted)}.appbar .say{font-size:14px;color:var(--accent)}
+button.abtn{background:#e07a12;border-color:#e07a12;color:#1a0e02;font-weight:600}
+button.abtn.new{box-shadow:0 0 0 3px rgba(224,122,18,.35)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px) 10px}
+.tabs button{flex:none}
+button,select,input{font:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start;gap:16px;padding:0 max(4vw,16px) 24px}
+.stage{position:sticky;top:12px;height:min(80vh,760px);min-height:420px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.hud{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+aside h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+aside p{margin:0 0 12px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+.ctl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.5em;gap:6px 10px;align-items:center;margin:8px 0}
+.ctl label{font-size:14px;color:var(--muted)}.ctl output{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
+td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+.ok{color:#15803d;font-weight:700}.bad{color:#ff0000;font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+.fig{border:1px solid var(--line);border-radius:8px;margin:8px 0 4px;height:150px;position:relative}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+footer{padding:12px max(4vw,16px) 28px;font-size:13px;color:var(--muted)}
+.bundle{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start;gap:16px;padding:0 max(4vw,16px) 24px}
+.bstage{position:relative;height:min(70vh,560px);min-height:380px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.bstage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.bundle h2{font-size:22px;line-height:1.15;margin:0 0 6px}
+.key{display:grid;grid-template-columns:22px 1fr;gap:4px 8px;font-size:14px;margin:8px 0 12px}
+.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-top:9px}
+select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:16px}
+@media(max-width:900px){.bundle{grid-template-columns:minmax(0,1fr)}.bstage{min-height:340px}}
+@media(max-width:600px){td,th{white-space:normal;font-size:14px;padding:5px 2px}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;height:62vh;min-height:360px}}
+</style>
+</head>
+<body>
+<header>
+<div class="appbar"><span style="margin-right:auto;display:flex;align-items:center;gap:14px"><a class="ccn-logo" href="../" aria-label="Computational Classnotes"><picture><source srcset="../brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes" width="110" style="display:block;height:auto"></picture></a><a href="../" style="color:var(--muted);font-size:14px">← Geometric phase</a></span><span class="say" id="ccn-say" role="status" aria-live="polite"></span><span class="build" id="ccn-build"></span><button class="abtn" id="ccn-update" type="button">Update</button></div>
+<h1>Spider walking</h1>
+<p class="lede">A spider walks on two sets of four legs, L1, R2, L3, R4 and then R1, L2, R3, L4: the alternating tetrapod. Each stride is a closed loop of shapes, and the motion it buys is a geometric phase, made by switching which feet are on the ground (Zhao et al., PNAS 2022; Hari Prasad, Hatton and Jayaram, 2023). Every place a foot touches stays on the floor. The model and its numbers are those of the notebook <a href="Spider-Walking.nb">Spider-Walking.nb</a>.</p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Gaits"></nav>
+<main>
+<div class="stage" id="stage"><div class="hud" id="hud">drag to turn · scroll or pinch to zoom · dark legs are on the ground</div></div>
+<aside>
+<div class="eyebrow" id="exFig"></div>
+<h2 id="exName"></h2>
+<p id="exAbout"></p>
+<div class="row"><button id="play" aria-pressed="true">Pause</button><button id="clear">Clear the floor</button><button id="follow" aria-pressed="true">Follow</button><button id="lift" aria-pressed="true">Feet lift</button></div>
+<div id="sliders"></div>
+<div class="eyebrow" style="margin-top:12px">The connection along the stride</div>
+<div class="fig"><svg id="conn" role="img" aria-label="The three components of the connection over one stride"></svg></div>
+<p class="note">v<sub>x</sub> (forward, blue), v<sub>y</sub> (to the left, red) and ω (green), per unit of gait phase. They jump each time one set of feet lands and the other lifts.</p>
+<div class="eyebrow" style="margin-top:12px">One stride, with these settings</div>
+<table><thead><tr><th></th><th>forward</th><th>sideways</th><th>turn</th></tr></thead><tbody id="cyc"></tbody></table>
+<div class="eyebrow" style="margin-top:14px">Checks against the notebook</div>
+<table><thead><tr><th>Gait</th><th>here</th><th>notebook</th></tr></thead><tbody id="checks"></tbody></table>
+<p class="note" id="verdict"></p>
+</aside>
+</main>
+<section class="bundle" aria-label="The bundle picture">
+<div class="bstage" id="bstage"><div class="hud">the bundle Q = M × G · drag to orbit, scroll to zoom</div></div>
+<aside>
+<div class="eyebrow">Kelly and Murray's Figure 2, for this gait</div>
+<h2>The stride in M, and its lift in the bundle</h2>
+<p>The sheet is the shape space M, drawn through two of the eight leg angles, those of the front legs L1 and R1. In the tetrapod gait the two are half a cycle apart and the stride is a <b>segment</b>, traced out and back; in the wave gait the steps are lopsided and it opens into a figure eight. Over each shape stands its fibre of positions. The connection lifts the stride to c*(t), which climbs the fibre on the stroke out and on the stroke back, because each stroke is made by the other set of feet. The gap on the starting fibre is the <b>geometric phase</b> h of one stride. Faint curves: the next two strides.</p>
+<div class="key"><i style="background:#2c6db0"></i><span>c(t), the stride in M</span><i style="background:#c8371e"></i><span>c*(t), its horizontal lift</span><i style="background:#15803d"></i><span>h, the gap on the fibre: the geometric phase</span></div>
+<div class="row"><label for="bFibre" class="note">Height on the fibre</label><select id="bFibre"><option value="0" selected>x, forward</option><option value="1">y, to the left</option><option value="2">θ, the turn</option></select></div>
+<table><thead><tr><th>One stride</th><th>Δx</th><th>Δy</th><th>Δθ (rad)</th></tr></thead><tbody id="bRows"></tbody></table>
+<p class="note">The two points move in step with the spider above. M and the fibres are spaces of shapes and of positions, not the floor the spider walks on. Press <b>Feet lift</b> to keep every foot on the ground: the stride in M is the same segment, but the lift goes up and comes back down, and the phase is zero.</p>
+</aside>
+</section>
+<footer>
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The gaits are from D. M. Wilson, Stepping patterns in tarantula spiders, J. Exp. Biol. 47 (1967); walking as principally kinematic from B. Zhao et al., PNAS 119 (2022); motion from contact switching from H. K. Hari Prasad, R. L. Hatton and K. Jayaram (2023); the leg-loss experiment from S. Wilshin et al., J. Exp. Biol. 221 (2018). The spider's layout and the force law (least slip of the feet on the ground) are ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/spider">github.com/lossofgenerality/geometric-phase/spider</a>. Build __BUILD__. © Computational Classnotes · CC BY-NC-SA 4.0
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* CCNAPP:BEGIN */
+/* CCNAPP:END */
+/* BUNDLE:BEGIN */
+/* BUNDLE:END */
+/* SPIDER:BEGIN */
+/* SPIDER:END */
+
+/* ----- the gaits ----- */
+const P0 = { gait: "tetrapod", A: 0.35, k: 0, duty: 0.5, lost: [] };
+const GAITS = {
+  tetrapod: { tab: "Tetrapod", fig: "L1 R2 L3 R4, then R1 L2 R3 L4", name: "The alternating tetrapod", about: "Four feet are always down. Each set sweeps back while the other is carried forward, and the spider walks about 1.06 body lengths per stride. Opposite legs and neighbouring legs are half a cycle apart, as Wilson found in tarantulas.", set: {} },
+  backward: { tab: "Backward", fig: "A → −A", name: "Walking backward", about: "Each foot lands at the back of its sweep and pushes forward: the same gait in mirror, −1.06 body lengths per stride.", set: { A: -0.35 } },
+  turn: { tab: "Turning", fig: "Left legs sweep 1.3×, right 0.7×", name: "Differential turning", about: "The legs on one side sweep farther than on the other, and the spider turns away from the side that sweeps more: about 21° per stride for k = 0.3, exactly mirrored for −0.3.", set: { k: 0.3 } },
+  sharp: { tab: "Sharp turn", fig: "k = 2: the right legs sweep backwards", name: "A sharp turn", about: "With k = 2 the right legs sweep the other way and the spider turns 140° per stride; with k = 1 they do not sweep at all and it pivots, 70° per stride.", set: { k: 2 } },
+  wave: { tab: "Wave gait", fig: "Back to front, duty factor 0.75", name: "The wave gait", about: "Each leg steps a quarter-cycle after the one behind it, the two sides half a cycle apart, and six feet are down at a time. Slower and steadier: 0.70 body lengths per stride.", set: { gait: "wave", duty: 0.75 } },
+  lost: { tab: "Two legs lost", fig: "Without L1 and R4", name: "After losing two legs", about: "Wolf spiders that lost L1 and R4, both of one tetrapod, ran as fast as before (Wilshin et al. 2018). The model, which keeps its gait, keeps its speed too, but drifts to the left, about 16° off its axis. The spiders also change the timing of their steps, which the model does not.", set: { lost: ["L1", "R4"] } }
+};
+const SLIDERS = [["A", "sweep amplitude (rad)", -0.6, 0.6, 0.01], ["k", "left–right ratio k", -2, 2, 0.01], ["duty", "duty factor", 0.5, 0.9, 0.01]];
+/* the notebook's numbers (Spider-Walking.nb, sections 4 to 6; 720 steps): forward, sideways (body lengths), turn (degrees) */
+const NB = { tetrapod: [1.0571074085897882, 0.004618009569608822, 0], backward: [-1.0571074085898036, 0.004618009580972269, 0],
+  turn: [1.0668269749176307, -0.19008451689524017, -20.877563963064894], sharp: [0.37108502742980753, -0.9896398666437363, -140.26738812346838],
+  wave: [0.7028600045651466, -0.008246414066788034, 0], lost: [1.0762528591220524, 0.3054017890007801, 0.5838888476079013] };
+
+/* ----- the stage ----- */
+const $ = s => document.querySelector(s), stage = $("#stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.insertBefore(renderer.domElement, stage.firstChild);
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+renderer.setClearColor(dark ? 0x221e18 : 0xf4eee2);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.01, 400);
+const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9b8a6a, 0.85)); const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(2, 4, 1); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshLambertMaterial({ color: dark ? 0x5b5040 : 0xe6dcc6 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const grid = new THREE.GridHelper(800, 800, dark ? 0x6e624f : 0xd6c8aa, dark ? 0x6e624f : 0xd6c8aa); grid.position.y = 0.0005; scene.add(grid);
+const W = (x, y, h) => new THREE.Vector3(x, h, -y);   // the plane (x, y) of the model is the ground (x, −z) of the scene
+const bodyMat = new THREE.MeshLambertMaterial({ color: 0x4a2c16 });
+const prosoma = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), bodyMat), abdomen = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), bodyMat);
+prosoma.scale.set(0.2, 0.07, 0.14); abdomen.scale.set(0.3, 0.14, 0.2);
+const spider = new THREE.Group(); prosoma.position.set(0, 0.1, 0); abdomen.position.set(-0.48, 0.14, 0); spider.add(prosoma, abdomen); scene.add(spider);
+const matDown = new THREE.MeshLambertMaterial({ color: 0x5a3416 }), matUp = new THREE.MeshLambertMaterial({ color: 0xd9b37a });
+const segGeo = new THREE.CylinderGeometry(0.014, 0.014, 1, 8);
+const segs = Array.from({ length: 16 }, () => { const m = new THREE.Mesh(segGeo, matDown); scene.add(m); return m; });
+const upV = new THREE.Vector3(0, 1, 0);
+function placeSeg(m, a, b) { const d = b.clone().sub(a), L = d.length(); m.position.copy(a).add(b).multiplyScalar(0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(upV, d.normalize()); }
+const MAXMARK = 24000, marks = new THREE.InstancedMesh(new THREE.CircleGeometry(0.016, 8), new THREE.MeshBasicMaterial({ color: dark ? 0x2b2014 : 0x7a5a32 }), MAXMARK);
+marks.count = 0; scene.add(marks); let markNext = 0, markTotal = 0;
+const pathGeo = new THREE.BufferGeometry(), PATHMAX = 8000, pathPos = new Float32Array(PATHMAX * 3); pathGeo.setAttribute("position", new THREE.BufferAttribute(pathPos, 3)); pathGeo.setDrawRange(0, 0);
+const path = new THREE.Line(pathGeo, new THREE.LineBasicMaterial({ color: 0xb5451b })); scene.add(path); let pathN = 0;
+let p = Object.assign({}, P0), g = [0, 0, 0], tau = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, follow = true, cur = "tetrapod", stepCount = 0;
+const m4 = new THREE.Matrix4(), sc = new THREE.Vector3(1, 1, 1), rx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
+const toWorld = ([x, y]) => { const c = Math.cos(g[2]), s = Math.sin(g[2]); return [g[0] + c * x - s * y, g[1] + s * x + c * y]; };
+function drawSpider() {
+  spider.position.copy(W(g[0], g[1], 0)); spider.rotation.set(0, g[2], 0);
+  for (let i = 0; i < 8; i++) { const lost = (p.lost || []).includes(LEGS[i]); segs[2 * i].visible = segs[2 * i + 1].visible = !lost; if (lost) continue;
+    const h = HIPS[i], f = foot(tau, i, p), down = stanceQ(tau, i, p), hw = toWorld(h), fw = toWorld(f), kw = toWorld([h[0] + 0.45 * (f[0] - h[0]), h[1] + 0.45 * (f[1] - h[1])]);
+    const A = W(hw[0], hw[1], 0.08), K = W(kw[0], kw[1], 0.3), F = W(fw[0], fw[1], 0.012 + footHeight(tau, i, p));
+    placeSeg(segs[2 * i], A, K); placeSeg(segs[2 * i + 1], K, F); segs[2 * i].material = segs[2 * i + 1].material = down ? matDown : matUp; }
+}
+function stampPrints() {
+  for (let i = 0; i < 8; i++) if (stanceQ(tau, i, p)) { const fw = toWorld(foot(tau, i, p));
+    m4.compose(W(fw[0], fw[1], 0.001), rx, sc); marks.setMatrixAt(markNext, m4); markNext = (markNext + 1) % MAXMARK; markTotal++; }
+  marks.count = Math.min(markTotal, MAXMARK); marks.instanceMatrix.needsUpdate = true;
+  if (pathN < PATHMAX) { const v = W(g[0], g[1], 0.002); pathPos.set([v.x, v.y, v.z], pathN * 3); pathN++; pathGeo.setDrawRange(0, pathN); pathGeo.attributes.position.needsUpdate = true; }
+}
+function clearFloor() { markTotal = 0; markNext = 0; marks.count = 0; pathN = 0; pathGeo.setDrawRange(0, 0); }
+function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize);
+function placeCamera() { const v = W(g[0], g[1], 0), f = Math.max(1, 1.3 / (camera.aspect || 1)); controls.target.copy(v); camera.position.set(v.x - 1.8 * f, 3.2 * f, v.z + 3.6 * f); }
+
+/* ----- the panel ----- */
+const tabs = $("#tabs");
+Object.entries(GAITS).forEach(([k, s]) => { const b = document.createElement("button"); b.textContent = s.tab; b.dataset.k = k; b.onclick = () => select(k); tabs.appendChild(b); });
+function select(k) {
+  cur = k; const G = GAITS[k]; p = Object.assign({}, P0, G.set); p.lift = liftOn; g = [0, 0, 0]; tau = 0; clearFloor(); placeCamera();
+  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+  $("#exFig").textContent = G.fig; $("#exName").textContent = G.name; $("#exAbout").textContent = G.about;
+  const box = $("#sliders"); box.innerHTML = "";
+  SLIDERS.forEach(([key, label, lo, hi, step]) => { const d = document.createElement("div"); d.className = "ctl";
+    d.innerHTML = `<label for="s-${key}">${label}</label><input id="s-${key}" type="range" min="${lo}" max="${hi}" step="${step}" value="${p[key]}"><output>${p[key]}</output>`;
+    const inp = d.querySelector("input"), out = d.querySelector("output"); inp.oninput = () => { p[key] = +inp.value; out.textContent = inp.value; refresh(); };
+    box.appendChild(d); });
+  refresh(); history.replaceState(null, "", "#" + k);
+}
+let liftOn = true;
+$("#lift").onclick = () => { liftOn = !liftOn; p.lift = liftOn; $("#lift").setAttribute("aria-pressed", liftOn); $("#lift").textContent = liftOn ? "Feet lift" : "Feet stay down"; refresh(); };
+let refreshT = null;
+function refresh() { clearTimeout(refreshT); refreshT = setTimeout(() => {
+  const c = stride(p, 360).map(v => Math.abs(v) < 5e-4 ? 0 : v); $("#cyc").innerHTML = `<tr><td>per stride</td><td>${c[0].toFixed(3)}</td><td>${c[1].toFixed(3)}</td><td>${(Math.abs(c[2]) < 1e-3 ? 0 : c[2] * 180 / Math.PI).toFixed(1)}°</td></tr><tr><td class="note">body lengths, degrees</td><td></td><td></td><td></td></tr>`;
+  drawConnection(); setBundle(); }, 60); }
+function drawConnection() {
+  const svg = $("#conn"), w = svg.clientWidth || 300, h = svg.clientHeight || 150, N = 240, vals = [];
+  for (let i = 0; i <= N; i++) vals.push(connectionAt(2 * Math.PI * (i + 0.5) / (N + 1), p));
+  const mx = Math.max(1e-9, ...vals.flat().map(Math.abs)), X = i => 6 + (w - 12) * i / N, Y = v => h / 2 - (h / 2 - 8) * v / mx;
+  const line = (j, col) => `<polyline fill="none" stroke="${col}" stroke-width="1.6" points="${vals.map((v, i) => X(i).toFixed(1) + "," + Y(v[j]).toFixed(1)).join(" ")}"/>`;
+  const now = X((tau % (2 * Math.PI)) / (2 * Math.PI) * N);
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = `<line x1="6" x2="${w - 6}" y1="${h / 2}" y2="${h / 2}" stroke="currentColor" stroke-opacity=".25"/>` + line(0, "#2c6db0") + line(1, "#c8371e") + line(2, "#15803d") +
+    `<line id="nowLine" x1="${now}" x2="${now}" y1="4" y2="${h - 4}" stroke="currentColor" stroke-opacity=".5"/><text x="8" y="14" font-size="11" fill="currentColor" opacity=".6">τ: 0 → 2π</text>`;
+}
+function runChecks() {
+  let all = true; const rows = Object.entries(NB).map(([k, nb]) => {
+    const pp = Object.assign({}, P0, GAITS[k].set), c = stride(pp, 720), here = [c[0], c[1], c[2] * 180 / Math.PI], z2 = v => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);
+    const ok = here.every((v, i) => Math.abs(v - nb[i]) < 1e-6 * Math.max(1, Math.abs(nb[i]))); if (!ok) all = false;
+    return `<tr><td>${GAITS[k].tab}</td><td>${here[0].toFixed(4)}, ${z2(here[2])}°</td><td class="${ok ? "ok" : "bad"}">${nb[0].toFixed(4)}, ${z2(nb[2])}°</td></tr>`; });
+  $("#checks").innerHTML = rows.join("");
+  $("#verdict").textContent = all ? "All six gaits agree with the notebook to six significant figures (forward, sideways, turn per stride)." : "Differs from the notebook: report it, please.";
+}
+$("#play").onclick = () => { playing = !playing; $("#play").setAttribute("aria-pressed", playing); $("#play").textContent = playing ? "Pause" : "Play"; };
+$("#play").setAttribute("aria-pressed", playing); $("#play").textContent = playing ? "Pause" : "Play";
+$("#clear").onclick = clearFloor;
+$("#follow").onclick = () => { follow = !follow; $("#follow").setAttribute("aria-pressed", follow); };
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  if (playing) { const steps = 4, h = dt * 2.6 / steps;   // about one stride every two and a half seconds
+    for (let i = 0; i < steps; i++) { const xi = connectionAt(tau + h / 2, p); g = compose(g, expSE2(xi.map(v => v * h))); tau += h; }
+    if (++stepCount % 3 === 0) stampPrints(); }
+  drawSpider();
+  if (bundle.state.path) bundle.setS(tau / (2 * Math.PI));   /* the point moves along c(t) in M, and its lift climbs the fibre, in step with the spider */
+  if (follow) { const v = W(g[0], g[1], 0), d = v.clone().sub(controls.target); controls.target.add(d.multiplyScalar(0.05)); camera.position.add(d); }
+  const nl = document.getElementById("nowLine"); if (nl) { const w = $("#conn").clientWidth || 300, x = 6 + (w - 12) * ((tau % (2 * Math.PI)) / (2 * Math.PI)); nl.setAttribute("x1", x); nl.setAttribute("x2", x); }
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+/* ----- the bundle picture: the stride in M (the angles of L1 and R1) and its lift in Q = M × SE(2) ----- */
+const bundle = makeBundle(document.getElementById("bstage"), { colors: { text: dark ? "#ede6da" : "#18140e", base: dark ? 0x4a4236 : 0xe2d6bd } });
+document.getElementById("bFibre").onchange = e => bundle.setFibre(+e.target.value);
+let bundleT = null;
+function setBundle() { clearTimeout(bundleT); bundleT = setTimeout(() => {
+  const n = bundle.state.n, cycles = bundle.state.cycles, h = 2 * Math.PI / n, path = [[0, 0, 0]]; let gg = [0, 0, 0];
+  for (let i = 1; i <= n * cycles; i++) { gg = compose(gg, expSE2(connectionAt((i - 0.5) * h, p).map(v => v * h))); path.push(gg.slice()); }
+  const info = bundle.set({ id: "spider", name: "Spider walking", group: "SE(2)", fibre: +document.getElementById("bFibre").value,
+    shape: s => [swingAngle(2 * Math.PI * s, 0, p), swingAngle(2 * Math.PI * s, 4, p)], lift: s => path[Math.round(s * n)] }, { k: +document.getElementById("bFibre").value });
+  const f4 = v => (Math.abs(v) < 5e-6 ? 0 : v).toFixed(4), c3 = info.cycles[2];
+  document.getElementById("bRows").innerHTML = `<tr><td>geometric phase h</td><td>${f4(info.phase[0])}</td><td>${f4(info.phase[1])}</td><td>${f4(info.phase[2])}</td></tr>`
+    + `<tr><td>after three strides (ground)</td><td>${f4(c3[0])}</td><td>${f4(c3[1])}</td><td>${f4(c3[2])}</td></tr>`;
+}, 120); }
+resize(); select(GAITS[location.hash.slice(1)] ? location.hash.slice(1) : "tetrapod"); setTimeout(runChecks, 50); requestAnimationFrame(frame);
+{ const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
+  document.getElementById('ccn-build').textContent = 'build __BUILD__';
+  ccnApp({ cachePrefix: 'gp-spider-', build: '__BUILD__', what: 'this page', What: 'This page', title: 'Spider walking', say, sw: false }); }
+</script>
+</body>
+</html>

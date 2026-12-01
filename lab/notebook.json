@@ -261,7 +261,7 @@
 ],
 [
 "Text",
-"{voice} The alternating tetrapod of spiders (Wilson 1967): L1, R2, L3, R4 step together, then R1, L2, R3, L4. Walking is principally kinematic, like slithering (Zhao et al., PNAS 2022), and the feet on the ground slip least, as for the sidewinder. With every foot kept down the stride goes out and back along one line in shape space and buys nothing; with the feet lifting, the stroke out and the stroke back are made by different feet, two connections (Hari Prasad, Hatton and Jayaram, 2023), and the spider walks 1.06 body lengths a stride. Sweeping one side more turns it; losing L1 and R4 (Wilshin et al. 2018) keeps its speed but makes it drift. The full page: Spider walking (spider/), and its notebook Spider-Walking.nb."
+"{voice} The alternating tetrapod of spiders (Wilson 1967): L1, R2, L3, R4 step together, then R1, L2, R3, L4. Walking is principally kinematic, like slithering (Zhao et al., PNAS 2022), and the feet on the ground slip least, as for the sidewinder. With every foot kept down the stride goes out and back along one line in shape space and buys nothing; with the feet lifting, the stroke out and the stroke back are made by different feet, two connections (Hari Prasad, Hatton and Jayaram, 2023), and the spider walks 0.61 body lengths a stride, its legs sweeping 0.2 rad, the most they can before neighbours meet. Sweeping one side more turns it; losing L1 and R4 (Wilshin et al. 2018) keeps its speed but makes it drift. The full page: Spider walking (spider/), and its notebook Spider-Walking.nb."
 ],
 [
 "Input",

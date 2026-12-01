@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidewinding</title>
-<meta name="ccn-build" content="2026.12.01-2140">
+<meta name="ccn-build" content="2026.12.01-2247">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -100,7 +100,7 @@ select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radi
 </aside>
 </section>
 <footer>
-By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build 2026.12.01-2140. © Computational Classnotes · CC BY-NC-SA 4.0
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build 2026.12.01-2247. © Computational Classnotes · CC BY-NC-SA 4.0
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -390,21 +390,21 @@ const NB = { straight: [-0.517947863544233, 0.0338353708799175, 0.01239782222874
 
 /* ----- the stage ----- */
 const $ = s => document.querySelector(s), stage = $("#stage");
-const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.insertBefore(renderer.domElement, stage.firstChild);
+const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.insertBefore(renderer.domElement, stage.firstChild);
 const dark = matchMedia("(prefers-color-scheme: dark)").matches;
 renderer.setClearColor(dark ? 0x221e18 : 0xf4eee2);
-const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.01, 200);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
 const controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9b8a6a, 0.85)); const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(2, 4, 1); scene.add(sun);
-const sand = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: dark ? 0x5b5040 : 0xe6d7b8 })); sand.rotation.x = -Math.PI / 2; scene.add(sand);
+const sand = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: dark ? 0x5b5040 : 0xe6d7b8, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 })); sand.rotation.x = -Math.PI / 2; scene.add(sand);
 const grid = new THREE.GridHelper(400, 400, dark ? 0x6e624f : 0xd3c19c, dark ? 0x6e624f : 0xd3c19c); grid.position.y = 0.0005; scene.add(grid);
 const linkGeo = new THREE.CylinderGeometry(0.018, 0.018, ELL * 0.96, 10);
 const matDown = new THREE.MeshLambertMaterial({ color: 0x5a3416 }), matUp = new THREE.MeshLambertMaterial({ color: 0xd9b37a });
 const links = Array.from({ length: NJ + 1 }, () => { const m = new THREE.Mesh(linkGeo, matDown); scene.add(m); return m; });
-const MAXMARK = 20000, marks = new THREE.InstancedMesh(new THREE.CircleGeometry(0.012, 8), new THREE.MeshBasicMaterial({ color: dark ? 0x2b2014 : 0x8a6a3e }), MAXMARK);
+const MAXMARK = 20000, marks = new THREE.InstancedMesh(new THREE.CircleGeometry(0.012, 8), new THREE.MeshBasicMaterial({ color: dark ? 0x2b2014 : 0x8a6a3e, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), MAXMARK);
 marks.count = 0; scene.add(marks); let markNext = 0, markTotal = 0;
-const pathGeo = new THREE.BufferGeometry(), PATHMAX = 6000, pathPos = new Float32Array(PATHMAX * 3); pathGeo.setAttribute("position", new THREE.BufferAttribute(pathPos, 3)); pathGeo.setDrawRange(0, 0);
-const path = new THREE.Line(pathGeo, new THREE.LineBasicMaterial({ color: 0xb5451b })); scene.add(path); let pathN = 0;
+const PATHMAX = 6000, RIB = 0.014, pathPos = new Float32Array(PATHMAX * 18), pathGeo = new THREE.BufferGeometry(); pathGeo.setAttribute("position", new THREE.BufferAttribute(pathPos, 3)); pathGeo.setDrawRange(0, 0);
+const path = new THREE.Mesh(pathGeo, new THREE.MeshBasicMaterial({ color: 0xc0391b, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 })); path.frustumCulled = false; scene.add(path); let pathN = 0, pathLast = null;   // a ribbon 0.014 wide, 0.007 above the floor
 const W = (x, y, h) => new THREE.Vector3(x, h, -y);   // the plane (x, y) of the model is the ground (x, −z) of the scene
 let p = Object.assign({}, P0), g = [0, 0, 0], tau = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, follow = true, cur = "straight", stepCount = 0;
 const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), sc = new THREE.Vector3(1, 1, 1);
@@ -421,11 +421,16 @@ function stampTracks() {
   const [q, , z] = bodyShape(tau, p), c = Math.cos(g[2]), s = Math.sin(g[2]), rx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
   for (let k = 0; k < q.length; k++) if (z[k] < 0) {
     const wx = g[0] + c*q[k][0] - s*q[k][1], wy = g[1] + s*q[k][0] + c*q[k][1];
-    m4.compose(W(wx, wy, 0.001), rx, sc); marks.setMatrixAt(markNext, m4); markNext = (markNext + 1) % MAXMARK; markTotal++; }
+    m4.compose(W(wx, wy, 0.005), rx, sc); marks.setMatrixAt(markNext, m4); markNext = (markNext + 1) % MAXMARK; markTotal++; }
   marks.count = Math.min(markTotal, MAXMARK); marks.instanceMatrix.needsUpdate = true;
-  if (pathN < PATHMAX) { const v = W(g[0], g[1], 0.002); pathPos.set([v.x, v.y, v.z], pathN * 3); pathN++; pathGeo.setDrawRange(0, pathN); pathGeo.attributes.position.needsUpdate = true; }
+  { const v = W(g[0], g[1], 0.007);
+    if (pathLast && pathN < PATHMAX) { const dx = v.x - pathLast.x, dz = v.z - pathLast.z, L = Math.hypot(dx, dz);
+      if (L > 1e-6) { const nx = -dz / L * RIB / 2, nz = dx / L * RIB / 2, a = pathLast, y = v.y;
+        pathPos.set([a.x + nx, y, a.z + nz, a.x - nx, y, a.z - nz, v.x + nx, y, v.z + nz, a.x - nx, y, a.z - nz, v.x - nx, y, v.z - nz, v.x + nx, y, v.z + nz], pathN * 18);
+        pathN++; pathGeo.setDrawRange(0, pathN * 6); pathGeo.attributes.position.needsUpdate = true; } }
+    pathLast = v; }
 }
-function clearSand() { markTotal = 0; markNext = 0; marks.count = 0; pathN = 0; pathGeo.setDrawRange(0, 0); }
+function clearSand() { markTotal = 0; markNext = 0; marks.count = 0; pathN = 0; pathLast = null; pathGeo.setDrawRange(0, 0); }
 function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
 addEventListener("resize", resize);
 function placeCamera() { const v = W(g[0], g[1], 0); controls.target.copy(v); camera.position.set(v.x + 0.6, 1.5, v.z + 1.9); }
@@ -500,8 +505,8 @@ function setBundle() { clearTimeout(bundleT); bundleT = setTimeout(() => {
 }, 120); }
 resize(); select(GAITS[location.hash.slice(1)] ? location.hash.slice(1) : "straight"); setTimeout(runChecks, 50); requestAnimationFrame(frame);
 { const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
-  document.getElementById('ccn-build').textContent = 'build 2026.12.01-2140';
-  ccnApp({ cachePrefix: 'gp-sidewinding-', build: '2026.12.01-2140', what: 'this page', What: 'This page', title: 'Sidewinding', say, sw: false }); }
+  document.getElementById('ccn-build').textContent = 'build 2026.12.01-2247';
+  ccnApp({ cachePrefix: 'gp-sidewinding-', build: '2026.12.01-2247', what: 'this page', What: 'This page', title: 'Sidewinding', say, sw: false }); }
 </script>
 </body>
 </html>

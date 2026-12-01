@@ -543,7 +543,7 @@ DEMOS.s17 = (fig, ctr, read) => {
 };
 
 DEMOS.s18 = (fig, ctr, read) => {
-  const P0 = { gait: "tetrapod", A: 0.35, k: 0, duty: 0.5, lost: [], lift: true }, MODES = { "tetrapod": {}, "backward": { A: -0.35 }, "turning (k = 0.3)": { k: 0.3 }, "sharp turn (k = 2)": { k: 2 }, "wave gait": { gait: "wave", duty: 0.75 }, "L1 and R4 lost": { lost: ["L1", "R4"] }, "every foot down": { lift: false } };
+  const P0 = { gait: "tetrapod", A: 0.2, k: 0, duty: 0.5, lost: [], lift: true }, MODES = { "tetrapod": {}, "backward": { A: -0.2 }, "turning (k = 0.3)": { k: 0.3 }, "turning in place (k = 2)": { k: 2 }, "wave gait": { gait: "wave", duty: 0.75 }, "L1 and R4 lost": { lost: ["L1", "R4"] }, "every foot down": { lift: false } };
   let p = Object.assign({}, P0), tau = 0, g = [0, 0, 0], run = !reduced, marks = [], path = [], per = null, view = [0, 0];
   const setMode = m => { p = Object.assign({}, P0, MODES[m]); per = SPIDER.stride(p, 360); };
   const { redraw } = canvasFig(fig, (G, W, H) => { G.clearRect(0, 0, W, H); const sc = Math.min(W, H) / 4.2;

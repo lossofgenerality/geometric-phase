@@ -9,7 +9,7 @@ gaitPhases["wave"] = Pi/2 {3, 2, 1, 0, 1, 0, 3, 2};                    (* a wave
 (* ---- one leg's swing angle and contact at its own phase s: stance sweeps the foot from +A to -A, the swing brings it back ---- *)
 legPhase[tau_, i_, p_] := Mod[tau - gaitPhases[p["gait"]][[i]], 2. Pi];
 stanceQ[tau_, i_, p_] := ! MemberQ[p["lost"], legNames[[i]]] && (! Lookup[p, "lift", True] || legPhase[tau, i, p] < 2 Pi p["duty"]);
-legAmp[i_, p_] := p["A"] (1 + sides[[i]] p["k"]);
+legAmp[i_, p_] := p["A"] (1 - Max[0, -sides[[i]] p["k"]]);   (* k > 0 shortens the right legs' sweep, k < 0 the left; no leg sweeps more than A *)
 swingAngle[tau_, i_, p_] := With[{s = legPhase[tau, i, p], D = p["duty"]},
   legAmp[i, p] If[s < 2 Pi D, Cos[s/(2 D)], -Cos[(s - 2 Pi D)/(2 (1 - D))]]];
 footHeight[tau_, i_, p_] := With[{s = legPhase[tau, i, p], D = p["duty"]},

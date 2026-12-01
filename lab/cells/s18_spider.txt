@@ -9,8 +9,9 @@ Block[{hips, beta, reach, sides, phases, legPhase, stanceQ, swing, foot, connect
   phases = Pi {0, 1, 0, 1, 1, 0, 1, 0};                                   (* legs L1..L4, R1..R4 *)
   legPhase[tau_, i_] := Mod[tau - phases[[i]], 2. Pi];
   stanceQ[tau_, i_, p_] := ! MemberQ[p["lost"], i] && (! p["lift"] || legPhase[tau, i] < Pi);
-  (* each foot is swept back from +A to −A on the ground and carried forward in the air; k makes the left legs sweep more *)
-  swing[tau_, i_, p_] := p["A"] (1 + sides[[i]] p["k"]) Cos[legPhase[tau, i]];
+  (* each foot is swept back from +A to −A on the ground and carried forward in the air; k > 0 shortens the right legs' sweep.
+     A is at most 0.2 rad: L2 and L3 rest 25° apart and swing in antiphase, so above 0.218 rad they would meet *)
+  swing[tau_, i_, p_] := p["A"] (1 - Max[0, -sides[[i]] p["k"]]) Cos[legPhase[tau, i]];
   foot[tau_, i_, p_] := With[{a = beta[[Mod[i - 1, 4] + 1]] - swing[tau, i, p]}, hips[[i]] + reach[[Mod[i - 1, 4] + 1]] {Cos[a], sides[[i]] Sin[a]}];
   (* the connection: one for each set of feet on the ground, from the balance of their friction forces *)
   connectionAt[tau_?NumericQ, p_] := Module[{d = 10.^-5, K = ConstantArray[0., {3, 3}], F = {0., 0., 0.}, q, M},
@@ -19,13 +20,13 @@ Block[{hips, beta, reach, sides, phases, legPhase, stanceQ, swing, foot, connect
     lie[gSE[2]] @@ (-LinearSolve[K, F])];
   (* the geometric phase of one stride: the product of the small motions, in the language's own operators *)
   stride[p_, n_ : 360] := Module[{g = identityElem[gSE[2]], h = 2. Pi/n}, Do[g = g \[SmallCircle] Exp[h connectionAt[(k - 1/2) h, p]], {k, n}]; coords[g]];
-  p0 = <|"A" -> 0.35, "k" -> 0., "lift" -> True, "lost" -> {}|>;
+  p0 = <|"A" -> 0.2, "k" -> 0., "lift" -> True, "lost" -> {}|>;
   Print[straight = stride[p0]];
-  check["the tetrapod walks straight ahead, more than a body length a stride", straight[[1]] > 1 && Abs[straight[[2]]] < 0.01 && Abs[straight[[3]]] < 10^-6];
+  check["the tetrapod walks straight ahead, more than half a body length a stride", straight[[1]] > 0.5 && Abs[straight[[2]]] < 0.01 && Abs[straight[[3]]] < 10^-6];
   check["with every foot on the ground the same leg movements buy nothing: the stride goes out and back along one line in shape space",
     Max[Abs[stride[Append[p0, "lift" -> False]]]] < 10^-9];
-  check["backward: A to −A walks the same distance the other way", Abs[stride[Append[p0, "A" -> -0.35]][[1]] + straight[[1]]] < 10^-9];
-  check["differential: the left legs sweeping more turn the spider to the right, and −k mirrors it",
+  check["backward: A to −A walks the same distance the other way", Abs[stride[Append[p0, "A" -> -0.2]][[1]] + straight[[1]]] < 10^-9];
+  check["differential: the right legs sweeping less turn the spider to the right, and −k mirrors it",
     With[{r = stride[Append[p0, "k" -> 0.3]][[3]], l = stride[Append[p0, "k" -> -0.3]][[3]]}, r < 0 && Abs[r + l] < 10^-6]];
   Print[lost = stride[Append[p0, "lost" -> {1, 8}]]];
   check["without L1 and R4 (Wilshin et al. 2018) it keeps its speed but drifts more than 10 degrees to the left",

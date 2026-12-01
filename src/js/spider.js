@@ -10,7 +10,7 @@ const PHASES = { tetrapod: [0, 1, 0, 1, 1, 0, 1, 0].map(v => v * Math.PI), wave:
 const TWO_PI = 2 * Math.PI;
 function legPhase(tau, i, p) { const s = (tau - PHASES[p.gait][i]) % TWO_PI; return s < 0 ? s + TWO_PI : s; }
 function stanceQ(tau, i, p) { return !(p.lost || []).includes(LEGS[i]) && (p.lift === false || legPhase(tau, i, p) < TWO_PI * p.duty); }
-function legAmp(i, p) { return p.A * (1 + SIDES[i] * p.k); }
+function legAmp(i, p) { return p.A * (1 - Math.max(0, -SIDES[i] * p.k)); }   // k > 0 shortens the right legs' sweep (k = 1 holds them, k = 2 reverses them); no leg ever sweeps more than A
 function swingAngle(tau, i, p) { const s = legPhase(tau, i, p), D = p.duty;
   return legAmp(i, p) * (s < TWO_PI * D ? Math.cos(s / (2 * D)) : -Math.cos((s - TWO_PI * D) / (2 * (1 - D)))); }
 function footHeight(tau, i, p) { const s = legPhase(tau, i, p), D = p.duty;
@@ -37,4 +37,4 @@ function compose([x, y, t], [a, b, u]) { const c = Math.cos(t), s = Math.sin(t);
 const wrap = t => Math.atan2(Math.sin(t), Math.cos(t));
 function stride(p, n = 720) { let g = [0, 0, 0]; const h = TWO_PI / n;
   for (let k = 1; k <= n; k++) { const xi = connectionAt((k - 0.5) * h, p); g = compose(g, expSE2(xi.map(v => v * h))); } return [g[0], g[1], wrap(g[2])]; }
-if (typeof module !== "undefined") module.exports = { stride, connectionAt, foot, stanceQ, swingAngle };
+if (typeof module !== "undefined") module.exports = { stride, connectionAt, foot, stanceQ, swingAngle, HIPS, LEGS };

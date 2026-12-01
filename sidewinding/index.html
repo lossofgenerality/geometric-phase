@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidewinding</title>
-<meta name="ccn-build" content="2026.12.01-2017">
+<meta name="ccn-build" content="2026.12.01-2024">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -95,11 +95,11 @@ select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radi
 <div class="key"><i style="background:#2c6db0"></i><span>c(t), the cycle of shapes in M</span><i style="background:#c8371e"></i><span>c*(t), its horizontal lift</span><i style="background:#15803d"></i><span>h, the gap on the fibre: the geometric phase</span></div>
 <div class="row"><label for="bFibre" class="note">Height on the fibre</label><select id="bFibre"><option value="0">x, along the body</option><option value="1" selected>y, across the body</option><option value="2">θ, the turn</option></select></div>
 <table><thead><tr><th>One cycle</th><th>Δx</th><th>Δy</th><th>Δθ (rad)</th></tr></thead><tbody id="bRows"></tbody></table>
-<p class="note">The small snake on the sheet is the current shape, riding round c(t) in step with the snake above. h = g(0)⁻¹ g(1) in the body's frame at the start, the same as the notebook's holonomy; the lift is computed with 1,200 steps a cycle. The steps in the lift are the moments a link touches down or lifts off.</p>
+<p class="note">The two points move in step with the snake above: one round c(t) in M, one along its lift. M and the fibres are spaces of shapes and of positions, not the ground the snake moves on. h = g(0)⁻¹ g(1) in the body's frame at the start, the same as the notebook's holonomy; the lift is computed with 1,200 steps a cycle. The steps in the lift are the moments a link touches down or lifts off.</p>
 </aside>
 </section>
 <footer>
-By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build 2026.12.01-2017. © Computational Classnotes · CC BY-NC-SA 4.0
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build 2026.12.01-2024. © Computational Classnotes · CC BY-NC-SA 4.0
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -476,8 +476,7 @@ function frame(t) {
     for (let i = 0; i < steps; i++) { const xi = connectionAt(tau + h / 2, p); g = compose(g, expSE2(xi.map(v => v * h))); tau += h; }
     if (++stepCount % 3 === 0) stampTracks(); }
   drawSnake();
-  if (bundle.state.path) { bundle.setS(tau / (2 * Math.PI));   /* the shape moves round c(t) in M, and its lift climbs the fibre, in step with the snake */
-    drawShapeOnM(); }
+  if (bundle.state.path) bundle.setS(tau / (2 * Math.PI));   /* the point moves round c(t) in M, and its lift climbs the fibre, in step with the snake */
   if (follow) { const v = W(g[0], g[1], 0), d = v.clone().sub(controls.target); controls.target.add(d.multiplyScalar(0.05)); camera.position.add(d); }
   const nl = document.getElementById("nowLine"); if (nl) { const w = $("#conn").clientWidth || 300, x = 6 + (w - 12) * ((tau % (2 * Math.PI)) / (2 * Math.PI)); nl.setAttribute("x1", x); nl.setAttribute("x2", x); }
   controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
@@ -485,19 +484,6 @@ function frame(t) {
 /* ----- the bundle picture: the cycle in M (the horizontal wave's modal amplitudes) and its lift in Q = M × SE(2) ----- */
 const bundle = makeBundle(document.getElementById("bstage"), { colors: { text: dark ? "#ede6da" : "#18140e", base: dark ? 0x4a4236 : 0xe2d6bd } });
 document.getElementById("bFibre").onchange = e => bundle.setFibre(+e.target.value);
-/* the current shape itself, drawn small on the sheet M at the point the cycle has reached: the body seen from above,
-   grounded links dark, lifted links light; it rides on the moving point of c(t) */
-let mini = null;
-function drawShapeOnM() {
-  const host = bundle.state.markB; if (!host) return;
-  if (!mini || mini.parent !== host) { mini = new THREE.Group(); host.add(mini);
-    mini.userData.segs = Array.from({ length: NJ + 1 }, () => { const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 6), new THREE.MeshLambertMaterial({ color: 0x5a3416 })); mini.add(m); return m; }); }
-  const [q, a, z] = bodyShape(tau, p), S = 1.1, dirUp = new THREE.Vector3(0, 1, 0);
-  q.forEach((pt, k) => { const m = mini.userData.segs[k], down = z[k] < 0;
-    m.position.set(S * pt[0], 0.05 + (down ? 0 : 0.5 * S * z[k]), -S * pt[1]);
-    m.quaternion.setFromUnitVectors(dirUp, new THREE.Vector3(Math.cos(a[k]), 0, -Math.sin(a[k])));
-    m.scale.set(0.022, S * ELL * 0.95, 0.022); m.material.color.setHex(down ? 0x5a3416 : 0xd9b37a); });
-}
 let bundleT = null;
 function setBundle() { clearTimeout(bundleT); bundleT = setTimeout(() => {
   const n = bundle.state.n, cycles = bundle.state.cycles, h = 2 * Math.PI / n, path = [[0, 0, 0]]; let gg = [0, 0, 0];
@@ -510,8 +496,8 @@ function setBundle() { clearTimeout(bundleT); bundleT = setTimeout(() => {
 }, 120); }
 resize(); select(GAITS[location.hash.slice(1)] ? location.hash.slice(1) : "straight"); setTimeout(runChecks, 50); requestAnimationFrame(frame);
 { const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
-  document.getElementById('ccn-build').textContent = 'build 2026.12.01-2017';
-  ccnApp({ cachePrefix: 'gp-sidewinding-', build: '2026.12.01-2017', what: 'this page', What: 'This page', title: 'Sidewinding', say, sw: false }); }
+  document.getElementById('ccn-build').textContent = 'build 2026.12.01-2024';
+  ccnApp({ cachePrefix: 'gp-sidewinding-', build: '2026.12.01-2024', what: 'this page', What: 'This page', title: 'Sidewinding', say, sw: false }); }
 </script>
 </body>
 </html>

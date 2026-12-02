@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geometric phases in motion</title>
-<meta name="ccn-build" content="2026.12.01-2326">
+<meta name="ccn-build" content="2026.12.02-1311">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -564,7 +564,8 @@ function rebuild() {
   if (ex.special) ex.state.th0 = extraValue, ex.state.resetV();
   s = 0; cycles = 0; last = null; g = (ex.start || [0, 0, 0]).slice(); gStart = g.slice();
   trailPts = []; trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: BRICK })); holder.add(trail);
-  const cam = { sphere: [3.2, 3.6, 4.2, 0, 1.8], twowheel: [4, 4.5, 6, 0, 0.3], car: [3.5, 3.5, 5, 0.5, 0.3], fixed: [4, 5, 6.5, 0, 0.3],
+  const cam = { sphere: [2.6, 6.2, 3.4, 0, 1.8],   /* the sphere from 46° above the horizon, the loop's near half in front, its far half faint through the glass */
+     twowheel: [4, 4.5, 6, 0, 0.3], car: [3.5, 3.5, 5, 0.5, 0.3], fixed: [4, 5, 6.5, 0, 0.3],
     space: [0.6, 5.4, 4.8, 0, 1.2], inchworm: [3.5, 2.6, 3.5, 1.5, 0.2], sidewinder: [3, 3.6, 4, 1.5, 0.2], tripod: [2.6, 2.4, 3.4, 0, 0.3] }[ex.id];
   camera.position.set(cam[0], cam[1], cam[2]); controls.target.set(cam[3], cam[4], 0); followPrev = null;
   drawLoop(); renderTable(); place(); setBundle();
@@ -670,8 +671,8 @@ function frame(now) {
 select('sphere');
 requestAnimationFrame(frame);
 { const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
-  document.getElementById('ccn-build').textContent = 'build 2026.12.01-2326';
-  ccnApp({ cachePrefix: 'gp-docs-', build: '2026.12.01-2326', what: 'this page', What: 'This page', title: 'Geometric phases in motion', say, sw: false }); }
+  document.getElementById('ccn-build').textContent = 'build 2026.12.02-1311';
+  ccnApp({ cachePrefix: 'gp-docs-', build: '2026.12.02-1311', what: 'this page', What: 'This page', title: 'Geometric phases in motion', say, sw: false }); }
 }
 </script>
 </body>

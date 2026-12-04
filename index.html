@@ -49,6 +49,12 @@ footer { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .85rem
   <h1>Geometric <b>phase</b></h1>
   <p>Kelly and Murray's <i>Geometric Phases and Robotic Locomotion</i> (1994), computed section by section in Wolfram Language, and the paper's mathematics written as a language of its own. A gait is a closed loop of shapes; the motion it buys is the holonomy of a connection, and for a small loop it is the curvature times the enclosed area.</p>
   <div class="cards">
+    <a class="card" href="library.html">
+      <div class="eyebrow">Everything, in one place</div>
+      <h2>The library</h2>
+      <p class="muted">The Lab, the five pages, the seven notebooks, the language, the teaching assistant and the source, each with what it holds.</p>
+      <span class="go">Open the library →</span>
+    </a>
     <a class="card" href="lab/">
       <div class="eyebrow">Interactive lab</div>
       <h2>Geometric Phase Lab</h2>
@@ -170,7 +176,7 @@ function ccnApp(o) {
 </script>
 <script>
 {
-  const BUILD = "2026.12.02-1311", UPDATED = "2026-12-02 13:11";
+  const BUILD = "2026.12.04-0235", UPDATED = "2026-12-04 02:35";
   const el = document.getElementById("ccn-say"), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ""; }, 9000); };
   document.getElementById("ccn-build").textContent = `build ${BUILD} · updated ${UPDATED} UTC`;
   ccnApp({ cachePrefix: "gp-home-", build: BUILD, what: "the home page", What: "Geometric phase", title: "Geometric phase", say,

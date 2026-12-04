@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidewinding</title>
-<meta name="ccn-build" content="2026.12.02-1311">
+<meta name="ccn-build" content="2026.12.04-0235">
 <link rel="icon" type="image/png" sizes="64x64" href="../lab/icons/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -100,7 +100,7 @@ select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radi
 </aside>
 </section>
 <footer>
-By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build 2026.12.02-1311. © Computational Classnotes · CC BY-NC-SA 4.0
+By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. The template, the robot and the measurements are from H. C. Astley et al., Modulation of orthogonal body waves enables high maneuverability in sidewinding locomotion, PNAS 112 (2015) 6200–6205; the force law (least slip of the links in contact) is ours. Sources: <a href="https://github.com/lossofgenerality/geometric-phase/tree/main/sidewinding">github.com/lossofgenerality/geometric-phase/sidewinding</a>. Build 2026.12.04-0235. © Computational Classnotes · CC BY-NC-SA 4.0
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -505,8 +505,8 @@ function setBundle() { clearTimeout(bundleT); bundleT = setTimeout(() => {
 }, 120); }
 resize(); select(GAITS[location.hash.slice(1)] ? location.hash.slice(1) : "straight"); setTimeout(runChecks, 50); requestAnimationFrame(frame);
 { const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
-  document.getElementById('ccn-build').textContent = 'build 2026.12.02-1311';
-  ccnApp({ cachePrefix: 'gp-sidewinding-', build: '2026.12.02-1311', what: 'this page', What: 'This page', title: 'Sidewinding', say, sw: false }); }
+  document.getElementById('ccn-build').textContent = 'build 2026.12.04-0235';
+  ccnApp({ cachePrefix: 'gp-sidewinding-', build: '2026.12.04-0235', what: 'this page', What: 'This page', title: 'Sidewinding', say, sw: false }); }
 </script>
 </body>
 </html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<!-- © Computational Classnotes · CC BY-NC-SA 4.0
+     The Geometric Phase library: everything made for the project, in one place.
+     By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.
+     A static page with no script. Each piece of work that adds or changes something updates this page in the same push. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The library · Geometric phase · Computational Classnotes</title>
+<meta name="description" content="The Geometric Phase library: the Lab, the animations, Sidewinding, Spider walking, Parametric plants, the seven notebooks, the language, the teaching assistant and the source.">
+<meta name="theme-color" content="#101826">
+<link rel="icon" type="image/png" sizes="64x64" href="lab/icons/favicon-64.png">
+<link rel="apple-touch-icon" href="lab/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root { --bg: #eef1f5; --surface: #fff; --ink: #1b2530; --muted: #5c6b7a; --rule: #d6dde5; --accent: #e07a12; --accent-ink: #b45f08; --accent-soft: #fbe6cf;
+        --run: #e07a12; --nb: #c0392b; --lang: #2c6db0; --ta: #15803d; --src: #6b5ca5; }
+@media (prefers-color-scheme: dark) { :root { --bg: #10151b; --surface: #161e27; --ink: #e2e8ee; --muted: #93a2b2; --rule: #2a3643; --accent: #f59a3c; --accent-ink: #ffb468; --accent-soft: #3a2914; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; display: flex; flex-direction: column; gap: 30px; }
+.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.top img { display: block; width: 150px; height: auto; }
+.top a.back { color: var(--muted); font-size: 14px; }
+h1 { font: 700 2.4rem/1.1 "Bricolage Grotesque", sans-serif; margin: 0; }
+h1 b { color: var(--accent-ink); }
+h2 { font: 700 1.35rem/1.2 "Bricolage Grotesque", sans-serif; margin: 0 0 4px; }
+p { margin: 0; max-width: 74ch; }
+.lede { font-size: 1.08rem; }
+.sub { color: var(--muted); margin-bottom: 12px; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.item { background: var(--surface); border: 1px solid var(--rule); border-top: 5px solid var(--run); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.item.nb { border-top-color: var(--nb); } .item.lang { border-top-color: var(--lang); } .item.ta { border-top-color: var(--ta); } .item.src { border-top-color: var(--src); }
+.kind { font: 600 .72rem sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.item h3 { margin: 0; font: 700 1.15rem/1.25 "Bricolage Grotesque", sans-serif; }
+.item p { flex: 1; font-size: .96rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.links a { font-weight: 600; font-size: .88rem; text-decoration: none; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 5px 12px; }
+.links a.main { background: var(--accent); color: #1a0e02; }
+.size { font: .74rem "JetBrains Mono", monospace; color: var(--muted); }
+a { color: var(--accent-ink); }
+code { font-family: "JetBrains Mono", monospace; font-size: .88em; }
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <a href="./" aria-label="Computational Classnotes · Geometric phase"><picture><source srcset="brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="brand/ccn-brand-stacked.png" alt="Computational Classnotes"></picture></a>
+  <a class="back" href="./">← Geometric phase</a>
+</div>
+
+<header>
+  <div class="kind">Geometric phase · the library</div>
+  <h1>Everything made for <b>the geometric phase</b>, in one place</h1>
+  <p class="lede">A gait is a closed loop of shapes, and the motion it buys is a geometric phase. Here are the Lab that teaches it, the pages that show it moving, the notebooks that compute it check by check, the language they are written in, and the teaching assistant that answers from them. All of it runs from S. D. Kelly and R. M. Murray, <em>Geometric Phases and Robotic Locomotion</em> (Caltech CDS 94-014, 1994).</p>
+</header>
+
+<section>
+  <h2>To run</h2>
+  <p class="sub">Web applications; each installs on a phone or computer and keeps itself up to date.</p>
+  <div class="shelf">
+    <div class="item">
+      <div class="kind">Web application · 18 sections · 90 checks</div>
+      <h3>The Geometric Phase Lab</h3>
+      <p>The course in four parts, from vectors and frames to the walking spider. Every section has a lede, a live demonstration, and a cell of the language that runs in the Lab's kernel in the CCN Cloud; every claim is a check. With the teaching assistant beside each section.</p>
+      <div class="links"><a class="main" href="lab/">Open the Lab</a><a href="https://github.com/lossofgenerality/geometric-phase/blob/main/docs/mobile.md">On every device</a></div>
+    </div>
+    <div class="item">
+      <div class="kind">Web page · 8 systems in 3D</div>
+      <h3>Geometric phases in motion</h3>
+      <p>The paper's systems animated: parallel transport on a sphere, the two-wheeled robot, the kinematic car parallel parking, the robot with fixed orientation, the planar space robot, the inchworm, the sidewinder and the tripod. Each connection is integrated live and every cycle is compared with the notebook, beside Kelly and Murray's Figure 2.</p>
+      <div class="links"><a class="main" href="docs/">Watch them move</a></div>
+    </div>
+    <div class="item">
+      <div class="kind">Web page · Lab §17</div>
+      <h3>Sidewinding</h3>
+      <p>The sidewinder rattlesnake's two waves on a 16-joint robot: its tracks in the sand, straight, reversal, differential and frequency turning, and the bundle picture moving in step. It agrees with its notebook to six figures.</p>
+      <div class="links"><a class="main" href="sidewinding/">Watch it sidewind</a></div>
+    </div>
+    <div class="item">
+      <div class="kind">Web page · Lab §18</div>
+      <h3>Spider walking</h3>
+      <p>The alternating tetrapod on eight legs: a geometric phase made entirely by switching which feet are down. Steering, turning in place, the wave gait, the loss of two legs, the footprints, and a button that keeps every foot down so the spider goes nowhere.</p>
+      <div class="links"><a class="main" href="spider/">Watch it walk</a></div>
+    </div>
+    <div class="item">
+      <div class="kind">Web page · L-systems</div>
+      <h3>Parametric plants</h3>
+      <p>Parametric L-systems from Prusinkiewicz and Lindenmayer: Anabaena catenula and the three-dimensional trees of Figures 2.6 to 2.8, grown live, word for word as the notebook grows them.</p>
+      <div class="links"><a class="main" href="grammars/">Grow the plants</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The notebooks</h2>
+  <p class="sub">Wolfram Language notebooks; every statement is a check that prints True or False, run from the notebooks' own cells.</p>
+  <div class="shelf">
+    <div class="item nb">
+      <div class="kind">Notebook · 76 checks</div>
+      <h3>Geometric Phases and Robotic Locomotion</h3>
+      <p>Kelly and Murray's report computed section by section. 66 checks print True; 10 deliberately test formulas as printed and fail where the print is wrong, which locates the report's misprints.</p>
+      <div class="links"><a class="main" href="Geometric-Phases-Locomotion.nb">Download</a><a href="http://www.cds.caltech.edu/~murray/preprints/cds94-014.pdf">The original report</a></div>
+      <div class="size">1.0 MB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 64 checks</div>
+      <h3>The Geometric Phase Lab</h3>
+      <p>The Lab as a notebook: its eighteen sections with their commentary, in the order of the web application.</p>
+      <div class="links"><a class="main" href="Geometric-Phase-Lab.nb">Download</a></div>
+      <div class="size">288 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 26 checks</div>
+      <h3>The language, and the paper written in it</h3>
+      <p>The algebraic language of Wolfram symbols, and Kelly and Murray's results restated in it.</p>
+      <div class="links"><a class="main" href="Geometric-Phase-Language.nb">Download</a></div>
+      <div class="size">172 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 38 checks</div>
+      <h3>The language, call by call</h3>
+      <p>A tutorial for readers and for the TA: OwnValues, DownValues and UpValues defined first, then <code>:=</code> and <code>/:</code> made plain on simpler algebras, then every call of the language explained.</p>
+      <div class="links"><a class="main" href="Geometric-Phase-Language-Tutorial.nb">Download</a></div>
+      <div class="size">236 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 10 checks</div>
+      <h3>Sidewinding</h3>
+      <p>The two-wave template of the sidewinder as a geometric phase, with the least-slip connection, its three ways of turning, and Kelly and Murray's Figure 2 for the gait.</p>
+      <div class="links"><a class="main" href="sidewinding/Sidewinding.nb">Download</a></div>
+      <div class="size">84 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 20 checks</div>
+      <h3>Spider walking</h3>
+      <p>The alternating tetrapod as a geometric phase of contact switching: why a stride that retraces one segment in shape space walks, the two connections and their stratified panel, steering, and the loss of two legs.</p>
+      <div class="links"><a class="main" href="spider/Spider-Walking.nb">Download</a></div>
+      <div class="size">116 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 19 checks</div>
+      <h3>Parametric grammars and modules</h3>
+      <p>Parametric L-systems in the Wolfram Language: modules, context, the turtle in two and three dimensions, with the plants drawn.</p>
+      <div class="links"><a class="main" href="grammars/Parametric-Grammars-and-Modules.nb">Download</a></div>
+      <div class="size">128 KB</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The language</h2>
+  <p class="sub">The paper's own symbols as Wolfram Language operators, so that a formula is typed as it is printed and then evaluated.</p>
+  <div class="shelf">
+    <div class="item lang">
+      <div class="kind">Wolfram Language source</div>
+      <h3>The language</h3>
+      <p>Group elements, Lie algebra elements, brackets, Ad, exp, forms, connections, curvature and holonomy, loaded by every notebook and every Lab cell.</p>
+      <div class="links"><a class="main" href="src/language/gp_language.txt">Read the source</a></div>
+      <div class="size">20 KB</div>
+    </div>
+    <div class="item lang">
+      <div class="kind">Glossary</div>
+      <h3>From the paper's symbols to what is typed</h3>
+      <p>The glossary of the Lab's start page: each of the paper's symbols beside the expression of the language that means it.</p>
+      <div class="links"><a class="main" href="src/language/gp_glossary.txt">Read it</a></div>
+    </div>
+    <div class="item lang">
+      <div class="kind">Wolfram Language source</div>
+      <h3>The paper, in the language</h3>
+      <p>Kelly and Murray's formulas typed as they are printed, section by section, each one checked: the cell the Lab's start page runs.</p>
+      <div class="links"><a class="main" href="src/language/gp_paper.txt">Read it</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The teaching assistant</h2>
+  <p class="sub">An AI-model, a conversational-construct, that answers from the Lab's own materials and computes in the Lab's kernel, showing the code it ran.</p>
+  <div class="shelf">
+    <div class="item ta">
+      <div class="kind">Document</div>
+      <h3>How the Lab's TA answers</h3>
+      <p>What the TA is given, the rules it keeps, and five recorded answers read line by line, every number checked again by rerunning the TA's code.</p>
+      <div class="links"><a class="main" href="ta/how-the-ta-works.html">Read online</a></div>
+      <div class="size">52 KB</div>
+    </div>
+    <div class="item ta">
+      <div class="kind">Data · the knowledge pack</div>
+      <h3>What the TA reads</h3>
+      <p>The documents the TA is given with each question: the eighteen sections, the language and its glossary, the tutorial, the sidewinding and spider notebooks, the pages, and the checked results.</p>
+      <div class="links"><a class="main" href="ta/knowledge.json">The pack (JSON)</a><a href="https://github.com/lossofgenerality/geometric-phase/blob/main/ta/rules.md">Its rules</a><a href="https://github.com/lossofgenerality/geometric-phase/blob/main/ta/results.md">Checked results</a></div>
+      <div class="size">252 KB</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>For developers</h2>
+  <div class="shelf">
+    <div class="item src">
+      <div class="kind">Wolfram notebook</div>
+      <h3>The Lab's kernel</h3>
+      <p>The notebook that builds the kernel the Lab and its TA run their cells in, in the CCN Cloud.</p>
+      <div class="links"><a class="main" href="kernel/ff_gplabkernel.nb">Download</a></div>
+      <div class="size">32 KB</div>
+    </div>
+    <div class="item src">
+      <div class="kind">Everything, open</div>
+      <h3>The source</h3>
+      <p>The pages, the cells, the models in JavaScript and in the Wolfram Language, the tools that build the notebooks and pages, and this library.</p>
+      <div class="links"><a class="main" href="https://github.com/lossofgenerality/geometric-phase">GitHub geometric-phase</a><a href="https://github.com/lossofgenerality/geometric-phase/blob/main/README.md">README</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. Updated 4 December 2026.<br>
+  © Computational Classnotes · CC BY-NC-SA 4.0
+</footer>
+</main>
+</body>
+</html>

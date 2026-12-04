@@ -1,0 +1,372 @@
+<!doctype html>
+<!-- © Computational Classnotes · CC BY-NC-SA 4.0
+     The Geometric Phase library: everything made for the project, in one place.
+     By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.
+     A static page; its only script is the Update button. Built by tools/build_pages.py from src/library-template.html. Each piece of work that adds or changes something updates this page in the same push. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="ccn-build" content="__BUILD__">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The library · Geometric phase · Computational Classnotes</title>
+<meta name="description" content="The Geometric Phase library: the Lab, the animations, Sidewinding, Spider walking, Parametric plants, the eight notebooks, the language, the teaching assistant, the source, and an album of all 89 images.">
+<meta name="theme-color" content="#101826">
+<link rel="icon" type="image/png" sizes="64x64" href="lab/icons/favicon-64.png">
+<link rel="apple-touch-icon" href="lab/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root { --bg: #eef1f5; --surface: #fff; --ink: #1b2530; --muted: #5c6b7a; --rule: #d6dde5; --accent: #e07a12; --accent-ink: #b45f08; --accent-soft: #fbe6cf;
+        --run: #e07a12; --nb: #c0392b; --lang: #2c6db0; --ta: #15803d; --src: #6b5ca5; }
+@media (prefers-color-scheme: dark) { :root { --bg: #10151b; --surface: #161e27; --ink: #e2e8ee; --muted: #93a2b2; --rule: #2a3643; --accent: #f59a3c; --accent-ink: #ffb468; --accent-soft: #3a2914; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; display: flex; flex-direction: column; gap: 30px; }
+.top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.top img { display: block; width: 150px; height: auto; }
+.top a.back { color: var(--muted); font-size: 14px; }
+h1 { font: 700 2.4rem/1.1 "Bricolage Grotesque", sans-serif; margin: 0; }
+h1 b { color: var(--accent-ink); }
+h2 { font: 700 1.35rem/1.2 "Bricolage Grotesque", sans-serif; margin: 0 0 4px; }
+p { margin: 0; max-width: 74ch; }
+.lede { font-size: 1.08rem; }
+.sub { color: var(--muted); margin-bottom: 12px; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.item { background: var(--surface); border: 1px solid var(--rule); border-top: 5px solid var(--run); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.item.nb { border-top-color: var(--nb); } .item.lang { border-top-color: var(--lang); } .item.ta { border-top-color: var(--ta); } .item.src { border-top-color: var(--src); }
+.kind { font: 600 .72rem sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.item h3 { margin: 0; font: 700 1.15rem/1.25 "Bricolage Grotesque", sans-serif; }
+.item p { flex: 1; font-size: .96rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.links a { font-weight: 600; font-size: .88rem; text-decoration: none; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 5px 12px; }
+.links a.main { background: var(--accent); color: #1a0e02; }
+.size { font: .74rem "JetBrains Mono", monospace; color: var(--muted); }
+a { color: var(--accent-ink); }
+code { font-family: "JetBrains Mono", monospace; font-size: .88em; }
+.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.album figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.album figure a { display: block; background: #fff; }
+.album img { display: block; width: 100%; height: 170px; object-fit: contain; }
+.album figcaption { padding: 9px 12px 12px; font-size: .84rem; line-height: 1.45; }
+.album figcaption .w { display: block; font-weight: 600; color: var(--muted); font-size: .76rem; }
+.album .as { grid-column: 1 / -1; margin-bottom: -4px; font: 700 1rem "Bricolage Grotesque", sans-serif; margin-top: 8px; color: var(--accent-ink); }
+h2 a.perma { color: inherit; text-decoration: none; } h2 a.perma:hover::after { content: ' #'; color: var(--accent-ink); }
+h3.ag { font: 700 1.15rem/1.2 "Bricolage Grotesque", sans-serif; margin: 22px 0 6px; }
+h3.ag span { font: 600 .8rem "JetBrains Mono", monospace; color: var(--muted); margin-left: 6px; }
+.appbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;margin-left:auto}
+.appbar .build{font-size:12px;color:var(--muted)}.appbar .say{font-size:14px;color:var(--accent-ink)}
+button.abtn{font:600 14px "IBM Plex Sans",system-ui,sans-serif;background:#e07a12;border:1px solid #e07a12;color:#1a0e02;border-radius:8px;padding:7px 14px;min-height:40px;cursor:pointer}
+button.abtn.new{box-shadow:0 0 0 3px rgba(224,122,18,.35)}
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <a href="./" aria-label="Computational Classnotes · Geometric phase"><picture><source srcset="brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="brand/ccn-brand-stacked.png" alt="Computational Classnotes"></picture></a>
+  <a class="back" href="./">← Geometric phase</a>
+  <span class="appbar"><span class="say" id="ccn-say" role="status" aria-live="polite"></span><span class="build" id="ccn-build"></span><button class="abtn" id="ccn-update" type="button">Update</button></span>
+</div>
+
+<header>
+  <div class="kind">Geometric phase · the library</div>
+  <h1>Everything made for <b>the geometric phase</b>, in one place</h1>
+  <p class="lede">A gait is a closed loop of shapes, and the motion it buys is a geometric phase. Here are the Lab that teaches it, the pages that show it moving, the notebooks that compute it check by check, the language they are written in, and the teaching assistant that answers from them. All of it runs from S. D. Kelly and R. M. Murray, <em>Geometric Phases and Robotic Locomotion</em> (Caltech CDS 94-014, 1994). The <a href="#album">album</a> at the end shows every picture, 89 in all.</p>
+</header>
+
+<section>
+  <h2>To run</h2>
+  <p class="sub">Web applications; each installs on a phone or computer and keeps itself up to date.</p>
+  <div class="shelf">
+    <div class="item">
+      <div class="kind">Web application · 18 sections · 90 checks</div>
+      <h3>The Geometric Phase Lab</h3>
+      <p>The course in four parts, from vectors and frames to the walking spider. Every section has a lede, a live demonstration, and a cell of the language that runs in the Lab's kernel in the CCN Cloud; every claim is a check. With the teaching assistant beside each section.</p>
+      <div class="links"><a class="main" href="lab/">Open the Lab</a><a href="https://github.com/lossofgenerality/geometric-phase/blob/main/docs/mobile.md">On every device</a></div>
+    </div>
+    <div class="item">
+      <div class="kind">Web page · 8 systems in 3D</div>
+      <h3>Geometric phases in motion</h3>
+      <p>The paper's systems animated: parallel transport on a sphere, the two-wheeled robot, the kinematic car parallel parking, the robot with fixed orientation, the planar space robot, the inchworm, the sidewinder and the tripod. Each connection is integrated live and every cycle is compared with the notebook, beside Kelly and Murray's Figure 2.</p>
+      <div class="links"><a class="main" href="docs/">Watch them move</a></div>
+    </div>
+    <div class="item">
+      <div class="kind">Web page · Lab §17</div>
+      <h3>Sidewinding</h3>
+      <p>The sidewinder rattlesnake's two waves on a 16-joint robot: its tracks in the sand, straight, reversal, differential and frequency turning, and the bundle picture moving in step. It agrees with its notebook to six figures.</p>
+      <div class="links"><a class="main" href="sidewinding/">Watch it sidewind</a></div>
+    </div>
+    <div class="item">
+      <div class="kind">Web page · Lab §18</div>
+      <h3>Spider walking</h3>
+      <p>The alternating tetrapod on eight legs: a geometric phase made entirely by switching which feet are down. Steering, turning in place, the wave gait, the loss of two legs, the footprints, and a button that keeps every foot down so the spider goes nowhere.</p>
+      <div class="links"><a class="main" href="spider/">Watch it walk</a></div>
+    </div>
+    <div class="item">
+      <div class="kind">Web page · L-systems</div>
+      <h3>Parametric plants</h3>
+      <p>Parametric L-systems from Prusinkiewicz and Lindenmayer: Anabaena catenula and the three-dimensional trees of Figures 2.6 to 2.8, grown live, word for word as the notebook grows them.</p>
+      <div class="links"><a class="main" href="grammars/">Grow the plants</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The notebooks</h2>
+  <p class="sub">Wolfram Language notebooks; every statement is a check that prints True or False, run from the notebooks' own cells.</p>
+  <div class="shelf">
+    <div class="item nb">
+      <div class="kind">Notebook · 6 checks · start here</div>
+      <h3>A first look at the geometric phase</h3>
+      <p>A light start, mostly pictures and animations, saved with the notebook so they show on opening: an arrow carried round a globe, Foucault's pendulum, a robot that steps sideways, a car parking, a robot turning in space, a snake's tracks and a spider walking.</p>
+      <div class="links"><a class="main" href="A-First-Look.nb">Download</a></div>
+      <div class="size">2.1 MB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 76 checks</div>
+      <h3>Geometric Phases and Robotic Locomotion</h3>
+      <p>Kelly and Murray's report computed section by section. 66 checks print True; 10 deliberately test formulas as printed and fail where the print is wrong, which locates the report's misprints.</p>
+      <div class="links"><a class="main" href="Geometric-Phases-Locomotion.nb">Download</a><a href="http://www.cds.caltech.edu/~murray/preprints/cds94-014.pdf">The original report</a></div>
+      <div class="size">1.0 MB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 64 checks</div>
+      <h3>The Geometric Phase Lab</h3>
+      <p>The Lab as a notebook: its eighteen sections with their commentary, in the order of the web application.</p>
+      <div class="links"><a class="main" href="Geometric-Phase-Lab.nb">Download</a></div>
+      <div class="size">288 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 26 checks</div>
+      <h3>The language, and the paper written in it</h3>
+      <p>The algebraic language of Wolfram symbols, and Kelly and Murray's results restated in it.</p>
+      <div class="links"><a class="main" href="Geometric-Phase-Language.nb">Download</a></div>
+      <div class="size">172 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 38 checks</div>
+      <h3>The language, call by call</h3>
+      <p>A tutorial for readers and for the TA: OwnValues, DownValues and UpValues defined first, then <code>:=</code> and <code>/:</code> made plain on simpler algebras, then every call of the language explained.</p>
+      <div class="links"><a class="main" href="Geometric-Phase-Language-Tutorial.nb">Download</a></div>
+      <div class="size">236 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 10 checks</div>
+      <h3>Sidewinding</h3>
+      <p>The two-wave template of the sidewinder as a geometric phase, with the least-slip connection, its three ways of turning, and Kelly and Murray's Figure 2 for the gait.</p>
+      <div class="links"><a class="main" href="sidewinding/Sidewinding.nb">Download</a></div>
+      <div class="size">84 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 20 checks</div>
+      <h3>Spider walking</h3>
+      <p>The alternating tetrapod as a geometric phase of contact switching: why a stride that retraces one segment in shape space walks, the two connections and their stratified panel, steering, and the loss of two legs.</p>
+      <div class="links"><a class="main" href="spider/Spider-Walking.nb">Download</a></div>
+      <div class="size">116 KB</div>
+    </div>
+    <div class="item nb">
+      <div class="kind">Notebook · 19 checks</div>
+      <h3>Parametric grammars and modules</h3>
+      <p>Parametric L-systems in the Wolfram Language: modules, context, the turtle in two and three dimensions, with the plants drawn.</p>
+      <div class="links"><a class="main" href="grammars/Parametric-Grammars-and-Modules.nb">Download</a></div>
+      <div class="size">128 KB</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The language</h2>
+  <p class="sub">The paper's own symbols as Wolfram Language operators, so that a formula is typed as it is printed and then evaluated.</p>
+  <div class="shelf">
+    <div class="item lang">
+      <div class="kind">Wolfram Language source</div>
+      <h3>The language</h3>
+      <p>Group elements, Lie algebra elements, brackets, Ad, exp, forms, connections, curvature and holonomy, loaded by every notebook and every Lab cell.</p>
+      <div class="links"><a class="main" href="src/language/gp_language.txt">Read the source</a></div>
+      <div class="size">20 KB</div>
+    </div>
+    <div class="item lang">
+      <div class="kind">Glossary</div>
+      <h3>From the paper's symbols to what is typed</h3>
+      <p>The glossary of the Lab's start page: each of the paper's symbols beside the expression of the language that means it.</p>
+      <div class="links"><a class="main" href="src/language/gp_glossary.txt">Read it</a></div>
+    </div>
+    <div class="item lang">
+      <div class="kind">Wolfram Language source</div>
+      <h3>The paper, in the language</h3>
+      <p>Kelly and Murray's formulas typed as they are printed, section by section, each one checked: the cell the Lab's start page runs.</p>
+      <div class="links"><a class="main" href="src/language/gp_paper.txt">Read it</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The teaching assistant</h2>
+  <p class="sub">An AI-model, a conversational-construct, that answers from the Lab's own materials and computes in the Lab's kernel, showing the code it ran.</p>
+  <div class="shelf">
+    <div class="item ta">
+      <div class="kind">Document</div>
+      <h3>How the Lab's TA answers</h3>
+      <p>What the TA is given, the rules it keeps, and five recorded answers read line by line, every number checked again by rerunning the TA's code.</p>
+      <div class="links"><a class="main" href="ta/how-the-ta-works.html">Read online</a></div>
+      <div class="size">52 KB</div>
+    </div>
+    <div class="item ta">
+      <div class="kind">Data · the knowledge pack</div>
+      <h3>What the TA reads</h3>
+      <p>The documents the TA is given with each question: the eighteen sections, the language and its glossary, the tutorial, the sidewinding and spider notebooks, the pages, and the checked results.</p>
+      <div class="links"><a class="main" href="ta/knowledge.json">The pack (JSON)</a><a href="https://github.com/lossofgenerality/geometric-phase/blob/main/ta/rules.md">Its rules</a><a href="https://github.com/lossofgenerality/geometric-phase/blob/main/ta/results.md">Checked results</a></div>
+      <div class="size">252 KB</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>For developers</h2>
+  <div class="shelf">
+    <div class="item src">
+      <div class="kind">Wolfram notebook</div>
+      <h3>The Lab's kernel</h3>
+      <p>The notebook that builds the kernel the Lab and its TA run their cells in, in the CCN Cloud.</p>
+      <div class="links"><a class="main" href="kernel/ff_gplabkernel.nb">Download</a></div>
+      <div class="size">32 KB</div>
+    </div>
+    <div class="item src">
+      <div class="kind">Everything, open</div>
+      <h3>The source</h3>
+      <p>The pages, the cells, the models in JavaScript and in the Wolfram Language, the tools that build the notebooks and pages, and this library.</p>
+      <div class="links"><a class="main" href="https://github.com/lossofgenerality/geometric-phase">GitHub geometric-phase</a><a href="https://github.com/lossofgenerality/geometric-phase/blob/main/README.md">README</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="album">
+  <h2><a class="perma" href="#album">The Geometric Phase album</a></h2>
+  <p class="sub">Fixed link: <a href="https://lossofgenerality.github.io/geometric-phase/album/">lossofgenerality.github.io/geometric-phase/album/</a></p>
+  <p class="sub">Every picture of the project, 89 in all: the Lab's demonstrations and plots, the pages in motion, every picture the notebooks draw, and the site's own images. Each names where it comes from; click one to see it full size. Animations appear as strips of frames.</p>
+<h3 class="ag">The Lab <span>31</span></h3>
+<div class="album">
+<figure><a href="album/full/001.jpg"><img src="album/thumb/001.jpg" width="560" height="387" loading="lazy" alt="The eighteen sections in four parts, and the paper written in the Lab&#x27;s own language, ready to run."></a><figcaption><span class="w"><b>1.</b> The Lab, its start page</span>The eighteen sections in four parts, and the paper written in the Lab&#x27;s own language, ready to run.</figcaption></figure>
+<figure><a href="album/full/002.jpg"><img src="album/thumb/002.jpg" width="560" height="365" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>2.</b> The Lab, §1 Vectors and frames: rotations are exponentials of so(3)</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/003.jpg"><img src="album/thumb/003.jpg" width="560" height="348" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>3.</b> The Lab, §2 Vector calculus as forms: grad, curl, div are d; Green and Stokes</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/004.jpg"><img src="album/thumb/004.jpg" width="560" height="382" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>4.</b> The Lab, §3 Curves and surfaces: curvature as the derivative of a connection</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/005.jpg"><img src="album/thumb/005.jpg" width="560" height="365" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>5.</b> The Lab, §4 Manifolds: charts, transition maps and tangent vectors on the sphere</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/006.jpg"><img src="album/thumb/006.jpg" width="560" height="348" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>6.</b> The Lab, §5 Vector fields, flows and the Lie bracket</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/007.jpg"><img src="album/thumb/007.jpg" width="560" height="348" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>7.</b> The Lab, §6 Differential forms: the wedge product, d, and Stokes&#x27; theorem</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/008.jpg"><img src="album/thumb/008.jpg" width="560" height="365" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>8.</b> The Lab, §7 Lie groups: SO(3), SE(2), SE(3); exp, Ad and the bracket</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/009.jpg"><img src="album/thumb/009.jpg" width="560" height="343" loading="lazy" alt="The error of composing two exponentials: without the bracket it falls with slope 2, with the bracket term with slope 3."></a><figcaption><span class="w"><b>9.</b> The Lab, §7 Lie groups: SO(3), SE(2), SE(3); exp, Ad and the bracket · from the notebook</span>The error of composing two exponentials: without the bracket it falls with slope 2, with the bracket term with slope 3.</figcaption></figure>
+<figure><a href="album/full/010.jpg"><img src="album/thumb/010.jpg" width="531" height="560" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>10.</b> The Lab, §8 Principal bundles and connections: Example 1, Q = R^2 x SE(2)</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/011.jpg"><img src="album/thumb/011.jpg" width="560" height="329" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>11.</b> The Lab, §9 Curvature and holonomy: the small-loop law, and Ambrose-Singer</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/012.jpg"><img src="album/thumb/012.jpg" width="560" height="354" loading="lazy" alt="The small-loop law: for squares of side ε the phase divided by ε² approaches −𝒟𝒜."></a><figcaption><span class="w"><b>12.</b> The Lab, §9 Curvature and holonomy: the small-loop law, and Ambrose-Singer · from the notebook</span>The small-loop law: for squares of side ε the phase divided by ε² approaches −𝒟𝒜.</figcaption></figure>
+<figure><a href="album/full/013.jpg"><img src="album/thumb/013.jpg" width="560" height="348" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>13.</b> The Lab, §10 Nonholonomic constraints: Frobenius fails, Chow succeeds (the car)</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/014.jpg"><img src="album/thumb/014.jpg" width="560" height="365" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>14.</b> The Lab, §11 Parallel transport: the sphere, and Foucault&#x27;s pendulum</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/015.jpg"><img src="album/thumb/015.jpg" width="560" height="359" loading="lazy" alt="Foucault&#x27;s pendulum: the turn of the swing plane per hour against latitude, Paris and Dublin marked."></a><figcaption><span class="w"><b>15.</b> The Lab, §11 Parallel transport: the sphere, and Foucault&#x27;s pendulum · from the notebook</span>Foucault&#x27;s pendulum: the turn of the swing plane per hour against latitude, Paris and Dublin marked.</figcaption></figure>
+<figure><a href="album/full/016.jpg"><img src="album/thumb/016.jpg" width="560" height="365" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>16.</b> The Lab, §12 Berry&#x27;s phase: a spin turned slowly round a cone</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/017.jpg"><img src="album/thumb/017.jpg" width="560" height="368" loading="lazy" alt="Berry&#x27;s phase of a spin turned round a cone, against the cone&#x27;s half-angle."></a><figcaption><span class="w"><b>17.</b> The Lab, §12 Berry&#x27;s phase: a spin turned slowly round a cone · from the notebook</span>Berry&#x27;s phase of a spin turned round a cone, against the cone&#x27;s half-angle.</figcaption></figure>
+<figure><a href="album/full/018.jpg"><img src="album/thumb/018.jpg" width="560" height="353" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>18.</b> The Lab, §13 Locomotion: Kelly and Murray&#x27;s robots in the language</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/019.jpg"><img src="album/thumb/019.jpg" width="560" height="353" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>19.</b> The Lab, §14 The mechanical connection: turning without pushing (the space robot, the falling cat)</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/020.jpg"><img src="album/thumb/020.jpg" width="560" height="358" loading="lazy" alt="The space robot&#x27;s turn per cycle against the side of its square gait of the arms."></a><figcaption><span class="w"><b>20.</b> The Lab, §14 The mechanical connection: turning without pushing (the space robot, the falling cat) · from the notebook</span>The space robot&#x27;s turn per cycle against the side of its square gait of the arms.</figcaption></figure>
+<figure><a href="album/full/021.jpg"><img src="album/thumb/021.jpg" width="560" height="365" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>21.</b> The Lab, §15 Swimming at low Reynolds number: three spheres in a line</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/022.jpg"><img src="album/thumb/022.jpg" width="560" height="349" loading="lazy" alt="The three-sphere swimmer&#x27;s advance per stroke against the stroke&#x27;s size, with the small-stroke law (7/12) a (ε/L)²."></a><figcaption><span class="w"><b>22.</b> The Lab, §15 Swimming at low Reynolds number: three spheres in a line · from the notebook</span>The three-sphere swimmer&#x27;s advance per stroke against the stroke&#x27;s size, with the small-stroke law (7/12) a (ε/L)².</figcaption></figure>
+<figure><a href="album/full/023.jpg"><img src="album/thumb/023.jpg" width="560" height="365" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>23.</b> The Lab, §16 Choosing a gait: enclose the curvature</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/024.jpg"><img src="album/thumb/024.jpg" width="560" height="506" loading="lazy" alt="The curvature of the space robot&#x27;s connection over the torus of arm angles, with three circular gaits: a gait turns the "></a><figcaption><span class="w"><b>24.</b> The Lab, §16 Choosing a gait: enclose the curvature · from the notebook</span>The curvature of the space robot&#x27;s connection over the torus of arm angles, with three circular gaits: a gait turns the body where it encloses curvature.</figcaption></figure>
+<figure><a href="album/full/025.jpg"><img src="album/thumb/025.jpg" width="560" height="372" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>25.</b> The Lab, §17 Sidewinding: two waves on sand</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/026.jpg"><img src="album/thumb/026.jpg" width="560" height="355" loading="lazy" alt="The sidewinder&#x27;s turn per cycle against the ratio r of its two waves&#x27; spatial frequencies (frequency turning)."></a><figcaption><span class="w"><b>26.</b> The Lab, §17 Sidewinding: two waves on sand · from the notebook</span>The sidewinder&#x27;s turn per cycle against the ratio r of its two waves&#x27; spatial frequencies (frequency turning).</figcaption></figure>
+<figure><a href="album/full/027.jpg"><img src="album/thumb/027.jpg" width="560" height="360" loading="lazy" alt="The sidewinder&#x27;s turn per cycle against the amplitude gradient g (differential turning)."></a><figcaption><span class="w"><b>27.</b> The Lab, §17 Sidewinding: two waves on sand · from the notebook</span>The sidewinder&#x27;s turn per cycle against the amplitude gradient g (differential turning).</figcaption></figure>
+<figure><a href="album/full/028.jpg"><img src="album/thumb/028.jpg" width="560" height="372" loading="lazy" alt="The live demonstration, as it reads out the numbers of its cell."></a><figcaption><span class="w"><b>28.</b> The Lab, §18 Spider walking: eight legs, two sets of feet</span>The live demonstration, as it reads out the numbers of its cell.</figcaption></figure>
+<figure><a href="album/full/029.jpg"><img src="album/thumb/029.jpg" width="560" height="362" loading="lazy" alt="The spider&#x27;s turn per stride against the steering k; at |k| = 2 it turns in place."></a><figcaption><span class="w"><b>29.</b> The Lab, §18 Spider walking: eight legs, two sets of feet · from the notebook</span>The spider&#x27;s turn per stride against the steering k; at |k| = 2 it turns in place.</figcaption></figure>
+<figure><a href="album/full/030.jpg"><img src="album/thumb/030.jpg" width="560" height="366" loading="lazy" alt="The spider&#x27;s advance per stride against the sweep amplitude A of its legs, up to the largest, 0.2 radian."></a><figcaption><span class="w"><b>30.</b> The Lab, §18 Spider walking: eight legs, two sets of feet · from the notebook</span>The spider&#x27;s advance per stride against the sweep amplitude A of its legs, up to the largest, 0.2 radian.</figcaption></figure>
+<figure><a href="album/full/031.jpg"><img src="album/thumb/031.jpg" width="560" height="357" loading="lazy" alt="The spider&#x27;s advance per stride against the duty factor of the tetrapod gait."></a><figcaption><span class="w"><b>31.</b> The Lab, §18 Spider walking: eight legs, two sets of feet · from the notebook</span>The spider&#x27;s advance per stride against the duty factor of the tetrapod gait.</figcaption></figure>
+</div>
+<h3 class="ag">The pages <span>16</span></h3>
+<div class="album">
+<div class="as">The home page</div>
+<figure><a href="album/full/032.jpg"><img src="album/thumb/032.jpg" width="560" height="387" loading="lazy" alt="The home page: the Lab, the animations of the paper&#x27;s robots, the parametric plants and the two animal pages."></a><figcaption><span class="w"><b>32.</b> The home page</span>The home page: the Lab, the animations of the paper&#x27;s robots, the parametric plants and the two animal pages.</figcaption></figure>
+<div class="as">Geometric phases in motion</div>
+<figure><a href="album/full/033.jpg"><img src="album/thumb/033.jpg" width="560" height="369" loading="lazy" alt="The two-wheeled robot, animated in three dimensions."></a><figcaption><span class="w"><b>33.</b> Geometric phases in motion (docs/)</span>The two-wheeled robot, animated in three dimensions.</figcaption></figure>
+<figure><a href="album/full/034.jpg"><img src="album/thumb/034.jpg" width="560" height="369" loading="lazy" alt="The kinematic car parallel parking, animated in three dimensions."></a><figcaption><span class="w"><b>34.</b> Geometric phases in motion (docs/)</span>The kinematic car parallel parking, animated in three dimensions.</figcaption></figure>
+<figure><a href="album/full/035.jpg"><img src="album/thumb/035.jpg" width="560" height="455" loading="lazy" alt="Parallel transport on a sphere: the arrow carried round a circle of latitude, animated in three dimensions."></a><figcaption><span class="w"><b>35.</b> Geometric phases in motion (docs/)</span>Parallel transport on a sphere: the arrow carried round a circle of latitude, animated in three dimensions.</figcaption></figure>
+<figure><a href="album/full/036.jpg"><img src="album/thumb/036.jpg" width="560" height="369" loading="lazy" alt="The robot with fixed orientation, animated in three dimensions."></a><figcaption><span class="w"><b>36.</b> Geometric phases in motion (docs/)</span>The robot with fixed orientation, animated in three dimensions.</figcaption></figure>
+<figure><a href="album/full/037.jpg"><img src="album/thumb/037.jpg" width="560" height="369" loading="lazy" alt="The planar space robot turning by moving its arms, animated in three dimensions."></a><figcaption><span class="w"><b>37.</b> Geometric phases in motion (docs/)</span>The planar space robot turning by moving its arms, animated in three dimensions.</figcaption></figure>
+<div class="as">Sidewinding</div>
+<figure><a href="album/full/038.jpg"><img src="album/thumb/038.jpg" width="560" height="369" loading="lazy" alt="Straight sidewinding: the robot on sand, links in the air light, and its tracks."></a><figcaption><span class="w"><b>38.</b> Sidewinding (sidewinding/)</span>Straight sidewinding: the robot on sand, links in the air light, and its tracks.</figcaption></figure>
+<figure><a href="album/full/039.jpg"><img src="album/thumb/039.jpg" width="560" height="369" loading="lazy" alt="Differential turning: the horizontal wave larger at one end."></a><figcaption><span class="w"><b>39.</b> Sidewinding (sidewinding/)</span>Differential turning: the horizontal wave larger at one end.</figcaption></figure>
+<figure><a href="album/full/040.jpg"><img src="album/thumb/040.jpg" width="560" height="369" loading="lazy" alt="Frequency turning: the vertical wave longer than the horizontal."></a><figcaption><span class="w"><b>40.</b> Sidewinding (sidewinding/)</span>Frequency turning: the vertical wave longer than the horizontal.</figcaption></figure>
+<figure><a href="album/full/041.jpg"><img src="album/thumb/041.jpg" width="560" height="420" loading="lazy" alt="Straight sidewinding with the bundle picture moving in step: the cycle of shapes below, its lift above."></a><figcaption><span class="w"><b>41.</b> Sidewinding (sidewinding/)</span>Straight sidewinding with the bundle picture moving in step: the cycle of shapes below, its lift above.</figcaption></figure>
+<figure><a href="album/full/042.jpg"><img src="album/thumb/042.jpg" width="560" height="420" loading="lazy" alt="Frequency turning with the bundle picture."></a><figcaption><span class="w"><b>42.</b> Sidewinding (sidewinding/)</span>Frequency turning with the bundle picture.</figcaption></figure>
+<div class="as">Spider walking</div>
+<figure><a href="album/full/043.jpg"><img src="album/thumb/043.jpg" width="560" height="369" loading="lazy" alt="The alternating tetrapod: feet on the ground dark, footprints left on the floor."></a><figcaption><span class="w"><b>43.</b> Spider walking (spider/)</span>The alternating tetrapod: feet on the ground dark, footprints left on the floor.</figcaption></figure>
+<figure><a href="album/full/044.jpg"><img src="album/thumb/044.jpg" width="560" height="369" loading="lazy" alt="Steering: a differential turn."></a><figcaption><span class="w"><b>44.</b> Spider walking (spider/)</span>Steering: a differential turn.</figcaption></figure>
+<figure><a href="album/full/045.jpg"><img src="album/thumb/045.jpg" width="560" height="369" loading="lazy" alt="Walking without two legs, L1 and R4."></a><figcaption><span class="w"><b>45.</b> Spider walking (spider/)</span>Walking without two legs, L1 and R4.</figcaption></figure>
+<figure><a href="album/full/046.jpg"><img src="album/thumb/046.jpg" width="560" height="420" loading="lazy" alt="The tetrapod with the bundle picture moving in step."></a><figcaption><span class="w"><b>46.</b> Spider walking (spider/)</span>The tetrapod with the bundle picture moving in step.</figcaption></figure>
+<figure><a href="album/full/047.jpg"><img src="album/thumb/047.jpg" width="560" height="420" loading="lazy" alt="The wave gait with the bundle picture."></a><figcaption><span class="w"><b>47.</b> Spider walking (spider/)</span>The wave gait with the bundle picture.</figcaption></figure>
+</div>
+<h3 class="ag">The notebooks <span>34</span></h3>
+<div class="album">
+<div class="as">A-First-Look.nb</div>
+<figure><a href="album/full/048.jpg"><img src="album/thumb/048.jpg" width="524" height="560" loading="lazy" alt="The arrow carried round a circle of latitude at colatitude 60°, at the start, a third, two thirds and the end of the wal"></a><figcaption><span class="w"><b>48.</b> A-First-Look.nb · 2. An arrow carried round a sphere</span>The arrow carried round a circle of latitude at colatitude 60°, at the start, a third, two thirds and the end of the walk: it returns turned by the solid angle the circle encloses.</figcaption></figure>
+<figure><a href="album/full/049.jpg"><img src="album/thumb/049.jpg" width="560" height="367" loading="lazy" alt="Foucault&#x27;s pendulum: the turn of the swing plane per hour against latitude, with Paris and Dublin marked."></a><figcaption><span class="w"><b>49.</b> A-First-Look.nb · 3. Foucault&#x27;s pendulum</span>Foucault&#x27;s pendulum: the turn of the swing plane per hour against latitude, with Paris and Dublin marked.</figcaption></figure>
+<figure><a href="album/full/050.jpg"><img src="album/thumb/050.jpg" width="560" height="467" loading="lazy" alt="The two-wheeled robot over one circular loop of its wheel angles, at the start, a third, two thirds and the end: it come"></a><figcaption><span class="w"><b>50.</b> A-First-Look.nb · 4. A robot that steps sideways</span>The two-wheeled robot over one circular loop of its wheel angles, at the start, a third, two thirds and the end: it comes back facing the same way, moved 0.76 to the side.</figcaption></figure>
+<figure><a href="album/full/051.jpg"><img src="album/thumb/051.jpg" width="560" height="300" loading="lazy" alt="Parallel parking over one loop of steering and driving, at four moments: the car ends facing the same way, 0.65 to the s"></a><figcaption><span class="w"><b>51.</b> A-First-Look.nb · 5. Parallel parking</span>Parallel parking over one loop of steering and driving, at four moments: the car ends facing the same way, 0.65 to the side.</figcaption></figure>
+<figure><a href="album/full/052.jpg"><img src="album/thumb/052.jpg" width="542" height="560" loading="lazy" alt="The robot in space over one square loop of its arms, at four moments: the body (black) has turned from where it started "></a><figcaption><span class="w"><b>52.</b> A-First-Look.nb · 6. Turning without pushing: the falling cat</span>The robot in space over one square loop of its arms, at four moments: the body (black) has turned from where it started (grey) by -0.087 radian.</figcaption></figure>
+<figure><a href="album/full/053.jpg"><img src="album/thumb/053.jpg" width="549" height="560" loading="lazy" alt="A sidewinder&#x27;s tracks: left, straight sidewinding; right, frequency turning (the vertical wave longer)."></a><figcaption><span class="w"><b>53.</b> A-First-Look.nb · 7. A snake on sand</span>A sidewinder&#x27;s tracks: left, straight sidewinding; right, frequency turning (the vertical wave longer).</figcaption></figure>
+<figure><a href="album/full/054.jpg"><img src="album/thumb/054.jpg" width="560" height="337" loading="lazy" alt="The spider&#x27;s alternating tetrapod at three moments of two strides: legs on the ground dark, legs in the air light, the p"></a><figcaption><span class="w"><b>54.</b> A-First-Look.nb · 8. A spider on the floor</span>The spider&#x27;s alternating tetrapod at three moments of two strides: legs on the ground dark, legs in the air light, the path of its body in red.</figcaption></figure>
+<div class="as">Geometric-Phases-Locomotion.nb</div>
+<figure><a href="album/full/055.jpg"><img src="album/thumb/055.jpg" width="560" height="288" loading="lazy" alt="The paper opens with parallel parking: driving back and forth once while turning the steering back and forth twice, in t"></a><figcaption><span class="w"><b>55.</b> Geometric-Phases-Locomotion.nb · §1 Introduction</span>The paper opens with parallel parking: driving back and forth once while turning the steering back and forth twice, in the same period, moves a car sideways.</figcaption></figure>
+<figure><a href="album/full/056.jpg"><img src="album/thumb/056.jpg" width="520" height="560" loading="lazy" alt="Figure 9 of the report: the geometric phase of the inchworm&#x27;s circular gaits, drawn over its shape space."></a><figcaption><span class="w"><b>56.</b> Geometric-Phases-Locomotion.nb · §4 Generating motion using geometric phases › §4.4 Integrally related sinusoids and gaits</span>Figure 9 of the report: the geometric phase of the inchworm&#x27;s circular gaits, drawn over its shape space.</figcaption></figure>
+<figure><a href="album/full/057.jpg"><img src="album/thumb/057.jpg" width="560" height="181" loading="lazy" alt="Example 10: Lissajous gaits of the robot with fixed orientation (Figure 10): the base-space paths and their lifts."></a><figcaption><span class="w"><b>57.</b> Geometric-Phases-Locomotion.nb · §4 Generating motion using geometric phases › §4.4 Integrally related sinusoids and gaits</span>Example 10: Lissajous gaits of the robot with fixed orientation (Figure 10): the base-space paths and their lifts.</figcaption></figure>
+<figure><a href="album/full/058.jpg"><img src="album/thumb/058.jpg" width="550" height="430" loading="lazy" alt="Leg heights and angles as shape, the contact function (44), the connection on ℝ² * S¹ * S¹ * SE(2), its curvature on the"></a><figcaption><span class="w"><b>58.</b> Geometric-Phases-Locomotion.nb · §5 Examples › §5.3 The tripod gait of a six-legged robot</span>Leg heights and angles as shape, the contact function (44), the connection on ℝ² * S¹ * S¹ * SE(2), its curvature on the two boundary regions, and the bracket that adds the lateral direction (Figures 15, 16).</figcaption></figure>
+<figure><a href="album/full/059.jpg"><img src="album/thumb/059.jpg" width="400" height="560" loading="lazy" alt="Leg heights and angles as shape, the contact function (44), the connection on ℝ² * S¹ * S¹ * SE(2), its curvature on the"></a><figcaption><span class="w"><b>59.</b> Geometric-Phases-Locomotion.nb · §5 Examples › §5.3 The tripod gait of a six-legged robot</span>Leg heights and angles as shape, the contact function (44), the connection on ℝ² * S¹ * S¹ * SE(2), its curvature on the two boundary regions, and the bracket that adds the lateral direction (Figures 15, 16).</figcaption></figure>
+<div class="as">Parametric-Grammars-and-Modules.nb</div>
+<figure><a href="album/full/060.jpg"><img src="album/thumb/060.jpg" width="560" height="32" loading="lazy" alt="The filament at step 120 (about 75 units long; its two end cells are the axiom&#x27;s heterocysts, of length 0 and without a "></a><figcaption><span class="w"><b>60.</b> Parametric-Grammars-and-Modules.nb · 6. Context: parametric 2L-systems › Anabaena catenula with heterocysts (L-system 1.1)</span>The filament at step 120 (about 75 units long; its two end cells are the axiom&#x27;s heterocysts, of length 0 and without a disk), and at step 180 (about 290 units, cut into rows of 60 like lines of text).</figcaption></figure>
+<figure><a href="album/full/061.jpg"><img src="album/thumb/061.jpg" width="560" height="144" loading="lazy" alt="The filament at step 120 (about 75 units long; its two end cells are the axiom&#x27;s heterocysts, of length 0 and without a "></a><figcaption><span class="w"><b>61.</b> Parametric-Grammars-and-Modules.nb · 6. Context: parametric 2L-systems › Anabaena catenula with heterocysts (L-system 1.1)</span>The filament at step 120 (about 75 units long; its two end cells are the axiom&#x27;s heterocysts, of length 0 and without a disk), and at step 180 (about 290 units, cut into rows of 60 like lines of text).</figcaption></figure>
+<figure><a href="album/full/062.jpg"><img src="album/thumb/062.jpg" width="367" height="167" loading="lazy" alt="Two ways of using Module, both legitimate."></a><figcaption><span class="w"><b>62.</b> Parametric-Grammars-and-Modules.nb · 7. Turtle interpretation, and Module inside a production</span>Two ways of using Module, both legitimate.</figcaption></figure>
+<figure><a href="album/full/063.jpg"><img src="album/thumb/063.jpg" width="367" height="164" loading="lazy" alt="Two ways of using Module, both legitimate."></a><figcaption><span class="w"><b>63.</b> Parametric-Grammars-and-Modules.nb · 7. Turtle interpretation, and Module inside a production</span>Two ways of using Module, both legitimate.</figcaption></figure>
+<figure><a href="album/full/064.jpg"><img src="album/thumb/064.jpg" width="560" height="146" loading="lazy" alt="The branching pattern (1.9), A(s) → F(s)[+A(s/R)][−A(s/R)] with R = 1.456 and δ = 85°, and its developmental twin (1.10)"></a><figcaption><span class="w"><b>64.</b> Parametric-Grammars-and-Modules.nb · 7. Turtle interpretation, and Module inside a production</span>The branching pattern (1.9), A(s) → F(s)[+A(s/R)][−A(s/R)] with R = 1.456 and δ = 85°, and its developmental twin (1.10), A → F(1)[+A][−A], F(s) → F(s R), side by side for steps 1 to </figcaption></figure>
+<figure><a href="album/full/065.jpg"><img src="album/thumb/065.jpg" width="560" height="225" loading="lazy" alt="Here the main apex stops: A makes the trunk and two lateral apices, set 180° apart, and every later apex B forks into tw"></a><figcaption><span class="w"><b>65.</b> Parametric-Grammars-and-Modules.nb · 8. Plants: the turtle in space › Honda&#x27;s monopodial trees (Figure 2.6)</span>Here the main apex stops: A makes the trunk and two lateral apices, set 180° apart, and every later apex B forks into two, at angles a1 and a2 with contraction ratios r1 and r2 (Table 2.2).</figcaption></figure>
+<figure><a href="album/full/066.jpg"><img src="album/thumb/066.jpg" width="560" height="151" loading="lazy" alt="The developmental way of (1.10), in space: new segments are born with length 50, and every existing segment grows by the"></a><figcaption><span class="w"><b>66.</b> Parametric-Grammars-and-Modules.nb · 8. Plants: the turtle in space › Aono and Kunii&#x27;s sympodial trees (Figure 2.7)</span>The developmental way of (1.10), in space: new segments are born with length 50, and every existing segment grows by the factor lr at each step (p2), every width by vr = 1.732 (p3; da Vinci&#x27;s rule for three daughters, 3 w₂² = w₁²).</figcaption></figure>
+<figure><a href="album/full/067.jpg"><img src="album/thumb/067.jpg" width="560" height="315" loading="lazy" alt="Expected: four rows of four small trees, as in the book&#x27;s Figures 2.6, 2.7 and 2.8: Honda&#x27;s trees with a straight trunk "></a><figcaption><span class="w"><b>67.</b> Parametric-Grammars-and-Modules.nb · 8. Plants: the turtle in space › Trees with ternary branching and tropism (Figure 2.8)</span>Expected: four rows of four small trees, as in the book&#x27;s Figures 2.6, 2.7 and 2.8: Honda&#x27;s trees with a straight trunk and alternating laterals; the sympodial forks, from one-sided to umbrella-like; and the ternary trees bent by gravity (a</figcaption></figure>
+<div class="as">Sidewinding.nb</div>
+<figure><a href="album/full/068.jpg"><img src="album/thumb/068.jpg" width="560" height="272" loading="lazy" alt="Sidewinding: the cycle of shapes and its lift in the bundle (left pair), and the tracks of straight, differential and fr"></a><figcaption><span class="w"><b>68.</b> Sidewinding.nb</span>Sidewinding: the cycle of shapes and its lift in the bundle (left pair), and the tracks of straight, differential and frequency turning (right).</figcaption></figure>
+<figure><a href="album/full/069.jpg"><img src="album/thumb/069.jpg" width="560" height="71" loading="lazy" alt="Expected: four postures a quarter-cycle apart, the robot&#x27;s &quot;elliptical helix&quot;."></a><figcaption><span class="w"><b>69.</b> Sidewinding.nb · 2. The posture</span>Expected: four postures a quarter-cycle apart, the robot&#x27;s &quot;elliptical helix&quot;.</figcaption></figure>
+<figure><a href="album/full/070.jpg"><img src="album/thumb/070.jpg" width="560" height="485" loading="lazy" alt="Left, straight sidewinding with height y: the lift descends by the same 0.52 at every cycle, a regular staircase whose s"></a><figcaption><span class="w"><b>70.</b> Sidewinding.nb · 4. The geometric phase of one cycle › The cycle in M, and its lift in the bundle (Kelly and Murray, Figure 2)</span>Left, straight sidewinding with height y: the lift descends by the same 0.52 at every cycle, a regular staircase whose steps are the moments links touch down or lift off.</figcaption></figure>
+<figure><a href="album/full/071.jpg"><img src="album/thumb/071.jpg" width="560" height="376" loading="lazy" alt="Where the body touched the sand (brown) and the path of its centre (red), for three cycles of straight sidewinding, six "></a><figcaption><span class="w"><b>71.</b> Sidewinding.nb · 6. The tracks</span>Where the body touched the sand (brown) and the path of its centre (red), for three cycles of straight sidewinding, six of differential turning and three of frequency turning.</figcaption></figure>
+<div class="as">Spider-Walking.nb</div>
+<figure><a href="album/full/072.jpg"><img src="album/thumb/072.jpg" width="560" height="252" loading="lazy" alt="The spider: four postures a quarter-cycle apart, dark legs on the ground; below, its footprints walking straight, turnin"></a><figcaption><span class="w"><b>72.</b> Spider-Walking.nb</span>The spider: four postures a quarter-cycle apart, dark legs on the ground; below, its footprints walking straight, turning, and without two legs.</figcaption></figure>
+<figure><a href="album/full/073.jpg"><img src="album/thumb/073.jpg" width="560" height="320" loading="lazy" alt="Why the tetrapod walks: the two contact sheets, set A down and set B down, the stroke out on one and back on the other."></a><figcaption><span class="w"><b>73.</b> Spider-Walking.nb</span>Why the tetrapod walks: the two contact sheets, set A down and set B down, the stroke out on one and back on the other.</figcaption></figure>
+<figure><a href="album/full/074.jpg"><img src="album/thumb/074.jpg" width="560" height="360" loading="lazy" alt="The panel between the two connections over the leg angle u: its area is the advance of one stride."></a><figcaption><span class="w"><b>74.</b> Spider-Walking.nb</span>The panel between the two connections over the leg angle u: its area is the advance of one stride.</figcaption></figure>
+<figure><a href="album/full/075.jpg"><img src="album/thumb/075.jpg" width="455" height="560" loading="lazy" alt="The tetrapod gait&#x27;s stride in the bundle: the base curve is a segment and the lift rises at every stride."></a><figcaption><span class="w"><b>75.</b> Spider-Walking.nb</span>The tetrapod gait&#x27;s stride in the bundle: the base curve is a segment and the lift rises at every stride.</figcaption></figure>
+<figure><a href="album/full/076.jpg"><img src="album/thumb/076.jpg" width="455" height="560" loading="lazy" alt="The wave gait&#x27;s stride in the bundle."></a><figcaption><span class="w"><b>76.</b> Spider-Walking.nb</span>The wave gait&#x27;s stride in the bundle.</figcaption></figure>
+<figure><a href="album/full/077.jpg"><img src="album/thumb/077.jpg" width="560" height="96" loading="lazy" alt="Expected: four postures a quarter-cycle apart."></a><figcaption><span class="w"><b>77.</b> Spider-Walking.nb · 2. The legs</span>Expected: four postures a quarter-cycle apart.</figcaption></figure>
+<figure><a href="album/full/078.jpg"><img src="album/thumb/078.jpg" width="560" height="179" loading="lazy" alt="the three components of an element of se(2)"></a><figcaption><span class="w"><b>78.</b> Spider-Walking.nb · 4. The geometric phase of one stride › Why: one line in shape space, two connections</span>the three components of an element of se(2)</figcaption></figure>
+<figure><a href="album/full/079.jpg"><img src="album/thumb/079.jpg" width="560" height="337" loading="lazy" alt="Left, the tetrapod gait: the base curve is a segment and the lift rises by 0.61 at every stride, on the stroke out and o"></a><figcaption><span class="w"><b>79.</b> Spider-Walking.nb · 4. The geometric phase of one stride › The stride in M, and its lift in the bundle (Kelly and Murray, Figure 2)</span>Left, the tetrapod gait: the base curve is a segment and the lift rises by 0.61 at every stride, on the stroke out and on the stroke back.</figcaption></figure>
+<figure><a href="album/full/080.jpg"><img src="album/thumb/080.jpg" width="560" height="152" loading="lazy" alt="Where the feet were on the ground (brown) and the path of the centre of the prosoma (red): three strides straight ahead,"></a><figcaption><span class="w"><b>80.</b> Spider-Walking.nb · 7. The footprints</span>Where the feet were on the ground (brown) and the path of the centre of the prosoma (red): three strides straight ahead, eight of a differential turn, three without L1 and R4.</figcaption></figure>
+<div class="as">Geometric-Phase-Lab.nb</div>
+<figure><a href="album/full/081.jpg"><img src="album/thumb/081.jpg" width="560" height="489" loading="lazy" alt="===== 16 Choosing a gait: enclose the curvature ====="></a><figcaption><span class="w"><b>81.</b> Geometric-Phase-Lab.nb · Part IV  The geometric phase › 16  Choosing a gait</span>===== 16 Choosing a gait: enclose the curvature =====</figcaption></figure>
+</div>
+<h3 class="ag">The site&#x27;s own images <span>8</span></h3>
+<div class="album">
+<figure><a href="album/full/082.jpg"><img src="album/thumb/082.jpg" width="560" height="350" loading="lazy" alt="The Lab on a wide screen: the bundle picture of a section, as shown in the app store listing of the installable Lab."></a><figcaption><span class="w"><b>82.</b> lab/screenshots/wide-bundle.png</span>The Lab on a wide screen: the bundle picture of a section, as shown in the app store listing of the installable Lab.</figcaption></figure>
+<figure><a href="album/full/083.jpg"><img src="album/thumb/083.jpg" width="389" height="560" loading="lazy" alt="The Lab on a tablet: Foucault&#x27;s pendulum."></a><figcaption><span class="w"><b>83.</b> lab/screenshots/ipad-foucault.png</span>The Lab on a tablet: Foucault&#x27;s pendulum.</figcaption></figure>
+<figure><a href="album/full/084.jpg"><img src="album/thumb/084.jpg" width="259" height="560" loading="lazy" alt="The Lab on a phone: the falling cat."></a><figcaption><span class="w"><b>84.</b> lab/screenshots/narrow-cat.png</span>The Lab on a phone: the falling cat.</figcaption></figure>
+<figure><a href="album/full/085.jpg"><img src="album/thumb/085.jpg" width="259" height="560" loading="lazy" alt="The Lab on a phone: choosing a gait."></a><figcaption><span class="w"><b>85.</b> lab/screenshots/narrow-gait.png</span>The Lab on a phone: choosing a gait.</figcaption></figure>
+<figure><a href="album/full/086.jpg"><img src="album/thumb/086.jpg" width="560" height="199" loading="lazy" alt="The Computational Classnotes logo, stacked, on light backgrounds."></a><figcaption><span class="w"><b>86.</b> brand/ccn-brand-stacked.png</span>The Computational Classnotes logo, stacked, on light backgrounds.</figcaption></figure>
+<figure><a href="album/full/087.jpg"><img src="album/thumb/087.jpg" width="560" height="199" loading="lazy" alt="The Computational Classnotes logo, stacked, on dark backgrounds."></a><figcaption><span class="w"><b>87.</b> brand/ccn-brand-stacked-on-dark.png</span>The Computational Classnotes logo, stacked, on dark backgrounds.</figcaption></figure>
+<figure><a href="album/full/088.jpg"><img src="album/thumb/088.jpg" width="512" height="512" loading="lazy" alt="The installable Lab&#x27;s icon, 512 pixels; the same drawing at 192 and 64 pixels and as the Apple touch icon."></a><figcaption><span class="w"><b>88.</b> lab/icons/icon-512.png</span>The installable Lab&#x27;s icon, 512 pixels; the same drawing at 192 and 64 pixels and as the Apple touch icon.</figcaption></figure>
+<figure><a href="album/full/089.jpg"><img src="album/thumb/089.jpg" width="512" height="512" loading="lazy" alt="The maskable icon, which phones crop to their own shape."></a><figcaption><span class="w"><b>89.</b> lab/icons/icon-maskable-512.png</span>The maskable icon, which phones crop to their own shape.</figcaption></figure>
+</div>
+</section>
+
+<footer>
+  By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes. Updated 4 December 2026.<br>
+  © Computational Classnotes · CC BY-NC-SA 4.0
+</footer>
+</main>
+<script>
+/* CCNAPP:BEGIN */
+/* CCNAPP:END */
+{ const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
+  document.getElementById('ccn-build').textContent = 'build __BUILD__';
+  ccnApp({ cachePrefix: 'gp-library-', build: '__BUILD__', what: 'this page', What: 'This page', title: 'The library', say, sw: false }); }
+</script>
+</body>
+</html>

@@ -35,8 +35,11 @@ ga = ga.replace('href="Parametric-Grammars-and-Modules.nb"', 'href="https://loss
 subprocess.run([sys.executable, str(R/"lab/page/build.py"), BUILD, UPD], check=True)
 # the public document on the TA: Markdown to a page in the site's style, the CCN logo at its top left
 html = subprocess.run(["pandoc", str(R/"ta/how-the-ta-works.md"), "-f", "markdown", "-t", "html5"], capture_output=True, text=True, check=True).stdout
-page = (R/"src/ta-doc-template.html").read_text().replace("__BODY__", html).replace("__BUILD__", BUILD)
+page = inline((R/"src/ta-doc-template.html").read_text(), "CCNAPP", "src/js/ccn-app.js").replace("__BODY__", html).replace("__BUILD__", BUILD)
 (R/"ta/how-the-ta-works.html").write_text(page)
+# the library, with its Update button
+lq = inline((R/"src/library-template.html").read_text(), "CCNAPP", "src/js/ccn-app.js").replace("__BUILD__", BUILD)
+(R/"library.html").write_text(lq)
 print("site build", BUILD)
 # the hosted copies admit no images from other sites: the logo travels inside them, as data
 def _datauri(name):

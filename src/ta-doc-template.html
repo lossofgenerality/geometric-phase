@@ -27,6 +27,10 @@ table{border-collapse:collapse;width:100%;font-size:.93rem;margin:1rem 0}
 th,td{border-bottom:1px solid var(--rule);padding:.45rem .5rem;text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:600}
 a{color:var(--accent-ink)}
+.appbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;}
+.appbar .build{font-size:12px;color:var(--muted)}.appbar .say{font-size:14px;color:var(--accent-ink)}
+button.abtn{font:600 14px "IBM Plex Sans",system-ui,sans-serif;background:#e07a12;border:1px solid #e07a12;color:#1a0e02;border-radius:8px;padding:7px 14px;min-height:40px;cursor:pointer}
+button.abtn.new{box-shadow:0 0 0 3px rgba(224,122,18,.35)}
 hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
 </style>
 </head>
@@ -34,9 +38,17 @@ hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
 <div class="top">
   <a class="logo" href="../" aria-label="Computational Classnotes"><picture><source srcset="../brand/ccn-brand-stacked-on-dark.png" media="(prefers-color-scheme: dark)"><img src="../brand/ccn-brand-stacked.png" alt="Computational Classnotes"></picture></a>
   <nav><a href="../lab/">The Geometric Phase Lab</a> · <a href="../">Geometric phase</a></nav>
+  <span class="appbar"><span class="say" id="ccn-say" role="status" aria-live="polite"></span><span class="build" id="ccn-build"></span><button class="abtn" id="ccn-update" type="button">Update</button></span>
 </div>
 <main>
 __BODY__
 </main>
+<script>
+/* CCNAPP:BEGIN */
+/* CCNAPP:END */
+{ const el = document.getElementById('ccn-say'), say = m => { el.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => { el.textContent = ''; }, 9000); };
+  document.getElementById('ccn-build').textContent = 'build __BUILD__';
+  ccnApp({ cachePrefix: 'gp-ta-doc-', build: '__BUILD__', what: 'this page', What: 'This page', title: 'How the Lab\'s TA answers', say, sw: false }); }
+</script>
 </body>
 </html>

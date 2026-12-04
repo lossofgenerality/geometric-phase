@@ -1,0 +1,714 @@
+[
+ {
+  "n": 1,
+  "file": "001.jpg",
+  "group": "The Lab",
+  "sub": "The start page",
+  "where": "The Lab, its start page",
+  "cap": "The eighteen sections in four parts, and the paper written in the Lab's own language, ready to run."
+ },
+ {
+  "n": 2,
+  "file": "002.jpg",
+  "group": "The Lab",
+  "sub": "§1 Vectors and frames: rotations are exponentials of so(3)",
+  "where": "The Lab, §1 Vectors and frames: rotations are exponentials of so(3)",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 3,
+  "file": "003.jpg",
+  "group": "The Lab",
+  "sub": "§2 Vector calculus as forms: grad, curl, div are d; Green and Stokes",
+  "where": "The Lab, §2 Vector calculus as forms: grad, curl, div are d; Green and Stokes",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 4,
+  "file": "004.jpg",
+  "group": "The Lab",
+  "sub": "§3 Curves and surfaces: curvature as the derivative of a connection",
+  "where": "The Lab, §3 Curves and surfaces: curvature as the derivative of a connection",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 5,
+  "file": "005.jpg",
+  "group": "The Lab",
+  "sub": "§4 Manifolds: charts, transition maps and tangent vectors on the sphere",
+  "where": "The Lab, §4 Manifolds: charts, transition maps and tangent vectors on the sphere",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 6,
+  "file": "006.jpg",
+  "group": "The Lab",
+  "sub": "§5 Vector fields, flows and the Lie bracket",
+  "where": "The Lab, §5 Vector fields, flows and the Lie bracket",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 7,
+  "file": "007.jpg",
+  "group": "The Lab",
+  "sub": "§6 Differential forms: the wedge product, d, and Stokes' theorem",
+  "where": "The Lab, §6 Differential forms: the wedge product, d, and Stokes' theorem",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 8,
+  "file": "008.jpg",
+  "group": "The Lab",
+  "sub": "§7 Lie groups: SO(3), SE(2), SE(3); exp, Ad and the bracket",
+  "where": "The Lab, §7 Lie groups: SO(3), SE(2), SE(3); exp, Ad and the bracket",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 9,
+  "file": "009.jpg",
+  "group": "The Lab",
+  "sub": "§7 Lie groups: SO(3), SE(2), SE(3); exp, Ad and the bracket",
+  "where": "The Lab, §7 Lie groups: SO(3), SE(2), SE(3); exp, Ad and the bracket · from the notebook",
+  "cap": "The error of composing two exponentials: without the bracket it falls with slope 2, with the bracket term with slope 3."
+ },
+ {
+  "n": 10,
+  "file": "010.jpg",
+  "group": "The Lab",
+  "sub": "§8 Principal bundles and connections: Example 1, Q = R^2 x SE(2)",
+  "where": "The Lab, §8 Principal bundles and connections: Example 1, Q = R^2 x SE(2)",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 11,
+  "file": "011.jpg",
+  "group": "The Lab",
+  "sub": "§9 Curvature and holonomy: the small-loop law, and Ambrose-Singer",
+  "where": "The Lab, §9 Curvature and holonomy: the small-loop law, and Ambrose-Singer",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 12,
+  "file": "012.jpg",
+  "group": "The Lab",
+  "sub": "§9 Curvature and holonomy: the small-loop law, and Ambrose-Singer",
+  "where": "The Lab, §9 Curvature and holonomy: the small-loop law, and Ambrose-Singer · from the notebook",
+  "cap": "The small-loop law: for squares of side ε the phase divided by ε² approaches −𝒟𝒜."
+ },
+ {
+  "n": 13,
+  "file": "013.jpg",
+  "group": "The Lab",
+  "sub": "§10 Nonholonomic constraints: Frobenius fails, Chow succeeds (the car)",
+  "where": "The Lab, §10 Nonholonomic constraints: Frobenius fails, Chow succeeds (the car)",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 14,
+  "file": "014.jpg",
+  "group": "The Lab",
+  "sub": "§11 Parallel transport: the sphere, and Foucault's pendulum",
+  "where": "The Lab, §11 Parallel transport: the sphere, and Foucault's pendulum",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 15,
+  "file": "015.jpg",
+  "group": "The Lab",
+  "sub": "§11 Parallel transport: the sphere, and Foucault's pendulum",
+  "where": "The Lab, §11 Parallel transport: the sphere, and Foucault's pendulum · from the notebook",
+  "cap": "Foucault's pendulum: the turn of the swing plane per hour against latitude, Paris and Dublin marked."
+ },
+ {
+  "n": 16,
+  "file": "016.jpg",
+  "group": "The Lab",
+  "sub": "§12 Berry's phase: a spin turned slowly round a cone",
+  "where": "The Lab, §12 Berry's phase: a spin turned slowly round a cone",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 17,
+  "file": "017.jpg",
+  "group": "The Lab",
+  "sub": "§12 Berry's phase: a spin turned slowly round a cone",
+  "where": "The Lab, §12 Berry's phase: a spin turned slowly round a cone · from the notebook",
+  "cap": "Berry's phase of a spin turned round a cone, against the cone's half-angle."
+ },
+ {
+  "n": 18,
+  "file": "018.jpg",
+  "group": "The Lab",
+  "sub": "§13 Locomotion: Kelly and Murray's robots in the language",
+  "where": "The Lab, §13 Locomotion: Kelly and Murray's robots in the language",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 19,
+  "file": "019.jpg",
+  "group": "The Lab",
+  "sub": "§14 The mechanical connection: turning without pushing (the space robot, the falling cat)",
+  "where": "The Lab, §14 The mechanical connection: turning without pushing (the space robot, the falling cat)",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 20,
+  "file": "020.jpg",
+  "group": "The Lab",
+  "sub": "§14 The mechanical connection: turning without pushing (the space robot, the falling cat)",
+  "where": "The Lab, §14 The mechanical connection: turning without pushing (the space robot, the falling cat) · from the notebook",
+  "cap": "The space robot's turn per cycle against the side of its square gait of the arms."
+ },
+ {
+  "n": 21,
+  "file": "021.jpg",
+  "group": "The Lab",
+  "sub": "§15 Swimming at low Reynolds number: three spheres in a line",
+  "where": "The Lab, §15 Swimming at low Reynolds number: three spheres in a line",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 22,
+  "file": "022.jpg",
+  "group": "The Lab",
+  "sub": "§15 Swimming at low Reynolds number: three spheres in a line",
+  "where": "The Lab, §15 Swimming at low Reynolds number: three spheres in a line · from the notebook",
+  "cap": "The three-sphere swimmer's advance per stroke against the stroke's size, with the small-stroke law (7/12) a (ε/L)²."
+ },
+ {
+  "n": 23,
+  "file": "023.jpg",
+  "group": "The Lab",
+  "sub": "§16 Choosing a gait: enclose the curvature",
+  "where": "The Lab, §16 Choosing a gait: enclose the curvature",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 24,
+  "file": "024.jpg",
+  "group": "The Lab",
+  "sub": "§16 Choosing a gait: enclose the curvature",
+  "where": "The Lab, §16 Choosing a gait: enclose the curvature · from the notebook",
+  "cap": "The curvature of the space robot's connection over the torus of arm angles, with three circular gaits: a gait turns the body where it encloses curvature."
+ },
+ {
+  "n": 25,
+  "file": "025.jpg",
+  "group": "The Lab",
+  "sub": "§17 Sidewinding: two waves on sand",
+  "where": "The Lab, §17 Sidewinding: two waves on sand",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 26,
+  "file": "026.jpg",
+  "group": "The Lab",
+  "sub": "§17 Sidewinding: two waves on sand",
+  "where": "The Lab, §17 Sidewinding: two waves on sand · from the notebook",
+  "cap": "The sidewinder's turn per cycle against the ratio r of its two waves' spatial frequencies (frequency turning)."
+ },
+ {
+  "n": 27,
+  "file": "027.jpg",
+  "group": "The Lab",
+  "sub": "§17 Sidewinding: two waves on sand",
+  "where": "The Lab, §17 Sidewinding: two waves on sand · from the notebook",
+  "cap": "The sidewinder's turn per cycle against the amplitude gradient g (differential turning)."
+ },
+ {
+  "n": 28,
+  "file": "028.jpg",
+  "group": "The Lab",
+  "sub": "§18 Spider walking: eight legs, two sets of feet",
+  "where": "The Lab, §18 Spider walking: eight legs, two sets of feet",
+  "cap": "The live demonstration, as it reads out the numbers of its cell."
+ },
+ {
+  "n": 29,
+  "file": "029.jpg",
+  "group": "The Lab",
+  "sub": "§18 Spider walking: eight legs, two sets of feet",
+  "where": "The Lab, §18 Spider walking: eight legs, two sets of feet · from the notebook",
+  "cap": "The spider's turn per stride against the steering k; at |k| = 2 it turns in place."
+ },
+ {
+  "n": 30,
+  "file": "030.jpg",
+  "group": "The Lab",
+  "sub": "§18 Spider walking: eight legs, two sets of feet",
+  "where": "The Lab, §18 Spider walking: eight legs, two sets of feet · from the notebook",
+  "cap": "The spider's advance per stride against the sweep amplitude A of its legs, up to the largest, 0.2 radian."
+ },
+ {
+  "n": 31,
+  "file": "031.jpg",
+  "group": "The Lab",
+  "sub": "§18 Spider walking: eight legs, two sets of feet",
+  "where": "The Lab, §18 Spider walking: eight legs, two sets of feet · from the notebook",
+  "cap": "The spider's advance per stride against the duty factor of the tetrapod gait."
+ },
+ {
+  "n": 32,
+  "file": "032.jpg",
+  "group": "The pages",
+  "sub": "The home page",
+  "where": "The home page",
+  "cap": "The home page: the Lab, the animations of the paper's robots, the parametric plants and the two animal pages."
+ },
+ {
+  "n": 33,
+  "file": "033.jpg",
+  "group": "The pages",
+  "sub": "Geometric phases in motion",
+  "where": "Geometric phases in motion (docs/)",
+  "cap": "The two-wheeled robot, animated in three dimensions."
+ },
+ {
+  "n": 34,
+  "file": "034.jpg",
+  "group": "The pages",
+  "sub": "Geometric phases in motion",
+  "where": "Geometric phases in motion (docs/)",
+  "cap": "The kinematic car parallel parking, animated in three dimensions."
+ },
+ {
+  "n": 35,
+  "file": "035.jpg",
+  "group": "The pages",
+  "sub": "Geometric phases in motion",
+  "where": "Geometric phases in motion (docs/)",
+  "cap": "Parallel transport on a sphere: the arrow carried round a circle of latitude, animated in three dimensions."
+ },
+ {
+  "n": 36,
+  "file": "036.jpg",
+  "group": "The pages",
+  "sub": "Geometric phases in motion",
+  "where": "Geometric phases in motion (docs/)",
+  "cap": "The robot with fixed orientation, animated in three dimensions."
+ },
+ {
+  "n": 37,
+  "file": "037.jpg",
+  "group": "The pages",
+  "sub": "Geometric phases in motion",
+  "where": "Geometric phases in motion (docs/)",
+  "cap": "The planar space robot turning by moving its arms, animated in three dimensions."
+ },
+ {
+  "n": 38,
+  "file": "038.jpg",
+  "group": "The pages",
+  "sub": "Sidewinding",
+  "where": "Sidewinding (sidewinding/)",
+  "cap": "Straight sidewinding: the robot on sand, links in the air light, and its tracks."
+ },
+ {
+  "n": 39,
+  "file": "039.jpg",
+  "group": "The pages",
+  "sub": "Sidewinding",
+  "where": "Sidewinding (sidewinding/)",
+  "cap": "Differential turning: the horizontal wave larger at one end."
+ },
+ {
+  "n": 40,
+  "file": "040.jpg",
+  "group": "The pages",
+  "sub": "Sidewinding",
+  "where": "Sidewinding (sidewinding/)",
+  "cap": "Frequency turning: the vertical wave longer than the horizontal."
+ },
+ {
+  "n": 41,
+  "file": "041.jpg",
+  "group": "The pages",
+  "sub": "Sidewinding",
+  "where": "Sidewinding (sidewinding/)",
+  "cap": "Straight sidewinding with the bundle picture moving in step: the cycle of shapes below, its lift above."
+ },
+ {
+  "n": 42,
+  "file": "042.jpg",
+  "group": "The pages",
+  "sub": "Sidewinding",
+  "where": "Sidewinding (sidewinding/)",
+  "cap": "Frequency turning with the bundle picture."
+ },
+ {
+  "n": 43,
+  "file": "043.jpg",
+  "group": "The pages",
+  "sub": "Spider walking",
+  "where": "Spider walking (spider/)",
+  "cap": "The alternating tetrapod: feet on the ground dark, footprints left on the floor."
+ },
+ {
+  "n": 44,
+  "file": "044.jpg",
+  "group": "The pages",
+  "sub": "Spider walking",
+  "where": "Spider walking (spider/)",
+  "cap": "Steering: a differential turn."
+ },
+ {
+  "n": 45,
+  "file": "045.jpg",
+  "group": "The pages",
+  "sub": "Spider walking",
+  "where": "Spider walking (spider/)",
+  "cap": "Walking without two legs, L1 and R4."
+ },
+ {
+  "n": 46,
+  "file": "046.jpg",
+  "group": "The pages",
+  "sub": "Spider walking",
+  "where": "Spider walking (spider/)",
+  "cap": "The tetrapod with the bundle picture moving in step."
+ },
+ {
+  "n": 47,
+  "file": "047.jpg",
+  "group": "The pages",
+  "sub": "Spider walking",
+  "where": "Spider walking (spider/)",
+  "cap": "The wave gait with the bundle picture."
+ },
+ {
+  "n": 48,
+  "file": "048.jpg",
+  "group": "The notebooks",
+  "sub": "A-First-Look.nb",
+  "where": "A-First-Look.nb · 2. An arrow carried round a sphere",
+  "cap": "The arrow carried round a circle of latitude at colatitude 60°, at the start, a third, two thirds and the end of the walk: it returns turned by the solid angle the circle encloses."
+ },
+ {
+  "n": 49,
+  "file": "049.jpg",
+  "group": "The notebooks",
+  "sub": "A-First-Look.nb",
+  "where": "A-First-Look.nb · 3. Foucault's pendulum",
+  "cap": "Foucault's pendulum: the turn of the swing plane per hour against latitude, with Paris and Dublin marked."
+ },
+ {
+  "n": 50,
+  "file": "050.jpg",
+  "group": "The notebooks",
+  "sub": "A-First-Look.nb",
+  "where": "A-First-Look.nb · 4. A robot that steps sideways",
+  "cap": "The two-wheeled robot over one circular loop of its wheel angles, at the start, a third, two thirds and the end: it comes back facing the same way, moved 0.76 to the side."
+ },
+ {
+  "n": 51,
+  "file": "051.jpg",
+  "group": "The notebooks",
+  "sub": "A-First-Look.nb",
+  "where": "A-First-Look.nb · 5. Parallel parking",
+  "cap": "Parallel parking over one loop of steering and driving, at four moments: the car ends facing the same way, 0.65 to the side."
+ },
+ {
+  "n": 52,
+  "file": "052.jpg",
+  "group": "The notebooks",
+  "sub": "A-First-Look.nb",
+  "where": "A-First-Look.nb · 6. Turning without pushing: the falling cat",
+  "cap": "The robot in space over one square loop of its arms, at four moments: the body (black) has turned from where it started (grey) by -0.087 radian."
+ },
+ {
+  "n": 53,
+  "file": "053.jpg",
+  "group": "The notebooks",
+  "sub": "A-First-Look.nb",
+  "where": "A-First-Look.nb · 7. A snake on sand",
+  "cap": "A sidewinder's tracks: left, straight sidewinding; right, frequency turning (the vertical wave longer)."
+ },
+ {
+  "n": 54,
+  "file": "054.jpg",
+  "group": "The notebooks",
+  "sub": "A-First-Look.nb",
+  "where": "A-First-Look.nb · 8. A spider on the floor",
+  "cap": "The spider's alternating tetrapod at three moments of two strides: legs on the ground dark, legs in the air light, the path of its body in red."
+ },
+ {
+  "n": 55,
+  "file": "055.jpg",
+  "group": "The notebooks",
+  "sub": "Geometric-Phases-Locomotion.nb",
+  "where": "Geometric-Phases-Locomotion.nb · §1 Introduction",
+  "cap": "The paper opens with parallel parking: driving back and forth once while turning the steering back and forth twice, in the same period, moves a car sideways."
+ },
+ {
+  "n": 56,
+  "file": "056.jpg",
+  "group": "The notebooks",
+  "sub": "Geometric-Phases-Locomotion.nb",
+  "where": "Geometric-Phases-Locomotion.nb · §4 Generating motion using geometric phases › §4.4 Integrally related sinusoids and gaits",
+  "cap": "Figure 9 of the report: the geometric phase of the inchworm's circular gaits, drawn over its shape space."
+ },
+ {
+  "n": 57,
+  "file": "057.jpg",
+  "group": "The notebooks",
+  "sub": "Geometric-Phases-Locomotion.nb",
+  "where": "Geometric-Phases-Locomotion.nb · §4 Generating motion using geometric phases › §4.4 Integrally related sinusoids and gaits",
+  "cap": "Example 10: Lissajous gaits of the robot with fixed orientation (Figure 10): the base-space paths and their lifts."
+ },
+ {
+  "n": 58,
+  "file": "058.jpg",
+  "group": "The notebooks",
+  "sub": "Geometric-Phases-Locomotion.nb",
+  "where": "Geometric-Phases-Locomotion.nb · §5 Examples › §5.3 The tripod gait of a six-legged robot",
+  "cap": "Leg heights and angles as shape, the contact function (44), the connection on ℝ² * S¹ * S¹ * SE(2), its curvature on the two boundary regions, and the bracket that adds the lateral direction (Figures 15, 16)."
+ },
+ {
+  "n": 59,
+  "file": "059.jpg",
+  "group": "The notebooks",
+  "sub": "Geometric-Phases-Locomotion.nb",
+  "where": "Geometric-Phases-Locomotion.nb · §5 Examples › §5.3 The tripod gait of a six-legged robot",
+  "cap": "Leg heights and angles as shape, the contact function (44), the connection on ℝ² * S¹ * S¹ * SE(2), its curvature on the two boundary regions, and the bracket that adds the lateral direction (Figures 15, 16)."
+ },
+ {
+  "n": 60,
+  "file": "060.jpg",
+  "group": "The notebooks",
+  "sub": "Parametric-Grammars-and-Modules.nb",
+  "where": "Parametric-Grammars-and-Modules.nb · 6. Context: parametric 2L-systems › Anabaena catenula with heterocysts (L-system 1.1)",
+  "cap": "The filament at step 120 (about 75 units long; its two end cells are the axiom's heterocysts, of length 0 and without a disk), and at step 180 (about 290 units, cut into rows of 60 like lines of text)."
+ },
+ {
+  "n": 61,
+  "file": "061.jpg",
+  "group": "The notebooks",
+  "sub": "Parametric-Grammars-and-Modules.nb",
+  "where": "Parametric-Grammars-and-Modules.nb · 6. Context: parametric 2L-systems › Anabaena catenula with heterocysts (L-system 1.1)",
+  "cap": "The filament at step 120 (about 75 units long; its two end cells are the axiom's heterocysts, of length 0 and without a disk), and at step 180 (about 290 units, cut into rows of 60 like lines of text)."
+ },
+ {
+  "n": 62,
+  "file": "062.jpg",
+  "group": "The notebooks",
+  "sub": "Parametric-Grammars-and-Modules.nb",
+  "where": "Parametric-Grammars-and-Modules.nb · 7. Turtle interpretation, and Module inside a production",
+  "cap": "Two ways of using Module, both legitimate."
+ },
+ {
+  "n": 63,
+  "file": "063.jpg",
+  "group": "The notebooks",
+  "sub": "Parametric-Grammars-and-Modules.nb",
+  "where": "Parametric-Grammars-and-Modules.nb · 7. Turtle interpretation, and Module inside a production",
+  "cap": "Two ways of using Module, both legitimate."
+ },
+ {
+  "n": 64,
+  "file": "064.jpg",
+  "group": "The notebooks",
+  "sub": "Parametric-Grammars-and-Modules.nb",
+  "where": "Parametric-Grammars-and-Modules.nb · 7. Turtle interpretation, and Module inside a production",
+  "cap": "The branching pattern (1.9), A(s) → F(s)[+A(s/R)][−A(s/R)] with R = 1.456 and δ = 85°, and its developmental twin (1.10), A → F(1)[+A][−A], F(s) → F(s R), side by side for steps 1 to "
+ },
+ {
+  "n": 65,
+  "file": "065.jpg",
+  "group": "The notebooks",
+  "sub": "Parametric-Grammars-and-Modules.nb",
+  "where": "Parametric-Grammars-and-Modules.nb · 8. Plants: the turtle in space › Honda's monopodial trees (Figure 2.6)",
+  "cap": "Here the main apex stops: A makes the trunk and two lateral apices, set 180° apart, and every later apex B forks into two, at angles a1 and a2 with contraction ratios r1 and r2 (Table 2.2)."
+ },
+ {
+  "n": 66,
+  "file": "066.jpg",
+  "group": "The notebooks",
+  "sub": "Parametric-Grammars-and-Modules.nb",
+  "where": "Parametric-Grammars-and-Modules.nb · 8. Plants: the turtle in space › Aono and Kunii's sympodial trees (Figure 2.7)",
+  "cap": "The developmental way of (1.10), in space: new segments are born with length 50, and every existing segment grows by the factor lr at each step (p2), every width by vr = 1.732 (p3; da Vinci's rule for three daughters, 3 w₂² = w₁²)."
+ },
+ {
+  "n": 67,
+  "file": "067.jpg",
+  "group": "The notebooks",
+  "sub": "Parametric-Grammars-and-Modules.nb",
+  "where": "Parametric-Grammars-and-Modules.nb · 8. Plants: the turtle in space › Trees with ternary branching and tropism (Figure 2.8)",
+  "cap": "Expected: four rows of four small trees, as in the book's Figures 2.6, 2.7 and 2.8: Honda's trees with a straight trunk and alternating laterals; the sympodial forks, from one-sided to umbrella-like; and the ternary trees bent by gravity (a"
+ },
+ {
+  "n": 68,
+  "file": "068.jpg",
+  "group": "The notebooks",
+  "sub": "Sidewinding.nb",
+  "where": "Sidewinding.nb",
+  "cap": "Sidewinding: the cycle of shapes and its lift in the bundle (left pair), and the tracks of straight, differential and frequency turning (right)."
+ },
+ {
+  "n": 69,
+  "file": "069.jpg",
+  "group": "The notebooks",
+  "sub": "Sidewinding.nb",
+  "where": "Sidewinding.nb · 2. The posture",
+  "cap": "Expected: four postures a quarter-cycle apart, the robot's \"elliptical helix\"."
+ },
+ {
+  "n": 70,
+  "file": "070.jpg",
+  "group": "The notebooks",
+  "sub": "Sidewinding.nb",
+  "where": "Sidewinding.nb · 4. The geometric phase of one cycle › The cycle in M, and its lift in the bundle (Kelly and Murray, Figure 2)",
+  "cap": "Left, straight sidewinding with height y: the lift descends by the same 0.52 at every cycle, a regular staircase whose steps are the moments links touch down or lift off."
+ },
+ {
+  "n": 71,
+  "file": "071.jpg",
+  "group": "The notebooks",
+  "sub": "Sidewinding.nb",
+  "where": "Sidewinding.nb · 6. The tracks",
+  "cap": "Where the body touched the sand (brown) and the path of its centre (red), for three cycles of straight sidewinding, six of differential turning and three of frequency turning."
+ },
+ {
+  "n": 72,
+  "file": "072.jpg",
+  "group": "The notebooks",
+  "sub": "Spider-Walking.nb",
+  "where": "Spider-Walking.nb",
+  "cap": "The spider: four postures a quarter-cycle apart, dark legs on the ground; below, its footprints walking straight, turning, and without two legs."
+ },
+ {
+  "n": 73,
+  "file": "073.jpg",
+  "group": "The notebooks",
+  "sub": "Spider-Walking.nb",
+  "where": "Spider-Walking.nb",
+  "cap": "Why the tetrapod walks: the two contact sheets, set A down and set B down, the stroke out on one and back on the other."
+ },
+ {
+  "n": 74,
+  "file": "074.jpg",
+  "group": "The notebooks",
+  "sub": "Spider-Walking.nb",
+  "where": "Spider-Walking.nb",
+  "cap": "The panel between the two connections over the leg angle u: its area is the advance of one stride."
+ },
+ {
+  "n": 75,
+  "file": "075.jpg",
+  "group": "The notebooks",
+  "sub": "Spider-Walking.nb",
+  "where": "Spider-Walking.nb",
+  "cap": "The tetrapod gait's stride in the bundle: the base curve is a segment and the lift rises at every stride."
+ },
+ {
+  "n": 76,
+  "file": "076.jpg",
+  "group": "The notebooks",
+  "sub": "Spider-Walking.nb",
+  "where": "Spider-Walking.nb",
+  "cap": "The wave gait's stride in the bundle."
+ },
+ {
+  "n": 77,
+  "file": "077.jpg",
+  "group": "The notebooks",
+  "sub": "Spider-Walking.nb",
+  "where": "Spider-Walking.nb · 2. The legs",
+  "cap": "Expected: four postures a quarter-cycle apart."
+ },
+ {
+  "n": 78,
+  "file": "078.jpg",
+  "group": "The notebooks",
+  "sub": "Spider-Walking.nb",
+  "where": "Spider-Walking.nb · 4. The geometric phase of one stride › Why: one line in shape space, two connections",
+  "cap": "the three components of an element of se(2)"
+ },
+ {
+  "n": 79,
+  "file": "079.jpg",
+  "group": "The notebooks",
+  "sub": "Spider-Walking.nb",
+  "where": "Spider-Walking.nb · 4. The geometric phase of one stride › The stride in M, and its lift in the bundle (Kelly and Murray, Figure 2)",
+  "cap": "Left, the tetrapod gait: the base curve is a segment and the lift rises by 0.61 at every stride, on the stroke out and on the stroke back."
+ },
+ {
+  "n": 80,
+  "file": "080.jpg",
+  "group": "The notebooks",
+  "sub": "Spider-Walking.nb",
+  "where": "Spider-Walking.nb · 7. The footprints",
+  "cap": "Where the feet were on the ground (brown) and the path of the centre of the prosoma (red): three strides straight ahead, eight of a differential turn, three without L1 and R4."
+ },
+ {
+  "n": 81,
+  "file": "081.jpg",
+  "group": "The notebooks",
+  "sub": "Geometric-Phase-Lab.nb",
+  "where": "Geometric-Phase-Lab.nb · Part IV  The geometric phase › 16  Choosing a gait",
+  "cap": "===== 16 Choosing a gait: enclose the curvature ====="
+ },
+ {
+  "n": 82,
+  "file": "082.jpg",
+  "group": "The site's own images",
+  "sub": "",
+  "where": "lab/screenshots/wide-bundle.png",
+  "cap": "The Lab on a wide screen: the bundle picture of a section, as shown in the app store listing of the installable Lab."
+ },
+ {
+  "n": 83,
+  "file": "083.jpg",
+  "group": "The site's own images",
+  "sub": "",
+  "where": "lab/screenshots/ipad-foucault.png",
+  "cap": "The Lab on a tablet: Foucault's pendulum."
+ },
+ {
+  "n": 84,
+  "file": "084.jpg",
+  "group": "The site's own images",
+  "sub": "",
+  "where": "lab/screenshots/narrow-cat.png",
+  "cap": "The Lab on a phone: the falling cat."
+ },
+ {
+  "n": 85,
+  "file": "085.jpg",
+  "group": "The site's own images",
+  "sub": "",
+  "where": "lab/screenshots/narrow-gait.png",
+  "cap": "The Lab on a phone: choosing a gait."
+ },
+ {
+  "n": 86,
+  "file": "086.jpg",
+  "group": "The site's own images",
+  "sub": "",
+  "where": "brand/ccn-brand-stacked.png",
+  "cap": "The Computational Classnotes logo, stacked, on light backgrounds."
+ },
+ {
+  "n": 87,
+  "file": "087.jpg",
+  "group": "The site's own images",
+  "sub": "",
+  "where": "brand/ccn-brand-stacked-on-dark.png",
+  "cap": "The Computational Classnotes logo, stacked, on dark backgrounds."
+ },
+ {
+  "n": 88,
+  "file": "088.jpg",
+  "group": "The site's own images",
+  "sub": "",
+  "where": "lab/icons/icon-512.png",
+  "cap": "The installable Lab's icon, 512 pixels; the same drawing at 192 and 64 pixels and as the Apple touch icon."
+ },
+ {
+  "n": 89,
+  "file": "089.jpg",
+  "group": "The site's own images",
+  "sub": "",
+  "where": "lab/icons/icon-maskable-512.png",
+  "cap": "The maskable icon, which phones crop to their own shape."
+ }
+]

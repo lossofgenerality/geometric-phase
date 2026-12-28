@@ -2,7 +2,7 @@
   "name": "Geometric phase · Computational Classnotes",
   "short_name": "Geometric phase",
   "description": "Kelly and Murray's Geometric Phases and Robotic Locomotion, computed in Wolfram Language: the Geometric Phase Lab, the robots in 3D, and the notebooks.",
-  "id": "./",
+  "id": "/geometric-phase/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
